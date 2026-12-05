@@ -70,10 +70,12 @@ export default function Header() {
 
     window.addEventListener("scroll", onScrollOrResize, { passive: true });
     window.addEventListener("resize", onScrollOrResize, { passive: true });
+    window.addEventListener("shaids-theme-change", onScrollOrResize);
     handleCheckTheme(); // Initial check on load
     return () => {
       window.removeEventListener("scroll", onScrollOrResize);
       window.removeEventListener("resize", onScrollOrResize);
+      window.removeEventListener("shaids-theme-change", onScrollOrResize);
     };
   }, []);
 
