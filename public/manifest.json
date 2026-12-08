@@ -1,0 +1,20 @@
+{
+  "name": "SHAIDS — Student Hub for AI & Data Science - ACPCE",
+  "short_name": "SHAIDS",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#02040a",
+  "theme_color": "#0e0a20",
+  "icons": [
+    {
+      "src": "/images/shaids-logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/shaids-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

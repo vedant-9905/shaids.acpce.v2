@@ -3,40 +3,43 @@
 import { use } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowLeft, BookOpen, GraduationCap, Mail } from "lucide-react";
 import TextReveal from "@/components/TextReveal";
-import { 
-  ArrowLeft, 
-  Mail, 
-  GraduationCap, 
-  BookOpen
-} from "lucide-react";
+import { DetailLoadingState, DetailNotFoundState } from "@/components/DetailStateCards";
 import { useContent } from "@/context/content-context";
+import { sanitizeSafeUrl } from "@/lib/utils";
 
 export default function StaffMemberDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const { staff } = useContent();
+  const { staff, loading, synced } = useContent();
 
   const member = staff.find((s) => s.id === id);
 
+  if (!member && (loading || !synced)) {
+    return <DetailLoadingState message="Loading faculty profile..." />;
+  }
+
   if (!member) {
     return (
-      <div className="w-full min-h-screen bg-[#02040a] text-white pt-32 pb-24 px-4 flex flex-col items-center justify-center font-mono text-xs">
-        <h1 className="text-3xl font-bold font-sans text-white mb-4">FACULTY RECORD NOT FOUND</h1>
-        <p className="text-[#a3a3a3] mb-8">The requested faculty member ID does not exist.</p>
-        <Link href="/staff" className="px-6 py-3 bg-[#0e76ff] text-white font-bold hover:bg-[#0e76ff]/80">
-          RETURN TO FACULTY DIRECTORY
-        </Link>
-      </div>
+      <DetailNotFoundState
+        title="Faculty Record Not Found"
+        description="The requested faculty member ID does not exist."
+        backHref="/staff"
+        backLabel="RETURN TO FACULTY DIRECTORY"
+      />
     );
   }
 
+  const safeMail = member.email ? sanitizeSafeUrl(`mailto:${member.email}`) : undefined;
+
   return (
-    <div className="w-full min-h-screen bg-[#02040a] text-white pt-32 pb-24 px-4 md:px-8" data-theme="dark">
+    <div
+      className="w-full min-h-screen bg-[#02040a] text-white pt-32 pb-24 px-4 md:px-8"
+      data-theme="dark"
+    >
       <div className="layout-block max-w-5xl mx-auto space-y-10">
-        
-        {/* Back Link */}
-        <Link 
-          href="/staff" 
+        <Link
+          href="/staff"
           className="inline-flex items-center gap-2 font-mono text-xs text-[#a3a3a3] hover:text-[#0e76ff] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" /> BACK TO FACULTY DIRECTORY
@@ -44,11 +47,12 @@ export default function StaffMemberDetailPage({ params }: { params: Promise<{ id
 
         {/* Profile Header */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 border-b border-[#262626] pb-12">
-          
-          {/* Faculty Photo */}
           <div className="relative w-full aspect-square bg-[#080d1a] border border-[#262626] overflow-hidden card-frosted">
-            <Image 
-              src={member.image_url || "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80"} 
+            <Image
+              src={
+                member.image_url ||
+                "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80"
+              }
               alt={member.name}
               fill
               sizes="(max-width: 768px) 100vw, 33vw"
@@ -58,11 +62,10 @@ export default function StaffMemberDetailPage({ params }: { params: Promise<{ id
             />
           </div>
 
-          {/* Faculty Meta */}
           <div className="md:col-span-2 space-y-6 flex flex-col justify-between">
             <div>
               <span className="mono-small bg-[#0e76ff]/20 text-[#0e76ff] border border-[#0e76ff]/30 px-3 py-1 text-[10px] uppercase font-bold block w-fit mb-3">
-                FACULTY MEMBER • AI & DATA SCIENCE
+                FACULTY MEMBER • {member.department || "Artificial Intelligence & Data Science"}
               </span>
 
               <TextReveal
@@ -80,42 +83,42 @@ export default function StaffMemberDetailPage({ params }: { params: Promise<{ id
                 </div>
               )}
 
-              {member.bio && (
-                <p className="text-sm text-[#a3a3a3] leading-relaxed mt-4 font-sans">{member.bio}</p>
-              )}
+              <p className="text-sm text-[#a3a3a3] leading-relaxed mt-4 font-sans">
+                {member.bio || "Faculty member at ACPCE Artificial Intelligence & Data Science department."}
+              </p>
             </div>
 
-            {/* Email Link */}
-            {member.email && (
+            {safeMail && (
               <div className="pt-6 border-t border-[#262626]">
-                <a 
-                  href={`mailto:${member.email}`} 
-                  className="px-5 py-2.5 bg-[#0e76ff] text-white font-mono text-xs font-bold inline-flex items-center gap-2 hover:bg-[#0e76ff]/80"
+                <a
+                  href={safeMail}
+                  className="px-5 py-2.5 bg-[#0e76ff] text-white font-mono text-xs font-bold inline-flex items-center gap-2 hover:bg-[#0062df]"
                 >
                   <Mail className="w-4 h-4" /> CONTACT FACULTY ({member.email})
                 </a>
               </div>
             )}
           </div>
-
         </div>
 
-        {/* Areas of Expertise */}
+        {/* Expertise */}
         {member.expertise && member.expertise.length > 0 && (
           <div className="card-frosted p-6 border border-white/10 space-y-4">
-            <h3 className="text-xl font-bold font-sans text-white flex items-center gap-2">
-              <BookOpen className="w-4 h-4 text-[#0e76ff]" /> RESEARCH & DOMAIN EXPERTISE
-            </h3>
+            <h2 className="text-xl font-bold font-sans text-white flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-[#0e76ff]" /> KEY EXPERTISE &amp; TOPICS
+            </h2>
             <div className="flex flex-wrap gap-2 pt-2">
               {member.expertise.map((exp, idx) => (
-                <span key={idx} className="mono-small bg-[#080d1a] border border-[#262626] text-white px-3 py-1">
+                <span
+                  key={`${exp}-${idx}`}
+                  className="mono-small bg-[#080d1a] border border-[#262626] text-white px-3 py-1"
+                >
                   {exp}
                 </span>
               ))}
             </div>
           </div>
         )}
-
       </div>
     </div>
   );

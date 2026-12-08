@@ -1,12 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import TextReveal from "@/components/TextReveal";
-import { 
-  Mail, 
-  GraduationCap
-} from "lucide-react";
+import { ArrowRight, GraduationCap, Mail } from "lucide-react";
 import { useContent } from "@/context/content-context";
+import { isSupabaseConfigured } from "@/lib/supabase";
+import { sanitizeSafeUrl } from "@/lib/utils";
 
 const DEFAULT_STAFF = [
   {
@@ -42,9 +42,10 @@ const DEFAULT_STAFF = [
 ];
 
 export default function StaffPage() {
-  const { staff } = useContent();
+  const { staff, loading, synced } = useContent();
 
-  const activeStaff = staff && staff.length > 0 ? staff : DEFAULT_STAFF;
+  const activeStaff =
+    staff.length > 0 ? staff : isSupabaseConfigured && synced ? [] : DEFAULT_STAFF;
 
   return (
     <div className="w-full min-h-screen bg-[#02040a] text-white pt-32 pb-24 px-4 md:px-8" data-theme="dark">
@@ -54,28 +55,38 @@ export default function StaffPage() {
         <div className="mb-12 border-b border-[#262626] pb-10">
           <div className="mono-small text-[#0e76ff] font-bold mb-3 flex items-center gap-2">
             <span className="w-2 h-2 bg-[#0e76ff] animate-ping" />
-            FACULTY & RESEARCH MENTORS
+            ACADEMIC MENTORSHIP
           </div>
           <TextReveal
-            text="Faculty Directory"
+            text="Meet our Faculty & Staff"
             as="h1"
             className="text-4xl md:text-7xl font-bold tracking-tighter leading-none mb-6 font-sans"
           />
           <p className="body-large text-[#a3a3a3] max-w-3xl font-medium leading-relaxed">
-            Our distinguished professors, researchers, and lab instructors who guide students through theoretical depth and practical AI innovation.
+            The guiding forces and mentors who empower our students to innovate and excel in AI &amp; Data Science.
           </p>
         </div>
 
         {/* Staff Grid */}
+        {loading && !synced && activeStaff.length === 0 ? (
+          <div className="card-frosted p-12 border border-white/10 text-center text-[#a3a3a3] font-mono text-xs">
+            Loading Faculty Roster...
+          </div>
+        ) : activeStaff.length === 0 ? (
+          <div className="card-frosted p-12 border border-white/10 text-center text-[#a3a3a3] font-mono text-xs">
+            Faculty Roster Updating
+          </div>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {activeStaff.map((m) => {
             const imgSrc = m.image_url || "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80";
             const isDataUrl = imgSrc.startsWith("data:");
+            const safeMail = m.email ? sanitizeSafeUrl(`mailto:${m.email}`) : undefined;
             return (
             <div key={m.id} className="card-frosted p-8 border border-white/10 has-pin has-pin--light flex flex-col justify-between space-y-6">
               <div>
                 {/* Faculty Photo */}
-                <div className="relative w-full aspect-square mb-6 bg-[#080d1a] border border-[#262626] overflow-hidden">
+                <Link href={`/staff/${m.id}`} className="relative w-full aspect-square mb-6 bg-[#080d1a] border border-[#262626] overflow-hidden block">
                   <Image 
                     src={imgSrc} 
                     alt={m.name}
@@ -84,12 +95,14 @@ export default function StaffPage() {
                     className="object-cover grayscale hover:grayscale-0 transition-all duration-500"
                     unoptimized={isDataUrl}
                   />
-                </div>
+                </Link>
 
                 <span className="mono-small bg-[#0e76ff]/20 text-[#0e76ff] border border-[#0e76ff]/30 px-2.5 py-0.5 text-[10px] font-bold block mb-2 w-fit">
-                  FACULTY MEMBER
+                  {(m.department || "Artificial Intelligence & Data Science").toUpperCase()}
                 </span>
-                <h3 className="text-2xl font-bold font-sans text-white">{m.name}</h3>
+                <Link href={`/staff/${m.id}`} className="hover:text-[#0e76ff] transition-colors block">
+                  <h2 className="text-2xl font-bold font-sans text-white">{m.name}</h2>
+                </Link>
                 <div className="text-xs font-mono text-[#0e76ff] mt-1">{m.designation}</div>
 
                 {m.qualification && (
@@ -114,21 +127,28 @@ export default function StaffPage() {
                 )}
               </div>
 
-              {m.email && (
-                <div className="pt-4 border-t border-[#262626]">
+              <div className="pt-4 border-t border-[#262626] flex items-center justify-between gap-2">
+                {safeMail ? (
                   <a 
-                    href={`mailto:${m.email}`} 
-                    className="text-xs font-mono text-[#0e76ff] font-bold flex items-center gap-2 hover:underline"
+                    href={safeMail} 
+                    className="text-xs font-mono text-[#0e76ff] font-bold flex items-center gap-2 hover:underline truncate"
                   >
-                    <Mail className="w-4 h-4" />
-                    {m.email}
+                    <Mail className="w-4 h-4 shrink-0" />
+                    <span className="truncate">{m.email}</span>
                   </a>
-                </div>
-              )}
+                ) : <span />}
+                <Link
+                  href={`/staff/${m.id}`}
+                  className="font-mono text-[11px] text-[#0e76ff] font-bold inline-flex items-center gap-1 hover:underline shrink-0"
+                >
+                  VIEW PROFILE <ArrowRight className="w-3 h-3" />
+                </Link>
+              </div>
             </div>
           );
         })}
         </div>
+        )}
 
       </div>
     </div>

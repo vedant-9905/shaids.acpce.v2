@@ -4,6 +4,8 @@ import { ArrowRight, ArrowUp } from "lucide-react";
 import Link from "next/link";
 
 export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -64,9 +66,10 @@ export default function Footer() {
               <Link href="/admin" className="hover:text-[#0e76ff] transition-colors">Admin Dashboard</Link>
             </div>
 
-            <div className="mt-auto flex gap-6 mono-small text-[#a3a3a3]">
-              <Link href="/about" className="hover:text-[#fdfbf7] transition-colors">Academic Matrix</Link>
+            <div className="mt-auto flex flex-wrap gap-6 mono-small text-[#a3a3a3]">
+              <Link href="/about/overview" className="hover:text-[#fdfbf7] transition-colors">Overview</Link>
               <Link href="/events" className="hover:text-[#fdfbf7] transition-colors">Flagship Fests</Link>
+              <Link href="/admin" className="hover:text-[#fdfbf7] transition-colors">Admin Panel</Link>
             </div>
           </div>
 
@@ -90,13 +93,14 @@ export default function Footer() {
             </div>
             
             <div className="flex flex-col gap-3 text-base font-medium mb-16 font-sans">
-              <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-[#0e76ff] transition-colors">LinkedIn</a>
-              <a href="https://github.com" target="_blank" rel="noreferrer" className="hover:text-[#0e76ff] transition-colors">GitHub Repository</a>
-              <a href="https://instagram.com" target="_blank" rel="noreferrer" className="hover:text-[#0e76ff] transition-colors">Instagram Committee</a>
+              <a href="https://instagram.com/shaids_acpce/" target="_blank" rel="noopener noreferrer" aria-label="SHAIDS on Instagram" className="hover:text-[#0e76ff] transition-colors">Instagram (@shaids_acpce)</a>
+              <Link href="/privacy" className="hover:text-[#0e76ff] transition-colors">Privacy Policy</Link>
+              <Link href="/terms" className="hover:text-[#0e76ff] transition-colors">Terms of Use</Link>
             </div>
 
-            <div className="mt-auto mono-small text-[#a3a3a3]">
-              © 2026 SHAIDS — Dept. of AI & Data Science, ACPCE
+            <div className="mt-auto mono-small text-[#a3a3a3] space-y-1">
+              <div>© {currentYear} Vedant Mahamunkar. All rights reserved.</div>
+              <div>Developed for SHAIDS — Dept. of AI &amp; DS, ACPCE.</div>
             </div>
           </div>
 
