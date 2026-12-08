@@ -26,6 +26,7 @@ interface NarrativeItem {
 }
 
 type RgbTuple = [number, number, number];
+type RgbaTuple = [number, number, number, number];
 
 interface AdaptivePalette {
   isDark: boolean;
@@ -35,16 +36,30 @@ interface AdaptivePalette {
   border: string;
 }
 
-const NARRATIVE_STOPS = [0, 0.04, 0.22, 0.45, 0.72, 0.90, 1] as const;
+const NARRATIVE_STOPS = [0, 0.04, 0.20, 0.37, 0.52, 0.74, 0.92, 1] as const;
 const NARRATIVE_RGB_STOPS: readonly RgbTuple[] = [
   [234, 241, 247], // #eaf1f7 — seamless ice-white continuity with hero bottom
   [234, 241, 247], // #eaf1f7 — hold briefly on propositions entry
-  [127, 166, 206], // #7fa6ce — soft atmospheric steel-blue bridge
-  [30, 84, 143],   // #1e548f — rich cobalt blue
-  [13, 41, 78],    // #0d294e — deep midnight navy
+  [94, 147, 204],  // #5e93cc — clear azure-blue bridge
+  [22, 78, 148],   // #164e94 — rich cobalt blue arriving around LEADERSHIP / OPERATIONS
+  [22, 78, 148],   // #164e94 — hold cobalt blue longer before fading deeper
+  [11, 38, 82],    // #0b2652 — deep midnight navy
   [2, 4, 10],      // #02040a — pure obsidian black matching Footer
   [2, 4, 10],      // #02040a — clamp cleanly through the end of scroll
 ];
+
+function smoothstep(t: number): number {
+  const clamped = Math.max(0, Math.min(1, t));
+  return clamped * clamped * (3 - 2 * clamped);
+}
+
+function lerpRgbTuple(c0: RgbTuple, c1: RgbTuple, t: number): RgbTuple {
+  return [
+    Math.round(c0[0] + (c1[0] - c0[0]) * t),
+    Math.round(c0[1] + (c1[1] - c0[1]) * t),
+    Math.round(c0[2] + (c1[2] - c0[2]) * t),
+  ];
+}
 
 function sampleNarrativeRgb(progress: number): RgbTuple {
   if (progress <= 0) return NARRATIVE_RGB_STOPS[0];
@@ -55,49 +70,62 @@ function sampleNarrativeRgb(progress: number): RgbTuple {
     const end = NARRATIVE_STOPS[i + 1];
     if (progress <= end) {
       const span = end - start;
-      const raw = span > 0 ? (progress - start) / span : 0;
-      const t = raw * raw * (3 - 2 * raw); // Smoothstep removes sharp color-stop elbows
-      const c0 = NARRATIVE_RGB_STOPS[i];
-      const c1 = NARRATIVE_RGB_STOPS[i + 1];
-      return [
-        Math.round(c0[0] + (c1[0] - c0[0]) * t),
-        Math.round(c0[1] + (c1[1] - c0[1]) * t),
-        Math.round(c0[2] + (c1[2] - c0[2]) * t),
-      ];
+      const t = smoothstep(span > 0 ? (progress - start) / span : 0);
+      return lerpRgbTuple(NARRATIVE_RGB_STOPS[i], NARRATIVE_RGB_STOPS[i + 1], t);
     }
   }
 
   return NARRATIVE_RGB_STOPS[NARRATIVE_RGB_STOPS.length - 1];
 }
 
-function relativeLuminance([r, g, b]: RgbTuple): number {
-  const toLinear = (c: number) => {
-    const s = c / 255;
-    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+// Smoothly interpolate letters across [0.198, 0.293] (50% halfway between [0.17, 0.265] and [0.225, 0.32]):
+// stays dark through 0.198, flips Header around 0.245, and completes smoothly to crisp white by 0.293.
+const TEXT_TRANSITION_START = 0.198;
+const TEXT_TRANSITION_END = 0.293;
+
+const LIGHT_COLORS = {
+  heading: [5, 8, 15] as RgbTuple,
+  body: [11, 18, 32] as RgbTuple,
+  eyebrow: [12, 40, 104] as RgbTuple,
+  border: [10, 15, 28, 0.18] as RgbaTuple,
+};
+
+const DARK_COLORS = {
+  heading: [255, 255, 255] as RgbTuple,
+  body: [241, 245, 249] as RgbTuple,
+  eyebrow: [186, 230, 253] as RgbTuple,
+  border: [255, 255, 255, 0.2] as RgbaTuple,
+};
+
+function lerpRgbCss(c0: RgbTuple, c1: RgbTuple, t: number): string {
+  const [r, g, b] = lerpRgbTuple(c0, c1, t);
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+function lerpRgbaCss(c0: RgbaTuple, c1: RgbaTuple, t: number): string {
+  const [r, g, b] = lerpRgbTuple(
+    [c0[0], c0[1], c0[2]],
+    [c1[0], c1[1], c1[2]],
+    t
+  );
+  const a = +(c0[3] + (c1[3] - c0[3]) * t).toFixed(3);
+  return `rgba(${r}, ${g}, ${b}, ${a})`;
+}
+
+function getInterpolatedPalette(progress: number): AdaptivePalette {
+  const t = smoothstep(
+    (progress - TEXT_TRANSITION_START) / (TEXT_TRANSITION_END - TEXT_TRANSITION_START)
+  );
+  return {
+    isDark: t >= 0.5,
+    eyebrow: lerpRgbCss(LIGHT_COLORS.eyebrow, DARK_COLORS.eyebrow, t),
+    heading: lerpRgbCss(LIGHT_COLORS.heading, DARK_COLORS.heading, t),
+    body: lerpRgbCss(LIGHT_COLORS.body, DARK_COLORS.body, t),
+    border: lerpRgbaCss(LIGHT_COLORS.border, DARK_COLORS.border, t),
   };
-  return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
 }
 
-const LIGHT_PALETTE: AdaptivePalette = {
-  isDark: false,
-  heading: "#05080f",
-  body: "#0b1220",
-  eyebrow: "#0c2868",
-  border: "rgba(10, 15, 28, 0.18)",
-};
-
-const DARK_PALETTE: AdaptivePalette = {
-  isDark: true,
-  heading: "#ffffff",
-  body: "#f1f5f9",
-  eyebrow: "#bae6fd",
-  border: "rgba(255, 255, 255, 0.20)",
-};
-
-function getAdaptivePalette(rgb: RgbTuple): AdaptivePalette {
-  // Switch to the dark-bg light-text palette earlier in the mid-blue transition (~0.33 luminance, p ≈ 0.26)
-  return relativeLuminance(rgb) < 0.33 ? DARK_PALETTE : LIGHT_PALETTE;
-}
+const INITIAL_PALETTE = getInterpolatedPalette(0);
 
 const NARRATIVE_ITEMS: NarrativeItem[] = [
   {
@@ -165,13 +193,14 @@ export default function FeatureNarrativeSection() {
     const el = containerRef.current;
     if (!el) return;
 
-    const palette = getAdaptivePalette(sampleNarrativeRgb(progress));
+    const palette = getInterpolatedPalette(progress);
+    el.style.setProperty("--narrative-eyebrow", palette.eyebrow);
+    el.style.setProperty("--narrative-heading", palette.heading);
+    el.style.setProperty("--narrative-body", palette.body);
+    el.style.setProperty("--narrative-border", palette.border);
+
     const nextTheme = palette.isDark ? "dark" : "light";
-    if (el.getAttribute("data-theme") !== nextTheme || !el.style.getPropertyValue("--narrative-heading")) {
-      el.style.setProperty("--narrative-eyebrow", palette.eyebrow);
-      el.style.setProperty("--narrative-heading", palette.heading);
-      el.style.setProperty("--narrative-body", palette.body);
-      el.style.setProperty("--narrative-border", palette.border);
+    if (el.getAttribute("data-theme") !== nextTheme) {
       el.setAttribute("data-theme", nextTheme);
       window.dispatchEvent(new CustomEvent("shaids-theme-change"));
     }
@@ -185,10 +214,10 @@ export default function FeatureNarrativeSection() {
 
   const sectionStyle: NarrativeSectionStyle = {
     backgroundColor: bgColor,
-    "--narrative-eyebrow": LIGHT_PALETTE.eyebrow,
-    "--narrative-heading": LIGHT_PALETTE.heading,
-    "--narrative-body": LIGHT_PALETTE.body,
-    "--narrative-border": LIGHT_PALETTE.border,
+    "--narrative-eyebrow": INITIAL_PALETTE.eyebrow,
+    "--narrative-heading": INITIAL_PALETTE.heading,
+    "--narrative-body": INITIAL_PALETTE.body,
+    "--narrative-border": INITIAL_PALETTE.border,
   };
 
   return (
@@ -201,7 +230,7 @@ export default function FeatureNarrativeSection() {
       {/* Top spacing lowering the divider line by ~25px for breathing room below hero text */}
       <div className="w-full pt-8 md:pt-10 relative z-10">
         <div
-          className="w-full relative border-t border-dashed transition-colors duration-200 ease-out"
+          className="w-full relative border-t border-dashed"
           style={{ borderColor: "var(--narrative-border)" }}
         >
           <div className="w-full px-4 md:px-7 relative">
@@ -217,11 +246,10 @@ export default function FeatureNarrativeSection() {
           return (
             <div
               key={item.id}
-              className={`relative ${
-                isFirst
+              className={`relative ${isFirst
                   ? "pt-8 md:pt-10 pb-16 md:pb-24"
-                  : "py-16 md:py-24 border-t border-dashed pt-20 transition-colors duration-200 ease-out"
-              }`}
+                  : "py-16 md:py-24 border-t border-dashed pt-20"
+                }`}
               style={!isFirst ? { borderColor: "var(--narrative-border)" } : undefined}
             >
               {/* Precision Pin Marker on Separator Line */}
@@ -232,7 +260,7 @@ export default function FeatureNarrativeSection() {
               {/* Eyebrow Label */}
               <div className="mb-4">
                 <span
-                  className="font-mono text-[11px] md:text-[12px] uppercase font-bold tracking-[2px] transition-colors duration-200 ease-out"
+                  className="font-mono text-[11px] md:text-[12px] uppercase font-bold tracking-[2px]"
                   style={{ color: "var(--narrative-eyebrow)" }}
                 >
                   {item.eyebrow}
@@ -244,7 +272,7 @@ export default function FeatureNarrativeSection() {
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start w-full">
                   <div className="md:col-span-5 max-w-[440px]">
                     <h2
-                      className="font-sans transition-colors duration-200 ease-out"
+                      className="font-sans"
                       style={{
                         color: "var(--narrative-heading)",
                         fontFamily: `'Archivo', sans-serif`,
@@ -264,7 +292,7 @@ export default function FeatureNarrativeSection() {
                   <div className="md:col-span-6 md:col-start-7">
                     {item.description && (
                       <p
-                        className="text-[15px] md:text-[16px] leading-[1.5] font-normal tracking-tight mt-1 md:mt-2 max-w-[540px] transition-colors duration-200 ease-out"
+                        className="text-[15px] md:text-[16px] leading-[1.5] font-normal tracking-tight mt-1 md:mt-2 max-w-[540px]"
                         style={{ color: "var(--narrative-body)" }}
                       >
                         {item.description}
@@ -277,7 +305,7 @@ export default function FeatureNarrativeSection() {
                   {/* Left: Section Headline */}
                   <div className="md:col-span-5 max-w-[440px]">
                     <h3
-                      className="font-sans text-3xl sm:text-4xl md:text-[44px] font-normal tracking-[-1.6px] leading-[1.05] transition-colors duration-200 ease-out"
+                      className="font-sans text-3xl sm:text-4xl md:text-[44px] font-normal tracking-[-1.6px] leading-[1.05]"
                       style={{ color: "var(--narrative-heading)" }}
                     >
                       {item.title}
@@ -288,7 +316,7 @@ export default function FeatureNarrativeSection() {
                   <div className="md:col-span-6 md:col-start-7">
                     {item.description && (
                       <p
-                        className="text-[14.5px] md:text-[15.5px] leading-[1.55] font-normal tracking-tight max-w-[540px] transition-colors duration-200 ease-out"
+                        className="text-[14.5px] md:text-[15.5px] leading-[1.55] font-normal tracking-tight max-w-[540px]"
                         style={{ color: "var(--narrative-body)" }}
                       >
                         {item.description}
@@ -304,7 +332,7 @@ export default function FeatureNarrativeSection() {
 
       {/* Bottom Guideline with Precision Pin Corners */}
       <div
-        className="w-full relative border-b border-dashed pb-1 transition-colors duration-200 ease-out"
+        className="w-full relative border-b border-dashed pb-1"
         style={{ borderColor: "var(--narrative-border)" }}
       >
         <div className="absolute bottom-[-3px] left-4 md:left-7 w-[6px] h-[6px] bg-[#0e76ff]" />
