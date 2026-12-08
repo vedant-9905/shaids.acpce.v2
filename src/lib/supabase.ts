@@ -101,6 +101,8 @@ export async function cleanupRemovedMedia(
     newUrls: Array<string | undefined | null> = []
 ): Promise<void> {
     const keepSet = new Set(newUrls.filter((u): u is string => Boolean(u)));
-    const toRemove = Array.from(new Set(oldUrls.filter((u): u is string => Boolean(u) && !keepSet.has(u))));
+    const toRemove = Array.from(
+        new Set(oldUrls.filter((u): u is string => typeof u === 'string' && u.length > 0 && !keepSet.has(u)))
+    );
     await Promise.all(toRemove.map((url) => deleteMediaFile(url)));
 }

@@ -19,6 +19,25 @@ export default function ImageCropperModal({
   onClose,
   onUploaded,
 }: ImageCropperModalProps) {
+  if (!file) return null;
+  const dialogKey = `${file.name}-${file.lastModified}-${file.size}-${aspectRatio}`;
+  return (
+    <ImageCropperDialog
+      key={dialogKey}
+      file={file}
+      aspectRatio={aspectRatio}
+      onClose={onClose}
+      onUploaded={onUploaded}
+    />
+  );
+}
+
+function ImageCropperDialog({
+  file,
+  aspectRatio,
+  onClose,
+  onUploaded,
+}: Omit<ImageCropperModalProps, "file"> & { file: File }) {
   const [previewUrl, setPreviewUrl] = useState<string>("");
   const [naturalSize, setNaturalSize] = useState<{ w: number; h: number }>({ w: 1, h: 1 });
   const [zoom, setZoom] = useState(1);
@@ -36,28 +55,22 @@ export default function ImageCropperModal({
   const frameRef = useRef<HTMLDivElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
 
-  useDialogBehavior(Boolean(file), onClose, modalRef);
+  useDialogBehavior(true, onClose, modalRef);
 
   useEffect(() => {
-    if (!file) return;
-    const objectUrl = URL.createObjectURL(file);
-    setPreviewUrl(objectUrl);
-    setZoom(1);
-    setRotation(0);
-    setOffset({ x: 0, y: 0 });
-
-    const img = new window.Image();
-    img.onload = () => {
-      setNaturalSize({ w: img.naturalWidth || 1, h: img.naturalHeight || 1 });
+    let active = true;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (active && typeof reader.result === "string") {
+        setPreviewUrl(reader.result);
+      }
     };
-    img.src = objectUrl;
+    reader.readAsDataURL(file);
 
     return () => {
-      URL.revokeObjectURL(objectUrl);
+      active = false;
     };
   }, [file]);
-
-  if (!file) return null;
 
   const outputWidth = 800;
   const outputHeight = Math.round(outputWidth / aspectRatio);
@@ -202,6 +215,12 @@ export default function ImageCropperModal({
                 src={previewUrl}
                 alt="Crop preview"
                 draggable={false}
+                onLoad={(e) =>
+                  setNaturalSize({
+                    w: e.currentTarget.naturalWidth || 1,
+                    h: e.currentTarget.naturalHeight || 1,
+                  })
+                }
                 style={{
                   transform: `translate(-50%, -50%) translate(${offset.x}px, ${offset.y}px) rotate(${rotation}deg) scale(${zoom})`,
                 }}

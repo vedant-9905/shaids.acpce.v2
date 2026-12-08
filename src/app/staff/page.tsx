@@ -4,11 +4,11 @@ import Link from "next/link";
 import Image from "next/image";
 import TextReveal from "@/components/TextReveal";
 import { ArrowRight, GraduationCap, Mail } from "lucide-react";
-import { useContent } from "@/context/content-context";
+import { useContent, type StaffMember } from "@/context/content-context";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { sanitizeSafeUrl } from "@/lib/utils";
 
-const DEFAULT_STAFF = [
+const DEFAULT_STAFF: StaffMember[] = [
   {
     id: "st-1",
     name: "Mrs. Shilpali Bansu",

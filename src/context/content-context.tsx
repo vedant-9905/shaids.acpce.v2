@@ -1130,8 +1130,8 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                         const table = payload.table as SyncTableName;
                         const eventType = payload.eventType;
                         const newRow = payload.new && Object.keys(payload.new).length > 0 ? payload.new : undefined;
-                        const oldId =
-                            payload.old && typeof payload.old.id === 'string' ? payload.old.id : undefined;
+                        const oldRecord = payload.old as Record<string, unknown> | undefined;
+                        const oldId = oldRecord && typeof oldRecord.id === 'string' ? oldRecord.id : undefined;
 
                         applyRealtimePatch(table, eventType, newRow, oldId);
 

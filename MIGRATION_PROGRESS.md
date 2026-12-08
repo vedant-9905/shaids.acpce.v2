@@ -28,5 +28,10 @@
 - `src/components/admin/ImageCropperModal.tsx`, `src/components/admin/AdminMediaFields.tsx`: Added `16:9` and `1:1` zoom/pan/rotate canvas cropper + batch multi-image gallery uploaders + accessible modal/delete confirmation dialogs.
 - `src/components/admin/AdminOverviewTab.tsx`, `AdminEventsTab.tsx`, `AdminFestsTab.tsx`, `AdminAchievementsTab.tsx`, `AdminPeopleTabs.tsx`, `AdminResourcesTab.tsx`, `AdminDashboardClient.tsx`, `src/app/admin/page.tsx`: Implemented all 7 CMS tabs, drag-and-drop + arrow reordering (`team`, `staff`), URL validation, and `noindex` metadata.
 
-## Remaining — Final Verification (Run when user confirms ready)
-- Run `npx --no-install tsc --noEmit`, `npm run lint`, and `npm run build` on `migration`, plus any static asset additions if desired (`public/og-image.jpg`, `public/icon-192.png`, `public/icon-512.png`, `public/images/acpce-logo-v2.png` — currently `manifest.json` uses `/images/shaids-logo.png`).
+## Completed — Final Verification
+- Fixed TypeScript & ESLint issues across `src/app/staff/page.tsx`, `src/lib/supabase.ts`, `src/context/content-context.tsx`, `src/app/resources/[id]/page.tsx`, and `src/components/admin/ImageCropperModal.tsx`.
+- Verified on branch `migration`:
+  - `npx --no-install tsc --noEmit` passed (0 errors).
+  - `npm run lint` passed (0 errors, 1 pre-existing `react-hooks/exhaustive-deps` warning in `src/components/TextReveal.tsx`).
+  - `npm run build` passed (`Next.js 16.4.6`, compiled and generated 24/24 static pages plus dynamic routes `/events/[id]`, `/resources/[id]`, `/staff/[id]`, `/team/[id]`, `/team/individual/[id]`).
+- Optional future static asset additions if desired: `public/og-image.jpg`, `public/icon-192.png`, `public/icon-512.png`, `public/images/acpce-logo-v2.png` (currently `public/manifest.json` uses `/images/shaids-logo.png`).

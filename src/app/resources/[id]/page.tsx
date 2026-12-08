@@ -18,12 +18,12 @@ import { DetailLoadingState, DetailNotFoundState } from "@/components/DetailStat
 import { useContent } from "@/context/content-context";
 import { sanitizeSafeUrl } from "@/lib/utils";
 
-function getDetailIcon(category: string) {
+function ResourceCategoryIcon({ category, className }: { category: string; className?: string }) {
   const lower = category.toLowerCase();
-  if (lower.includes("roadmap")) return Compass;
-  if (lower.includes("manual") || lower.includes("paper")) return BookOpen;
-  if (lower.includes("tool") || lower.includes("code")) return Wrench;
-  return FileText;
+  if (lower.includes("roadmap")) return <Compass className={className} />;
+  if (lower.includes("manual") || lower.includes("paper")) return <BookOpen className={className} />;
+  if (lower.includes("tool") || lower.includes("code")) return <Wrench className={className} />;
+  return <FileText className={className} />;
 }
 
 export default function ResourceDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -47,7 +47,6 @@ export default function ResourceDetailPage({ params }: { params: Promise<{ id: s
     );
   }
 
-  const Icon = getDetailIcon(resource.category);
   const safeLink = sanitizeSafeUrl(resource.link);
   const isRelativeFile = Boolean(safeLink && safeLink.startsWith("/"));
 
@@ -77,7 +76,7 @@ export default function ResourceDetailPage({ params }: { params: Promise<{ id: s
         <div className="border-b border-[#262626] pb-8 space-y-4">
           <div className="flex flex-wrap items-center gap-3">
             <span className="mono-small bg-[#0e76ff]/20 text-[#0e76ff] border border-[#0e76ff]/30 px-3 py-1 text-[10px] font-bold inline-flex items-center gap-1.5">
-              <Icon className="w-3.5 h-3.5" />
+              <ResourceCategoryIcon category={resource.category} className="w-3.5 h-3.5" />
               {resource.category}
             </span>
             <span className="mono-small border border-[#262626] bg-[#080d1a] text-[#a3a3a3] px-3 py-1 text-[10px]">
