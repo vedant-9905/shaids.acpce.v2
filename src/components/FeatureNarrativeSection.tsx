@@ -95,7 +95,8 @@ const DARK_PALETTE: AdaptivePalette = {
 };
 
 function getAdaptivePalette(rgb: RgbTuple): AdaptivePalette {
-  return relativeLuminance(rgb) < 0.18 ? DARK_PALETTE : LIGHT_PALETTE;
+  // Switch to the dark-bg light-text palette earlier in the mid-blue transition (~0.33 luminance, p ≈ 0.26)
+  return relativeLuminance(rgb) < 0.33 ? DARK_PALETTE : LIGHT_PALETTE;
 }
 
 const NARRATIVE_ITEMS: NarrativeItem[] = [
@@ -200,7 +201,7 @@ export default function FeatureNarrativeSection() {
       {/* Top spacing lowering the divider line by ~25px for breathing room below hero text */}
       <div className="w-full pt-8 md:pt-10 relative z-10">
         <div
-          className="w-full relative border-t border-dashed transition-colors duration-300 ease-out"
+          className="w-full relative border-t border-dashed transition-colors duration-200 ease-out"
           style={{ borderColor: "var(--narrative-border)" }}
         >
           <div className="w-full px-4 md:px-7 relative">
@@ -219,7 +220,7 @@ export default function FeatureNarrativeSection() {
               className={`relative ${
                 isFirst
                   ? "pt-8 md:pt-10 pb-16 md:pb-24"
-                  : "py-16 md:py-24 border-t border-dashed pt-20 transition-colors duration-300 ease-out"
+                  : "py-16 md:py-24 border-t border-dashed pt-20 transition-colors duration-200 ease-out"
               }`}
               style={!isFirst ? { borderColor: "var(--narrative-border)" } : undefined}
             >
@@ -231,7 +232,7 @@ export default function FeatureNarrativeSection() {
               {/* Eyebrow Label */}
               <div className="mb-4">
                 <span
-                  className="font-mono text-[11px] md:text-[12px] uppercase font-bold tracking-[2px] transition-colors duration-300 ease-out"
+                  className="font-mono text-[11px] md:text-[12px] uppercase font-bold tracking-[2px] transition-colors duration-200 ease-out"
                   style={{ color: "var(--narrative-eyebrow)" }}
                 >
                   {item.eyebrow}
@@ -243,7 +244,7 @@ export default function FeatureNarrativeSection() {
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start w-full">
                   <div className="md:col-span-5 max-w-[440px]">
                     <h2
-                      className="font-sans transition-colors duration-300 ease-out"
+                      className="font-sans transition-colors duration-200 ease-out"
                       style={{
                         color: "var(--narrative-heading)",
                         fontFamily: `'Archivo', sans-serif`,
@@ -263,7 +264,7 @@ export default function FeatureNarrativeSection() {
                   <div className="md:col-span-6 md:col-start-7">
                     {item.description && (
                       <p
-                        className="text-[15px] md:text-[16px] leading-[1.5] font-normal tracking-tight mt-1 md:mt-2 max-w-[540px] transition-colors duration-300 ease-out"
+                        className="text-[15px] md:text-[16px] leading-[1.5] font-normal tracking-tight mt-1 md:mt-2 max-w-[540px] transition-colors duration-200 ease-out"
                         style={{ color: "var(--narrative-body)" }}
                       >
                         {item.description}
@@ -276,7 +277,7 @@ export default function FeatureNarrativeSection() {
                   {/* Left: Section Headline */}
                   <div className="md:col-span-5 max-w-[440px]">
                     <h3
-                      className="font-sans text-3xl sm:text-4xl md:text-[44px] font-normal tracking-[-1.6px] leading-[1.05] transition-colors duration-300 ease-out"
+                      className="font-sans text-3xl sm:text-4xl md:text-[44px] font-normal tracking-[-1.6px] leading-[1.05] transition-colors duration-200 ease-out"
                       style={{ color: "var(--narrative-heading)" }}
                     >
                       {item.title}
@@ -287,7 +288,7 @@ export default function FeatureNarrativeSection() {
                   <div className="md:col-span-6 md:col-start-7">
                     {item.description && (
                       <p
-                        className="text-[14.5px] md:text-[15.5px] leading-[1.55] font-normal tracking-tight max-w-[540px] transition-colors duration-300 ease-out"
+                        className="text-[14.5px] md:text-[15.5px] leading-[1.55] font-normal tracking-tight max-w-[540px] transition-colors duration-200 ease-out"
                         style={{ color: "var(--narrative-body)" }}
                       >
                         {item.description}
@@ -303,7 +304,7 @@ export default function FeatureNarrativeSection() {
 
       {/* Bottom Guideline with Precision Pin Corners */}
       <div
-        className="w-full relative border-b border-dashed pb-1 transition-colors duration-300 ease-out"
+        className="w-full relative border-b border-dashed pb-1 transition-colors duration-200 ease-out"
         style={{ borderColor: "var(--narrative-border)" }}
       >
         <div className="absolute bottom-[-3px] left-4 md:left-7 w-[6px] h-[6px] bg-[#0e76ff]" />
