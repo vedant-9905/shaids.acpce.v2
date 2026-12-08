@@ -45,7 +45,11 @@ export async function uploadMediaFile(file: File, bucket = 'shaids-assets'): Pro
         const fileName = `${Date.now()}_${Math.random().toString(36).substring(2, 9)}.${fileExt}`;
         const filePath = `uploads/${fileName}`;
 
-        const { error: uploadError } = await supabase.storage.from(bucket).upload(filePath, file);
+        const { error: uploadError } = await supabase.storage.from(bucket).upload(filePath, file, {
+            cacheControl: '3600',
+            upsert: false,
+            contentType: file.type || undefined,
+        });
 
         if (uploadError) {
             console.error('Supabase Storage Upload Error:', uploadError);
@@ -64,30 +68,41 @@ export async function uploadMediaFile(file: File, bucket = 'shaids-assets'): Pro
     }
 }
 
+const STORAGE_PUBLIC_MARKER = '/storage/v1/object/public/shaids-assets/';
+
 /**
- * Deletes a file from Supabase Storage given its public URL.
+ * Deletes a file from the 'shaids-assets' bucket if the URL belongs to it.
+ * External URLs (e.g. Unsplash, data URLs) are ignored silently.
  */
-export async function deleteMediaFile(fileUrl?: string, bucket = 'shaids-assets'): Promise<boolean> {
-    if (!fileUrl || !isSupabaseConfigured || !supabase) return false;
+export async function deleteMediaFile(url?: string | null, bucket = 'shaids-assets'): Promise<void> {
+    if (!url || !isSupabaseConfigured || !supabase) return;
+    const markerIndex = url.indexOf(STORAGE_PUBLIC_MARKER);
+    if (markerIndex === -1) return;
+
+    const rawPath = url.slice(markerIndex + STORAGE_PUBLIC_MARKER.length).split('?')[0];
+    if (!rawPath) return;
 
     try {
-        if (!fileUrl.includes(`/storage/v1/object/public/${bucket}/`)) {
-            return false;
-        }
-
-        const filePath = fileUrl.split(`/storage/v1/object/public/${bucket}/`)[1];
-        if (!filePath) return false;
-
-        const { error } = await supabase.storage.from(bucket).remove([filePath]);
+        const decodedPath = decodeURIComponent(rawPath);
+        const { error } = await supabase.storage.from(bucket).remove([decodedPath]);
         if (error) {
-            console.warn('Failed to delete old file from Supabase Storage:', error);
-            return false;
+            console.warn('Supabase Storage Delete Warning:', error.message);
         }
-
-        console.log('Successfully deleted old file from Storage:', filePath);
-        return true;
     } catch (err) {
-        console.warn('Error deleting old file:', err);
-        return false;
+        console.warn('Supabase Storage Delete Error:', err);
     }
+}
+
+/**
+ * Removes storage objects for any URLs present in oldUrls that are absent from newUrls.
+ */
+export async function cleanupRemovedMedia(
+    oldUrls: Array<string | undefined | null>,
+    newUrls: Array<string | undefined | null> = []
+): Promise<void> {
+    const keepSet = new Set(newUrls.filter((u): u is string => Boolean(u)));
+    const toRemove = Array.from(
+        new Set(oldUrls.filter((u): u is string => typeof u === 'string' && u.length > 0 && !keepSet.has(u)))
+    );
+    await Promise.all(toRemove.map((url) => deleteMediaFile(url)));
 }

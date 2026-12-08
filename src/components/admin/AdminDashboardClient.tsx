@@ -1,0 +1,107 @@
+"use client";
+
+import { useState } from "react";
+import TextReveal from "@/components/TextReveal";
+import { useContent } from "@/context/content-context";
+import AdminShell from "./AdminShell";
+import AdminOverviewTab from "./AdminOverviewTab";
+import AdminEventsTab from "./AdminEventsTab";
+import AdminFestsTab from "./AdminFestsTab";
+import AdminAchievementsTab from "./AdminAchievementsTab";
+import { AdminStaffTab, AdminTeamTab } from "./AdminPeopleTabs";
+import AdminResourcesTab from "./AdminResourcesTab";
+
+type AdminTab =
+  | "overview"
+  | "events"
+  | "fests"
+  | "achievements"
+  | "team"
+  | "staff"
+  | "resources";
+
+export default function AdminDashboardClient() {
+  const {
+    events,
+    festSubEvents,
+    projects,
+    nptel,
+    highlights,
+    toppers,
+    domainAwards,
+    team,
+    staff,
+    resources,
+    loading,
+  } = useContent();
+
+  const [activeTab, setActiveTab] = useState<AdminTab>("overview");
+
+  const achievementsCount =
+    projects.length + nptel.length + highlights.length + toppers.length + domainAwards.length;
+
+  const tabs: Array<{ id: AdminTab; label: string }> = [
+    { id: "overview", label: "OVERVIEW & HOME GALLERY" },
+    { id: "events", label: `EVENTS (${events.length})` },
+    { id: "fests", label: `FESTS & SUB-EVENTS (${festSubEvents.length})` },
+    { id: "achievements", label: `ACHIEVEMENTS & PROJECTS (${achievementsCount})` },
+    { id: "team", label: `STUDENT COMMITTEE (${team.length})` },
+    { id: "staff", label: `FACULTY (${staff.length})` },
+    { id: "resources", label: `RESOURCES (${resources.length})` },
+  ];
+
+  return (
+    <AdminShell>
+      {/* Header & Navigation Tabs */}
+      <div className="mb-8 border-b border-[#262626] pb-8">
+        <div className="mono-small text-[#0e76ff] font-bold mb-3 flex items-center gap-2">
+          <span className="w-2 h-2 bg-[#0e76ff] animate-ping" />
+          SHAIDS SYSTEM CONTROL CENTER
+        </div>
+        <TextReveal
+          text="Institutional Admin Portal"
+          as="h1"
+          className="text-4xl md:text-6xl font-bold tracking-tighter leading-none mb-4 font-sans"
+        />
+        <p className="body-large text-[#a3a3a3] max-w-3xl font-medium leading-relaxed">
+          Manage events, flagship fests, achievements, student committee rosters, faculty
+          directory, and study resources with real-time Supabase synchronization.
+        </p>
+
+        <div className="flex flex-wrap gap-2 mt-8 pt-4 border-t border-white/10 font-mono text-xs">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-4 py-2 border transition-colors cursor-pointer ${
+                activeTab === tab.id
+                  ? "bg-[#0e76ff] border-[#0e76ff] text-white font-bold"
+                  : "bg-[#080d1a] border-[#262626] text-[#a3a3a3] hover:text-white"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {loading ? (
+        <div className="card-frosted p-12 border border-white/10 flex items-center justify-center font-mono text-xs text-[#a3a3a3]">
+          <div className="w-5 h-5 border-2 border-[#0e76ff] border-t-transparent rounded-full animate-spin mr-3" />
+          LOADING SHAIDS SYSTEM DATA...
+        </div>
+      ) : (
+        <>
+          {activeTab === "overview" && <AdminOverviewTab />}
+          {activeTab === "events" && <AdminEventsTab />}
+          {activeTab === "fests" && <AdminFestsTab />}
+          {activeTab === "achievements" && <AdminAchievementsTab />}
+          {activeTab === "team" && <AdminTeamTab />}
+          {activeTab === "staff" && <AdminStaffTab />}
+          {activeTab === "resources" && <AdminResourcesTab />}
+        </>
+      )}
+    </AdminShell>
+  );
+}

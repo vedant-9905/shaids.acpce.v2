@@ -6,6 +6,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Footer from "@/components/Footer";
 import { ContentProvider } from "@/context/content-context";
 import { Toaster } from "sonner";
+import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -22,8 +23,58 @@ const archivoNarrow = Archivo_Narrow({
 });
 
 export const metadata: Metadata = {
-  title: "SHAIDS | Department of Artificial Intelligence & Data Science (ACPCE)",
-  description: "Official digital platform for the Department of Artificial Intelligence & Data Science at A. C. Patil College of Engineering, Navi Mumbai.",
+  metadataBase: new URL(SITE_URL),
+  manifest: "/manifest.json",
+  title: {
+    default: SITE_NAME,
+    template: "%s | SHAIDS ACPCE",
+  },
+  description: DEFAULT_DESCRIPTION,
+  alternates: {
+    canonical: SITE_URL,
+  },
+  openGraph: {
+    title: SITE_NAME,
+    description: DEFAULT_DESCRIPTION,
+    url: SITE_URL,
+    siteName: "SHAIDS ACPCE",
+    type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "SHAIDS — Department of AI & Data Science, ACPCE",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_NAME,
+    description: DEFAULT_DESCRIPTION,
+    images: [`${SITE_URL}/og-image.jpg`],
+  },
+};
+
+const ORGANIZATION_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "SHAIDS - Department of Artificial Intelligence & Data Science, ACPCE",
+  url: SITE_URL,
+  logo: `${SITE_URL}/images/shaids-logo.png`,
+  sameAs: ["https://instagram.com/shaids_acpce/"],
+  parentOrganization: {
+    "@type": "CollegeOrUniversity",
+    name: "A. C. Patil College of Engineering",
+    url: "https://acpce.ac.in",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Navi Mumbai",
+    addressRegion: "Maharashtra",
+    addressCountry: "IN",
+  },
+  department: "Artificial Intelligence & Data Science",
 };
 
 export default function RootLayout({
@@ -31,13 +82,43 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const hasSupabasePreconnect =
+    Boolean(supabaseUrl) && supabaseUrl !== "https://your-project-ref.supabase.co";
+
   return (
-    <html lang="en" className={`${archivo.variable} ${archivoNarrow.variable} antialiased dark`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${archivo.variable} ${archivoNarrow.variable} antialiased dark`}
+      suppressHydrationWarning
+    >
+      <head>
+        <link rel="dns-prefetch" href="https://images.unsplash.com" />
+        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
+        {hasSupabasePreconnect && supabaseUrl && (
+          <>
+            <link rel="dns-prefetch" href={supabaseUrl} />
+            <link rel="preconnect" href={supabaseUrl} crossOrigin="anonymous" />
+          </>
+        )}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_JSON_LD) }}
+        />
+      </head>
       <body className="min-h-screen flex flex-col" suppressHydrationWarning>
         <ContentProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[2000] focus:px-4 focus:py-2 focus:bg-[#0e76ff] focus:text-white focus:font-mono focus:text-xs"
+          >
+            Skip to content
+          </a>
           <SmoothScroll>
             <Header />
-            <main className="flex-grow">{children}</main>
+            <main id="main-content" className="flex-grow">
+              {children}
+            </main>
             <Footer />
           </SmoothScroll>
           <Toaster position="top-right" theme="dark" richColors />
