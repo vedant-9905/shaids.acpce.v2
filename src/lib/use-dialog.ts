@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
 const FOCUSABLE_SELECTOR = [
   "a[href]",
@@ -25,6 +25,12 @@ export function useDialogBehavior(
   onClose: () => void,
   containerRef: RefObject<HTMLElement | null>
 ): void {
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -35,9 +41,12 @@ export function useDialogBehavior(
     const rafId = window.requestAnimationFrame(() => {
       const container = containerRef.current;
       if (!container) return;
+      if (container.contains(document.activeElement)) return;
       const focusables = getVisibleFocusableElements(container);
-      if (focusables.length > 0) {
-        focusables[0].focus();
+      const preferred =
+        focusables.find((el) => el.matches("input, select, textarea")) ?? focusables[0];
+      if (preferred) {
+        preferred.focus();
       } else {
         container.focus();
       }
@@ -46,7 +55,7 @@ export function useDialogBehavior(
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
 
@@ -85,5 +94,5 @@ export function useDialogBehavior(
         previouslyFocused.focus();
       }
     };
-  }, [isOpen, onClose, containerRef]);
+  }, [isOpen, containerRef]);
 }
