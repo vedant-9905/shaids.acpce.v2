@@ -2,9 +2,9 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { Crop, Trash2, Upload, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Crop, FileText, Trash2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
-import { uploadMediaFile } from "@/lib/supabase";
+import { uploadBrochureFile, uploadMediaFile } from "@/lib/supabase";
 import { useDialogBehavior } from "@/lib/use-dialog";
 import ImageCropperModal from "./ImageCropperModal";
 
@@ -87,6 +87,15 @@ export function GalleryBatchField({
   buttonLabel?: string;
 }) {
   const [uploading, setUploading] = useState(false);
+  const [dragIdx, setDragIdx] = useState<number | null>(null);
+
+  const movePhoto = (from: number, to: number) => {
+    if (from === to || to < 0 || to >= images.length) return;
+    const copy = [...images];
+    const [moved] = copy.splice(from, 1);
+    copy.splice(to, 0, moved);
+    onChange(copy);
+  };
 
   const handleBatchUpload = async (files: FileList | null) => {
     if (!files || files.length === 0) return;
@@ -138,7 +147,16 @@ export function GalleryBatchField({
           {images.map((url, idx) => (
             <div
               key={`${url}-${idx}`}
-              className="relative aspect-video border border-[#262626] bg-[#02040a] overflow-hidden group"
+              draggable
+              onDragStart={() => setDragIdx(idx)}
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={() => {
+                if (dragIdx !== null && dragIdx !== idx) {
+                  movePhoto(dragIdx, idx);
+                }
+                setDragIdx(null);
+              }}
+              className="relative aspect-video border border-[#262626] bg-[#02040a] overflow-hidden group cursor-grab active:cursor-grabbing"
             >
               <Image
                 src={url}
@@ -148,6 +166,26 @@ export function GalleryBatchField({
                 className="object-cover"
                 unoptimized={url.startsWith("data:")}
               />
+              <div className="absolute bottom-1 left-1 flex items-center gap-1">
+                <button
+                  type="button"
+                  disabled={idx === 0}
+                  onClick={() => movePhoto(idx, idx - 1)}
+                  className="p-0.5 bg-black/80 text-white hover:bg-[#0e76ff] disabled:opacity-30 cursor-pointer"
+                  aria-label={`Move photo ${idx + 1} left`}
+                >
+                  <ChevronLeft className="w-3 h-3" />
+                </button>
+                <button
+                  type="button"
+                  disabled={idx === images.length - 1}
+                  onClick={() => movePhoto(idx, idx + 1)}
+                  className="p-0.5 bg-black/80 text-white hover:bg-[#0e76ff] disabled:opacity-30 cursor-pointer"
+                  aria-label={`Move photo ${idx + 1} right`}
+                >
+                  <ChevronRight className="w-3 h-3" />
+                </button>
+              </div>
               <button
                 type="button"
                 onClick={() => onChange(images.filter((_, i) => i !== idx))}
@@ -160,6 +198,64 @@ export function GalleryBatchField({
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+export function PdfBrochureField({
+  label = "BROCHURE PDF / URL",
+  value,
+  onChange,
+  placeholder = "https://... or upload PDF",
+}: {
+  label?: string;
+  value: string;
+  onChange: (nextUrl: string) => void;
+  placeholder?: string;
+}) {
+  const [uploading, setUploading] = useState(false);
+
+  const handlePdfUpload = async (file: File | null) => {
+    if (!file) return;
+    setUploading(true);
+    try {
+      const url = await uploadBrochureFile(file);
+      onChange(url);
+      toast.success("PDF brochure uploaded!");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "PDF upload failed.");
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  return (
+    <div className="space-y-1">
+      <label className="block text-[#a3a3a3] mb-1">{label}</label>
+      <div className="flex gap-2">
+        <input
+          type="text"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={placeholder}
+          className="flex-1 bg-[#02040a] border border-[#262626] text-white px-3 py-2 focus:outline-none focus:border-[#0e76ff]"
+        />
+        <label className="px-3 py-2 bg-[#0e76ff]/20 border border-[#0e76ff]/40 hover:bg-[#0e76ff] text-white cursor-pointer font-mono text-[11px] inline-flex items-center gap-1.5 transition-colors shrink-0">
+          <FileText className="w-3.5 h-3.5" />
+          {uploading ? "UPLOADING..." : "UPLOAD PDF"}
+          <input
+            type="file"
+            accept="application/pdf,.pdf"
+            disabled={uploading}
+            className="hidden"
+            onChange={(e) => {
+              const selected = e.target.files?.[0] || null;
+              e.target.value = "";
+              void handlePdfUpload(selected);
+            }}
+          />
+        </label>
+      </div>
     </div>
   );
 }

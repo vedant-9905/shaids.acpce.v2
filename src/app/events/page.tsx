@@ -11,9 +11,18 @@ import {
   Sparkles,
   Trophy,
 } from "lucide-react";
+import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/AcademicYearSelector";
 import TextReveal from "@/components/TextReveal";
 import { isEventCompleted, useContent } from "@/context/content-context";
-import { formatDisplayDate, sanitizeSafeUrl } from "@/lib/utils";
+import { useCurrentAcademicYear } from "@/lib/use-academic-year";
+import {
+  buildCommitteeYears,
+  formatDisplayDate,
+  normalizeAcademicYear,
+  resolveDefaultAcademicYear,
+  resolveLatestPopulatedAcademicYear,
+  sanitizeSafeUrl,
+} from "@/lib/utils";
 
 const CATEGORIES = [
   { id: "All", label: "ALL EVENTS" },
@@ -50,11 +59,20 @@ const FLAGSHIP_FESTS = [
 ];
 
 export default function EventsPage() {
-  const { events, academicYear, setAcademicYear } = useContent();
+  const { events } = useContent();
+  const currentYear = useCurrentAcademicYear();
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [manualYear, setManualYear] = useState<string | null>(null);
+
+  const years = buildCommitteeYears(
+    currentYear,
+    events.map((e) => e.academicYear)
+  );
+  const latestPopulatedYear = resolveLatestPopulatedAcademicYear(events, currentYear);
+  const effectiveYear = manualYear ?? resolveDefaultAcademicYear(events, currentYear);
 
   const yearFilteredEvents = events.filter(
-    (e) => !e.academicYear || e.academicYear === academicYear
+    (e) => normalizeAcademicYear(e.academicYear) === effectiveYear
   );
 
   const filteredEvents = yearFilteredEvents.filter((e) => {
@@ -101,31 +119,11 @@ export default function EventsPage() {
               />
             </div>
 
-            {/* Academic Year Selector */}
-            <div className="flex items-center gap-2 bg-[#080d1a] border border-[#262626] p-1 font-mono text-xs">
-              <button
-                type="button"
-                onClick={() => setAcademicYear("2026-27")}
-                className={`px-4 py-1.5 transition-colors cursor-pointer ${
-                  academicYear === "2026-27"
-                    ? "bg-[#0e76ff] text-white font-bold"
-                    : "text-[#a3a3a3] hover:text-white"
-                }`}
-              >
-                A.Y. 2026–27
-              </button>
-              <button
-                type="button"
-                onClick={() => setAcademicYear("2025-26")}
-                className={`px-4 py-1.5 transition-colors cursor-pointer ${
-                  academicYear === "2025-26"
-                    ? "bg-[#0e76ff] text-white font-bold"
-                    : "text-[#a3a3a3] hover:text-white"
-                }`}
-              >
-                A.Y. 2025–26
-              </button>
-            </div>
+            <AcademicYearSelector
+              years={years}
+              selectedYear={effectiveYear}
+              onSelect={setManualYear}
+            />
           </div>
 
           <p className="body-large text-[#a3a3a3] max-w-3xl font-medium leading-relaxed">
@@ -155,6 +153,15 @@ export default function EventsPage() {
         {/* Main Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
           <div className="lg:col-span-2 space-y-16">
+            {events.length > 0 && yearFilteredEvents.length === 0 ? (
+              <FutureYearAnnouncement
+                selectedYear={effectiveYear}
+                latestPopulatedYear={latestPopulatedYear}
+                itemLabel="events"
+                onJumpToLatest={setManualYear}
+              />
+            ) : (
+            <>
             {/* Upcoming & Live Events */}
             <div>
               <div className="mono-small text-[#0e76ff] font-bold mb-6 flex items-center gap-2">
@@ -166,7 +173,7 @@ export default function EventsPage() {
                 <div className="card-frosted p-8 border border-white/10 text-center text-[#a3a3a3] font-mono text-xs">
                   {filteredEvents.length === 0
                     ? `No events found in "${selectedCategory}" at this time.`
-                    : `No upcoming events registered under "${selectedCategory}" for A.Y. ${academicYear}.`}
+                    : `No upcoming events registered under "${selectedCategory}" for A.Y. ${effectiveYear}.`}
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -291,6 +298,8 @@ export default function EventsPage() {
                   ))}
                 </div>
               </div>
+            )}
+            </>
             )}
           </div>
 

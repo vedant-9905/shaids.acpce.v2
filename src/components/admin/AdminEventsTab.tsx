@@ -11,16 +11,23 @@ import {
   type EventItem,
 } from "@/context/content-context";
 import { generateUUID } from "@/lib/supabase";
-import { formatDisplayDate, validateOptionalUrl } from "@/lib/utils";
+import { useCurrentAcademicYear } from "@/lib/use-academic-year";
+import { buildCommitteeYears, formatDisplayDate, validateOptionalUrl } from "@/lib/utils";
 import {
   AdminModalShell,
   ConfirmDeleteDialog,
   CropImageField,
   GalleryBatchField,
+  PdfBrochureField,
 } from "./AdminMediaFields";
 
 export default function AdminEventsTab() {
   const { events, saveEvent, deleteEvent } = useContent();
+  const currentYear = useCurrentAcademicYear();
+  const yearOptions = buildCommitteeYears(
+    currentYear,
+    events.map((ev) => ev.academicYear)
+  );
   const [modal, setModal] = useState<Partial<EventItem> | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<EventItem | null>(null);
 
@@ -199,14 +206,17 @@ export default function AdminEventsTab() {
               <div>
                 <label className="block text-[#a3a3a3] mb-1">ACADEMIC YEAR</label>
                 <select
-                  value={modal.academicYear || "2026-27"}
+                  value={modal.academicYear || currentYear}
                   onChange={(e) =>
                     setModal({ ...modal, academicYear: e.target.value as AcademicYear })
                   }
                   className="w-full bg-[#02040a] border border-[#262626] text-white px-3 py-2"
                 >
-                  <option value="2026-27">2026-27</option>
-                  <option value="2025-26">2025-26</option>
+                  {yearOptions.map((yr) => (
+                    <option key={yr} value={yr}>
+                      {yr}
+                    </option>
+                  ))}
                 </select>
               </div>
             </div>
@@ -292,16 +302,11 @@ export default function AdminEventsTab() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block text-[#a3a3a3] mb-1">BROCHURE URL</label>
-                <input
-                  type="text"
-                  value={modal.brochure_url || ""}
-                  onChange={(e) => setModal({ ...modal, brochure_url: e.target.value })}
-                  placeholder="https://..."
-                  className="w-full bg-[#02040a] border border-[#262626] text-white px-3 py-2"
-                />
-              </div>
+              <PdfBrochureField
+                label="BROCHURE PDF / URL"
+                value={modal.brochure_url || ""}
+                onChange={(url) => setModal({ ...modal, brochure_url: url })}
+              />
               <div>
                 <label className="block text-[#a3a3a3] mb-1">REGISTRATION URL</label>
                 <input

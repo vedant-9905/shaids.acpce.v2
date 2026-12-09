@@ -4,10 +4,18 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, MapPin, Music, Sparkles, Trophy, Users, X } from "lucide-react";
+import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/AcademicYearSelector";
 import TextReveal from "@/components/TextReveal";
 import ImageLightbox from "@/components/ImageLightbox";
 import { useContent, type FestSubEvent } from "@/context/content-context";
+import { useCurrentAcademicYear } from "@/lib/use-academic-year";
 import { useDialogBehavior } from "@/lib/use-dialog";
+import {
+  buildCommitteeYears,
+  normalizeAcademicYear,
+  resolveDefaultAcademicYear,
+  resolveLatestPopulatedAcademicYear,
+} from "@/lib/utils";
 
 export interface FestDetailConfig {
   festId: "vectors" | "kurukshetra" | "rhythms";
@@ -31,6 +39,8 @@ const ICON_BY_FEST = {
 
 export default function FestDetailTemplate({ config }: { config: FestDetailConfig }) {
   const { festSubEvents, festGalleries } = useContent();
+  const currentYear = useCurrentAcademicYear();
+  const [manualYear, setManualYear] = useState<string | null>(null);
   const [selectedSubEvent, setSelectedSubEvent] = useState<FestSubEvent | null>(null);
   const [lightboxState, setLightboxState] = useState<{
     images: string[];
@@ -45,7 +55,17 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
     modalRef
   );
 
-  const subEvents = festSubEvents.filter((s) => s.festId === config.festId);
+  const allFestSubEvents = festSubEvents.filter((s) => s.festId === config.festId);
+  const years = buildCommitteeYears(
+    currentYear,
+    allFestSubEvents.map((s) => s.academicYear)
+  );
+  const latestPopulatedYear = resolveLatestPopulatedAcademicYear(allFestSubEvents, currentYear);
+  const effectiveYear =
+    manualYear ?? resolveDefaultAcademicYear(allFestSubEvents, currentYear);
+  const subEvents = allFestSubEvents.filter(
+    (s) => normalizeAcademicYear(s.academicYear) === effectiveYear
+  );
   const gallery = (festGalleries[config.festId] || []).filter(Boolean);
   const Icon = ICON_BY_FEST[config.festId];
 
@@ -99,14 +119,28 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
 
         {/* Departmental Sub-Events Grid */}
         <div className="space-y-8">
-          <div className={`mono-small font-bold ${config.accentTextClass}`}>
-            {config.subEventsHeading}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className={`mono-small font-bold ${config.accentTextClass}`}>
+              {config.subEventsHeading}
+            </div>
+            <AcademicYearSelector
+              years={years}
+              selectedYear={effectiveYear}
+              onSelect={setManualYear}
+            />
           </div>
 
-          {subEvents.length === 0 ? (
+          {allFestSubEvents.length === 0 ? (
             <div className="card-frosted p-8 border border-white/10 text-center font-mono text-xs text-[#a3a3a3]">
               {config.emptySubEventsMessage}
             </div>
+          ) : subEvents.length === 0 ? (
+            <FutureYearAnnouncement
+              selectedYear={effectiveYear}
+              latestPopulatedYear={latestPopulatedYear}
+              itemLabel={`${config.title} sub-events`}
+              onJumpToLatest={setManualYear}
+            />
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {subEvents.map((sub) => {

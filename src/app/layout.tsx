@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import SmoothScroll from "@/components/SmoothScroll";
 import Footer from "@/components/Footer";
 import { ContentProvider } from "@/context/content-context";
+import { getCachedPublicContent } from "@/lib/server-content";
 import { Toaster } from "sonner";
 import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
 
@@ -77,11 +78,12 @@ const ORGANIZATION_JSON_LD = {
   department: "Artificial Intelligence & Data Science",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const initialData = await getCachedPublicContent();
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const hasSupabasePreconnect =
     Boolean(supabaseUrl) && supabaseUrl !== "https://your-project-ref.supabase.co";
@@ -103,11 +105,13 @@ export default function RootLayout({
         )}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_JSON_LD) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(ORGANIZATION_JSON_LD).replace(/</g, "\\u003c"),
+          }}
         />
       </head>
       <body className="min-h-screen flex flex-col" suppressHydrationWarning>
-        <ContentProvider>
+        <ContentProvider initialData={initialData}>
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[2000] focus:px-4 focus:py-2 focus:bg-[#0e76ff] focus:text-white focus:font-mono focus:text-xs"

@@ -6,7 +6,7 @@ import TextReveal from "@/components/TextReveal";
 import { ArrowRight, GraduationCap, Mail } from "lucide-react";
 import { useContent, type StaffMember } from "@/context/content-context";
 import { isSupabaseConfigured } from "@/lib/supabase";
-import { sanitizeSafeUrl } from "@/lib/utils";
+import { buildSafeMailto } from "@/lib/utils";
 
 const DEFAULT_STAFF: StaffMember[] = [
   {
@@ -81,7 +81,7 @@ export default function StaffPage() {
           {activeStaff.map((m) => {
             const imgSrc = m.image_url || "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80";
             const isDataUrl = imgSrc.startsWith("data:");
-            const safeMail = m.email ? sanitizeSafeUrl(`mailto:${m.email}`) : undefined;
+            const safeMail = buildSafeMailto(m.email);
             return (
             <div key={m.id} className="card-frosted p-8 border border-white/10 has-pin has-pin--light flex flex-col justify-between space-y-6">
               <div>

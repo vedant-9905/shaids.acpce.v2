@@ -5,9 +5,18 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Code, Globe, Mail, Share2 } from "lucide-react";
 import TextReveal from "@/components/TextReveal";
+import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/AcademicYearSelector";
 import { useContent, type TeamMember } from "@/context/content-context";
 import { isSupabaseConfigured } from "@/lib/supabase";
-import { sanitizeSafeUrl } from "@/lib/utils";
+import { useCurrentAcademicYear } from "@/lib/use-academic-year";
+import {
+  buildCommitteeYears,
+  buildSafeMailto,
+  normalizeAcademicYear,
+  resolveDefaultAcademicYear,
+  resolveLatestPopulatedAcademicYear,
+  sanitizeSafeUrl,
+} from "@/lib/utils";
 
 const DEFAULT_TEAM: TeamMember[] = [
   {
@@ -67,19 +76,32 @@ const DEFAULT_TEAM: TeamMember[] = [
 const CATEGORIES = ["All", "Core Committee", "Tech Team", "Operations"] as const;
 
 export default function TeamPage() {
-  const { team, academicYear, setAcademicYear, loading, synced } = useContent();
+  const { team, loading, synced } = useContent();
+  const currentYear = useCurrentAcademicYear();
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [manualYear, setManualYear] = useState<string | null>(null);
 
   const activeTeam =
     team.length > 0 ? team : isSupabaseConfigured && synced ? [] : DEFAULT_TEAM;
 
-  const filteredTeam = activeTeam.filter((m) => {
-    const matchesYear = !m.academicYear || m.academicYear === academicYear;
+  const years = buildCommitteeYears(
+    currentYear,
+    activeTeam.map((m) => m.academicYear)
+  );
+  const latestPopulatedYear = resolveLatestPopulatedAcademicYear(activeTeam, currentYear);
+  const effectiveYear =
+    manualYear ?? resolveDefaultAcademicYear(activeTeam, currentYear);
+
+  const yearTeam = activeTeam.filter(
+    (m) => normalizeAcademicYear(m.academicYear) === effectiveYear
+  );
+
+  const filteredTeam = yearTeam.filter((m) => {
     const matchesCategory =
       selectedCategory === "All" ||
       m.category === selectedCategory ||
       (!m.category && selectedCategory === "Core Committee");
-    return matchesYear && matchesCategory;
+    return matchesCategory;
   });
 
   return (
@@ -103,30 +125,11 @@ export default function TeamPage() {
               />
             </div>
 
-            <div className="flex items-center gap-2 bg-[#080d1a] border border-[#262626] p-1 font-mono text-xs">
-              <button
-                type="button"
-                onClick={() => setAcademicYear("2026-27")}
-                className={`px-4 py-1.5 transition-colors cursor-pointer ${
-                  academicYear === "2026-27"
-                    ? "bg-[#0e76ff] text-white font-bold"
-                    : "text-[#a3a3a3] hover:text-white"
-                }`}
-              >
-                A.Y. 2026–27
-              </button>
-              <button
-                type="button"
-                onClick={() => setAcademicYear("2025-26")}
-                className={`px-4 py-1.5 transition-colors cursor-pointer ${
-                  academicYear === "2025-26"
-                    ? "bg-[#0e76ff] text-white font-bold"
-                    : "text-[#a3a3a3] hover:text-white"
-                }`}
-              >
-                A.Y. 2025–26
-              </button>
-            </div>
+            <AcademicYearSelector
+              years={years}
+              selectedYear={effectiveYear}
+              onSelect={setManualYear}
+            />
           </div>
 
           <p className="body-large text-[#a3a3a3] max-w-3xl font-medium leading-relaxed">
@@ -157,11 +160,18 @@ export default function TeamPage() {
           <div className="card-frosted p-12 border border-white/10 text-center text-[#a3a3a3] font-mono text-xs">
             Loading Student Committee...
           </div>
+        ) : yearTeam.length === 0 && activeTeam.length > 0 ? (
+          <FutureYearAnnouncement
+            selectedYear={effectiveYear}
+            latestPopulatedYear={latestPopulatedYear}
+            itemLabel="student committee members"
+            onJumpToLatest={setManualYear}
+          />
         ) : filteredTeam.length === 0 ? (
           <div className="card-frosted p-12 border border-white/10 text-center text-[#a3a3a3] font-mono text-xs">
             {activeTeam.length === 0
               ? "Student Committee Updating"
-              : `No team members listed under "${selectedCategory}" for A.Y. ${academicYear}.`}
+              : `No team members listed under "${selectedCategory}" for A.Y. ${effectiveYear}.`}
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -173,7 +183,7 @@ export default function TeamPage() {
               const safeGithub = sanitizeSafeUrl(m.github);
               const safeLinkedin = sanitizeSafeUrl(m.linkedin);
               const safeInstagram = sanitizeSafeUrl(m.instagram);
-              const safeMail = m.email ? sanitizeSafeUrl(`mailto:${m.email}`) : undefined;
+              const safeMail = buildSafeMailto(m.email);
 
               return (
                 <div

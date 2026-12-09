@@ -50,11 +50,43 @@ export default function EventDetailPage({ params }: { params: Promise<{ id: stri
   const galleryImages = (event.gallery_images || []).filter(Boolean);
   const shareUrl = typeof window !== "undefined" ? window.location.href : "";
 
+  const eventJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: event.title,
+    description: event.description,
+    startDate: event.date,
+    ...(event.end_date ? { endDate: event.end_date } : {}),
+    eventStatus: completed
+      ? "https://schema.org/EventCompleted"
+      : "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    location: {
+      "@type": "Place",
+      name: event.location,
+      address: "A. C. Patil College of Engineering, Kharghar, Navi Mumbai, MH, India",
+    },
+    ...(event.image_url && !event.image_url.startsWith("data:")
+      ? { image: [event.image_url] }
+      : {}),
+    organizer: {
+      "@type": "Organization",
+      name: event.organizer || "SHAIDS — Department of AI & Data Science, ACPCE",
+      url: "https://shaids-acpce.org",
+    },
+  };
+
   return (
     <div
       className="w-full min-h-screen bg-[#02040a] text-white pt-32 pb-24 px-4 md:px-8"
       data-theme="dark"
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(eventJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="layout-block max-w-6xl mx-auto space-y-10">
         <Link
           href="/events"

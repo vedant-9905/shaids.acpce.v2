@@ -222,7 +222,122 @@ VALUES (
 ON CONFLICT (id) DO NOTHING;
 
 -- ============================================================================
--- Row Level Security: Public READ, Authenticated WRITE (Admin Auth required)
+-- v2.0 Attribution Columns (Safe for both fresh installs & v1.8 upgrades)
+-- ============================================================================
+DO $$
+DECLARE
+  tbl TEXT;
+  tables TEXT[] := ARRAY[
+    'events',
+    'team',
+    'staff',
+    'resources',
+    'projects',
+    'nptel',
+    'highlights',
+    'fest_sub_events',
+    'fest_galleries',
+    'toppers',
+    'domain_awards',
+    'home_config'
+  ];
+BEGIN
+  FOREACH tbl IN ARRAY tables LOOP
+    EXECUTE format(
+      'ALTER TABLE public.%I ADD COLUMN IF NOT EXISTS created_by UUID REFERENCES auth.users(id) ON DELETE SET NULL',
+      tbl
+    );
+    EXECUTE format(
+      'ALTER TABLE public.%I ADD COLUMN IF NOT EXISTS updated_by UUID REFERENCES auth.users(id) ON DELETE SET NULL',
+      tbl
+    );
+    EXECUTE format(
+      'ALTER TABLE public.%I ADD COLUMN IF NOT EXISTS updated_by_name TEXT',
+      tbl
+    );
+  END LOOP;
+END $$;
+
+-- ============================================================================
+-- v2.0 RBAC (public.admin_roles), Audit Logs & Security-Definer Helpers
+-- ============================================================================
+CREATE TABLE IF NOT EXISTS public.admin_roles (
+  user_id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+  email TEXT UNIQUE NOT NULL,
+  display_name TEXT,
+  role TEXT NOT NULL CHECK (role IN ('superadmin', 'admin')),
+  created_by UUID REFERENCES auth.users(id) ON DELETE SET NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE public.admin_roles ENABLE ROW LEVEL SECURITY;
+
+-- Security-definer helpers prevent recursive RLS lookup cycles
+CREATE OR REPLACE FUNCTION public.is_admin()
+RETURNS BOOLEAN
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM public.admin_roles
+    WHERE user_id = auth.uid()
+      AND role IN ('superadmin', 'admin')
+  );
+$$;
+
+CREATE OR REPLACE FUNCTION public.is_superadmin()
+RETURNS BOOLEAN
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM public.admin_roles
+    WHERE user_id = auth.uid()
+      AND role = 'superadmin'
+  );
+$$;
+
+DROP POLICY IF EXISTS "Read Own Or Superadmin Roles" ON public.admin_roles;
+CREATE POLICY "Read Own Or Superadmin Roles"
+  ON public.admin_roles FOR SELECT
+  USING (user_id = auth.uid() OR public.is_superadmin());
+
+CREATE TABLE IF NOT EXISTS public.audit_logs (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  actor_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
+  actor_email TEXT NOT NULL,
+  actor_name TEXT,
+  action TEXT NOT NULL CHECK (action IN ('INSERT', 'UPDATE', 'DELETE', 'REORDER', 'USER_ADMIN')),
+  table_name TEXT NOT NULL,
+  record_id TEXT,
+  summary TEXT NOT NULL,
+  diff JSONB,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE public.audit_logs ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Admins Read Audit Logs" ON public.audit_logs;
+CREATE POLICY "Admins Read Audit Logs"
+  ON public.audit_logs FOR SELECT
+  USING (public.is_admin());
+
+DROP POLICY IF EXISTS "Admins Append Own Audit Logs" ON public.audit_logs;
+CREATE POLICY "Admins Append Own Audit Logs"
+  ON public.audit_logs FOR INSERT
+  WITH CHECK (public.is_admin() AND actor_id = auth.uid());
+
+-- ============================================================================
+-- Row Level Security: Public READ, Role-Verified Admin WRITE (public.is_admin())
+-- NOTE: Bootstrap at least one superadmin in public.admin_roles right after running:
+--   INSERT INTO public.admin_roles (user_id, email, display_name, role)
+--   SELECT id, email, COALESCE(raw_user_meta_data->>'full_name', email), 'superadmin'
+--   FROM auth.users WHERE email = 'your-superadmin@example.com'
+--   ON CONFLICT (user_id) DO UPDATE SET role = 'superadmin';
 -- ============================================================================
 DO $$
 DECLARE
@@ -248,19 +363,23 @@ BEGIN
     EXECUTE format('DROP POLICY IF EXISTS "Public read %1$s" ON public.%1$I', tbl);
     EXECUTE format('CREATE POLICY "Public read %1$s" ON public.%1$I FOR SELECT USING (true)', tbl);
 
+    -- Drop legacy v1.8 permissive policies explicitly to avoid OR-combined bypasses
     EXECUTE format('DROP POLICY IF EXISTS "Authenticated insert %1$s" ON public.%1$I', tbl);
-    EXECUTE format('CREATE POLICY "Authenticated insert %1$s" ON public.%1$I FOR INSERT WITH CHECK (auth.role() = ''authenticated'')', tbl);
+    EXECUTE format('DROP POLICY IF EXISTS "Admin insert %1$s" ON public.%1$I', tbl);
+    EXECUTE format('CREATE POLICY "Admin insert %1$s" ON public.%1$I FOR INSERT WITH CHECK (public.is_admin())', tbl);
 
     EXECUTE format('DROP POLICY IF EXISTS "Authenticated update %1$s" ON public.%1$I', tbl);
-    EXECUTE format('CREATE POLICY "Authenticated update %1$s" ON public.%1$I FOR UPDATE USING (auth.role() = ''authenticated'') WITH CHECK (auth.role() = ''authenticated'')', tbl);
+    EXECUTE format('DROP POLICY IF EXISTS "Admin update %1$s" ON public.%1$I', tbl);
+    EXECUTE format('CREATE POLICY "Admin update %1$s" ON public.%1$I FOR UPDATE USING (public.is_admin()) WITH CHECK (public.is_admin())', tbl);
 
     EXECUTE format('DROP POLICY IF EXISTS "Authenticated delete %1$s" ON public.%1$I', tbl);
-    EXECUTE format('CREATE POLICY "Authenticated delete %1$s" ON public.%1$I FOR DELETE USING (auth.role() = ''authenticated'')', tbl);
+    EXECUTE format('DROP POLICY IF EXISTS "Admin delete %1$s" ON public.%1$I', tbl);
+    EXECUTE format('CREATE POLICY "Admin delete %1$s" ON public.%1$I FOR DELETE USING (public.is_admin())', tbl);
   END LOOP;
 END $$;
 
 -- ============================================================================
--- Storage Bucket: shaids-assets (Public read, Authenticated write/delete)
+-- Storage Bucket: shaids-assets (Public read, Admin role write/delete)
 -- ============================================================================
 INSERT INTO storage.buckets (id, name, public)
 VALUES ('shaids-assets', 'shaids-assets', true)
@@ -272,20 +391,23 @@ CREATE POLICY "Public read shaids-assets"
   USING (bucket_id = 'shaids-assets');
 
 DROP POLICY IF EXISTS "Authenticated upload shaids-assets" ON storage.objects;
-CREATE POLICY "Authenticated upload shaids-assets"
+DROP POLICY IF EXISTS "Admin upload shaids-assets" ON storage.objects;
+CREATE POLICY "Admin upload shaids-assets"
   ON storage.objects FOR INSERT
-  WITH CHECK (bucket_id = 'shaids-assets' AND auth.role() = 'authenticated');
+  WITH CHECK (bucket_id = 'shaids-assets' AND public.is_admin());
 
 DROP POLICY IF EXISTS "Authenticated update shaids-assets" ON storage.objects;
-CREATE POLICY "Authenticated update shaids-assets"
+DROP POLICY IF EXISTS "Admin update shaids-assets" ON storage.objects;
+CREATE POLICY "Admin update shaids-assets"
   ON storage.objects FOR UPDATE
-  USING (bucket_id = 'shaids-assets' AND auth.role() = 'authenticated')
-  WITH CHECK (bucket_id = 'shaids-assets' AND auth.role() = 'authenticated');
+  USING (bucket_id = 'shaids-assets' AND public.is_admin())
+  WITH CHECK (bucket_id = 'shaids-assets' AND public.is_admin());
 
 DROP POLICY IF EXISTS "Authenticated delete shaids-assets" ON storage.objects;
-CREATE POLICY "Authenticated delete shaids-assets"
+DROP POLICY IF EXISTS "Admin delete shaids-assets" ON storage.objects;
+CREATE POLICY "Admin delete shaids-assets"
   ON storage.objects FOR DELETE
-  USING (bucket_id = 'shaids-assets' AND auth.role() = 'authenticated');
+  USING (bucket_id = 'shaids-assets' AND public.is_admin());
 
 -- ============================================================================
 -- Supabase Realtime Publication

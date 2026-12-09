@@ -9,6 +9,7 @@ import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 
 const ADMIN_SESSION_KEY = "shaids_admin_session";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const IS_PRODUCTION = process.env.NODE_ENV === "production";
 
 export default function AdminLoginClient() {
   const router = useRouter();
@@ -60,16 +61,39 @@ export default function AdminLoginClient() {
           email: trimmedEmail,
           password,
         });
-        if (error || !data.session) {
+        if (error || !data.session || !data.user) {
           toast.error(error?.message || "Invalid admin credentials.");
           return;
         }
+
+        const { data: roleRow } = await supabase
+          .from("admin_roles")
+          .select("role, display_name")
+          .eq("user_id", data.user.id)
+          .maybeSingle();
+
+        if (!roleRow || (roleRow.role !== "superadmin" && roleRow.role !== "admin")) {
+          await supabase.auth.signOut();
+          toast.error("Account is not registered in public.admin_roles.");
+          return;
+        }
+
         window.sessionStorage.setItem(
           ADMIN_SESSION_KEY,
-          JSON.stringify({ email: trimmedEmail, authenticated: true, role: "admin" })
+          JSON.stringify({
+            email: trimmedEmail,
+            authenticated: true,
+            role: roleRow.role,
+            displayName: roleRow.display_name || trimmedEmail,
+          })
         );
-        toast.success("Admin session verified.");
+        toast.success(`Signed in as ${roleRow.role.toUpperCase()}.`);
         router.replace("/admin");
+        return;
+      }
+
+      if (IS_PRODUCTION) {
+        toast.error("Live Supabase configuration is required in production.");
         return;
       }
 
@@ -118,7 +142,7 @@ export default function AdminLoginClient() {
           </p>
         </div>
 
-        {!isSupabaseConfigured && (
+        {!isSupabaseConfigured && !IS_PRODUCTION && (
           <div className="p-3 bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono flex items-start gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
             <div>

@@ -3,13 +3,15 @@
 import { useState } from "react";
 import TextReveal from "@/components/TextReveal";
 import { useContent } from "@/context/content-context";
-import AdminShell from "./AdminShell";
+import AdminShell, { useAdminAuth } from "./AdminShell";
 import AdminOverviewTab from "./AdminOverviewTab";
 import AdminEventsTab from "./AdminEventsTab";
 import AdminFestsTab from "./AdminFestsTab";
 import AdminAchievementsTab from "./AdminAchievementsTab";
 import { AdminStaffTab, AdminTeamTab } from "./AdminPeopleTabs";
 import AdminResourcesTab from "./AdminResourcesTab";
+import AdminUsersTab from "./AdminUsersTab";
+import AdminAuditStorageTab from "./AdminAuditStorageTab";
 
 type AdminTab =
   | "overview"
@@ -18,9 +20,20 @@ type AdminTab =
   | "achievements"
   | "team"
   | "staff"
-  | "resources";
+  | "resources"
+  | "audit"
+  | "users";
 
 export default function AdminDashboardClient() {
+  return (
+    <AdminShell>
+      <AdminDashboardInner />
+    </AdminShell>
+  );
+}
+
+function AdminDashboardInner() {
+  const { role } = useAdminAuth();
   const {
     events,
     festSubEvents,
@@ -48,10 +61,12 @@ export default function AdminDashboardClient() {
     { id: "team", label: `STUDENT COMMITTEE (${team.length})` },
     { id: "staff", label: `FACULTY (${staff.length})` },
     { id: "resources", label: `RESOURCES (${resources.length})` },
+    { id: "audit", label: "AUDIT & STORAGE" },
+    ...(role === "superadmin" ? [{ id: "users" as const, label: "MANAGE ADMINS" }] : []),
   ];
 
   return (
-    <AdminShell>
+    <>
       {/* Header & Navigation Tabs */}
       <div className="mb-8 border-b border-[#262626] pb-8">
         <div className="mono-small text-[#0e76ff] font-bold mb-3 flex items-center gap-2">
@@ -100,8 +115,10 @@ export default function AdminDashboardClient() {
           {activeTab === "team" && <AdminTeamTab />}
           {activeTab === "staff" && <AdminStaffTab />}
           {activeTab === "resources" && <AdminResourcesTab />}
+          {activeTab === "audit" && <AdminAuditStorageTab />}
+          {activeTab === "users" && role === "superadmin" && <AdminUsersTab />}
         </>
       )}
-    </AdminShell>
+    </>
   );
 }

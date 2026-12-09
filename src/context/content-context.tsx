@@ -17,239 +17,62 @@ import {
     generateUUID,
     cleanupRemovedMedia,
 } from '@/lib/supabase';
-import { getErrorMessage } from '@/lib/utils';
+import {
+    asString,
+    asStringArray,
+    DEFAULT_FEST_GALLERIES,
+    DEFAULT_HOME_CONFIG,
+    EMPTY_SNAPSHOT,
+    isEventCompleted,
+    mapDomainAwardRow,
+    mapEventRow,
+    mapFestSubEventRow,
+    mapHighlightRow,
+    mapHomeConfigRow,
+    mapNptelRow,
+    mapProjectRow,
+    mapResourceRow,
+    mapStaffRow,
+    mapTeamRow,
+    mapTopperRow,
+    sortAscendingByOrder,
+    type AcademicYear,
+    type ContentSnapshot,
+    type DbRow,
+    type DomainAwardItem,
+    type EventItem,
+    type FestGalleries,
+    type FestSubEvent,
+    type HighlightItem,
+    type HomeConfig,
+    type NptelItem,
+    type ProjectItem,
+    type ResourceItem,
+    type StaffMember,
+    type TeamMember,
+    type TopperItem,
+} from '@/lib/content-types';
+import { DEFAULT_ACADEMIC_YEAR, getErrorMessage } from '@/lib/utils';
 import { toast } from 'sonner';
 
-export type AcademicYear = '2026-27' | '2025-26';
-
-export interface EventItem {
-    id: string;
-    title: string;
-    description: string;
-    long_description?: string;
-    date: string;
-    end_date?: string;
-    time?: string;
-    location: string;
-    image_url?: string;
-    type?: string;
-    category?: string;
-    organizer?: string;
-    brochure_url?: string;
-    registration_url?: string;
-    has_registration: boolean;
-    is_past: boolean;
-    academicYear?: AcademicYear;
-    gallery_images?: string[];
-    created_at?: string;
-}
-
-export function isEventCompleted(event: EventItem): boolean {
-    if (event.is_past) return true;
-    if (!event.date) return false;
-
-    try {
-        const dateToCheck = event.end_date || event.date;
-        const targetDate = new Date(`${dateToCheck}T23:59:59`).getTime();
-        if (Number.isNaN(targetDate)) return false;
-        return Date.now() > targetDate;
-    } catch {
-        return false;
-    }
-}
-
-export interface TeamMember {
-    id: string;
-    name: string;
-    role: string;
-    category?: string;
-    image_url?: string;
-    github?: string;
-    linkedin?: string;
-    instagram?: string;
-    email?: string;
-    bio?: string;
-    graduation_year?: string;
-    academicYear?: AcademicYear;
-    skills?: string[];
-    achievements?: string[];
-    display_order?: number;
-    created_at?: string;
-}
-
-export interface StaffMember {
-    id: string;
-    name: string;
-    designation: string;
-    department?: string;
-    qualification?: string;
-    expertise?: string[];
-    email?: string;
-    image_url?: string;
-    bio?: string;
-    display_order?: number;
-    created_at?: string;
-}
-
-export interface ResourceItem {
-    id: string;
-    title: string;
-    description: string;
-    category: string;
-    link: string;
-    tags?: string[];
-    author?: string;
-    created_at?: string;
-}
-
-export interface ProjectItem {
-    id: string;
-    title: string;
-    category: string;
-    abstract: string;
-    team: string[];
-    advisor: string;
-    techStack: string[];
-    image: string;
-    gallery: string[];
-    academicYear?: AcademicYear;
-    github?: string;
-    demo?: string;
-    created_at?: string;
-}
-
-export interface NptelItem {
-    id: string;
-    name: string;
-    course: string;
-    cert: string;
-    score: string;
-    year: string;
-    academicYear?: AcademicYear;
-    isFaculty?: boolean;
-    created_at?: string;
-}
-
-export interface HighlightItem {
-    id: string;
-    title: string;
-    category: string;
-    team: string;
-    location: string;
-    date: string;
-    description: string;
-    achievement?: string;
-    image: string;
-    gallery: string[];
-    academicYear?: AcademicYear;
-    created_at?: string;
-}
-
-export interface FestSubEvent {
-    id: string;
-    festId: 'vectors' | 'kurukshetra' | 'rhythms';
-    title: string;
-    organizer: string;
-    winner: string;
-    runnerUp: string;
-    desc: string;
-    detailedInfo: string;
-    image: string;
-    academicYear?: AcademicYear;
-    eventGallery: string[];
-    created_at?: string;
-}
-
-export interface TopperItem {
-    id: string;
-    semType: 'Odd' | 'Even';
-    yearBatch: 'SE' | 'TE' | 'BE';
-    rank: string;
-    name: string;
-    sgpa: string;
-    display_order?: number;
-    created_at?: string;
-}
-
-export interface DomainAwardItem {
-    id: string;
-    title: string;
-    recipient: string;
-    domain: string;
-    display_order?: number;
-    created_at?: string;
-}
-
-export interface HomeConfig {
-    hero_headline: string;
-    hero_subtitle: string;
-    announcement_text: string;
-    about_text: string;
-    stat_members: string;
-    stat_events: string;
-    stat_workshops: string;
-    image_events?: string;
-    image_team?: string;
-    image_resources?: string;
-    image_staff?: string;
-}
-
-export interface FestGalleries {
-    vectors: string[];
-    kurukshetra: string[];
-    rhythms: string[];
-}
-
-export const DEFAULT_FEST_GALLERIES: FestGalleries = {
-    vectors: [],
-    kurukshetra: [],
-    rhythms: [],
-};
-
-export const DEFAULT_HOME_CONFIG: HomeConfig = {
-    hero_headline: 'Innovating Intelligence',
-    hero_subtitle:
-        'The official student community of Department of Artificial Intelligence & Data Science at ACPCE. We are the bridge between academic theory and the cutting-edge reality of AI & Data Science.',
-    announcement_text: 'VECTORS 2026 National AI Hackathon Announced!',
-    about_text:
-        'SHAIDS (Student Hub for Artificial Intelligence & Data Science) is dedicated to fostering innovation, technical growth, and collaborative learning across all batches.',
-    stat_members: '480+',
-    stat_events: '24+',
-    stat_workshops: '16+',
-    image_events: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&q=80',
-    image_team: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80',
-    image_resources: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1200&q=80',
-    image_staff: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200&q=80',
-};
-
-interface ContentSnapshot {
-    events: EventItem[];
-    team: TeamMember[];
-    staff: StaffMember[];
-    resources: ResourceItem[];
-    projects: ProjectItem[];
-    nptel: NptelItem[];
-    highlights: HighlightItem[];
-    festSubEvents: FestSubEvent[];
-    festGalleries: FestGalleries;
-    toppers: TopperItem[];
-    domainAwards: DomainAwardItem[];
-    homeConfig: HomeConfig;
-}
-
-const EMPTY_SNAPSHOT: ContentSnapshot = {
-    events: [],
-    team: [],
-    staff: [],
-    resources: [],
-    projects: [],
-    nptel: [],
-    highlights: [],
-    festSubEvents: [],
-    festGalleries: DEFAULT_FEST_GALLERIES,
-    toppers: [],
-    domainAwards: [],
-    homeConfig: DEFAULT_HOME_CONFIG,
+export {
+    DEFAULT_FEST_GALLERIES,
+    DEFAULT_HOME_CONFIG,
+    isEventCompleted,
+    type AcademicYear,
+    type ContentSnapshot,
+    type DomainAwardItem,
+    type EventItem,
+    type FestGalleries,
+    type FestSubEvent,
+    type HighlightItem,
+    type HomeConfig,
+    type NptelItem,
+    type ProjectItem,
+    type ResourceItem,
+    type StaffMember,
+    type TeamMember,
+    type TopperItem,
 };
 
 const CONTENT_CACHE_KEY = 'shaids_content_cache_v2';
@@ -273,6 +96,21 @@ type SyncTableName =
     | 'domain_awards'
     | 'home_config';
 
+const CACHE_TAG_BY_TABLE: Record<SyncTableName, string> = {
+    events: 'content:events',
+    team: 'content:team',
+    staff: 'content:staff',
+    resources: 'content:resources',
+    projects: 'content:achievements',
+    nptel: 'content:achievements',
+    highlights: 'content:achievements',
+    toppers: 'content:achievements',
+    domain_awards: 'content:achievements',
+    fest_sub_events: 'content:fests',
+    fest_galleries: 'content:fests',
+    home_config: 'content:home_config',
+};
+
 type BroadcastSyncMessage =
     | { type: 'SYNC_REFRESH'; ts?: number }
     | {
@@ -284,227 +122,6 @@ type BroadcastSyncMessage =
           ts?: number;
       }
     | { type: 'SET_STATE'; table: 'team' | 'staff'; data: TeamMember[] | StaffMember[]; ts?: number };
-
-type DbRow = Record<string, unknown>;
-
-function asString(val: unknown, fallback = ''): string {
-    return typeof val === 'string' ? val : fallback;
-}
-
-function asOptionalString(val: unknown): string | undefined {
-    return typeof val === 'string' && val.length > 0 ? val : undefined;
-}
-
-function asStringArray(val: unknown): string[] {
-    return Array.isArray(val) ? val.filter((x): x is string => typeof x === 'string') : [];
-}
-
-function asAcademicYear(val: unknown): AcademicYear {
-    return val === '2025-26' ? '2025-26' : '2026-27';
-}
-
-function asDisplayOrder(val: unknown): number | undefined {
-    return typeof val === 'number' && Number.isFinite(val) ? val : undefined;
-}
-
-function mapEventRow(r: DbRow): EventItem {
-    return {
-        id: asString(r.id),
-        title: asString(r.title),
-        description: asString(r.description),
-        long_description: asOptionalString(r.long_description),
-        date: asString(r.date),
-        end_date: asOptionalString(r.end_date),
-        time: asOptionalString(r.time),
-        location: asString(r.location),
-        image_url: asOptionalString(r.image_url),
-        type: asOptionalString(r.type),
-        category: asOptionalString(r.category),
-        organizer: asOptionalString(r.organizer),
-        brochure_url: asOptionalString(r.brochure_url),
-        registration_url: asOptionalString(r.registration_url),
-        has_registration: Boolean(r.has_registration),
-        is_past: Boolean(r.is_past),
-        academicYear: asAcademicYear(r.academic_year),
-        gallery_images: asStringArray(r.gallery_images),
-        created_at: asOptionalString(r.created_at),
-    };
-}
-
-function mapTeamRow(r: DbRow): TeamMember {
-    return {
-        id: asString(r.id),
-        name: asString(r.name),
-        role: asString(r.role),
-        category: asOptionalString(r.category),
-        image_url: asOptionalString(r.image_url),
-        github: asOptionalString(r.github),
-        linkedin: asOptionalString(r.linkedin),
-        instagram: asOptionalString(r.instagram),
-        email: asOptionalString(r.email),
-        bio: asOptionalString(r.bio),
-        graduation_year: asOptionalString(r.graduation_year),
-        academicYear: asAcademicYear(r.academic_year),
-        skills: asStringArray(r.skills),
-        achievements: asStringArray(r.achievements),
-        display_order: asDisplayOrder(r.display_order),
-        created_at: asOptionalString(r.created_at),
-    };
-}
-
-function mapStaffRow(r: DbRow): StaffMember {
-    return {
-        id: asString(r.id),
-        name: asString(r.name),
-        designation: asString(r.designation),
-        department: asOptionalString(r.department),
-        qualification: asOptionalString(r.qualification),
-        expertise: asStringArray(r.expertise),
-        email: asOptionalString(r.email),
-        image_url: asOptionalString(r.image_url),
-        bio: asOptionalString(r.bio),
-        display_order: asDisplayOrder(r.display_order),
-        created_at: asOptionalString(r.created_at),
-    };
-}
-
-function mapResourceRow(r: DbRow): ResourceItem {
-    return {
-        id: asString(r.id),
-        title: asString(r.title),
-        description: asString(r.description),
-        category: asString(r.category),
-        link: asString(r.link),
-        tags: asStringArray(r.tags),
-        author: asOptionalString(r.author),
-        created_at: asOptionalString(r.created_at),
-    };
-}
-
-function mapProjectRow(r: DbRow): ProjectItem {
-    return {
-        id: asString(r.id),
-        title: asString(r.title),
-        category: asString(r.category),
-        abstract: asString(r.abstract),
-        team: asStringArray(r.team),
-        advisor: asString(r.advisor),
-        techStack: asStringArray(r.tech_stack),
-        image: asString(r.image),
-        gallery: asStringArray(r.gallery),
-        academicYear: asAcademicYear(r.academic_year),
-        github: asOptionalString(r.github),
-        demo: asOptionalString(r.demo),
-        created_at: asOptionalString(r.created_at),
-    };
-}
-
-function mapNptelRow(r: DbRow): NptelItem {
-    return {
-        id: asString(r.id),
-        name: asString(r.name),
-        course: asString(r.course),
-        cert: asString(r.cert),
-        score: asString(r.score),
-        year: asString(r.year),
-        academicYear: asAcademicYear(r.academic_year),
-        isFaculty: Boolean(r.is_faculty),
-        created_at: asOptionalString(r.created_at),
-    };
-}
-
-function mapHighlightRow(r: DbRow): HighlightItem {
-    return {
-        id: asString(r.id),
-        title: asString(r.title),
-        category: asString(r.category),
-        team: asString(r.team),
-        location: asString(r.location),
-        date: asString(r.date),
-        description: asString(r.description),
-        achievement: asOptionalString(r.achievement),
-        image: asString(r.image),
-        gallery: asStringArray(r.gallery),
-        academicYear: asAcademicYear(r.academic_year),
-        created_at: asOptionalString(r.created_at),
-    };
-}
-
-function mapFestSubEventRow(r: DbRow): FestSubEvent {
-    const rawFest = asString(r.fest_id, 'vectors');
-    const festId: FestSubEvent['festId'] =
-        rawFest === 'kurukshetra' || rawFest === 'rhythms' ? rawFest : 'vectors';
-    return {
-        id: asString(r.id),
-        festId,
-        title: asString(r.title),
-        organizer: asString(r.organizer),
-        winner: asString(r.winner),
-        runnerUp: asString(r.runner_up),
-        desc: asString(r.desc_text ?? r.desc),
-        detailedInfo: asString(r.detailed_info),
-        image: asString(r.image),
-        academicYear: asAcademicYear(r.academic_year),
-        eventGallery: asStringArray(r.event_gallery),
-        created_at: asOptionalString(r.created_at),
-    };
-}
-
-function mapTopperRow(r: DbRow): TopperItem {
-    const semType: TopperItem['semType'] = r.sem_type === 'Odd' ? 'Odd' : 'Even';
-    const yearBatch: TopperItem['yearBatch'] =
-        r.year_batch === 'TE' || r.year_batch === 'BE' ? r.year_batch : 'SE';
-    return {
-        id: asString(r.id),
-        semType,
-        yearBatch,
-        rank: asString(r.rank),
-        name: asString(r.name),
-        sgpa: asString(r.sgpa),
-        display_order: asDisplayOrder(r.display_order),
-        created_at: asOptionalString(r.created_at),
-    };
-}
-
-function mapDomainAwardRow(r: DbRow): DomainAwardItem {
-    return {
-        id: asString(r.id),
-        title: asString(r.title),
-        recipient: asString(r.recipient),
-        domain: asString(r.domain),
-        display_order: asDisplayOrder(r.display_order),
-        created_at: asOptionalString(r.created_at),
-    };
-}
-
-function mapHomeConfigRow(r: DbRow): HomeConfig {
-    return {
-        hero_headline: asString(r.hero_headline, DEFAULT_HOME_CONFIG.hero_headline),
-        hero_subtitle: asString(r.hero_subtitle, DEFAULT_HOME_CONFIG.hero_subtitle),
-        announcement_text: asString(r.announcement_text, DEFAULT_HOME_CONFIG.announcement_text),
-        about_text: asString(r.about_text, DEFAULT_HOME_CONFIG.about_text),
-        stat_members: asString(r.stat_members, DEFAULT_HOME_CONFIG.stat_members),
-        stat_events: asString(r.stat_events, DEFAULT_HOME_CONFIG.stat_events),
-        stat_workshops: asString(r.stat_workshops, DEFAULT_HOME_CONFIG.stat_workshops),
-        image_events: asOptionalString(r.image_events) ?? DEFAULT_HOME_CONFIG.image_events,
-        image_team: asOptionalString(r.image_team) ?? DEFAULT_HOME_CONFIG.image_team,
-        image_resources: asOptionalString(r.image_resources) ?? DEFAULT_HOME_CONFIG.image_resources,
-        image_staff: asOptionalString(r.image_staff) ?? DEFAULT_HOME_CONFIG.image_staff,
-    };
-}
-
-function sortAscendingByOrder<T extends { display_order?: number; created_at?: string }>(items: T[]): T[] {
-    return [...items].sort((a, b) => {
-        const ordA = a.display_order ?? 0;
-        const ordB = b.display_order ?? 0;
-        if (ordA > 0 && ordB > 0 && ordA !== ordB) return ordA - ordB;
-        if (ordA > 0 && ordB <= 0) return -1;
-        if (ordB > 0 && ordA <= 0) return 1;
-        const timeA = a.created_at ? new Date(a.created_at).getTime() : 0;
-        const timeB = b.created_at ? new Date(b.created_at).getTime() : 0;
-        return timeA - timeB;
-    });
-}
 
 function readContentCache(): ContentSnapshot | null {
     if (typeof window === 'undefined') return null;
@@ -575,6 +192,7 @@ interface ContentContextType {
     synced: boolean;
     academicYear: AcademicYear;
     setAcademicYear: (ay: AcademicYear) => void;
+    setPollingEnabled: (enabled: boolean) => void;
     refreshContent: () => Promise<void>;
     saveEvent: (event: EventItem) => Promise<void>;
     deleteEvent: (id: string) => Promise<void>;
@@ -604,24 +222,33 @@ interface ContentContextType {
 
 const ContentContext = createContext<ContentContextType | null>(null);
 
-export function ContentProvider({ children }: { children: React.ReactNode }) {
-    const [academicYear, setAcademicYear] = useState<AcademicYear>('2026-27');
-    const [events, setEvents] = useState<EventItem[]>([]);
-    const [team, setTeam] = useState<TeamMember[]>([]);
-    const [staff, setStaff] = useState<StaffMember[]>([]);
-    const [resources, setResources] = useState<ResourceItem[]>([]);
-    const [projects, setProjects] = useState<ProjectItem[]>([]);
-    const [nptel, setNptel] = useState<NptelItem[]>([]);
-    const [highlights, setHighlights] = useState<HighlightItem[]>([]);
-    const [festSubEvents, setFestSubEvents] = useState<FestSubEvent[]>([]);
-    const [festGalleries, setFestGalleries] = useState<FestGalleries>(DEFAULT_FEST_GALLERIES);
-    const [toppers, setToppers] = useState<TopperItem[]>([]);
-    const [domainAwards, setDomainAwards] = useState<DomainAwardItem[]>([]);
-    const [homeConfig, setHomeConfig] = useState<HomeConfig>(DEFAULT_HOME_CONFIG);
-    const [loading, setLoading] = useState(true);
-    const [synced, setSynced] = useState(false);
+export function ContentProvider({
+    children,
+    initialData,
+}: {
+    children: React.ReactNode;
+    initialData?: ContentSnapshot;
+}) {
+    const seed = initialData ?? EMPTY_SNAPSHOT;
+    const [academicYear, setAcademicYear] = useState<AcademicYear>(DEFAULT_ACADEMIC_YEAR);
+    const [pollingEnabled, setPollingEnabled] = useState(false);
+    const [events, setEvents] = useState<EventItem[]>(seed.events);
+    const [team, setTeam] = useState<TeamMember[]>(seed.team);
+    const [staff, setStaff] = useState<StaffMember[]>(seed.staff);
+    const [resources, setResources] = useState<ResourceItem[]>(seed.resources);
+    const [projects, setProjects] = useState<ProjectItem[]>(seed.projects);
+    const [nptel, setNptel] = useState<NptelItem[]>(seed.nptel);
+    const [highlights, setHighlights] = useState<HighlightItem[]>(seed.highlights);
+    const [festSubEvents, setFestSubEvents] = useState<FestSubEvent[]>(seed.festSubEvents);
+    const [festGalleries, setFestGalleries] = useState<FestGalleries>(seed.festGalleries);
+    const [toppers, setToppers] = useState<TopperItem[]>(seed.toppers);
+    const [domainAwards, setDomainAwards] = useState<DomainAwardItem[]>(seed.domainAwards);
+    const [homeConfig, setHomeConfig] = useState<HomeConfig>(seed.homeConfig);
+    const [loading, setLoading] = useState(!initialData);
+    const [synced, setSynced] = useState(Boolean(initialData));
 
-    const snapshotRef = useRef<ContentSnapshot>(EMPTY_SNAPSHOT);
+    const snapshotRef = useRef<ContentSnapshot>(seed);
+    const hasInitialDataRef = useRef<boolean>(Boolean(initialData));
     const inFlightRefreshRef = useRef<Promise<void> | null>(null);
     const lastCheckTimeRef = useRef<number>(0);
 
@@ -1061,6 +688,16 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
         let active = true;
 
         async function loadInitialContent() {
+            if (hasInitialDataRef.current) {
+                lastCheckTimeRef.current = Date.now();
+                writeContentCache(snapshotRef.current);
+                if (active) {
+                    setLoading(false);
+                    setSynced(true);
+                }
+                return;
+            }
+
             const cached = readContentCache();
             if (cached && active) {
                 applySnapshotToState(cached);
@@ -1147,6 +784,39 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                 .subscribe();
         }
 
+        const throttledRevalidate = () => {
+            if (document.hidden) return;
+            const now = Date.now();
+            if (now - lastCheckTimeRef.current >= FOCUS_THROTTLE_MS) {
+                lastCheckTimeRef.current = now;
+                void refreshContent();
+            }
+        };
+
+        if (typeof window !== 'undefined') {
+            window.addEventListener('storage', handleStorageSignal);
+            window.addEventListener('focus', throttledRevalidate);
+            window.addEventListener('online', throttledRevalidate);
+        }
+
+        return () => {
+            active = false;
+            if (bc) bc.close();
+            if (channel && supabase) void supabase.removeChannel(channel);
+            debounceTimers.forEach((timerId) => window.clearTimeout(timerId));
+            debounceTimers.clear();
+            if (typeof window !== 'undefined') {
+                window.removeEventListener('storage', handleStorageSignal);
+                window.removeEventListener('focus', throttledRevalidate);
+                window.removeEventListener('online', throttledRevalidate);
+            }
+        };
+    }, [applyRealtimePatch, applySnapshotToState, patchCacheSnapshot, refreshContent, refreshSingleTable]);
+
+    // 30s background heartbeat polling is opt-in (active only inside /admin via AdminShell)
+    useEffect(() => {
+        if (!pollingEnabled || !isSupabaseConfigured || !supabase) return;
+
         let heartbeatId: number | null = null;
         const startHeartbeat = () => {
             if (heartbeatId !== null || document.hidden) return;
@@ -1162,48 +832,90 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                 heartbeatId = null;
             }
         };
-
-        const throttledRevalidate = () => {
-            if (document.hidden) return;
-            const now = Date.now();
-            if (now - lastCheckTimeRef.current >= FOCUS_THROTTLE_MS) {
-                lastCheckTimeRef.current = now;
-                void refreshContent();
-            }
-        };
-
         const handleVisibilityChange = () => {
             if (document.hidden) {
                 stopHeartbeat();
             } else {
                 startHeartbeat();
-                throttledRevalidate();
+                const now = Date.now();
+                if (now - lastCheckTimeRef.current >= FOCUS_THROTTLE_MS) {
+                    lastCheckTimeRef.current = now;
+                    void refreshContent();
+                }
             }
         };
 
-        if (typeof window !== 'undefined') {
-            window.addEventListener('storage', handleStorageSignal);
-            window.addEventListener('focus', throttledRevalidate);
-            window.addEventListener('online', throttledRevalidate);
-            document.addEventListener('visibilitychange', handleVisibilityChange);
-            startHeartbeat();
-        }
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+        startHeartbeat();
 
         return () => {
-            active = false;
-            if (bc) bc.close();
-            if (channel && supabase) void supabase.removeChannel(channel);
-            debounceTimers.forEach((timerId) => window.clearTimeout(timerId));
-            debounceTimers.clear();
             stopHeartbeat();
-            if (typeof window !== 'undefined') {
-                window.removeEventListener('storage', handleStorageSignal);
-                window.removeEventListener('focus', throttledRevalidate);
-                window.removeEventListener('online', throttledRevalidate);
-                document.removeEventListener('visibilitychange', handleVisibilityChange);
-            }
+            document.removeEventListener('visibilitychange', handleVisibilityChange);
         };
-    }, [applyRealtimePatch, applySnapshotToState, patchCacheSnapshot, refreshContent, refreshSingleTable]);
+    }, [pollingEnabled, refreshContent]);
+
+    const notifyServerMutation = useCallback(
+        async (
+            table: SyncTableName,
+            action: 'INSERT' | 'UPDATE' | 'DELETE' | 'REORDER',
+            summary: string,
+            recordId?: string
+        ) => {
+            if (!isSupabaseConfigured || !supabase) return;
+            try {
+                const { data } = await supabase.auth.getSession();
+                const session = data.session;
+                if (!session) return;
+
+                const actorName =
+                    (typeof session.user.user_metadata?.full_name === 'string' &&
+                        session.user.user_metadata.full_name) ||
+                    (typeof session.user.user_metadata?.display_name === 'string' &&
+                        session.user.user_metadata.display_name) ||
+                    session.user.email ||
+                    null;
+
+                await Promise.allSettled([
+                    supabase.from('audit_logs').insert({
+                        actor_id: session.user.id,
+                        actor_email: session.user.email || 'admin@shaids-acpce.org',
+                        actor_name: actorName,
+                        action,
+                        table_name: table,
+                        record_id: recordId ?? null,
+                        summary,
+                    }),
+                    fetch('/api/revalidate', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            Authorization: `Bearer ${session.access_token}`,
+                        },
+                        body: JSON.stringify({
+                            tags: ['content:all', CACHE_TAG_BY_TABLE[table]],
+                        }),
+                    }),
+                ]);
+            } catch {
+                // Non-blocking best-effort cache revalidation and audit logging
+            }
+        },
+        []
+    );
+
+    const finalizeMutation = useCallback(
+        async (
+            table: SyncTableName,
+            action: 'INSERT' | 'UPDATE' | 'DELETE' | 'REORDER',
+            summary: string,
+            recordId?: string
+        ) => {
+            await refreshSingleTable(table);
+            broadcastMessage({ type: 'SYNC_REFRESH' });
+            void notifyServerMutation(table, action, summary, recordId);
+        },
+        [broadcastMessage, notifyServerMutation, refreshSingleTable]
+    );
 
     const requireLiveDatabase = (): boolean => {
         if (!isSupabaseConfigured || !supabase) {
@@ -1252,13 +964,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                     );
                 }
                 toast.success('Event saved successfully!');
-                await refreshSingleTable('events');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('events', existing ? 'UPDATE' : 'INSERT', `${existing ? 'Updated' : 'Created'} event "${payload.title}"`, validId);
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, refreshSingleTable]
+        [finalizeMutation]
     );
 
     const deleteEvent = useCallback(
@@ -1279,13 +990,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                     ]);
                 }
                 toast.success('Event deleted!');
-                await refreshSingleTable('events');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('events', 'DELETE', `Deleted event "${existing?.title || id}"`, id);
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, refreshSingleTable]
+        [finalizeMutation]
     );
 
     const saveTeamMember = useCallback(
@@ -1326,13 +1036,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                     await cleanupRemovedMedia([existing.image_url], [payload.image_url]);
                 }
                 toast.success('Team member saved!');
-                await refreshSingleTable('team');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('team', existing ? 'UPDATE' : 'INSERT', `${existing ? 'Updated' : 'Added'} team member "${payload.name}"`, validId);
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, refreshSingleTable]
+        [finalizeMutation]
     );
 
     const deleteTeamMember = useCallback(
@@ -1349,13 +1058,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                     await cleanupRemovedMedia([existing.image_url]);
                 }
                 toast.success('Team member deleted!');
-                await refreshSingleTable('team');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('team', 'DELETE', `Removed team member "${existing?.name || id}"`, id);
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, refreshSingleTable]
+        [finalizeMutation]
     );
 
     const reorderTeamMembers = useCallback(
@@ -1395,14 +1103,13 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                         toast.error(`Error reordering team: ${error.message}`);
                         return;
                     }
-                    await refreshSingleTable('team');
-                    broadcastMessage({ type: 'SYNC_REFRESH' });
+                    await finalizeMutation('team', 'REORDER', `Reordered ${updated.length} team members`);
                 }
             } catch (err) {
                 console.error('Reorder error:', err);
             }
         },
-        [broadcastMessage, patchCacheSnapshot, refreshSingleTable]
+        [broadcastMessage, finalizeMutation, patchCacheSnapshot]
     );
 
     const saveStaffMember = useCallback(
@@ -1438,13 +1145,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                     await cleanupRemovedMedia([existing.image_url], [payload.image_url]);
                 }
                 toast.success('Faculty saved!');
-                await refreshSingleTable('staff');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('staff', existing ? 'UPDATE' : 'INSERT', `${existing ? 'Updated' : 'Added'} faculty "${payload.name}"`, validId);
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, refreshSingleTable]
+        [finalizeMutation]
     );
 
     const deleteStaffMember = useCallback(
@@ -1461,13 +1167,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                     await cleanupRemovedMedia([existing.image_url]);
                 }
                 toast.success('Faculty deleted!');
-                await refreshSingleTable('staff');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('staff', 'DELETE', `Removed faculty "${existing?.name || id}"`, id);
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, refreshSingleTable]
+        [finalizeMutation]
     );
 
     const reorderStaffMembers = useCallback(
@@ -1502,14 +1207,13 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                         toast.error(`Error reordering faculty: ${error.message}`);
                         return;
                     }
-                    await refreshSingleTable('staff');
-                    broadcastMessage({ type: 'SYNC_REFRESH' });
+                    await finalizeMutation('staff', 'REORDER', `Reordered ${updated.length} faculty members`);
                 }
             } catch (err) {
                 console.error('Reorder error:', err);
             }
         },
-        [broadcastMessage, patchCacheSnapshot, refreshSingleTable]
+        [broadcastMessage, finalizeMutation, patchCacheSnapshot]
     );
 
     const saveResource = useCallback(
@@ -1534,13 +1238,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                     return;
                 }
                 toast.success('Resource saved!');
-                await refreshSingleTable('resources');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('resources', existing ? 'UPDATE' : 'INSERT', `${existing ? 'Updated' : 'Added'} resource "${payload.title}"`, validId);
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, refreshSingleTable]
+        [finalizeMutation]
     );
 
     const deleteResource = useCallback(
@@ -1553,13 +1256,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                     return;
                 }
                 toast.success('Resource deleted!');
-                await refreshSingleTable('resources');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('resources', 'DELETE', `Deleted resource ${id}`, id);
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, refreshSingleTable]
+        [finalizeMutation]
     );
 
     const saveProject = useCallback(
@@ -1595,13 +1297,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                     );
                 }
                 toast.success('Project saved!');
-                await refreshSingleTable('projects');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('projects', existing ? 'UPDATE' : 'INSERT', `${existing ? 'Updated' : 'Added'} project "${payload.title}"`, validId);
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, refreshSingleTable]
+        [finalizeMutation]
     );
 
     const deleteProject = useCallback(
@@ -1618,13 +1319,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                     await cleanupRemovedMedia([existing.image, ...(existing.gallery || [])]);
                 }
                 toast.success('Project deleted!');
-                await refreshSingleTable('projects');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('projects', 'DELETE', `Deleted project "${existing?.title || id}"`, id);
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, refreshSingleTable]
+        [finalizeMutation]
     );
 
     const saveNptel = useCallback(
@@ -1649,13 +1349,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                     return;
                 }
                 toast.success('NPTEL record saved!');
-                await refreshSingleTable('nptel');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('nptel', existing ? 'UPDATE' : 'INSERT', `${existing ? 'Updated' : 'Added'} NPTEL record "${payload.name}"`, validId);
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, refreshSingleTable]
+        [finalizeMutation]
     );
 
     const deleteNptel = useCallback(
@@ -1668,13 +1367,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                     return;
                 }
                 toast.success('NPTEL record deleted!');
-                await refreshSingleTable('nptel');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('nptel', 'DELETE', `Deleted NPTEL record ${id}`, id);
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, refreshSingleTable]
+        [finalizeMutation]
     );
 
     const saveHighlight = useCallback(
@@ -1708,13 +1406,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                     );
                 }
                 toast.success('Highlight saved!');
-                await refreshSingleTable('highlights');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('highlights', existing ? 'UPDATE' : 'INSERT', `${existing ? 'Updated' : 'Added'} highlight "${payload.title}"`, validId);
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, refreshSingleTable]
+        [finalizeMutation]
     );
 
     const deleteHighlight = useCallback(
@@ -1731,13 +1428,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                     await cleanupRemovedMedia([existing.image, ...(existing.gallery || [])]);
                 }
                 toast.success('Highlight deleted!');
-                await refreshSingleTable('highlights');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('highlights', 'DELETE', `Deleted highlight "${existing?.title || id}"`, id);
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, refreshSingleTable]
+        [finalizeMutation]
     );
 
     const saveFestSubEvent = useCallback(
@@ -1772,13 +1468,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                     );
                 }
                 toast.success('Fest Sub-Event saved!');
-                await refreshSingleTable('fest_sub_events');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('fest_sub_events', existing ? 'UPDATE' : 'INSERT', `${existing ? 'Updated' : 'Added'} fest sub-event "${payload.title}"`, validId);
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, refreshSingleTable]
+        [finalizeMutation]
     );
 
     const deleteFestSubEvent = useCallback(
@@ -1795,13 +1490,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                     await cleanupRemovedMedia([existing.image, ...(existing.eventGallery || [])]);
                 }
                 toast.success('Fest Sub-Event deleted!');
-                await refreshSingleTable('fest_sub_events');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('fest_sub_events', 'DELETE', `Deleted fest sub-event "${existing?.title || id}"`, id);
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, refreshSingleTable]
+        [finalizeMutation]
     );
 
     const saveFestGallery = useCallback(
@@ -1821,13 +1515,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                 setFestGalleries(nextGalleries);
                 patchCacheSnapshot({ festGalleries: nextGalleries });
                 toast.success(`${festId.toUpperCase()} fest gallery updated!`);
-                await refreshSingleTable('fest_galleries');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('fest_galleries', 'UPDATE', `Updated ${festId} fest gallery (${gallery.length} photos)`, festId);
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, patchCacheSnapshot, refreshSingleTable]
+        [finalizeMutation, patchCacheSnapshot]
     );
 
     const saveTopper = useCallback(
@@ -1855,13 +1548,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                     return;
                 }
                 toast.success('Academic topper record saved!');
-                await refreshSingleTable('toppers');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('toppers', existing ? 'UPDATE' : 'INSERT', `${existing ? 'Updated' : 'Added'} topper "${payload.name}"`, validId);
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, refreshSingleTable]
+        [finalizeMutation]
     );
 
     const deleteTopper = useCallback(
@@ -1874,13 +1566,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                     return;
                 }
                 toast.success('Topper record deleted!');
-                await refreshSingleTable('toppers');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('toppers', 'DELETE', `Deleted topper record ${id}`, id);
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, refreshSingleTable]
+        [finalizeMutation]
     );
 
     const saveDomainAward = useCallback(
@@ -1906,13 +1597,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                     return;
                 }
                 toast.success('Domain award saved!');
-                await refreshSingleTable('domain_awards');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('domain_awards', existing ? 'UPDATE' : 'INSERT', `${existing ? 'Updated' : 'Added'} domain award "${payload.title}"`, validId);
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, refreshSingleTable]
+        [finalizeMutation]
     );
 
     const deleteDomainAward = useCallback(
@@ -1925,13 +1615,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                     return;
                 }
                 toast.success('Domain award deleted!');
-                await refreshSingleTable('domain_awards');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('domain_awards', 'DELETE', `Deleted domain award ${id}`, id);
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, refreshSingleTable]
+        [finalizeMutation]
     );
 
     const updateHomeConfig = useCallback(
@@ -1965,13 +1654,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
                     [payload.image_events, payload.image_team, payload.image_resources, payload.image_staff]
                 );
                 toast.success('Homepage details updated!');
-                await refreshSingleTable('home_config');
-                broadcastMessage({ type: 'SYNC_REFRESH' });
+                await finalizeMutation('home_config', 'UPDATE', 'Updated homepage configuration', 'default');
             } catch (err: unknown) {
                 toast.error(`Error: ${getErrorMessage(err)}`);
             }
         },
-        [broadcastMessage, refreshSingleTable]
+        [finalizeMutation]
     );
 
     const contextValue = useMemo<ContentContextType>(
@@ -1990,6 +1678,7 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
             homeConfig,
             academicYear,
             setAcademicYear,
+            setPollingEnabled,
             loading,
             synced,
             refreshContent,

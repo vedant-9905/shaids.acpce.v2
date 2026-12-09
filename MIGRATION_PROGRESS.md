@@ -1,37 +1,35 @@
 # SHAIDS v2.0 Migration Progress
 
-**Branch:** `migration`  
-**Reference Spec:** `V2_MIGRATION_BLUEPRINT.md`  
+**Branch:** `migration` (fast-forwarded to `ui-ux` `6a0e50e`)  
+**Reference Specs (Local Untracked Only):** `V2_BLUEPRINT.md`, `V2_IDEAS.md`  
 **Invariant Constraints:**
-- Never modify the homepage (`/`: `src/app/page.tsx`, `src/components/CollapsingHeroSection.tsx`, `src/components/FeatureNarrativeSection.tsx`, `src/components/HeroImageCarousel.tsx`, `src/components/GeodesicVectorBackground.tsx`).
-- Preserve the existing v2.0 dark `#02040a` / `#0e76ff` / `card-frosted` / `has-pin` UI/UX across all non-home pages.
-- Skip `tsc` / `lint` / `build` between intermediate chunks unless explicitly requested; run final verification once all changes are done.
+- Never stage or commit `V2_BLUEPRINT.md` or `V2_IDEAS.md`; always stage explicit file paths.
+- Never modify the homepage (`src/app/page.tsx`, `CollapsingHeroSection.tsx`, `FeatureNarrativeSection.tsx`, `HeroImageCarousel.tsx`, `GeodesicVectorBackground.tsx`).
+- Preserve the v2.0 dark `#02040a` / `#0e76ff` / `card-frosted` / `has-pin` Sharplink design language across all sub-routes and admin views.
 
-## Completed — Chunk 1 (Backend, Schema, Sync Engine, Config, SEO & Boundaries)
-- `src/lib/supabase-schema.sql`: Full 12-table PostgreSQL schema, `shaids-assets` storage bucket, public-read / authenticated-write RLS policies, `display_order` columns, seed rows (`fest_galleries`, `home_config`), and `supabase_realtime` publication setup for a new Supabase project.
-- `src/lib/supabase.ts`: Updated `uploadMediaFile` options (`cacheControl: '3600'`, `upsert: false`, `contentType`), enhanced `deleteMediaFile`, and added `cleanupRemovedMedia`.
-- `src/lib/utils.ts`: Added `sanitizeSafeUrl`, `formatDisplayDate`, `validateOptionalUrl`, and `getErrorMessage`.
-- `src/lib/use-dialog.ts`: Added accessible `useDialogBehavior` hook (scroll lock, Escape close, Tab trap, focus restore).
-- `next.config.ts`: Added `lh3.googleusercontent.com`, `plus.unsplash.com`, `*.supabase.in`, and `/storage/v1/object/public/**` remote image patterns.
-- `src/context/content-context.tsx`: Upgraded `ContentProvider` with `localStorage` hydration cache (`shaids_content_cache_v2`), `synced` flag, request deduplication, `BroadcastChannel` + `localStorage` cross-tab sync, `150ms`-debounced single-table realtime refresh, visibility-aware `30s` polling & `15s` throttled revalidation, `display_order` sorting, storage cleanup on updates/deletes, and unconfigured DB write guard.
-- `src/lib/seo.ts`, `src/app/robots.ts`, `src/app/sitemap.ts`, `src/app/error.tsx`, `src/app/global-error.tsx`, `src/app/not-found.tsx`: Added metadata helper, crawler files, and error/404 boundaries.
+## Completed — Chunk 1 (Security Headers, RBAC/Audit SQL, Academic Year Engine & Utilities)
+- `next.config.ts`: Added `headers()` for `/(.*)` with `Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, and `Strict-Transport-Security`.
+- `src/app/admin/layout.tsx`, `src/app/layout.tsx`: Added `noindex, nofollow` admin layout and `\u003c`-escaped Organization JSON-LD.
+- `src/lib/supabase-schema.sql`: Added `created_by`, `updated_by`, `updated_by_name` across all 12 tables, `public.admin_roles`, `public.is_admin()`, `public.is_superadmin()`, `public.audit_logs`, and migrated all 12 tables + `shaids-assets` storage write policies to `public.is_admin()`.
+- `src/lib/utils.ts`, `src/lib/use-academic-year.ts`: Added `buildSafeMailto` (wired into `/team*` & `/staff*`) and the June 1 Academic Year Cycle Engine (`FIRST_COMMITTEE_START_YEAR = 2026`, `buildCommitteeYears`, `resolveDefaultAcademicYear`, SSR-safe `useCurrentAcademicYear` via `useSyncExternalStore`).
 
-## Completed — Chunk 2 (Public Sub-Routes, Modals & Global Metadata)
-- `src/components/ImageLightbox.tsx`, `src/components/ShareModal.tsx`, `src/components/DetailStateCards.tsx`: Added gallery lightbox, multi-platform share dialog, and cold-load/not-found guards.
-- `src/components/AboutShell.tsx`, `src/app/about/**`, `src/components/about/**`: Built full `/about/*` route hierarchy (`/about/overview`, `/about/messages`, `/about/achievements`, `/nptel`, `/highlights`, `/projects`).
-- `src/components/FestDetailTemplate.tsx`, `src/app/events/**`: Consolidated fest pages, upgraded `/events` & `/events/[id]` with `ShareModal`, `ImageLightbox`, `isEventCompleted`, and URL sanitization.
-- `src/app/resources/**`, `src/app/team/**`, `src/app/staff/**`: Added `/resources/[id]`, `/team/[id]` updates + `/team/individual/[id]` redirect, and `/staff` profile links + cold-load guards.
-- `src/app/privacy/page.tsx`, `src/app/terms/page.tsx`, `src/components/Footer.tsx`, `src/app/layout.tsx`, `public/manifest.json`: Added legal pages, footer links, `Skip to content`, DNS preconnects, JSON-LD, and metadata template.
+## Completed — Chunk 2 (Server-Only Admin Client & `/api/*` Route Handlers)
+- Installed `server-only` (`package.json`) and created `src/lib/supabase-admin.ts` with JWT + `public.admin_roles` verification, `appendAuditLog`, and rate limiting.
+- Implemented `/api/health` (`GET`), `/api/revalidate` (`POST` using Next.js 16 `revalidateTag(tag, { expire: 0 })`), `/api/admin/users` (`GET`/`POST`/`PATCH`/`DELETE` with rollback & sole-superadmin/self-lockout guards), `/api/admin/audit-logs` (`GET`), and `/api/admin/storage-orphans` (`GET`/`DELETE`).
 
-## Completed — Chunk 3 (Admin Auth & Full 7-Tab CMS)
-- `src/app/admin/login/page.tsx`, `src/components/admin/AdminLoginClient.tsx`, `src/components/admin/AdminShell.tsx`: Implemented Supabase Auth login + 3s session race + `onAuthStateChange` + 3-minute inactivity auto-logout + Local Demo Mode fallback when unconfigured.
-- `src/components/admin/ImageCropperModal.tsx`, `src/components/admin/AdminMediaFields.tsx`: Added `16:9` and `1:1` zoom/pan/rotate canvas cropper + batch multi-image gallery uploaders + accessible modal/delete confirmation dialogs.
-- `src/components/admin/AdminOverviewTab.tsx`, `AdminEventsTab.tsx`, `AdminFestsTab.tsx`, `AdminAchievementsTab.tsx`, `AdminPeopleTabs.tsx`, `AdminResourcesTab.tsx`, `AdminDashboardClient.tsx`, `src/app/admin/page.tsx`: Implemented all 7 CMS tabs, drag-and-drop + arrow reordering (`team`, `staff`), URL validation, and `noindex` metadata.
+## Completed — Chunk 3 (Hybrid Server Cache, Sync Upgrade & Cross-Module Archival)
+- `src/lib/content-types.ts`, `src/lib/server-content.ts`, `src/app/layout.tsx`, `src/context/content-context.tsx`: Added tagged `unstable_cache` (`content:*`, `revalidate: 3600`) hydrating `ContentProvider` with `initialData`, scoped `30s` polling to `/admin`, and wired `/api/revalidate` + `audit_logs` on authenticated mutations.
+- `src/components/AcademicYearSelector.tsx`, `/team`, `/events`, `/about/achievements/projects`, `/about/achievements/highlights`, `/about/achievements/nptel`, `FestDetailTemplate`: Rolled out dynamic `2026-27`+ academic-year archive selectors and empty-future-year jump banners.
+- `src/app/events/[id]/page.tsx`: Added `\u003c`-escaped Schema.org `Event` JSON-LD.
 
-## Completed — Final Verification
-- Fixed TypeScript & ESLint issues across `src/app/staff/page.tsx`, `src/lib/supabase.ts`, `src/context/content-context.tsx`, `src/app/resources/[id]/page.tsx`, and `src/components/admin/ImageCropperModal.tsx`.
-- Verified on branch `migration`:
-  - `npx --no-install tsc --noEmit` passed (0 errors).
-  - `npm run lint` passed (0 errors, 1 pre-existing `react-hooks/exhaustive-deps` warning in `src/components/TextReveal.tsx`).
-  - `npm run build` passed (`Next.js 16.4.6`, compiled and generated 24/24 static pages plus dynamic routes `/events/[id]`, `/resources/[id]`, `/staff/[id]`, `/team/[id]`, `/team/individual/[id]`).
-- Optional future static asset additions if desired: `public/og-image.jpg`, `public/icon-192.png`, `public/icon-512.png`, `public/images/acpce-logo-v2.png` (currently `public/manifest.json` uses `/images/shaids-logo.png`).
+## Completed — Chunk 4 (Media Worker Pipeline, PDF Brochures, Gallery Reorder & RBAC UI)
+- `src/lib/image-compression.worker.ts`, `src/lib/supabase.ts`, `src/components/admin/ImageCropperModal.tsx`: Added `validateUploadImageFile` (banning `.svg`), Web Worker `OffscreenCanvas` compression (`25 MB` cap → `1600px` WebP with main-thread fallback), `uploadBrochureFile` (`%PDF-` magic-byte check, `15 MB` cap), and `1600px` WebP cropper export.
+- `src/components/admin/AdminMediaFields.tsx`, `AdminEventsTab.tsx`, `AdminFestsTab.tsx`, `AdminPeopleTabs.tsx`: Added drag/arrow gallery reordering (`GalleryBatchField` & `FestGalleries`), `PdfBrochureField`, dynamic year selectors, and ID-based team reordering across filtered year views.
+- `src/components/admin/AdminLoginClient.tsx`, `AdminShell.tsx`, `AdminDashboardClient.tsx`, `AdminUsersTab.tsx`, `AdminAuditStorageTab.tsx`: Blocked Local Demo Mode in `production`, upgraded `AdminShell` to `supabase.auth.getUser()` + `public.admin_roles` verification, and added **AUDIT & STORAGE** + Superadmin-only **MANAGE ADMINS** tabs.
+
+## Completed — Chunk 5 (CI Gate & Final Verification)
+- Added `.github/workflows/ci.yml`.
+- Verified on `migration`:
+  - `npx --no-install tsc --noEmit` — passed (`0` errors).
+  - `npx --no-install eslint .` — passed (`0` errors, `1` pre-existing warning in `src/components/TextReveal.tsx`).
+  - `npm run build` — passed (`Next.js 16.4.6`, compiled and generated `28/28` static pages + dynamic/API routes).

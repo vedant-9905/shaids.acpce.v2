@@ -7,7 +7,7 @@ import { ArrowLeft, Award, Code, Globe, GraduationCap, Mail, Share2, Sparkles } 
 import TextReveal from "@/components/TextReveal";
 import { DetailLoadingState, DetailNotFoundState } from "@/components/DetailStateCards";
 import { useContent } from "@/context/content-context";
-import { sanitizeSafeUrl } from "@/lib/utils";
+import { buildSafeMailto, sanitizeSafeUrl } from "@/lib/utils";
 
 export default function TeamMemberDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -33,7 +33,7 @@ export default function TeamMemberDetailPage({ params }: { params: Promise<{ id:
   const safeGithub = sanitizeSafeUrl(member.github);
   const safeLinkedin = sanitizeSafeUrl(member.linkedin);
   const safeInstagram = sanitizeSafeUrl(member.instagram);
-  const safeMail = member.email ? sanitizeSafeUrl(`mailto:${member.email}`) : undefined;
+  const safeMail = buildSafeMailto(member.email);
 
   return (
     <div

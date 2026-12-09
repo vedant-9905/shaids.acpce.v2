@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Edit3, Plus, Trash2, Upload } from "lucide-react";
+import { ChevronLeft, ChevronRight, Edit3, Plus, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import {
   useContent,
@@ -10,7 +10,8 @@ import {
   type FestSubEvent,
 } from "@/context/content-context";
 import { generateUUID, uploadMediaFile } from "@/lib/supabase";
-import { validateOptionalUrl } from "@/lib/utils";
+import { useCurrentAcademicYear } from "@/lib/use-academic-year";
+import { buildCommitteeYears, validateOptionalUrl } from "@/lib/utils";
 import {
   AdminModalShell,
   ConfirmDeleteDialog,
@@ -24,6 +25,11 @@ const DEFAULT_FEST_IMAGE =
 export default function AdminFestsTab() {
   const { festSubEvents, festGalleries, saveFestSubEvent, deleteFestSubEvent, saveFestGallery } =
     useContent();
+  const currentYear = useCurrentAcademicYear();
+  const yearOptions = buildCommitteeYears(
+    currentYear,
+    festSubEvents.map((s) => s.academicYear)
+  );
   const [modal, setModal] = useState<Partial<FestSubEvent> | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<FestSubEvent | null>(null);
   const [selectedFest, setSelectedFest] = useState<"vectors" | "kurukshetra" | "rhythms">(
@@ -31,6 +37,7 @@ export default function AdminFestsTab() {
   );
   const [carouselUrlInput, setCarouselUrlInput] = useState("");
   const [batchUploading, setBatchUploading] = useState(false);
+  const [dragPhotoIdx, setDragPhotoIdx] = useState<number | null>(null);
 
   const handleSaveSubEvent = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,6 +67,14 @@ export default function AdminFestsTab() {
   };
 
   const activeCarousel = festGalleries[selectedFest] || [];
+
+  const moveCarouselPhoto = (from: number, to: number) => {
+    if (from === to || to < 0 || to >= activeCarousel.length) return;
+    const copy = [...activeCarousel];
+    const [moved] = copy.splice(from, 1);
+    copy.splice(to, 0, moved);
+    void saveFestGallery(selectedFest, copy);
+  };
 
   const handleAddCarouselUrl = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -230,7 +245,16 @@ export default function AdminFestsTab() {
             {activeCarousel.map((url, idx) => (
               <div
                 key={`${url}-${idx}`}
-                className="relative aspect-video border border-[#262626] bg-[#02040a] overflow-hidden"
+                draggable
+                onDragStart={() => setDragPhotoIdx(idx)}
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={() => {
+                  if (dragPhotoIdx !== null && dragPhotoIdx !== idx) {
+                    moveCarouselPhoto(dragPhotoIdx, idx);
+                  }
+                  setDragPhotoIdx(null);
+                }}
+                className="relative aspect-video border border-[#262626] bg-[#02040a] overflow-hidden cursor-grab active:cursor-grabbing"
               >
                 <Image
                   src={url}
@@ -240,6 +264,26 @@ export default function AdminFestsTab() {
                   className="object-cover"
                   unoptimized={url.startsWith("data:")}
                 />
+                <div className="absolute bottom-2 left-2 flex items-center gap-1">
+                  <button
+                    type="button"
+                    disabled={idx === 0}
+                    onClick={() => moveCarouselPhoto(idx, idx - 1)}
+                    className="p-1 bg-black/80 text-white hover:bg-[#0e76ff] disabled:opacity-30 cursor-pointer"
+                    aria-label={`Move ${selectedFest} photo ${idx + 1} left`}
+                  >
+                    <ChevronLeft className="w-3 h-3" />
+                  </button>
+                  <button
+                    type="button"
+                    disabled={idx === activeCarousel.length - 1}
+                    onClick={() => moveCarouselPhoto(idx, idx + 1)}
+                    className="p-1 bg-black/80 text-white hover:bg-[#0e76ff] disabled:opacity-30 cursor-pointer"
+                    aria-label={`Move ${selectedFest} photo ${idx + 1} right`}
+                  >
+                    <ChevronRight className="w-3 h-3" />
+                  </button>
+                </div>
                 <button
                   type="button"
                   onClick={() =>
@@ -289,14 +333,17 @@ export default function AdminFestsTab() {
               <div>
                 <label className="block text-[#a3a3a3] mb-1">ACADEMIC YEAR</label>
                 <select
-                  value={modal.academicYear || "2026-27"}
+                  value={modal.academicYear || currentYear}
                   onChange={(e) =>
                     setModal({ ...modal, academicYear: e.target.value as AcademicYear })
                   }
                   className="w-full bg-[#02040a] border border-[#262626] text-white px-3 py-2"
                 >
-                  <option value="2026-27">2026-27</option>
-                  <option value="2025-26">2025-26</option>
+                  {yearOptions.map((yr) => (
+                    <option key={yr} value={yr}>
+                      {yr}
+                    </option>
+                  ))}
                 </select>
               </div>
             </div>

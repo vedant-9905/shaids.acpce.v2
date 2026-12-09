@@ -4,14 +4,34 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Calendar, MapPin, Trophy, Users, X } from "lucide-react";
+import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/AcademicYearSelector";
 import { useContent, type HighlightItem } from "@/context/content-context";
-import { formatDisplayDate } from "@/lib/utils";
+import { useCurrentAcademicYear } from "@/lib/use-academic-year";
+import {
+  buildCommitteeYears,
+  formatDisplayDate,
+  normalizeAcademicYear,
+  resolveDefaultAcademicYear,
+  resolveLatestPopulatedAcademicYear,
+} from "@/lib/utils";
 import { useDialogBehavior } from "@/lib/use-dialog";
 import ImageLightbox from "@/components/ImageLightbox";
 
 export default function HighlightsClient() {
   const { highlights } = useContent();
+  const currentYear = useCurrentAcademicYear();
+  const [manualYear, setManualYear] = useState<string | null>(null);
   const [selectedHighlight, setSelectedHighlight] = useState<HighlightItem | null>(null);
+
+  const years = buildCommitteeYears(
+    currentYear,
+    highlights.map((h) => h.academicYear)
+  );
+  const latestPopulatedYear = resolveLatestPopulatedAcademicYear(highlights, currentYear);
+  const effectiveYear = manualYear ?? resolveDefaultAcademicYear(highlights, currentYear);
+  const yearHighlights = highlights.filter(
+    (h) => normalizeAcademicYear(h.academicYear) === effectiveYear
+  );
   const [lightboxState, setLightboxState] = useState<{
     images: string[];
     index: number;
@@ -40,26 +60,40 @@ export default function HighlightsClient() {
         <ArrowLeft className="w-4 h-4" /> BACK TO ACHIEVEMENTS HUB
       </Link>
 
-      <div className="space-y-4">
-        <span className="mono-small bg-[#0e76ff]/20 text-[#0e76ff] border border-[#0e76ff]/30 px-3 py-1 text-[10px] font-bold inline-block">
-          DEPARTMENT ACCOLADES
-        </span>
-        <h1 className="text-3xl md:text-5xl font-bold font-sans tracking-tight">
-          National &amp; Intercollegiate Highlights
-        </h1>
-        <p className="text-sm text-[#a3a3a3] max-w-3xl leading-relaxed">
-          Celebrating national hackathon victories, intercollegiate technical trophies, and high-impact
-          research publications.
-        </p>
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+        <div className="space-y-4">
+          <span className="mono-small bg-[#0e76ff]/20 text-[#0e76ff] border border-[#0e76ff]/30 px-3 py-1 text-[10px] font-bold inline-block">
+            DEPARTMENT ACCOLADES
+          </span>
+          <h1 className="text-3xl md:text-5xl font-bold font-sans tracking-tight">
+            National &amp; Intercollegiate Highlights
+          </h1>
+          <p className="text-sm text-[#a3a3a3] max-w-3xl leading-relaxed">
+            Celebrating national hackathon victories, intercollegiate technical trophies, and high-impact
+            research publications.
+          </p>
+        </div>
+        <AcademicYearSelector
+          years={years}
+          selectedYear={effectiveYear}
+          onSelect={setManualYear}
+        />
       </div>
 
       {highlights.length === 0 ? (
         <div className="card-frosted p-8 border border-white/10 text-center font-mono text-xs text-[#a3a3a3]">
           Departmental accolades and competition highlights are currently being updated.
         </div>
+      ) : yearHighlights.length === 0 ? (
+        <FutureYearAnnouncement
+          selectedYear={effectiveYear}
+          latestPopulatedYear={latestPopulatedYear}
+          itemLabel="highlights"
+          onJumpToLatest={setManualYear}
+        />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {highlights.map((item) => {
+          {yearHighlights.map((item) => {
             const allPhotos = [item.image, ...(item.gallery || [])].filter(Boolean);
             return (
               <div

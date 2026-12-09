@@ -103,3 +103,130 @@ export function getErrorMessage(err: unknown, fallback = "Unexpected error"): st
   if (typeof err === "string" && err) return err;
   return fallback;
 }
+
+const SAFE_EMAIL_RE = /^[^\s@<>()[\]\\,;:"/?#]+@[^\s@<>()[\]\\,;:"/?#]+\.[^\s@<>()[\]\\,;:"/?#]+$/;
+
+/**
+ * Validates a plain email address and returns a safe `mailto:` href without header/query injection.
+ */
+export function buildSafeMailto(email?: string | null): string | undefined {
+  if (!email) return undefined;
+  const trimmed = email.trim().replace(/^mailto:/i, "");
+  if (!trimmed || trimmed.length > 254 || !SAFE_EMAIL_RE.test(trimmed)) {
+    return undefined;
+  }
+  return `mailto:${trimmed}`;
+}
+
+export const FIRST_COMMITTEE_START_YEAR = 2026;
+export const DEFAULT_ACADEMIC_YEAR = "2026-27";
+
+const ACADEMIC_YEAR_RE = /^(\d{4})[-–](\d{2}|\d{4})$/;
+
+/**
+ * Formats a starting calendar year (e.g. 2026) as `"2026-27"`.
+ */
+export function formatAcademicYearLabel(startYear: number): string {
+  const safeStart = Math.max(FIRST_COMMITTEE_START_YEAR, startYear);
+  const nextSuffix = String((safeStart + 1) % 100).padStart(2, "0");
+  return `${safeStart}-${nextSuffix}`;
+}
+
+/**
+ * Extracts the starting year (>= 2026) from strings like `"2026-27"` or `"2026–27"`.
+ */
+export function parseAcademicYearStart(value?: string | null): number | null {
+  if (!value) return null;
+  const match = ACADEMIC_YEAR_RE.exec(value.trim());
+  if (!match) return null;
+  const startYear = Number(match[1]);
+  if (!Number.isInteger(startYear) || startYear < FIRST_COMMITTEE_START_YEAR) {
+    return null;
+  }
+  return startYear;
+}
+
+/**
+ * Normalizes any academic-year input to canonical `"YYYY-YY"` (>= 2026-27), returning fallback otherwise.
+ */
+export function normalizeAcademicYear(
+  value?: string | null,
+  fallback = DEFAULT_ACADEMIC_YEAR
+): string {
+  const startYear = parseAcademicYearStart(value);
+  if (startYear === null) {
+    const fallbackStart = parseAcademicYearStart(fallback) ?? FIRST_COMMITTEE_START_YEAR;
+    return formatAcademicYearLabel(fallbackStart);
+  }
+  return formatAcademicYearLabel(startYear);
+}
+
+/**
+ * Computes the active academic session with a June 1 rollover (`month >= 5` => new cycle).
+ */
+export function getCurrentAcademicYear(now: Date = new Date()): string {
+  const startYear = now.getMonth() >= 5 ? now.getFullYear() : now.getFullYear() - 1;
+  return formatAcademicYearLabel(Math.max(FIRST_COMMITTEE_START_YEAR, startYear));
+}
+
+/**
+ * Builds pure ascending `"YYYY-YY"` options from 2026-27 through `currentYear + 1` plus populated DB years.
+ */
+export function buildCommitteeYears(
+  currentYear: string = getCurrentAcademicYear(),
+  extraYears: Array<string | undefined | null> = []
+): string[] {
+  const currentStart = parseAcademicYearStart(currentYear) ?? FIRST_COMMITTEE_START_YEAR;
+  const maxDefaultStart = currentStart + 1;
+  const starts = new Set<number>();
+
+  for (let yr = FIRST_COMMITTEE_START_YEAR; yr <= maxDefaultStart; yr++) {
+    starts.add(yr);
+  }
+
+  for (const extra of extraYears) {
+    const parsed = parseAcademicYearStart(extra);
+    if (parsed !== null) {
+      starts.add(parsed);
+    }
+  }
+
+  return Array.from(starts)
+    .sort((a, b) => a - b)
+    .map((yr) => formatAcademicYearLabel(yr));
+}
+
+/**
+ * Finds the most recent academic year >= 2026-27 with at least one matching record.
+ */
+export function resolveLatestPopulatedAcademicYear<T extends { academicYear?: string }>(
+  items: readonly T[],
+  fallback: string = DEFAULT_ACADEMIC_YEAR
+): string {
+  let latestStart: number | null = null;
+  for (const item of items) {
+    const start = parseAcademicYearStart(item.academicYear);
+    if (start !== null && (latestStart === null || start > latestStart)) {
+      latestStart = start;
+    }
+  }
+  return latestStart !== null
+    ? formatAcademicYearLabel(latestStart)
+    : normalizeAcademicYear(fallback);
+}
+
+/**
+ * Selects `currentYear` when populated; otherwise falls back to `latestPopulatedYear`.
+ */
+export function resolveDefaultAcademicYear<T extends { academicYear?: string }>(
+  items: readonly T[],
+  currentYear: string = getCurrentAcademicYear()
+): string {
+  const normalizedCurrent = normalizeAcademicYear(currentYear);
+  const hasCurrent = items.some((item) => {
+    const start = parseAcademicYearStart(item.academicYear);
+    return start !== null && formatAcademicYearLabel(start) === normalizedCurrent;
+  });
+  if (hasCurrent) return normalizedCurrent;
+  return resolveLatestPopulatedAcademicYear(items, normalizedCurrent);
+}

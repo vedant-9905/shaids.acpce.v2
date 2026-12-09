@@ -72,8 +72,11 @@ function ImageCropperDialog({
     };
   }, [file]);
 
-  const outputWidth = 800;
-  const outputHeight = Math.round(outputWidth / aspectRatio);
+  const MAX_OUTPUT_DIMENSION = 1600;
+  const outputWidth =
+    aspectRatio >= 1 ? MAX_OUTPUT_DIMENSION : Math.round(MAX_OUTPUT_DIMENSION * aspectRatio);
+  const outputHeight =
+    aspectRatio >= 1 ? Math.round(MAX_OUTPUT_DIMENSION / aspectRatio) : MAX_OUTPUT_DIMENSION;
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -139,19 +142,22 @@ function ImageCropperDialog({
       ctx.drawImage(img, -naturalSize.w / 2, -naturalSize.h / 2, naturalSize.w, naturalSize.h);
       ctx.restore();
 
-      const blob = await new Promise<Blob>((resolve, reject) => {
-        canvas.toBlob(
-          (result) => {
-            if (result) resolve(result);
-            else reject(new Error("Could not export cropped image."));
-          },
-          "image/jpeg",
-          0.92
-        );
-      });
+      const exportBlob = (mime: string, quality: number) =>
+        new Promise<Blob | null>((resolve) => {
+          canvas.toBlob((result) => resolve(result), mime, quality);
+        });
 
+      let blob = await exportBlob("image/webp", 0.88);
+      let outMime = "image/webp";
+      if (!blob || blob.type !== "image/webp") {
+        blob = await exportBlob("image/jpeg", 0.9);
+        outMime = "image/jpeg";
+      }
+      if (!blob) throw new Error("Could not export cropped image.");
+
+      const ext = outMime === "image/webp" ? "webp" : "jpg";
       const baseName = file.name.replace(/\.[^/.]+$/, "") || "image";
-      const croppedFile = new File([blob], `${baseName}_cropped.jpg`, { type: "image/jpeg" });
+      const croppedFile = new File([blob], `${baseName}_cropped.${ext}`, { type: outMime });
       const uploadedUrl = await uploadMediaFile(croppedFile);
       onUploaded(uploadedUrl);
       toast.success("Cropped image uploaded!");
@@ -185,7 +191,7 @@ function ImageCropperDialog({
             </div>
             <p className="text-[11px] font-mono text-[#a3a3a3]">
               Drag to position, zoom, or rotate 90&deg;. Exports {outputWidth}&times;{outputHeight}px
-              JPEG.
+              WebP.
             </p>
           </div>
           <button

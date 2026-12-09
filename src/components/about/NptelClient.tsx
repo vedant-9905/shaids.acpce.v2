@@ -1,13 +1,35 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Award, GraduationCap } from "lucide-react";
+import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/AcademicYearSelector";
 import { useContent } from "@/context/content-context";
+import { useCurrentAcademicYear } from "@/lib/use-academic-year";
+import {
+  buildCommitteeYears,
+  normalizeAcademicYear,
+  resolveDefaultAcademicYear,
+  resolveLatestPopulatedAcademicYear,
+} from "@/lib/utils";
 
 export default function NptelClient() {
   const { nptel } = useContent();
-  const studentAchievers = nptel.filter((item) => !item.isFaculty);
-  const facultyAchievers = nptel.filter((item) => Boolean(item.isFaculty));
+  const currentYear = useCurrentAcademicYear();
+  const [manualYear, setManualYear] = useState<string | null>(null);
+
+  const years = buildCommitteeYears(
+    currentYear,
+    nptel.map((n) => n.academicYear)
+  );
+  const latestPopulatedYear = resolveLatestPopulatedAcademicYear(nptel, currentYear);
+  const effectiveYear = manualYear ?? resolveDefaultAcademicYear(nptel, currentYear);
+  const yearNptel = nptel.filter(
+    (item) => normalizeAcademicYear(item.academicYear) === effectiveYear
+  );
+
+  const studentAchievers = yearNptel.filter((item) => !item.isFaculty);
+  const facultyAchievers = yearNptel.filter((item) => Boolean(item.isFaculty));
 
   return (
     <div className="space-y-12">
@@ -18,17 +40,34 @@ export default function NptelClient() {
         <ArrowLeft className="w-4 h-4" /> BACK TO ACHIEVEMENTS HUB
       </Link>
 
-      <div className="space-y-4">
-        <span className="mono-small bg-[#0e76ff]/20 text-[#0e76ff] border border-[#0e76ff]/30 px-3 py-1 text-[10px] font-bold inline-block">
-          SWAYAM NPTEL
-        </span>
-        <h1 className="text-3xl md:text-5xl font-bold font-sans tracking-tight">
-          NPTEL Elite Certifications
-        </h1>
-        <p className="text-sm text-[#a3a3a3] max-w-3xl leading-relaxed">
-          SWAYAM NPTEL National Level Certifications earned by our students and faculty members.
-        </p>
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+        <div className="space-y-4">
+          <span className="mono-small bg-[#0e76ff]/20 text-[#0e76ff] border border-[#0e76ff]/30 px-3 py-1 text-[10px] font-bold inline-block">
+            SWAYAM NPTEL
+          </span>
+          <h1 className="text-3xl md:text-5xl font-bold font-sans tracking-tight">
+            NPTEL Elite Certifications
+          </h1>
+          <p className="text-sm text-[#a3a3a3] max-w-3xl leading-relaxed">
+            SWAYAM NPTEL National Level Certifications earned by our students and faculty members.
+          </p>
+        </div>
+        <AcademicYearSelector
+          years={years}
+          selectedYear={effectiveYear}
+          onSelect={setManualYear}
+        />
       </div>
+
+      {nptel.length > 0 && yearNptel.length === 0 ? (
+        <FutureYearAnnouncement
+          selectedYear={effectiveYear}
+          latestPopulatedYear={latestPopulatedYear}
+          itemLabel="NPTEL certifications"
+          onJumpToLatest={setManualYear}
+        />
+      ) : (
+        <>
 
       {/* Student NPTEL Achievers */}
       <section className="space-y-6">
@@ -110,6 +149,8 @@ export default function NptelClient() {
             ))}
           </div>
         </section>
+      )}
+        </>
       )}
     </div>
   );

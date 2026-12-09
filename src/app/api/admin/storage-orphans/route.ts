@@ -1,0 +1,195 @@
+import { NextResponse } from "next/server";
+import {
+  appendAuditLog,
+  getSupabaseAdmin,
+  requireSuperadminCaller,
+} from "@/lib/supabase-admin";
+
+const BUCKET_NAME = "shaids-assets";
+const PUBLIC_PREFIX = `/storage/v1/object/public/${BUCKET_NAME}/`;
+const ORPHAN_MIN_AGE_MS = 24 * 60 * 60 * 1000;
+
+interface OrphanFile {
+  path: string;
+  createdAt: string | null;
+  size: number | null;
+}
+
+function extractBucketKey(url: unknown): string | null {
+  if (typeof url !== "string" || !url) return null;
+  const idx = url.indexOf(PUBLIC_PREFIX);
+  if (idx === -1) return null;
+  const raw = url.slice(idx + PUBLIC_PREFIX.length).split("?")[0];
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
+
+function collectKeysFromValue(val: unknown, target: Set<string>): void {
+  if (typeof val === "string") {
+    const key = extractBucketKey(val);
+    if (key) target.add(key);
+  } else if (Array.isArray(val)) {
+    for (const item of val) {
+      collectKeysFromValue(item, target);
+    }
+  }
+}
+
+async function collectReferencedStorageKeys(): Promise<Set<string>> {
+  const adminClient = getSupabaseAdmin()!;
+  const keys = new Set<string>();
+
+  const queries = [
+    adminClient.from("events").select("image_url, brochure_url, gallery_images"),
+    adminClient.from("team").select("image_url"),
+    adminClient.from("staff").select("image_url"),
+    adminClient.from("resources").select("link"),
+    adminClient.from("projects").select("image, gallery"),
+    adminClient.from("highlights").select("image, gallery"),
+    adminClient.from("fest_sub_events").select("image, event_gallery"),
+    adminClient.from("fest_galleries").select("gallery"),
+    adminClient.from("home_config").select("image_events, image_team, image_resources, image_staff"),
+  ];
+
+  const results = await Promise.all(queries);
+  for (const res of results) {
+    if (res.error || !res.data) continue;
+    for (const row of res.data as Array<Record<string, unknown>>) {
+      for (const value of Object.values(row)) {
+        collectKeysFromValue(value, keys);
+      }
+    }
+  }
+
+  return keys;
+}
+
+async function listFolderObjects(folder: "uploads" | "brochures"): Promise<OrphanFile[]> {
+  const adminClient = getSupabaseAdmin()!;
+  const items: OrphanFile[] = [];
+  let offset = 0;
+  const limit = 100;
+
+  while (true) {
+    const { data, error } = await adminClient.storage.from(BUCKET_NAME).list(folder, {
+      limit,
+      offset,
+      sortBy: { column: "created_at", order: "asc" },
+    });
+    if (error || !data || data.length === 0) break;
+
+    for (const entry of data) {
+      if (!entry.name || entry.name === ".emptyFolderPlaceholder") continue;
+      items.push({
+        path: `${folder}/${entry.name}`,
+        createdAt: entry.created_at ?? null,
+        size:
+          entry.metadata && typeof entry.metadata.size === "number"
+            ? entry.metadata.size
+            : null,
+      });
+    }
+
+    if (data.length < limit) break;
+    offset += limit;
+  }
+
+  return items;
+}
+
+async function findOrphanFiles(): Promise<{
+  orphans: OrphanFile[];
+  totalScanned: number;
+  referencedCount: number;
+}> {
+  const [referencedKeys, uploads, brochures] = await Promise.all([
+    collectReferencedStorageKeys(),
+    listFolderObjects("uploads"),
+    listFolderObjects("brochures"),
+  ]);
+
+  const allObjects = [...uploads, ...brochures];
+  const cutoff = Date.now() - ORPHAN_MIN_AGE_MS;
+
+  const orphans = allObjects.filter((obj) => {
+    if (referencedKeys.has(obj.path)) return false;
+    if (!obj.createdAt) return false;
+    const createdMs = Date.parse(obj.createdAt);
+    return Number.isFinite(createdMs) && createdMs < cutoff;
+  });
+
+  return {
+    orphans,
+    totalScanned: allObjects.length,
+    referencedCount: referencedKeys.size,
+  };
+}
+
+export async function GET(req: Request) {
+  const auth = await requireSuperadminCaller(req);
+  if (!auth.ok) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
+  }
+
+  const scan = await findOrphanFiles();
+  return NextResponse.json(scan);
+}
+
+export async function DELETE(req: Request) {
+  const auth = await requireSuperadminCaller(req);
+  if (!auth.ok) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status });
+  }
+
+  let body: { paths?: unknown };
+  try {
+    body = (await req.json()) as { paths?: unknown };
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
+  }
+
+  const requested = Array.isArray(body.paths)
+    ? body.paths.filter(
+        (p): p is string =>
+          typeof p === "string" &&
+          (p.startsWith("uploads/") || p.startsWith("brochures/")) &&
+          !p.includes("..")
+      )
+    : [];
+
+  if (requested.length === 0) {
+    return NextResponse.json({ error: "No valid orphan paths supplied." }, { status: 400 });
+  }
+
+  const { orphans } = await findOrphanFiles();
+  const allowedOrphanSet = new Set(orphans.map((o) => o.path));
+  const safeToRemove = Array.from(new Set(requested)).filter((p) => allowedOrphanSet.has(p));
+
+  if (safeToRemove.length === 0) {
+    return NextResponse.json(
+      { error: "Requested paths are referenced or newer than 24 hours." },
+      { status: 400 }
+    );
+  }
+
+  const adminClient = getSupabaseAdmin()!;
+  const { error } = await adminClient.storage.from(BUCKET_NAME).remove(safeToRemove);
+  if (error) {
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
+
+  await appendAuditLog({
+    actorId: auth.user.id,
+    actorEmail: auth.user.email,
+    actorName: auth.displayName,
+    action: "USER_ADMIN",
+    tableName: "storage.objects",
+    summary: `Cleaned ${safeToRemove.length} orphaned asset(s) from ${BUCKET_NAME}`,
+    diff: { paths: safeToRemove },
+  });
+
+  return NextResponse.json({ removed: safeToRemove });
+}

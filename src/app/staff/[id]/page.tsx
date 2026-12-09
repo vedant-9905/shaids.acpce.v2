@@ -7,7 +7,7 @@ import { ArrowLeft, BookOpen, GraduationCap, Mail } from "lucide-react";
 import TextReveal from "@/components/TextReveal";
 import { DetailLoadingState, DetailNotFoundState } from "@/components/DetailStateCards";
 import { useContent } from "@/context/content-context";
-import { sanitizeSafeUrl } from "@/lib/utils";
+import { buildSafeMailto } from "@/lib/utils";
 
 export default function StaffMemberDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -30,7 +30,7 @@ export default function StaffMemberDetailPage({ params }: { params: Promise<{ id
     );
   }
 
-  const safeMail = member.email ? sanitizeSafeUrl(`mailto:${member.email}`) : undefined;
+  const safeMail = buildSafeMailto(member.email);
 
   return (
     <div

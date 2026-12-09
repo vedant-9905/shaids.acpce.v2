@@ -11,7 +11,8 @@ import {
   type TeamMember,
 } from "@/context/content-context";
 import { generateUUID } from "@/lib/supabase";
-import { validateOptionalUrl } from "@/lib/utils";
+import { useCurrentAcademicYear } from "@/lib/use-academic-year";
+import { buildCommitteeYears, normalizeAcademicYear, validateOptionalUrl } from "@/lib/utils";
 import { AdminModalShell, ConfirmDeleteDialog, CropImageField } from "./AdminMediaFields";
 
 function moveItem<T>(list: T[], fromIndex: number, toIndex: number): T[] {
@@ -27,9 +28,27 @@ type StaffModalState = Partial<StaffMember> & { rawExpertise?: string };
 
 export function AdminTeamTab() {
   const { team, saveTeamMember, deleteTeamMember, reorderTeamMembers } = useContent();
+  const currentYear = useCurrentAcademicYear();
+  const yearOptions = buildCommitteeYears(
+    currentYear,
+    team.map((m) => m.academicYear)
+  );
+  const [yearFilter, setYearFilter] = useState<string>("All");
   const [modal, setModal] = useState<TeamModalState | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<TeamMember | null>(null);
-  const [dragIndex, setDragIndex] = useState<number | null>(null);
+  const [dragMemberId, setDragMemberId] = useState<string | null>(null);
+
+  const visibleTeam =
+    yearFilter === "All"
+      ? team
+      : team.filter((m) => normalizeAcademicYear(m.academicYear) === yearFilter);
+
+  const reorderByRecordIds = (sourceId: string, targetId: string) => {
+    const fromFullIndex = team.findIndex((m) => m.id === sourceId);
+    const toFullIndex = team.findIndex((m) => m.id === targetId);
+    if (fromFullIndex === -1 || toFullIndex === -1 || fromFullIndex === toFullIndex) return;
+    void reorderTeamMembers(moveItem(team, fromFullIndex, toFullIndex));
+  };
 
   const openModal = (member?: TeamMember) => {
     if (!member) {
@@ -95,33 +114,58 @@ export function AdminTeamTab() {
       <div className="flex flex-wrap justify-between items-center gap-4">
         <div>
           <div className="mono-small text-[#0e76ff] font-bold">
-            MANAGE STUDENT COMMITTEE ({team.length})
+            MANAGE STUDENT COMMITTEE ({visibleTeam.length})
           </div>
           <p className="text-xs font-mono text-[#a3a3a3] mt-1">
             Drag cards or use arrows to update public display order.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => openModal()}
-          className="px-4 py-2 bg-[#0e76ff] hover:bg-[#0062df] text-white font-mono text-xs font-bold flex items-center gap-2 cursor-pointer"
-        >
-          <Plus className="w-4 h-4" /> ADD COMMITTEE MEMBER
-        </button>
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-1 bg-[#080d1a] border border-[#262626] p-1 font-mono text-[11px]">
+            <button
+              type="button"
+              onClick={() => setYearFilter("All")}
+              className={`px-2.5 py-1 cursor-pointer ${
+                yearFilter === "All" ? "bg-[#0e76ff] text-white font-bold" : "text-[#a3a3a3]"
+              }`}
+            >
+              ALL
+            </button>
+            {yearOptions.map((yr) => (
+              <button
+                key={yr}
+                type="button"
+                onClick={() => setYearFilter(yr)}
+                className={`px-2.5 py-1 cursor-pointer ${
+                  yearFilter === yr ? "bg-[#0e76ff] text-white font-bold" : "text-[#a3a3a3]"
+                }`}
+              >
+                {yr}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => openModal()}
+            className="px-4 py-2 bg-[#0e76ff] hover:bg-[#0062df] text-white font-mono text-xs font-bold flex items-center gap-2 cursor-pointer"
+          >
+            <Plus className="w-4 h-4" /> ADD COMMITTEE MEMBER
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {team.map((m, idx) => (
+        {visibleTeam.map((m, idx) => (
           <div
             key={m.id}
             draggable
-            onDragStart={() => setDragIndex(idx)}
+            onDragStart={() => setDragMemberId(m.id)}
             onDragOver={(e) => e.preventDefault()}
             onDrop={() => {
-              if (dragIndex !== null && dragIndex !== idx) {
-                void reorderTeamMembers(moveItem(team, dragIndex, idx));
+              if (dragMemberId && dragMemberId !== m.id) {
+                reorderByRecordIds(dragMemberId, m.id);
               }
-              setDragIndex(null);
+              setDragMemberId(null);
             }}
             className="card-frosted p-6 border border-white/10 flex flex-col justify-between space-y-4 cursor-grab active:cursor-grabbing"
           >
@@ -153,7 +197,10 @@ export function AdminTeamTab() {
                 <button
                   type="button"
                   disabled={idx === 0}
-                  onClick={() => void reorderTeamMembers(moveItem(team, idx, idx - 1))}
+                  onClick={() => {
+                    const prev = visibleTeam[idx - 1];
+                    if (prev) reorderByRecordIds(m.id, prev.id);
+                  }}
                   className="p-1.5 border border-[#262626] text-[#a3a3a3] hover:text-white disabled:opacity-30 cursor-pointer"
                   aria-label={`Move ${m.name} up`}
                 >
@@ -161,8 +208,11 @@ export function AdminTeamTab() {
                 </button>
                 <button
                   type="button"
-                  disabled={idx === team.length - 1}
-                  onClick={() => void reorderTeamMembers(moveItem(team, idx, idx + 1))}
+                  disabled={idx === visibleTeam.length - 1}
+                  onClick={() => {
+                    const next = visibleTeam[idx + 1];
+                    if (next) reorderByRecordIds(m.id, next.id);
+                  }}
                   className="p-1.5 border border-[#262626] text-[#a3a3a3] hover:text-white disabled:opacity-30 cursor-pointer"
                   aria-label={`Move ${m.name} down`}
                 >
@@ -238,14 +288,17 @@ export function AdminTeamTab() {
               <div>
                 <label className="block text-[#a3a3a3] mb-1">ACADEMIC YEAR</label>
                 <select
-                  value={modal.academicYear || "2026-27"}
+                  value={modal.academicYear || currentYear}
                   onChange={(e) =>
                     setModal({ ...modal, academicYear: e.target.value as AcademicYear })
                   }
                   className="w-full bg-[#02040a] border border-[#262626] text-white px-3 py-2"
                 >
-                  <option value="2026-27">2026-27</option>
-                  <option value="2025-26">2025-26</option>
+                  {yearOptions.map((yr) => (
+                    <option key={yr} value={yr}>
+                      {yr}
+                    </option>
+                  ))}
                 </select>
               </div>
               <div>
