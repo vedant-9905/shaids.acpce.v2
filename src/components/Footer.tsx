@@ -11,7 +11,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="w-full bg-[#02040a] text-[#fdfbf7] pt-20 pb-12 relative border-t border-[#262626]">
+    <footer data-theme="dark" className="w-full bg-[#02040a] text-[#fdfbf7] pt-20 pb-12 relative border-t border-[#262626]">
       <div className="layout-block px-6 md:px-12">
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-0">

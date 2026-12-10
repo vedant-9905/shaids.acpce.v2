@@ -1,9 +1,51 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
-const MATH_GLYPHS = ["∑", "∫", "λ", "√", "π", "∆", "µ", "θ", "0", "1", "{", "}", "<", ">", "╱", "≈", "±", "∇", "∈", "⊕", "α", "β", "γ", "∞"];
+const MATH_GLYPHS = [
+  "∑",
+  "∫",
+  "λ",
+  "√",
+  "π",
+  "∆",
+  "µ",
+  "θ",
+  "0",
+  "1",
+  "{",
+  "}",
+  "<",
+  ">",
+  "╱",
+  "≈",
+  "±",
+  "∇",
+  "∈",
+  "⊕",
+  "α",
+  "β",
+  "γ",
+  "∞",
+] as const;
+
+const CHAR_VARIANTS = {
+  hidden: {
+    opacity: 0,
+    y: 10,
+    scale: 1.04,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.32,
+      ease: [0.16, 1, 0.3, 1] as const,
+    },
+  },
+};
 
 interface TextRevealProps {
   text: string;
@@ -13,95 +55,17 @@ interface TextRevealProps {
   enableScramble?: boolean;
 }
 
-function ScrambleChar({ 
-  char, 
-  index, 
-  isInView, 
-  delay = 0,
-  enableScramble = true
-}: { 
-  char: string; 
-  index: number; 
-  isInView: boolean; 
-  delay: number;
-  enableScramble: boolean;
-}) {
-  const isPlain = !enableScramble || char.trim() === "";
-  const [displayChar, setDisplayChar] = useState(char);
-  const [isDecoded, setIsDecoded] = useState(isPlain);
-
-  useEffect(() => {
-    if (!isInView || isPlain) {
-      return;
-    }
-
-    // Non-sequential scattered delay across arbitrary character positions
-    const scatteredOffset = ((index * 41 + 17) % 21) * 16;
-    const totalDelay = delay * 1000 + scatteredOffset;
-    let intervalId: NodeJS.Timeout;
-    let step = 0;
-    const maxSteps = 3 + (index % 4);
-
-    const timeoutId = setTimeout(() => {
-      intervalId = setInterval(() => {
-        if (step >= maxSteps) {
-          setDisplayChar(char);
-          setIsDecoded(true);
-          clearInterval(intervalId);
-        } else {
-          const randomGlyph = MATH_GLYPHS[Math.floor(Math.random() * MATH_GLYPHS.length)];
-          setDisplayChar(randomGlyph);
-          step++;
-        }
-      }, 30);
-    }, totalDelay);
-
-    return () => {
-      clearTimeout(timeoutId);
-      if (intervalId) clearInterval(intervalId);
-    };
-  }, [isInView, char, index, delay, enableScramble]);
-
-  const charVariants = {
-    hidden: { 
-      opacity: 0, 
-      y: 12, 
-      filter: "blur(6px)",
-      scale: 1.05
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      filter: "blur(0px)",
-      scale: 1,
-      transition: {
-        duration: 0.35,
-        ease: [0.16, 1, 0.3, 1] as const,
-      },
-    },
-  };
-
-  return (
-    <motion.span
-      variants={charVariants}
-      className={`inline-block transition-colors duration-150 ${
-        !isDecoded && enableScramble ? "text-[#0e76ff] font-mono font-bold" : ""
-      }`}
-    >
-      {displayChar}
-    </motion.span>
-  );
-}
-
 export default function TextReveal({
   text,
   className = "",
   as: Component = "h2",
   delay = 0,
-  enableScramble = true
+  enableScramble = true,
 }: TextRevealProps) {
   const ref = useRef<HTMLHeadingElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-10% 0px" });
+  const prefersReducedMotion = useReducedMotion();
+  const shouldScramble = enableScramble && !prefersReducedMotion;
 
   const wordData = useMemo(() => {
     const splitWords = text.split(" ");
@@ -111,16 +75,76 @@ export default function TextReveal({
     });
   }, [text]);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.01,
-        delayChildren: delay,
+  const chars = useMemo(() => text.split(""), [text]);
+  const [glyphOverrides, setGlyphOverrides] = useState<Record<number, string>>({});
+
+  // Single shared requestAnimationFrame ticker for all characters (replaces N timers)
+  useEffect(() => {
+    if (!isInView || !shouldScramble || chars.length === 0) {
+      return;
+    }
+
+    const startTime = performance.now();
+    const baseDelayMs = delay * 1000;
+    const stepMs = 30;
+    let lastTick = 0;
+    let rafId = 0;
+
+    const charSchedules = chars.map((ch, index) => {
+      if (ch.trim() === "") return null;
+      const offsetMs = ((index * 41 + 17) % 21) * 16;
+      const maxSteps = 3 + (index % 4);
+      const startAt = baseDelayMs + offsetMs;
+      const endAt = startAt + maxSteps * stepMs;
+      return { index, startAt, endAt };
+    });
+
+    const tick = (now: number) => {
+      if (now - lastTick >= stepMs) {
+        lastTick = now;
+        const elapsed = now - startTime;
+        const nextOverrides: Record<number, string> = {};
+        let anyPending = false;
+
+        for (const sched of charSchedules) {
+          if (!sched) continue;
+          if (elapsed < sched.startAt) {
+            anyPending = true;
+          } else if (elapsed < sched.endAt) {
+            anyPending = true;
+            const stepSeed = Math.floor((elapsed - sched.startAt) / stepMs);
+            const glyphIdx =
+              (sched.index * 7 + stepSeed * 13) % MATH_GLYPHS.length;
+            nextOverrides[sched.index] = MATH_GLYPHS[glyphIdx];
+          }
+        }
+
+        setGlyphOverrides(nextOverrides);
+        if (!anyPending) return;
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [chars, delay, isInView, shouldScramble]);
+
+  const containerVariants = useMemo(
+    () => ({
+      hidden: { opacity: 0 },
+      visible: {
+        opacity: 1,
+        transition: {
+          staggerChildren: prefersReducedMotion ? 0 : 0.01,
+          delayChildren: prefersReducedMotion ? 0 : delay,
+        },
       },
-    },
-  };
+    }),
+    [delay, prefersReducedMotion]
+  );
 
   return (
     <Component
@@ -129,26 +153,30 @@ export default function TextReveal({
     >
       <motion.span
         variants={containerVariants}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
+        initial={prefersReducedMotion ? "visible" : "hidden"}
+        animate={isInView || prefersReducedMotion ? "visible" : "hidden"}
         className="inline-block"
       >
         {wordData.map(({ word, startIndex }, wordIndex) => {
-          const chars = word.split("");
+          const wordChars = word.split("");
 
           return (
             <span key={wordIndex} className="inline-block whitespace-nowrap mr-[0.3em]">
-              {chars.map((char, charIndex) => {
+              {wordChars.map((char, charIndex) => {
                 const charIdx = startIndex + charIndex;
+                const activeGlyph = shouldScramble ? glyphOverrides[charIdx] : undefined;
+                const isScrambling = Boolean(activeGlyph);
+
                 return (
-                  <ScrambleChar
+                  <motion.span
                     key={charIndex}
-                    char={char}
-                    index={charIdx}
-                    isInView={isInView}
-                    delay={delay}
-                    enableScramble={enableScramble}
-                  />
+                    variants={CHAR_VARIANTS}
+                    className={`inline-block transform-gpu transition-colors duration-150 ${
+                      isScrambling ? "text-[#0e76ff] font-mono font-bold" : ""
+                    }`}
+                  >
+                    {activeGlyph ?? char}
+                  </motion.span>
                 );
               })}
             </span>

@@ -1,6 +1,7 @@
 "use client";
 
 import { use, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -14,11 +15,12 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import TextReveal from "@/components/TextReveal";
-import ImageLightbox from "@/components/ImageLightbox";
-import ShareModal from "@/components/ShareModal";
 import { DetailLoadingState, DetailNotFoundState } from "@/components/DetailStateCards";
 import { isEventCompleted, useContent } from "@/context/content-context";
 import { formatDisplayDate, sanitizeSafeUrl } from "@/lib/utils";
+
+const ImageLightbox = dynamic(() => import("@/components/ImageLightbox"), { ssr: false });
+const ShareModal = dynamic(() => import("@/components/ShareModal"), { ssr: false });
 
 export default function EventDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -361,21 +363,25 @@ export default function EventDetailPage({ params }: { params: Promise<{ id: stri
         </div>
       </div>
 
-      <ShareModal
-        isOpen={shareOpen}
-        onClose={() => setShareOpen(false)}
-        title={event.title}
-        description={event.description}
-        url={shareUrl}
-      />
+      {shareOpen && (
+        <ShareModal
+          isOpen={shareOpen}
+          onClose={() => setShareOpen(false)}
+          title={event.title}
+          description={event.description}
+          url={shareUrl}
+        />
+      )}
 
-      <ImageLightbox
-        isOpen={lightboxOpen}
-        onClose={() => setLightboxOpen(false)}
-        images={galleryImages}
-        initialIndex={activeGalleryIndex}
-        title={event.title}
-      />
+      {lightboxOpen && galleryImages.length > 0 && (
+        <ImageLightbox
+          isOpen={lightboxOpen}
+          onClose={() => setLightboxOpen(false)}
+          images={galleryImages}
+          initialIndex={activeGalleryIndex}
+          title={event.title}
+        />
+      )}
     </div>
   );
 }

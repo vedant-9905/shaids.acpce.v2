@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Calendar,
@@ -64,39 +64,60 @@ export default function EventsPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [manualYear, setManualYear] = useState<string | null>(null);
 
-  const years = buildCommitteeYears(
-    currentYear,
-    events.map((e) => e.academicYear)
+  const years = useMemo(
+    () => buildCommitteeYears(currentYear, events.map((e) => e.academicYear)),
+    [currentYear, events]
   );
-  const latestPopulatedYear = resolveLatestPopulatedAcademicYear(events, currentYear);
-  const effectiveYear = manualYear ?? resolveDefaultAcademicYear(events, currentYear);
-
-  const yearFilteredEvents = events.filter(
-    (e) => normalizeAcademicYear(e.academicYear) === effectiveYear
+  const latestPopulatedYear = useMemo(
+    () => resolveLatestPopulatedAcademicYear(events, currentYear),
+    [events, currentYear]
+  );
+  const effectiveYear = useMemo(
+    () => manualYear ?? resolveDefaultAcademicYear(events, currentYear),
+    [manualYear, events, currentYear]
   );
 
-  const filteredEvents = yearFilteredEvents.filter((e) => {
-    if (selectedCategory === "All") return true;
-    if (selectedCategory === "Technical Event") {
-      return (
-        e.category === "Technical Event" ||
-        e.type === "Workshop" ||
-        e.type === "Seminar" ||
-        e.type === "Hackathon" ||
-        !e.category
-      );
-    }
-    if (selectedCategory === "Non-Technical Event") {
-      return e.category === "Non-Technical Event" || e.type === "Cultural";
-    }
-    if (selectedCategory === "Industrial Visit") {
-      return e.category === "Industrial Visit" || e.type === "Industrial Visit";
-    }
-    return true;
-  });
+  const yearFilteredEvents = useMemo(
+    () => events.filter((e) => normalizeAcademicYear(e.academicYear) === effectiveYear),
+    [events, effectiveYear]
+  );
 
-  const upcomingEvents = filteredEvents.filter((e) => !isEventCompleted(e));
-  const pastEvents = filteredEvents.filter((e) => isEventCompleted(e));
+  const filteredEvents = useMemo(
+    () =>
+      yearFilteredEvents.filter((e) => {
+        if (selectedCategory === "All") return true;
+        if (selectedCategory === "Technical Event") {
+          return (
+            e.category === "Technical Event" ||
+            e.type === "Workshop" ||
+            e.type === "Seminar" ||
+            e.type === "Hackathon" ||
+            !e.category
+          );
+        }
+        if (selectedCategory === "Non-Technical Event") {
+          return e.category === "Non-Technical Event" || e.type === "Cultural";
+        }
+        if (selectedCategory === "Industrial Visit") {
+          return e.category === "Industrial Visit" || e.type === "Industrial Visit";
+        }
+        return true;
+      }),
+    [yearFilteredEvents, selectedCategory]
+  );
+
+  const { upcomingEvents, pastEvents } = useMemo(() => {
+    const upcoming: typeof filteredEvents = [];
+    const past: typeof filteredEvents = [];
+    for (const ev of filteredEvents) {
+      if (isEventCompleted(ev)) {
+        past.push(ev);
+      } else {
+        upcoming.push(ev);
+      }
+    }
+    return { upcomingEvents: upcoming, pastEvents: past };
+  }, [filteredEvents]);
 
   return (
     <div

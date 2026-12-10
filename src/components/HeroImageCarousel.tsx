@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { memo, useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 const slides = [
   {
@@ -38,19 +38,22 @@ const slides = [
   },
 ];
 
-export default function HeroImageCarousel() {
+export default memo(function HeroImageCarousel() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
+    if (prefersReducedMotion) return;
+
     const timer = setInterval(() => {
       if (typeof document !== "undefined" && document.visibilityState !== "visible") {
         return;
       }
       setCurrentIndex((prev) => (prev + 1) % slides.length);
-    }, 4000); // Morphs every 4 seconds
+    }, 4000);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [prefersReducedMotion]);
 
   const currentSlide = slides[currentIndex];
 
@@ -59,15 +62,15 @@ export default function HeroImageCarousel() {
       {/* Dashed Background Grid Effect */}
       <div className="absolute inset-0 pointer-events-none opacity-20 bg-[linear-gradient(to_right,rgba(255,255,255,0.15)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.15)_1px,transparent_1px)] bg-[size:16px_16px]" />
 
-      {/* Morphing Slide Container */}
+      {/* Morphing Slide Container (Compositor-only opacity + scale) */}
       <AnimatePresence mode="wait">
         <motion.div
           key={currentSlide.id}
-          initial={{ opacity: 0, scale: 0.97, filter: "blur(6px)" }}
-          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-          exit={{ opacity: 0, scale: 1.03, filter: "blur(6px)" }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className={`absolute inset-0 p-5 flex flex-col justify-between bg-gradient-to-br ${currentSlide.gradient}`}
+          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 1.02 }}
+          transition={{ duration: prefersReducedMotion ? 0.15 : 0.5, ease: [0.22, 1, 0.36, 1] }}
+          className={`absolute inset-0 p-5 flex flex-col justify-between bg-gradient-to-br ${currentSlide.gradient} transform-gpu will-change-transform`}
         >
           {/* Top Metadata Row */}
           <div className="flex items-center justify-between z-10">
@@ -75,7 +78,10 @@ export default function HeroImageCarousel() {
               {currentSlide.tag}
             </span>
             <div className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: currentSlide.accentColor }} />
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${prefersReducedMotion ? "" : "animate-pulse"}`}
+                style={{ backgroundColor: currentSlide.accentColor }}
+              />
               <span className="text-[10px] font-mono text-white/60 tracking-wider">LIVE</span>
             </div>
           </div>
@@ -93,7 +99,7 @@ export default function HeroImageCarousel() {
 
           {/* Morphing Wave SVG Motif */}
           <div className="absolute right-3 bottom-3 opacity-25 pointer-events-none z-0">
-            <svg width="120" height="60" viewBox="0 0 120 60" fill="none">
+            <svg width="120" height="60" viewBox="0 0 120 60" fill="none" aria-hidden="true">
               <path
                 d="M0 45 Q30 15 60 30 T120 15"
                 stroke="currentColor"
@@ -112,4 +118,4 @@ export default function HeroImageCarousel() {
       </AnimatePresence>
     </div>
   );
-}
+});

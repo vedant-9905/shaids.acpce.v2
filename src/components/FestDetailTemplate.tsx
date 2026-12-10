@@ -1,12 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, MapPin, Music, Sparkles, Trophy, Users, X } from "lucide-react";
 import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/AcademicYearSelector";
 import TextReveal from "@/components/TextReveal";
-import ImageLightbox from "@/components/ImageLightbox";
 import { useContent, type FestSubEvent } from "@/context/content-context";
 import { useCurrentAcademicYear } from "@/lib/use-academic-year";
 import { useDialogBehavior } from "@/lib/use-dialog";
@@ -16,6 +16,8 @@ import {
   resolveDefaultAcademicYear,
   resolveLatestPopulatedAcademicYear,
 } from "@/lib/utils";
+
+const ImageLightbox = dynamic(() => import("@/components/ImageLightbox"), { ssr: false });
 
 export interface FestDetailConfig {
   festId: "vectors" | "kurukshetra" | "rhythms";
@@ -55,18 +57,30 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
     modalRef
   );
 
-  const allFestSubEvents = festSubEvents.filter((s) => s.festId === config.festId);
-  const years = buildCommitteeYears(
-    currentYear,
-    allFestSubEvents.map((s) => s.academicYear)
+  const allFestSubEvents = useMemo(
+    () => festSubEvents.filter((s) => s.festId === config.festId),
+    [festSubEvents, config.festId]
   );
-  const latestPopulatedYear = resolveLatestPopulatedAcademicYear(allFestSubEvents, currentYear);
-  const effectiveYear =
-    manualYear ?? resolveDefaultAcademicYear(allFestSubEvents, currentYear);
-  const subEvents = allFestSubEvents.filter(
-    (s) => normalizeAcademicYear(s.academicYear) === effectiveYear
+  const years = useMemo(
+    () => buildCommitteeYears(currentYear, allFestSubEvents.map((s) => s.academicYear)),
+    [currentYear, allFestSubEvents]
   );
-  const gallery = (festGalleries[config.festId] || []).filter(Boolean);
+  const latestPopulatedYear = useMemo(
+    () => resolveLatestPopulatedAcademicYear(allFestSubEvents, currentYear),
+    [allFestSubEvents, currentYear]
+  );
+  const effectiveYear = useMemo(
+    () => manualYear ?? resolveDefaultAcademicYear(allFestSubEvents, currentYear),
+    [manualYear, allFestSubEvents, currentYear]
+  );
+  const subEvents = useMemo(
+    () => allFestSubEvents.filter((s) => normalizeAcademicYear(s.academicYear) === effectiveYear),
+    [allFestSubEvents, effectiveYear]
+  );
+  const gallery = useMemo(
+    () => (festGalleries[config.festId] || []).filter(Boolean),
+    [festGalleries, config.festId]
+  );
   const Icon = ICON_BY_FEST[config.festId];
 
   const openLightbox = (images: string[], index: number, title: string) => {
@@ -343,13 +357,15 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
         </div>
       )}
 
-      <ImageLightbox
-        isOpen={Boolean(lightboxState)}
-        onClose={() => setLightboxState(null)}
-        images={lightboxState?.images || []}
-        initialIndex={lightboxState?.index || 0}
-        title={lightboxState?.title}
-      />
+      {lightboxState && (
+        <ImageLightbox
+          isOpen={Boolean(lightboxState)}
+          onClose={() => setLightboxState(null)}
+          images={lightboxState.images}
+          initialIndex={lightboxState.index}
+          title={lightboxState.title}
+        />
+      )}
     </div>
   );
 }

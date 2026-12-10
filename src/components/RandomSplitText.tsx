@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState, useEffect } from "react";
-import { motion, MotionValue } from "framer-motion";
+import { useEffect, useMemo, useState } from "react";
+import { motion, MotionValue, useReducedMotion } from "framer-motion";
 
 interface RandomSplitTextProps {
   text: string;
@@ -15,6 +15,9 @@ interface RandomSplitTextProps {
   triggerThreshold?: number;
 }
 
+const ANIMATION_TARGET = { opacity: 1, y: 0 };
+const EASE_CURVE = [0.25, 0.1, 0.25, 1] as const;
+
 export default function RandomSplitText({
   text,
   className = "",
@@ -26,20 +29,21 @@ export default function RandomSplitText({
   scrollYProgress,
   triggerThreshold = 0.06,
 }: RandomSplitTextProps) {
+  const prefersReducedMotion = useReducedMotion();
   const characters = useMemo(() => text.split(""), [text]);
   const [isTriggered, setIsTriggered] = useState(!scrollYProgress && !triggerOnView);
 
   useEffect(() => {
-    if (!scrollYProgress) return;
+    if (!scrollYProgress || prefersReducedMotion) return;
     const unsubscribe = scrollYProgress.on("change", (latest) => {
       if (latest >= triggerThreshold) {
-        setIsTriggered(true);
+        setIsTriggered((prev) => (prev ? prev : true));
       } else if (latest < 0.02) {
-        setIsTriggered(false);
+        setIsTriggered((prev) => (prev ? false : prev));
       }
     });
     return () => unsubscribe();
-  }, [scrollYProgress, triggerThreshold]);
+  }, [scrollYProgress, triggerThreshold, prefersReducedMotion]);
 
   // Generate a deterministic randomized order per string render
   const randomizedIndices = useMemo(() => {
@@ -57,12 +61,21 @@ export default function RandomSplitText({
       const j = Math.floor(random() * (i + 1));
       [indices[i], indices[j]] = [indices[j], indices[i]];
     }
-    const orderMap = new Array(characters.length);
+    const orderMap = new Array<number>(characters.length);
     indices.forEach((originalIdx, rank) => {
       orderMap[originalIdx] = rank;
     });
     return orderMap;
   }, [characters, text]);
+
+  const initialTarget = useMemo(
+    () => ({ opacity: baseOpacity, y: 2 }),
+    [baseOpacity]
+  );
+
+  if (prefersReducedMotion) {
+    return <span className={`inline-block ${className}`}>{text}</span>;
+  }
 
   return (
     <span className={`inline-block ${className}`}>
@@ -70,24 +83,29 @@ export default function RandomSplitText({
         const randomRank = randomizedIndices[idx];
         const delay = initialDelay + randomRank * staggerDuration;
 
-        const animationTarget = { opacity: 1, filter: "blur(0px)", y: 0 };
-        const initialTarget = { opacity: baseOpacity, filter: "blur(4px)", y: 2 };
-
         return (
           <motion.span
             key={idx}
             initial={initialTarget}
             animate={
               scrollYProgress
-                ? isTriggered ? animationTarget : initialTarget
-                : triggerOnView ? undefined : animationTarget
+                ? isTriggered
+                  ? ANIMATION_TARGET
+                  : initialTarget
+                : triggerOnView
+                  ? undefined
+                  : ANIMATION_TARGET
             }
-            whileInView={!scrollYProgress && triggerOnView ? animationTarget : undefined}
-            viewport={!scrollYProgress && triggerOnView ? { once: false, margin: "-5% 0px -5% 0px" } : undefined}
+            whileInView={!scrollYProgress && triggerOnView ? ANIMATION_TARGET : undefined}
+            viewport={
+              !scrollYProgress && triggerOnView
+                ? { once: false, margin: "-5% 0px -5% 0px" }
+                : undefined
+            }
             transition={{
               duration: charDuration,
               delay: isTriggered || (!scrollYProgress && !triggerOnView) ? delay : 0,
-              ease: [0.25, 0.1, 0.25, 1],
+              ease: EASE_CURVE,
             }}
             className="inline-block transform-gpu will-change-transform"
           >

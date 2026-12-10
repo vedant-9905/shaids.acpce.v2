@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Code, Globe, Mail, Share2 } from "lucide-react";
@@ -81,28 +81,39 @@ export default function TeamPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [manualYear, setManualYear] = useState<string | null>(null);
 
-  const activeTeam =
-    team.length > 0 ? team : isSupabaseConfigured && synced ? [] : DEFAULT_TEAM;
-
-  const years = buildCommitteeYears(
-    currentYear,
-    activeTeam.map((m) => m.academicYear)
-  );
-  const latestPopulatedYear = resolveLatestPopulatedAcademicYear(activeTeam, currentYear);
-  const effectiveYear =
-    manualYear ?? resolveDefaultAcademicYear(activeTeam, currentYear);
-
-  const yearTeam = activeTeam.filter(
-    (m) => normalizeAcademicYear(m.academicYear) === effectiveYear
+  const activeTeam = useMemo(
+    () => (team.length > 0 ? team : isSupabaseConfigured && synced ? [] : DEFAULT_TEAM),
+    [team, synced]
   );
 
-  const filteredTeam = yearTeam.filter((m) => {
-    const matchesCategory =
-      selectedCategory === "All" ||
-      m.category === selectedCategory ||
-      (!m.category && selectedCategory === "Core Committee");
-    return matchesCategory;
-  });
+  const years = useMemo(
+    () => buildCommitteeYears(currentYear, activeTeam.map((m) => m.academicYear)),
+    [currentYear, activeTeam]
+  );
+  const latestPopulatedYear = useMemo(
+    () => resolveLatestPopulatedAcademicYear(activeTeam, currentYear),
+    [activeTeam, currentYear]
+  );
+  const effectiveYear = useMemo(
+    () => manualYear ?? resolveDefaultAcademicYear(activeTeam, currentYear),
+    [manualYear, activeTeam, currentYear]
+  );
+
+  const yearTeam = useMemo(
+    () => activeTeam.filter((m) => normalizeAcademicYear(m.academicYear) === effectiveYear),
+    [activeTeam, effectiveYear]
+  );
+
+  const filteredTeam = useMemo(
+    () =>
+      yearTeam.filter(
+        (m) =>
+          selectedCategory === "All" ||
+          m.category === selectedCategory ||
+          (!m.category && selectedCategory === "Core Committee")
+      ),
+    [yearTeam, selectedCategory]
+  );
 
   return (
     <div

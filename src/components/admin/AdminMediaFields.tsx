@@ -1,12 +1,14 @@
 "use client";
 
 import { useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Crop, FileText, Trash2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import { uploadBrochureFile, uploadMediaFile } from "@/lib/supabase";
 import { useDialogBehavior } from "@/lib/use-dialog";
-import ImageCropperModal from "./ImageCropperModal";
+
+const ImageCropperModal = dynamic(() => import("./ImageCropperModal"), { ssr: false });
 
 export function CropImageField({
   label,
@@ -65,12 +67,14 @@ export function CropImageField({
         </div>
       )}
 
-      <ImageCropperModal
-        file={cropFile}
-        aspectRatio={aspectRatio}
-        onClose={() => setCropFile(null)}
-        onUploaded={onChange}
-      />
+      {cropFile && (
+        <ImageCropperModal
+          file={cropFile}
+          aspectRatio={aspectRatio}
+          onClose={() => setCropFile(null)}
+          onUploaded={onChange}
+        />
+      )}
     </div>
   );
 }

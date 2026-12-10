@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import Link from "next/link";
 import { BookOpen, Download, ExternalLink, FileText, Layers, Map, Search } from "lucide-react";
 import TextReveal from "@/components/TextReveal";
@@ -75,25 +75,31 @@ export default function ResourcesPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const activeResources =
-    resources.length > 0
-      ? resources
-      : isSupabaseConfigured && synced
-        ? []
-        : DEFAULT_RESOURCES;
+  const deferredQuery = useDeferredValue(searchQuery);
 
-  const q = searchQuery.trim().toLowerCase();
+  const activeResources = useMemo(
+    () =>
+      resources.length > 0
+        ? resources
+        : isSupabaseConfigured && synced
+          ? []
+          : DEFAULT_RESOURCES,
+    [resources, synced]
+  );
 
-  const filteredResources = activeResources.filter((res) => {
-    const matchesCategory = selectedCategory === "All" || res.category === selectedCategory;
-    if (!matchesCategory) return false;
-    if (!q) return true;
-    return (
-      res.title.toLowerCase().includes(q) ||
-      res.description.toLowerCase().includes(q) ||
-      (res.tags || []).some((t) => t.toLowerCase().includes(q))
-    );
-  });
+  const filteredResources = useMemo(() => {
+    const q = deferredQuery.trim().toLowerCase();
+    return activeResources.filter((res) => {
+      const matchesCategory = selectedCategory === "All" || res.category === selectedCategory;
+      if (!matchesCategory) return false;
+      if (!q) return true;
+      return (
+        res.title.toLowerCase().includes(q) ||
+        res.description.toLowerCase().includes(q) ||
+        (res.tags || []).some((t) => t.toLowerCase().includes(q))
+      );
+    });
+  }, [activeResources, selectedCategory, deferredQuery]);
 
   return (
     <div

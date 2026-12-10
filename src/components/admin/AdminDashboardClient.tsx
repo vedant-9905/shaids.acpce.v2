@@ -1,17 +1,41 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import TextReveal from "@/components/TextReveal";
 import { useContent } from "@/context/content-context";
 import AdminShell, { useAdminAuth } from "./AdminShell";
 import AdminOverviewTab from "./AdminOverviewTab";
-import AdminEventsTab from "./AdminEventsTab";
-import AdminFestsTab from "./AdminFestsTab";
-import AdminAchievementsTab from "./AdminAchievementsTab";
-import { AdminStaffTab, AdminTeamTab } from "./AdminPeopleTabs";
-import AdminResourcesTab from "./AdminResourcesTab";
-import AdminUsersTab from "./AdminUsersTab";
-import AdminAuditStorageTab from "./AdminAuditStorageTab";
+
+function AdminTabFallback() {
+  return (
+    <div className="card-frosted p-10 border border-white/10 flex items-center justify-center font-mono text-xs text-[#a3a3a3]">
+      <div className="w-4 h-4 border-2 border-[#0e76ff] border-t-transparent rounded-full animate-spin mr-3" />
+      LOADING MODULE...
+    </div>
+  );
+}
+
+const AdminEventsTab = dynamic(() => import("./AdminEventsTab"), { loading: AdminTabFallback });
+const AdminFestsTab = dynamic(() => import("./AdminFestsTab"), { loading: AdminTabFallback });
+const AdminAchievementsTab = dynamic(() => import("./AdminAchievementsTab"), {
+  loading: AdminTabFallback,
+});
+const AdminTeamTab = dynamic(
+  () => import("./AdminPeopleTabs").then((m) => ({ default: m.AdminTeamTab })),
+  { loading: AdminTabFallback }
+);
+const AdminStaffTab = dynamic(
+  () => import("./AdminPeopleTabs").then((m) => ({ default: m.AdminStaffTab })),
+  { loading: AdminTabFallback }
+);
+const AdminResourcesTab = dynamic(() => import("./AdminResourcesTab"), {
+  loading: AdminTabFallback,
+});
+const AdminUsersTab = dynamic(() => import("./AdminUsersTab"), { loading: AdminTabFallback });
+const AdminAuditStorageTab = dynamic(() => import("./AdminAuditStorageTab"), {
+  loading: AdminTabFallback,
+});
 
 type AdminTab =
   | "overview"

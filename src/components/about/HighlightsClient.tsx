@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Calendar, MapPin, Trophy, Users, X } from "lucide-react";
@@ -15,7 +16,8 @@ import {
   resolveLatestPopulatedAcademicYear,
 } from "@/lib/utils";
 import { useDialogBehavior } from "@/lib/use-dialog";
-import ImageLightbox from "@/components/ImageLightbox";
+
+const ImageLightbox = dynamic(() => import("@/components/ImageLightbox"), { ssr: false });
 
 export default function HighlightsClient() {
   const { highlights } = useContent();
@@ -23,14 +25,21 @@ export default function HighlightsClient() {
   const [manualYear, setManualYear] = useState<string | null>(null);
   const [selectedHighlight, setSelectedHighlight] = useState<HighlightItem | null>(null);
 
-  const years = buildCommitteeYears(
-    currentYear,
-    highlights.map((h) => h.academicYear)
+  const years = useMemo(
+    () => buildCommitteeYears(currentYear, highlights.map((h) => h.academicYear)),
+    [currentYear, highlights]
   );
-  const latestPopulatedYear = resolveLatestPopulatedAcademicYear(highlights, currentYear);
-  const effectiveYear = manualYear ?? resolveDefaultAcademicYear(highlights, currentYear);
-  const yearHighlights = highlights.filter(
-    (h) => normalizeAcademicYear(h.academicYear) === effectiveYear
+  const latestPopulatedYear = useMemo(
+    () => resolveLatestPopulatedAcademicYear(highlights, currentYear),
+    [highlights, currentYear]
+  );
+  const effectiveYear = useMemo(
+    () => manualYear ?? resolveDefaultAcademicYear(highlights, currentYear),
+    [manualYear, highlights, currentYear]
+  );
+  const yearHighlights = useMemo(
+    () => highlights.filter((h) => normalizeAcademicYear(h.academicYear) === effectiveYear),
+    [highlights, effectiveYear]
   );
   const [lightboxState, setLightboxState] = useState<{
     images: string[];
@@ -269,13 +278,15 @@ export default function HighlightsClient() {
         </div>
       )}
 
-      <ImageLightbox
-        isOpen={Boolean(lightboxState)}
-        onClose={() => setLightboxState(null)}
-        images={lightboxState?.images || []}
-        initialIndex={lightboxState?.index || 0}
-        title={lightboxState?.title}
-      />
+      {lightboxState && (
+        <ImageLightbox
+          isOpen={Boolean(lightboxState)}
+          onClose={() => setLightboxState(null)}
+          images={lightboxState.images}
+          initialIndex={lightboxState.index}
+          title={lightboxState.title}
+        />
+      )}
     </div>
   );
 }

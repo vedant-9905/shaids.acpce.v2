@@ -1,12 +1,14 @@
 "use client";
 
-import { useRef, useSyncExternalStore } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef, useState, useSyncExternalStore } from "react";
+import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import RandomSplitText from "./RandomSplitText";
 import HeroImageCarousel from "./HeroImageCarousel";
 import GeodesicVectorBackground from "./GeodesicVectorBackground";
+
+const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
 function subscribeWindowResize(callback: () => void) {
   window.addEventListener("resize", callback);
@@ -34,8 +36,15 @@ export default function CollapsingHeroSection() {
     offset: ["start start", "end end"],
   });
 
-  // Silky smooth easeOutCubic helper function for organic fluid deceleration
-  const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+  const [isHeroTextMounted, setIsHeroTextMounted] = useState(true);
+  const [isCarouselMounted, setIsCarouselMounted] = useState(false);
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const nextHeroVisible = latest < 0.32;
+    const nextCarouselVisible = latest >= 0.4;
+    setIsHeroTextMounted((prev) => (prev === nextHeroVisible ? prev : nextHeroVisible));
+    setIsCarouselMounted((prev) => (prev === nextCarouselVisible ? prev : nextCarouselVisible));
+  });
 
   // Smooth, gradual 1:1 Scroll Transforms across [0, 1.0] with organic deceleration:
   const cardWidth = useTransform(scrollYProgress, [0, 1.0], ["100%", "32%"], { ease: easeOutCubic });
@@ -140,7 +149,7 @@ export default function CollapsingHeroSection() {
             <div className="flex-1 max-w-[440px] h-[560px] flex flex-col justify-between">
 
               {/* Card 01 (Top Baseline - Sequential Right-Slide Entrance) */}
-              <motion.div style={{ x: card1X, opacity: card1Opacity }} className="h-[178px] relative group p-5 bg-[#dce6f0]/60 backdrop-blur-md border-none flex flex-col justify-between rounded-none">
+              <motion.div style={{ x: card1X, opacity: card1Opacity }} className="h-[178px] relative group p-5 bg-[#dce6f0]/60 backdrop-blur-md border-none flex flex-col justify-between rounded-none transform-gpu">
                 <div className="flex items-center justify-between z-10">
                   <span className="bg-[#383838] text-white px-2 py-0.5 text-[11px] font-mono font-bold tracking-widest flex items-center gap-1.5 select-none">
                     <span className="w-1.5 h-1.5 bg-white inline-block" />
@@ -158,7 +167,7 @@ export default function CollapsingHeroSection() {
               </motion.div>
 
               {/* Card 02 (Middle Baseline - Sequential Right-Slide Entrance) */}
-              <motion.div style={{ x: card2X, opacity: card2Opacity }} className="h-[178px] relative group p-5 bg-[#dce6f0]/60 backdrop-blur-md border-none flex flex-col justify-between rounded-none">
+              <motion.div style={{ x: card2X, opacity: card2Opacity }} className="h-[178px] relative group p-5 bg-[#dce6f0]/60 backdrop-blur-md border-none flex flex-col justify-between rounded-none transform-gpu">
                 <div className="flex items-center justify-between z-10">
                   <span className="bg-[#383838] text-white px-2 py-0.5 text-[11px] font-mono font-bold tracking-widest flex items-center gap-1.5 select-none">
                     <span className="w-1.5 h-1.5 bg-white inline-block" />
@@ -176,7 +185,7 @@ export default function CollapsingHeroSection() {
               </motion.div>
 
               {/* Card 03 (Bottom Baseline - Sequential Right-Slide Entrance) */}
-              <motion.div style={{ x: card3X, opacity: card3Opacity }} className="h-[178px] relative group p-5 bg-[#dce6f0]/60 backdrop-blur-md border-none flex flex-col justify-between rounded-none">
+              <motion.div style={{ x: card3X, opacity: card3Opacity }} className="h-[178px] relative group p-5 bg-[#dce6f0]/60 backdrop-blur-md border-none flex flex-col justify-between rounded-none transform-gpu">
                 <div className="flex items-center justify-between z-10">
                   <span className="bg-[#383838] text-white px-2 py-0.5 text-[11px] font-mono font-bold tracking-widest flex items-center gap-1.5 select-none">
                     <span className="w-1.5 h-1.5 bg-white inline-block" />
@@ -235,8 +244,8 @@ export default function CollapsingHeroSection() {
             style={{ opacity: heroTextOpacity, y: heroTextY, visibility: heroTextVisibility, display: heroTextDisplay }}
             className="absolute inset-0 flex flex-col justify-between px-4 md:px-7 pt-20 md:pt-24 pb-6 w-full z-20 pointer-events-none"
           >
-            {/* Mesmerizing Geodesic Sphere Constellation Cluster */}
-            <GeodesicVectorBackground />
+            {/* Mesmerizing Geodesic Sphere Constellation Cluster (unmounts once hero collapses past 0.32) */}
+            {isHeroTextMounted && <GeodesicVectorBackground />}
             {/* Middle Main Header & CTA Buttons */}
             <div className="title-wrapper flex flex-col items-start max-w-[620px]">
               <h1
@@ -375,8 +384,8 @@ export default function CollapsingHeroSection() {
               </div>
             </div>
 
-            {/* Middle Section: Morphing Image Carousel Placeholder (Cycles every 3s) */}
-            <HeroImageCarousel />
+            {/* Middle Section: Morphing Image Carousel Placeholder (mounted only once collapsed card appears) */}
+            {isCarouselMounted && <HeroImageCarousel />}
 
             {/* Bottom Joined Dual-Cell CTA Bar Matching Reference 1:1 */}
             <Link

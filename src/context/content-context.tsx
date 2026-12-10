@@ -78,9 +78,33 @@ export {
 const CONTENT_CACHE_KEY = 'shaids_content_cache_v2';
 const LIVE_SIGNAL_KEY = 'shaids_live_signal';
 const LIVE_CHANNEL_NAME = 'shaids-live-sync';
-const FOCUS_THROTTLE_MS = 15_000;
+const ADMIN_FOCUS_THROTTLE_MS = 15_000;
+const PUBLIC_FOCUS_THROTTLE_MS = 300_000;
 const HEARTBEAT_INTERVAL_MS = 30_000;
 const REALTIME_DEBOUNCE_MS = 150;
+const IDLE_CACHE_WRITE_DELAY_MS = 1200;
+
+function requireLiveDatabase(): boolean {
+    if (!isSupabaseConfigured || !supabase) {
+        toast.error('Live Supabase Database is not configured!');
+        return false;
+    }
+    return true;
+}
+
+function scheduleIdleTask(fn: () => void, timeoutMs: number): () => void {
+    if (typeof window === 'undefined') return () => {};
+    const win = window as Window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        cancelIdleCallback?: (handle: number) => void;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+        const handle = win.requestIdleCallback(fn, { timeout: timeoutMs });
+        return () => win.cancelIdleCallback?.(handle);
+    }
+    const timerId = window.setTimeout(fn, Math.min(timeoutMs, 1000));
+    return () => window.clearTimeout(timerId);
+}
 
 type SyncTableName =
     | 'events'
@@ -249,8 +273,18 @@ export function ContentProvider({
 
     const snapshotRef = useRef<ContentSnapshot>(seed);
     const hasInitialDataRef = useRef<boolean>(Boolean(initialData));
+    const pollingEnabledRef = useRef<boolean>(false);
     const inFlightRefreshRef = useRef<Promise<void> | null>(null);
     const lastCheckTimeRef = useRef<number>(0);
+    const cancelPendingCacheWriteRef = useRef<(() => void) | null>(null);
+
+    const scheduleCacheWrite = useCallback((snapshot: ContentSnapshot) => {
+        cancelPendingCacheWriteRef.current?.();
+        cancelPendingCacheWriteRef.current = scheduleIdleTask(() => {
+            cancelPendingCacheWriteRef.current = null;
+            writeContentCache(snapshot);
+        }, IDLE_CACHE_WRITE_DELAY_MS);
+    }, []);
 
     const applySnapshotToState = useCallback((next: ContentSnapshot) => {
         snapshotRef.current = next;
@@ -268,14 +302,17 @@ export function ContentProvider({
         setHomeConfig(next.homeConfig);
     }, []);
 
-    const patchCacheSnapshot = useCallback((partial: Partial<ContentSnapshot>) => {
-        const next: ContentSnapshot = {
-            ...snapshotRef.current,
-            ...partial,
-        };
-        snapshotRef.current = next;
-        writeContentCache(next);
-    }, []);
+    const patchCacheSnapshot = useCallback(
+        (partial: Partial<ContentSnapshot>) => {
+            const next: ContentSnapshot = {
+                ...snapshotRef.current,
+                ...partial,
+            };
+            snapshotRef.current = next;
+            scheduleCacheWrite(next);
+        },
+        [scheduleCacheWrite]
+    );
 
     const broadcastMessage = useCallback((message: BroadcastSyncMessage) => {
         if (typeof window === 'undefined') return;
@@ -668,7 +705,7 @@ export function ContentProvider({
                 }
 
                 applySnapshotToState(nextSnapshot);
-                writeContentCache(nextSnapshot);
+                scheduleCacheWrite(nextSnapshot);
             } catch (err) {
                 console.error('Supabase Live Refresh Error:', err);
             } finally {
@@ -682,7 +719,11 @@ export function ContentProvider({
         } finally {
             inFlightRefreshRef.current = null;
         }
-    }, [applySnapshotToState]);
+    }, [applySnapshotToState, scheduleCacheWrite]);
+
+    useEffect(() => {
+        pollingEnabledRef.current = pollingEnabled;
+    }, [pollingEnabled]);
 
     useEffect(() => {
         let active = true;
@@ -690,7 +731,6 @@ export function ContentProvider({
         async function loadInitialContent() {
             if (hasInitialDataRef.current) {
                 lastCheckTimeRef.current = Date.now();
-                writeContentCache(snapshotRef.current);
                 if (active) {
                     setLoading(false);
                     setSynced(true);
@@ -757,7 +797,10 @@ export function ContentProvider({
 
         const debounceTimers = new Map<SyncTableName, number>();
         let channel: RealtimeChannel | null = null;
-        if (isSupabaseConfigured && supabase) {
+        let cancelRealtimeInit: (() => void) | null = null;
+
+        const connectRealtime = () => {
+            if (!active || !isSupabaseConfigured || !supabase || channel) return;
             channel = supabase
                 .channel('shaids-realtime-ultra')
                 .on(
@@ -782,12 +825,23 @@ export function ContentProvider({
                     }
                 )
                 .subscribe();
+        };
+
+        if (isSupabaseConfigured && supabase) {
+            if (hasInitialDataRef.current) {
+                cancelRealtimeInit = scheduleIdleTask(connectRealtime, IDLE_CACHE_WRITE_DELAY_MS);
+            } else {
+                connectRealtime();
+            }
         }
 
         const throttledRevalidate = () => {
             if (document.hidden) return;
+            const throttleMs = pollingEnabledRef.current
+                ? ADMIN_FOCUS_THROTTLE_MS
+                : PUBLIC_FOCUS_THROTTLE_MS;
             const now = Date.now();
-            if (now - lastCheckTimeRef.current >= FOCUS_THROTTLE_MS) {
+            if (now - lastCheckTimeRef.current >= throttleMs) {
                 lastCheckTimeRef.current = now;
                 void refreshContent();
             }
@@ -801,6 +855,9 @@ export function ContentProvider({
 
         return () => {
             active = false;
+            cancelPendingCacheWriteRef.current?.();
+            cancelPendingCacheWriteRef.current = null;
+            cancelRealtimeInit?.();
             if (bc) bc.close();
             if (channel && supabase) void supabase.removeChannel(channel);
             debounceTimers.forEach((timerId) => window.clearTimeout(timerId));
@@ -838,7 +895,7 @@ export function ContentProvider({
             } else {
                 startHeartbeat();
                 const now = Date.now();
-                if (now - lastCheckTimeRef.current >= FOCUS_THROTTLE_MS) {
+                if (now - lastCheckTimeRef.current >= ADMIN_FOCUS_THROTTLE_MS) {
                     lastCheckTimeRef.current = now;
                     void refreshContent();
                 }
@@ -916,14 +973,6 @@ export function ContentProvider({
         },
         [broadcastMessage, notifyServerMutation, refreshSingleTable]
     );
-
-    const requireLiveDatabase = (): boolean => {
-        if (!isSupabaseConfigured || !supabase) {
-            toast.error('Live Supabase Database is not configured!');
-            return false;
-        }
-        return true;
-    };
 
     // --- SAVE / DELETE METHODS ---
     const saveEvent = useCallback(

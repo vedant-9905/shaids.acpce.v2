@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Code, ExternalLink, GraduationCap, Users, X } from "lucide-react";
@@ -15,7 +16,8 @@ import {
   sanitizeSafeUrl,
 } from "@/lib/utils";
 import { useDialogBehavior } from "@/lib/use-dialog";
-import ImageLightbox from "@/components/ImageLightbox";
+
+const ImageLightbox = dynamic(() => import("@/components/ImageLightbox"), { ssr: false });
 
 export default function ProjectsClient() {
   const { projects } = useContent();
@@ -23,14 +25,21 @@ export default function ProjectsClient() {
   const [manualYear, setManualYear] = useState<string | null>(null);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
-  const years = buildCommitteeYears(
-    currentYear,
-    projects.map((p) => p.academicYear)
+  const years = useMemo(
+    () => buildCommitteeYears(currentYear, projects.map((p) => p.academicYear)),
+    [currentYear, projects]
   );
-  const latestPopulatedYear = resolveLatestPopulatedAcademicYear(projects, currentYear);
-  const effectiveYear = manualYear ?? resolveDefaultAcademicYear(projects, currentYear);
-  const yearProjects = projects.filter(
-    (p) => normalizeAcademicYear(p.academicYear) === effectiveYear
+  const latestPopulatedYear = useMemo(
+    () => resolveLatestPopulatedAcademicYear(projects, currentYear),
+    [projects, currentYear]
+  );
+  const effectiveYear = useMemo(
+    () => manualYear ?? resolveDefaultAcademicYear(projects, currentYear),
+    [manualYear, projects, currentYear]
+  );
+  const yearProjects = useMemo(
+    () => projects.filter((p) => normalizeAcademicYear(p.academicYear) === effectiveYear),
+    [projects, effectiveYear]
   );
   const [lightboxState, setLightboxState] = useState<{
     images: string[];
@@ -284,13 +293,15 @@ export default function ProjectsClient() {
         </div>
       )}
 
-      <ImageLightbox
-        isOpen={Boolean(lightboxState)}
-        onClose={() => setLightboxState(null)}
-        images={lightboxState?.images || []}
-        initialIndex={lightboxState?.index || 0}
-        title={lightboxState?.title}
-      />
+      {lightboxState && (
+        <ImageLightbox
+          isOpen={Boolean(lightboxState)}
+          onClose={() => setLightboxState(null)}
+          images={lightboxState.images}
+          initialIndex={lightboxState.index}
+          title={lightboxState.title}
+        />
+      )}
     </div>
   );
 }
