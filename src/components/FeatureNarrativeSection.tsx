@@ -36,16 +36,16 @@ interface AdaptivePalette {
   border: string;
 }
 
-const NARRATIVE_STOPS = [0, 0.04, 0.20, 0.37, 0.52, 0.74, 0.92, 1] as const;
+const NARRATIVE_STOPS = [0, 0.04, 0.20, 0.37, 0.54, 0.74, 0.90, 1] as const;
 const NARRATIVE_RGB_STOPS: readonly RgbTuple[] = [
   [234, 241, 247], // #eaf1f7 — seamless ice-white continuity with hero bottom
   [234, 241, 247], // #eaf1f7 — hold briefly on propositions entry
   [94, 147, 204],  // #5e93cc — clear azure-blue bridge
   [22, 78, 148],   // #164e94 — rich cobalt blue arriving around LEADERSHIP / OPERATIONS
-  [22, 78, 148],   // #164e94 — hold cobalt blue longer before fading deeper
-  [11, 38, 82],    // #0b2652 — deep midnight navy
-  [2, 4, 10],      // #02040a — pure obsidian black matching Footer
-  [2, 4, 10],      // #02040a — clamp cleanly through the end of scroll
+  [18, 65, 128],   // #124180 — deep royal cobalt transition
+  [13, 47, 102],   // #0d2f66 — deep sapphire navy
+  [10, 35, 78],    // #0a234e — seamless bridge into Footer sapphire
+  [10, 35, 78],    // #0a234e — clamp cleanly through end of scroll
 ];
 
 function smoothstep(t: number): number {
@@ -183,7 +183,7 @@ export default function FeatureNarrativeSection() {
   });
 
   // Bypass ViewTimeline WAAPI acceleration (which interpolated past 0.95 back to transparent)
-  // and clamp cleanly to #02040a so the section always finishes in obsidian black matching Footer.
+  // and clamp cleanly to #0a234e so the section flows seamlessly into Footer's sapphire top.
   const bgColor = useTransform(smoothProgress, (latest) => {
     const [r, g, b] = sampleNarrativeRgb(latest);
     return `rgb(${r}, ${g}, ${b})`;
