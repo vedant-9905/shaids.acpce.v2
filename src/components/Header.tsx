@@ -43,10 +43,11 @@ export default function Header() {
         }
       }
 
-      // 2. Check for any section with data-theme attribute at point (x: center, y: 35)
-      const elAtPoint = document.elementFromPoint(window.innerWidth / 2, 35);
-      if (elAtPoint) {
-        const themeContainer = elAtPoint.closest("[data-theme]");
+      // 2. Check for any section with data-theme attribute underneath header at point (x: center, y: 35)
+      const elementsAtPoint = document.elementsFromPoint(window.innerWidth / 2, 35);
+      const underlyingEl = elementsAtPoint.find((el) => !el.closest("header"));
+      if (underlyingEl) {
+        const themeContainer = underlyingEl.closest("[data-theme]");
         if (themeContainer) {
           const theme = themeContainer.getAttribute("data-theme");
           setIsLightMode(theme === "light");
