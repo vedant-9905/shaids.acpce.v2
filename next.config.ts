@@ -1,6 +1,39 @@
+import os from "node:os";
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
+
+function getDevAllowedOrigins(): string[] {
+  const origins = new Set<string>([
+    "localhost",
+    "*.localhost",
+    "127.0.0.1",
+    "::1",
+    "[::1]",
+    "0.0.0.0",
+    "*.*.*.*",
+    "**.*",
+  ]);
+
+  const machineHost = os.hostname();
+  if (machineHost) {
+    origins.add(machineHost);
+    origins.add(`${machineHost}.local`);
+  }
+
+  for (const iface of Object.values(os.networkInterfaces())) {
+    for (const addr of iface ?? []) {
+      if (!addr?.address) continue;
+      const cleanIp = addr.address.split("%")[0];
+      origins.add(cleanIp);
+      if (addr.family === "IPv6") {
+        origins.add(`[${cleanIp}]`);
+      }
+    }
+  }
+
+  return Array.from(origins);
+}
 
 function buildContentSecurityPolicy(): string {
   const directives = [
@@ -23,13 +56,7 @@ function buildContentSecurityPolicy(): string {
 }
 
 const nextConfig: NextConfig = {
-  allowedDevOrigins: [
-    "192.168.0.104",
-    "192.168.0.103",
-    "192.168.0.100",
-    "localhost",
-    "127.0.0.1",
-  ],
+  allowedDevOrigins: getDevAllowedOrigins(),
   compress: true,
   poweredByHeader: false,
   experimental: {
