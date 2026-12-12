@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import SmoothScroll from "@/components/SmoothScroll";
 import Footer from "@/components/Footer";
+import OverlayScrollbar from "@/components/OverlayScrollbar";
 import { ContentProvider } from "@/context/content-context";
 import { getCachedPublicContent } from "@/lib/server-content";
 import { Toaster } from "sonner";
@@ -120,6 +121,7 @@ export default async function RootLayout({
           </a>
           <SmoothScroll>
             <Header />
+            <OverlayScrollbar />
             <main id="main-content" className="flex-grow">
               {children}
             </main>

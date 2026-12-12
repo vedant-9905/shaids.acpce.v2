@@ -384,9 +384,6 @@
 /* Frosted Glass Cards Parity Styles (0 Borders) */
 .card-latest-press,
 .card-frosted {
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  background-color: rgba(38, 38, 41, 0.45);
   border: none !important;
   display: flex;
   flex-direction: column;
@@ -397,9 +394,21 @@
   transition: background-color 0.25s ease;
 }
 
-.card-latest-press:hover,
+.card-frosted {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background-color: rgba(38, 38, 41, 0.45);
+}
+
 .card-frosted:hover {
-  background-color: rgba(38, 38, 41, 0.65);
+  background-color: rgba(38, 38, 41, 0.6);
+}
+
+/* Prevent nested backdrop-filter inside frosted cards from canceling parent blur in Chromium */
+.card-latest-press .btn-secondary,
+.card-frosted .btn-secondary {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 /* Corner Pin Blue Square Accent */

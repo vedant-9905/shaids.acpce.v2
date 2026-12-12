@@ -1,10 +1,9 @@
 "use client";
 
-import { useCallback, useState, useSyncExternalStore, type FormEvent } from "react";
-import { ArrowRight, ArrowUp, Check } from "lucide-react";
+import { useCallback, useSyncExternalStore } from "react";
+import { ArrowUp } from "lucide-react";
 import Link from "next/link";
 import { useReducedMotion } from "framer-motion";
-import { toast } from "sonner";
 import FooterShowcase from "@/components/FooterShowcase";
 
 const subscribeNoop = () => () => {};
@@ -15,34 +14,12 @@ export default function Footer() {
   const currentYear = useSyncExternalStore(subscribeNoop, getClientYear, getServerYear);
   const prefersReducedMotion = useReducedMotion();
 
-  const [email, setEmail] = useState("");
-  const [subscribedEmail, setSubscribedEmail] = useState<string | null>(null);
-  const [formMessage, setFormMessage] = useState<string>("");
-
   const scrollToTop = useCallback(() => {
     window.scrollTo({
       top: 0,
       behavior: prefersReducedMotion ? "auto" : "smooth",
     });
   }, [prefersReducedMotion]);
-
-  const handleSubscribe = useCallback(
-    (e: FormEvent<HTMLFormElement>) => {
-      e.preventDefault();
-      const trimmed = email.trim();
-      if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-        setFormMessage("Enter a valid email address to subscribe.");
-        toast.error("Please enter a valid email address.");
-        return;
-      }
-
-      setSubscribedEmail(trimmed);
-      setFormMessage(`Subscribed ${trimmed} for SHAIDS updates.`);
-      setEmail("");
-      toast.success("Subscribed to SHAIDS updates.");
-    },
-    [email]
-  );
 
   return (
     <footer
@@ -94,86 +71,29 @@ export default function Footer() {
       {/* 1. Upper 3-Column Blueprint Grid */}
       <div className="relative z-10 w-full px-4 md:px-7 border-b border-dotted border-white/[0.16]">
         <div className="grid grid-cols-1 md:grid-cols-3">
-          {/* Column 1: Newsletter & Institutional Lockup */}
+          {/* Column 1: Institutional Lockup */}
           <div className="relative flex flex-col justify-between pt-10 md:pt-12 pb-6 md:pb-7 md:pr-8 lg:pr-12 border-b md:border-b-0 md:border-r border-dotted border-white/[0.16]">
             <div>
-              <h2 className="font-sans text-[24px] md:text-[28px] font-normal tracking-[-0.025em] leading-[1.15] text-white/95 mb-5 text-balance">
-                Subscribe to SHAIDS updates:
-              </h2>
-
-              <form onSubmit={handleSubscribe} noValidate className="mb-8 md:mb-10">
-                <div className="flex items-center gap-3 pb-3 border-b border-dotted border-white/[0.2] focus-within:border-[#7bb8ff] transition-colors">
-                  <label htmlFor="footer-newsletter-email" className="sr-only">
-                    Email address for SHAIDS updates
-                  </label>
-                  <input
-                    id="footer-newsletter-email"
-                    name="email"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    spellCheck={false}
-                    value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      if (formMessage) setFormMessage("");
-                    }}
-                    placeholder="Enter your email…"
-                    className="min-w-0 w-full bg-transparent text-[15px] text-white placeholder:text-white/60 focus:outline-none"
-                  />
-
-                  <button
-                    type="submit"
-                    aria-label={subscribedEmail ? "Subscribed to SHAIDS updates" : "Subscribe to SHAIDS updates"}
-                    className="ui-button secondary allow-parent-hover group/sub shrink-0 focus-visible:ring-2 focus-visible:ring-[#0e76ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#04122b]"
-                  >
-                    <div className="content btn-secondary theme-dark">
-                      <div className="btn-content">
-                        <span>{subscribedEmail ? "SUBSCRIBED" : "SUBSCRIBE"}</span>
-                        <span>{subscribedEmail ? "SUBSCRIBED" : "SUBSCRIBE"}</span>
-                      </div>
-                    </div>
-                    <div className="icon btn-secondary theme-dark transition-colors group-hover/sub:!bg-[#0e76ff]">
-                      <div className="btn-icon-roll">
-                        <span>
-                          {subscribedEmail ? (
-                            <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                          ) : (
-                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                          )}
-                        </span>
-                        <span>
-                          {subscribedEmail ? (
-                            <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                          ) : (
-                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                          )}
-                        </span>
-                      </div>
-                    </div>
-                  </button>
-                </div>
-
-                {formMessage && (
-                  <p className="mt-2 mono-small text-[#8ec5ff]" aria-live="polite">
-                    {formMessage}
-                  </p>
-                )}
-              </form>
-            </div>
-
-            <div className="mt-auto pt-2">
-              <div className="flex items-center gap-2 mb-2">
+              <div className="flex items-center gap-2 mb-3">
                 <span className="w-1.5 h-1.5 bg-[#0e76ff] shrink-0" aria-hidden="true" />
                 <span className="font-sans text-[14px] font-bold tracking-tight text-white uppercase">
-                  ACPCE NAVI MUMBAI
+                  ACPCE, NAVI MUMBAI
                 </span>
               </div>
-              <p className="mono-small text-white/65 leading-relaxed">
-                Department of <span className="text-white/95">Artificial Intelligence &amp; Data Science</span>
-                <br />
-                A. C. Patil College of Engineering, Kharghar, Navi Mumbai
-              </p>
+              <div className="mono-small text-white/65 space-y-2.5 leading-relaxed">
+                <p>
+                  Department of <span className="text-white/95">Artificial Intelligence &amp; Data Science</span>
+                </p>
+                <p className="leading-relaxed">
+                  <span className="text-white/85">A. C. Patil College of Engineering</span>
+                  <br />
+                  Plot No. 17, Sion-Panvel Expressway,
+                  <br />
+                  Opp. Kharghar Railway Station,
+                  <br />
+                  Sector 4, Kharghar, Navi Mumbai - 410 210
+                </p>
+              </div>
             </div>
           </div>
 

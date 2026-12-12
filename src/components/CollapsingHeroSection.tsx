@@ -239,15 +239,21 @@ export default function CollapsingHeroSection() {
             />
           </div>
 
-          {/* Initial Hero Content (Enforced visibility: hidden and display: none when scroll >= 0.25) */}
+          {/* Geodesic Sphere Constellation Layer (isolated behind z-20 UI so backdrop-filter blurs it cleanly) */}
           <motion.div
             style={{ opacity: heroTextOpacity, y: heroTextY, visibility: heroTextVisibility, display: heroTextDisplay }}
-            className="absolute inset-0 flex flex-col justify-between px-4 md:px-7 pt-20 md:pt-24 pb-6 w-full z-20 pointer-events-none"
+            className="absolute inset-0 z-10 pointer-events-none"
           >
-            {/* Mesmerizing Geodesic Sphere Constellation Cluster (unmounts once hero collapses past 0.32) */}
             {isHeroTextMounted && <GeodesicVectorBackground />}
+          </motion.div>
+
+          {/* Initial Hero Foreground (no wrapper transform/opacity so frosted card blurs background & spheres) */}
+          <div className="absolute inset-0 flex flex-col justify-between px-4 md:px-7 pt-20 md:pt-24 pb-6 w-full z-20 pointer-events-none">
             {/* Middle Main Header & CTA Buttons */}
-            <div className="title-wrapper flex flex-col items-start max-w-[620px]">
+            <motion.div
+              style={{ opacity: heroTextOpacity, y: heroTextY, visibility: heroTextVisibility, display: heroTextDisplay }}
+              className="title-wrapper flex flex-col items-start max-w-[620px]"
+            >
               <h1
                 className="text-[#ffffff] pointer-events-auto select-none"
                 style={{
@@ -306,20 +312,34 @@ export default function CollapsingHeroSection() {
                   </div>
                 </Link>
               </div>
-            </div>
+            </motion.div>
 
             {/* Bottom Section: Institution Badge | Department News */}
             <div className="w-full flex flex-col md:flex-row items-end justify-between gap-6 pointer-events-auto relative">
-              <div className="mono-small flex items-center gap-3 text-[#94a3b8] z-10">
+              <motion.div
+                style={{ opacity: heroTextOpacity, y: heroTextY, visibility: heroTextVisibility, display: heroTextDisplay }}
+                className="mono-small flex items-center gap-3 text-[#94a3b8] z-10"
+              >
                 <span className="text-[12px] font-medium tracking-wider text-[#f3f3f3]/90 font-mono font-bold">
                   DEPARTMENT OF AI & DS • ACPCE NAVI MUMBAI
                 </span>
-              </div>
+              </motion.div>
 
-              <Link
-                href="/events"
-                className="card-latest-press has-pin has-pin--light w-full md:w-80 group text-left relative z-10"
+              <motion.div
+                style={{
+                  opacity: heroTextOpacity,
+                  y: heroTextY,
+                  visibility: heroTextVisibility,
+                  display: heroTextDisplay,
+                  backdropFilter: "blur(4px)",
+                  WebkitBackdropFilter: "blur(4px)",
+                }}
+                className="w-full md:w-80 shrink-0 pointer-events-auto overflow-hidden bg-[#262629]/40 hover:bg-[#262629]/54 transition-colors duration-250 z-10"
               >
+                <Link
+                  href="/events"
+                  className="card-latest-press has-pin has-pin--light w-full group text-left"
+                >
                 <div className="header">
                   <div className="eyebrow flex items-center gap-1.5 text-[12px] tracking-wider text-white">
                     <span>ANNUAL TECH FEST</span>
@@ -349,9 +369,10 @@ export default function CollapsingHeroSection() {
                     </div>
                   </div>
                 </div>
-              </Link>
+                </Link>
+              </motion.div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Authentic Collapsed Card Dashboard Stats & Chart Overlay (Matches Screenshot 1:1) */}
           <motion.div
