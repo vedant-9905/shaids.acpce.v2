@@ -1,0 +1,7 @@
+# RFC 9116 Security Policy for SHAIDS ACPCE Portal (v2.0)
+Contact: https://github.com/vedant-9905/shaids.acpce.v2/security/advisories/new
+Contact: https://www.linkedin.com/company/shaids-acpce
+Canonical: https://shaids-acpce.org/.well-known/security.txt
+Policy: https://shaids-acpce.org/terms
+Preferred-Languages: en
+Expires: 2027-12-31T23:59:59.000Z

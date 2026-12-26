@@ -1,5 +1,7 @@
 import "server-only";
 
+import crypto from "node:crypto";
+import { NextResponse } from "next/server";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 export type AdminRole = "superadmin" | "admin";
@@ -57,8 +59,95 @@ export function extractBearerToken(req: Request): string | null {
   return token || null;
 }
 
+function readJwtAal(jwt: string): string | null {
+  try {
+    const parts = jwt.split(".");
+    if (parts.length !== 3) return null;
+    const decoded = Buffer.from(parts[1], "base64url").toString("utf8");
+    const payload = JSON.parse(decoded) as { aal?: unknown };
+    return typeof payload.aal === "string" ? payload.aal : null;
+  } catch {
+    return null;
+  }
+}
+
+export function generateInviteToken(): string {
+  return crypto.randomBytes(32).toString("base64url");
+}
+
+export function hashInviteToken(rawToken: string): string {
+  return crypto.createHash("sha256").update(rawToken).digest("hex");
+}
+
+export function noStoreJson<T>(
+  data: T,
+  status = 200,
+  extraHeaders?: Record<string, string>
+): NextResponse<T> {
+  return NextResponse.json(data, {
+    status,
+    headers: {
+      "Cache-Control": "no-store, no-cache, must-revalidate, private",
+      ...extraHeaders,
+    },
+  });
+}
+
 /**
- * Verifies the caller's Supabase JWT and confirms membership in `public.admin_roles`.
+ * Verifies Origin header matches the request host when present (CSRF defense-in-depth).
+ */
+export function isSameOriginRequest(req: Request): boolean {
+  const origin = req.headers.get("origin");
+  if (!origin) return true;
+  try {
+    const originHost = new URL(origin).host.toLowerCase();
+    const requestHost = (req.headers.get("x-forwarded-host") || req.headers.get("host") || "")
+      .split(",")[0]
+      ?.trim()
+      .toLowerCase();
+    if (!requestHost) return false;
+    return originHost === requestHost;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Parses JSON request bodies strictly within a byte cap (default 8 KB).
+ */
+export async function parseBoundedJson(
+  req: Request,
+  maxBytes = 8192
+): Promise<
+  | { ok: true; data: Record<string, unknown> }
+  | { ok: false; status: number; error: string }
+> {
+  const contentLength = Number(req.headers.get("content-length") || "0");
+  if (contentLength > maxBytes) {
+    return { ok: false, status: 413, error: "Request payload is too large." };
+  }
+  try {
+    const text = await req.text();
+    if (!text || Buffer.byteLength(text, "utf8") > maxBytes) {
+      return {
+        ok: false,
+        status: text ? 413 : 400,
+        error: text ? "Request payload is too large." : "Empty request body.",
+      };
+    }
+    const parsed: unknown = JSON.parse(text);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return { ok: false, status: 400, error: "Invalid JSON request payload." };
+    }
+    return { ok: true, data: parsed as Record<string, unknown> };
+  } catch {
+    return { ok: false, status: 400, error: "Invalid JSON request body." };
+  }
+}
+
+/**
+ * Verifies the caller's Supabase JWT, enforces AAL2 when TOTP MFA is verified,
+ * and confirms membership in `public.admin_roles`.
  */
 export async function verifyAdminCaller(
   req: Request
@@ -80,6 +169,11 @@ export async function verifyAdminCaller(
   const { data: userData, error: authError } = await adminClient.auth.getUser(jwt);
   if (authError || !userData.user) {
     return { ok: false, status: 401, error: "Invalid or expired session token." };
+  }
+
+  const hasVerifiedMfa = Boolean(userData.user.factors?.some((f) => f.status === "verified"));
+  if (hasVerifiedMfa && readJwtAal(jwt) !== "aal2") {
+    return { ok: false, status: 403, error: "Two-factor verification required." };
   }
 
   const { data: roleRow, error: roleError } = await adminClient
@@ -174,6 +268,11 @@ export function checkRateLimit(
   windowMs = 60_000
 ): { allowed: boolean; retryAfterSec: number } {
   const now = Date.now();
+  if (rateBuckets.size > 500) {
+    for (const [k, v] of rateBuckets.entries()) {
+      if (v.resetAt <= now) rateBuckets.delete(k);
+    }
+  }
   const existing = rateBuckets.get(key);
   if (!existing || now > existing.resetAt) {
     rateBuckets.set(key, { count: 1, resetAt: now + windowMs });

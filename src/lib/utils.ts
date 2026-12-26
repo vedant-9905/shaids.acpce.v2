@@ -104,7 +104,43 @@ export function getErrorMessage(err: unknown, fallback = "Unexpected error"): st
   return fallback;
 }
 
-const SAFE_EMAIL_RE = /^[^\s@<>()[\]\\,;:"/?#]+@[^\s@<>()[\]\\,;:"/?#]+\.[^\s@<>()[\]\\,;:"/?#]+$/;
+/**
+ * Validates standard email addresses (including multi-level domains like
+ * @acpce.ac.in, dots, hyphens, and + aliases) in linear time while rejecting
+ * unsafe URI delimiters and control characters.
+ */
+export function isValidEmail(email?: string | null): boolean {
+  if (!email) return false;
+  const trimmed = email.trim();
+  if (!trimmed || trimmed.length > 254) return false;
+
+  const atIndex = trimmed.indexOf("@");
+  if (atIndex <= 0 || atIndex !== trimmed.lastIndexOf("@")) return false;
+
+  const local = trimmed.slice(0, atIndex);
+  const domain = trimmed.slice(atIndex + 1);
+  if (local.length > 64 || domain.length < 3 || domain.length > 253) return false;
+  if (
+    /[\s<>?&#/\\,;:"'()]/.test(local) ||
+    local.startsWith(".") ||
+    local.endsWith(".") ||
+    local.includes("..")
+  ) {
+    return false;
+  }
+
+  const labels = domain.split(".");
+  if (labels.length < 2) return false;
+  const validLabels = labels.every(
+    (label) =>
+      label.length >= 1 &&
+      label.length <= 63 &&
+      /^[a-zA-Z0-9-]+$/.test(label) &&
+      !label.startsWith("-") &&
+      !label.endsWith("-")
+  );
+  return validLabels && labels[labels.length - 1].length >= 2;
+}
 
 /**
  * Validates a plain email address and returns a safe `mailto:` href without header/query injection.
@@ -112,7 +148,7 @@ const SAFE_EMAIL_RE = /^[^\s@<>()[\]\\,;:"/?#]+@[^\s@<>()[\]\\,;:"/?#]+\.[^\s@<>
 export function buildSafeMailto(email?: string | null): string | undefined {
   if (!email) return undefined;
   const trimmed = email.trim().replace(/^mailto:/i, "");
-  if (!trimmed || trimmed.length > 254 || !SAFE_EMAIL_RE.test(trimmed)) {
+  if (!isValidEmail(trimmed)) {
     return undefined;
   }
   return `mailto:${trimmed}`;

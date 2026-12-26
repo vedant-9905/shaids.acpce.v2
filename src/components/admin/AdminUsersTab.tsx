@@ -5,6 +5,7 @@ import { Plus, RefreshCw, Shield, Trash2, UserCheck } from "lucide-react";
 import { toast } from "sonner";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { AdminModalShell, ConfirmDeleteDialog } from "./AdminMediaFields";
+import AdminInvitesPanel from "./AdminInvitesPanel";
 import { useAdminAuth } from "./AdminShell";
 
 interface AdminUserRow {
@@ -347,6 +348,8 @@ export default function AdminUsersTab() {
           if (deleteTarget) await handleDelete(deleteTarget);
         }}
       />
+
+      <AdminInvitesPanel />
     </div>
   );
 }

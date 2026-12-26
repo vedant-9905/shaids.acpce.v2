@@ -14,6 +14,8 @@ interface CompressResponse {
   error?: string;
 }
 
+const MAX_SOURCE_PIXELS = 100_000_000;
+
 self.onmessage = async (event: MessageEvent<CompressRequest>) => {
   const { id, file, maxDimension } = event.data;
 
@@ -23,6 +25,10 @@ self.onmessage = async (event: MessageEvent<CompressRequest>) => {
     }
 
     const bitmap = await createImageBitmap(file);
+    if (!bitmap.width || !bitmap.height || bitmap.width * bitmap.height > MAX_SOURCE_PIXELS) {
+      bitmap.close();
+      throw new Error("Image dimensions exceed safe decoding limits.");
+    }
     const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));
     const width = Math.max(1, Math.round(bitmap.width * scale));
     const height = Math.max(1, Math.round(bitmap.height * scale));

@@ -1,7 +1,9 @@
-import { NextResponse } from "next/server";
 import {
   appendAuditLog,
   getSupabaseAdmin,
+  isSameOriginRequest,
+  noStoreJson,
+  parseBoundedJson,
   requireSuperadminCaller,
 } from "@/lib/supabase-admin";
 
@@ -131,25 +133,28 @@ async function findOrphanFiles(): Promise<{
 export async function GET(req: Request) {
   const auth = await requireSuperadminCaller(req);
   if (!auth.ok) {
-    return NextResponse.json({ error: auth.error }, { status: auth.status });
+    return noStoreJson({ error: auth.error }, auth.status);
   }
 
   const scan = await findOrphanFiles();
-  return NextResponse.json(scan);
+  return noStoreJson(scan);
 }
 
 export async function DELETE(req: Request) {
-  const auth = await requireSuperadminCaller(req);
-  if (!auth.ok) {
-    return NextResponse.json({ error: auth.error }, { status: auth.status });
+  if (!isSameOriginRequest(req)) {
+    return noStoreJson({ error: "Cross-origin request denied." }, 403);
   }
 
-  let body: { paths?: unknown };
-  try {
-    body = (await req.json()) as { paths?: unknown };
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
+  const auth = await requireSuperadminCaller(req);
+  if (!auth.ok) {
+    return noStoreJson({ error: auth.error }, auth.status);
   }
+
+  const parsed = await parseBoundedJson(req, 16384);
+  if (!parsed.ok) {
+    return noStoreJson({ error: parsed.error }, parsed.status);
+  }
+  const body = parsed.data;
 
   const requested = Array.isArray(body.paths)
     ? body.paths.filter(
@@ -161,7 +166,7 @@ export async function DELETE(req: Request) {
     : [];
 
   if (requested.length === 0) {
-    return NextResponse.json({ error: "No valid orphan paths supplied." }, { status: 400 });
+    return noStoreJson({ error: "No valid orphan paths supplied." }, 400);
   }
 
   const { orphans } = await findOrphanFiles();
@@ -169,16 +174,16 @@ export async function DELETE(req: Request) {
   const safeToRemove = Array.from(new Set(requested)).filter((p) => allowedOrphanSet.has(p));
 
   if (safeToRemove.length === 0) {
-    return NextResponse.json(
+    return noStoreJson(
       { error: "Requested paths are referenced or newer than 24 hours." },
-      { status: 400 }
+      400
     );
   }
 
   const adminClient = getSupabaseAdmin()!;
   const { error } = await adminClient.storage.from(BUCKET_NAME).remove(safeToRemove);
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return noStoreJson({ error: error.message }, 500);
   }
 
   await appendAuditLog({
@@ -191,5 +196,5 @@ export async function DELETE(req: Request) {
     diff: { paths: safeToRemove },
   });
 
-  return NextResponse.json({ removed: safeToRemove });
+  return noStoreJson({ removed: safeToRemove });
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { sanitizeSafeUrl } from "./utils";
 
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://shaids-acpce.org"
@@ -12,6 +13,9 @@ interface PageMetadataOptions {
   title: string;
   description?: string;
   path: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
   noIndex?: boolean;
 }
 
@@ -22,10 +26,28 @@ export function buildPageMetadata({
   title,
   description = DEFAULT_DESCRIPTION,
   path,
+  ogTitle,
+  ogDescription,
+  ogImage,
   noIndex = false,
 }: PageMetadataOptions): Metadata {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
   const canonicalUrl = `${SITE_URL}${normalizedPath}`;
+  const resolvedOgTitle = ogTitle || `${title} | SHAIDS ACPCE`;
+  const resolvedOgDescription = ogDescription || description;
+  const safeCustomImage = sanitizeSafeUrl(ogImage);
+  const resolvedImage =
+    safeCustomImage && (safeCustomImage.startsWith("https://") || safeCustomImage.startsWith("/"))
+      ? {
+          url: safeCustomImage.startsWith("/") ? `${SITE_URL}${safeCustomImage}` : safeCustomImage,
+          alt: resolvedOgTitle,
+        }
+      : {
+          url: `${SITE_URL}/og-image.jpg`,
+          width: 1200,
+          height: 630,
+          alt: "SHAIDS — Department of AI & Data Science, ACPCE",
+        };
 
   return {
     title,
@@ -34,25 +56,19 @@ export function buildPageMetadata({
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${title} | SHAIDS ACPCE`,
-      description,
+      title: resolvedOgTitle,
+      description: resolvedOgDescription,
       url: canonicalUrl,
       siteName: "SHAIDS ACPCE",
+      locale: "en_US",
       type: "website",
-      images: [
-        {
-          url: `${SITE_URL}/og-image.jpg`,
-          width: 1200,
-          height: 630,
-          alt: "SHAIDS — Department of AI & Data Science, ACPCE",
-        },
-      ],
+      images: [resolvedImage],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | SHAIDS ACPCE`,
-      description,
-      images: [`${SITE_URL}/og-image.jpg`],
+      title: resolvedOgTitle,
+      description: resolvedOgDescription,
+      images: [resolvedImage.url],
     },
     ...(noIndex
       ? {

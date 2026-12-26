@@ -1,23 +1,22 @@
-import { NextResponse } from "next/server";
 import {
   checkRateLimit,
   getClientIp,
   getSupabaseAdmin,
+  noStoreJson,
   verifyAdminCaller,
 } from "@/lib/supabase-admin";
 
 export async function GET(req: Request) {
   const rate = checkRateLimit(`audit-logs:${getClientIp(req)}`, 60, 60_000);
   if (!rate.allowed) {
-    return NextResponse.json(
-      { error: "Too many requests." },
-      { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
-    );
+    return noStoreJson({ error: "Too many requests." }, 429, {
+      "Retry-After": String(rate.retryAfterSec),
+    });
   }
 
   const auth = await verifyAdminCaller(req);
   if (!auth.ok) {
-    return NextResponse.json({ error: auth.error }, { status: auth.status });
+    return noStoreJson({ error: auth.error }, auth.status);
   }
 
   const rawLimit = Number(new URL(req.url).searchParams.get("limit") || "50");
@@ -31,8 +30,8 @@ export async function GET(req: Request) {
     .limit(limit);
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return noStoreJson({ error: error.message }, 500);
   }
 
-  return NextResponse.json({ logs: data || [] });
+  return noStoreJson({ logs: data || [] });
 }

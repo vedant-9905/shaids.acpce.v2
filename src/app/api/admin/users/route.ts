@@ -1,14 +1,16 @@
-import { NextResponse } from "next/server";
 import {
   appendAuditLog,
   checkRateLimit,
   getClientIp,
   getSupabaseAdmin,
+  isSameOriginRequest,
+  noStoreJson,
+  parseBoundedJson,
   requireSuperadminCaller,
   type AdminRole,
 } from "@/lib/supabase-admin";
+import { isValidEmail } from "@/lib/utils";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_ADMIN_PASSWORD_LEN = 10;
 
 async function countSuperadmins(): Promise<number> {
@@ -24,15 +26,14 @@ async function countSuperadmins(): Promise<number> {
 export async function GET(req: Request) {
   const rate = checkRateLimit(`admin-users:${getClientIp(req)}`, 60, 60_000);
   if (!rate.allowed) {
-    return NextResponse.json(
-      { error: "Too many requests." },
-      { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
-    );
+    return noStoreJson({ error: "Too many requests." }, 429, {
+      "Retry-After": String(rate.retryAfterSec),
+    });
   }
 
   const auth = await requireSuperadminCaller(req);
   if (!auth.ok) {
-    return NextResponse.json({ error: auth.error }, { status: auth.status });
+    return noStoreJson({ error: auth.error }, auth.status);
   }
 
   const adminClient = getSupabaseAdmin()!;
@@ -42,37 +43,34 @@ export async function GET(req: Request) {
     .order("created_at", { ascending: true });
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return noStoreJson({ error: error.message }, 500);
   }
 
-  return NextResponse.json({ users: data || [] });
+  return noStoreJson({ users: data || [] });
 }
 
 export async function POST(req: Request) {
+  if (!isSameOriginRequest(req)) {
+    return noStoreJson({ error: "Cross-origin request denied." }, 403);
+  }
+
   const rate = checkRateLimit(`admin-users-write:${getClientIp(req)}`, 30, 60_000);
   if (!rate.allowed) {
-    return NextResponse.json(
-      { error: "Too many requests." },
-      { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
-    );
+    return noStoreJson({ error: "Too many requests." }, 429, {
+      "Retry-After": String(rate.retryAfterSec),
+    });
   }
 
   const auth = await requireSuperadminCaller(req);
   if (!auth.ok) {
-    return NextResponse.json({ error: auth.error }, { status: auth.status });
+    return noStoreJson({ error: auth.error }, auth.status);
   }
 
-  let body: {
-    email?: unknown;
-    password?: unknown;
-    displayName?: unknown;
-    role?: unknown;
-  };
-  try {
-    body = (await req.json()) as typeof body;
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
+  const parsed = await parseBoundedJson(req);
+  if (!parsed.ok) {
+    return noStoreJson({ error: parsed.error }, parsed.status);
   }
+  const body = parsed.data;
 
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const password = typeof body.password === "string" ? body.password : "";
@@ -80,17 +78,17 @@ export async function POST(req: Request) {
     typeof body.displayName === "string" ? body.displayName.trim().slice(0, 100) : "";
   const role: AdminRole = body.role === "superadmin" ? "superadmin" : "admin";
 
-  if (!EMAIL_RE.test(email)) {
-    return NextResponse.json({ error: "Please provide a valid email address." }, { status: 400 });
+  if (!isValidEmail(email)) {
+    return noStoreJson({ error: "Please provide a valid email address." }, 400);
   }
   if (password.length < MIN_ADMIN_PASSWORD_LEN) {
-    return NextResponse.json(
+    return noStoreJson(
       { error: `Password must be at least ${MIN_ADMIN_PASSWORD_LEN} characters.` },
-      { status: 400 }
+      400
     );
   }
   if (!displayName) {
-    return NextResponse.json({ error: "Display name is required." }, { status: 400 });
+    return noStoreJson({ error: "Display name is required." }, 400);
   }
 
   const adminClient = getSupabaseAdmin()!;
@@ -105,9 +103,9 @@ export async function POST(req: Request) {
   });
 
   if (createError || !created.user) {
-    return NextResponse.json(
+    return noStoreJson(
       { error: createError?.message || "Failed to create auth user." },
-      { status: 400 }
+      400
     );
   }
 
@@ -127,7 +125,7 @@ export async function POST(req: Request) {
   if (roleError) {
     // Compensating rollback so auth.users never orphans without an admin_roles entry
     await adminClient.auth.admin.deleteUser(newUserId);
-    return NextResponse.json({ error: roleError.message }, { status: 500 });
+    return noStoreJson({ error: roleError.message }, 500);
   }
 
   await appendAuditLog({
@@ -141,25 +139,28 @@ export async function POST(req: Request) {
     diff: { email, displayName, role },
   });
 
-  return NextResponse.json({ user: insertedRole }, { status: 201 });
+  return noStoreJson({ user: insertedRole }, 201);
 }
 
 export async function PATCH(req: Request) {
-  const auth = await requireSuperadminCaller(req);
-  if (!auth.ok) {
-    return NextResponse.json({ error: auth.error }, { status: auth.status });
+  if (!isSameOriginRequest(req)) {
+    return noStoreJson({ error: "Cross-origin request denied." }, 403);
   }
 
-  let body: { userId?: unknown; displayName?: unknown; role?: unknown };
-  try {
-    body = (await req.json()) as typeof body;
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
+  const auth = await requireSuperadminCaller(req);
+  if (!auth.ok) {
+    return noStoreJson({ error: auth.error }, auth.status);
   }
+
+  const parsed = await parseBoundedJson(req);
+  if (!parsed.ok) {
+    return noStoreJson({ error: parsed.error }, parsed.status);
+  }
+  const body = parsed.data;
 
   const userId = typeof body.userId === "string" ? body.userId.trim() : "";
   if (!userId) {
-    return NextResponse.json({ error: "userId is required." }, { status: 400 });
+    return noStoreJson({ error: "userId is required." }, 400);
   }
 
   const adminClient = getSupabaseAdmin()!;
@@ -170,7 +171,7 @@ export async function PATCH(req: Request) {
     .maybeSingle();
 
   if (fetchError || !target) {
-    return NextResponse.json({ error: "Admin record not found." }, { status: 404 });
+    return noStoreJson({ error: "Admin record not found." }, 404);
   }
 
   const nextRole: AdminRole =
@@ -183,10 +184,7 @@ export async function PATCH(req: Request) {
   if (target.role === "superadmin" && nextRole !== "superadmin") {
     const superadminCount = await countSuperadmins();
     if (superadminCount <= 1) {
-      return NextResponse.json(
-        { error: "Cannot demote the sole remaining superadmin." },
-        { status: 400 }
-      );
+      return noStoreJson({ error: "Cannot demote the sole remaining superadmin." }, 400);
     }
   }
 
@@ -198,7 +196,7 @@ export async function PATCH(req: Request) {
     .single();
 
   if (updateError) {
-    return NextResponse.json({ error: updateError.message }, { status: 500 });
+    return noStoreJson({ error: updateError.message }, 500);
   }
 
   if (nextDisplayName !== target.display_name && nextDisplayName) {
@@ -221,35 +219,35 @@ export async function PATCH(req: Request) {
     },
   });
 
-  return NextResponse.json({ user: updated });
+  return noStoreJson({ user: updated });
 }
 
 export async function DELETE(req: Request) {
+  if (!isSameOriginRequest(req)) {
+    return noStoreJson({ error: "Cross-origin request denied." }, 403);
+  }
+
   const auth = await requireSuperadminCaller(req);
   if (!auth.ok) {
-    return NextResponse.json({ error: auth.error }, { status: auth.status });
+    return noStoreJson({ error: auth.error }, auth.status);
   }
 
   let userId = new URL(req.url).searchParams.get("userId")?.trim() || "";
   if (!userId) {
-    try {
-      const body = (await req.json()) as { userId?: unknown };
-      if (typeof body.userId === "string") {
-        userId = body.userId.trim();
-      }
-    } catch {
-      // Fall through to missing userId validation
+    const parsed = await parseBoundedJson(req, 2048);
+    if (parsed.ok && typeof parsed.data.userId === "string") {
+      userId = parsed.data.userId.trim();
     }
   }
 
   if (!userId) {
-    return NextResponse.json({ error: "userId is required." }, { status: 400 });
+    return noStoreJson({ error: "userId is required." }, 400);
   }
 
   if (userId === auth.user.id) {
-    return NextResponse.json(
+    return noStoreJson(
       { error: "You cannot delete your own active superadmin account." },
-      { status: 400 }
+      400
     );
   }
 
@@ -261,16 +259,13 @@ export async function DELETE(req: Request) {
     .maybeSingle();
 
   if (fetchError || !target) {
-    return NextResponse.json({ error: "Admin record not found." }, { status: 404 });
+    return noStoreJson({ error: "Admin record not found." }, 404);
   }
 
   if (target.role === "superadmin") {
     const superadminCount = await countSuperadmins();
     if (superadminCount <= 1) {
-      return NextResponse.json(
-        { error: "Cannot delete the sole remaining superadmin." },
-        { status: 400 }
-      );
+      return noStoreJson({ error: "Cannot delete the sole remaining superadmin." }, 400);
     }
   }
 
@@ -280,12 +275,12 @@ export async function DELETE(req: Request) {
     .eq("user_id", userId);
 
   if (deleteRoleError) {
-    return NextResponse.json({ error: deleteRoleError.message }, { status: 500 });
+    return noStoreJson({ error: deleteRoleError.message }, 500);
   }
 
   const { error: deleteAuthError } = await adminClient.auth.admin.deleteUser(userId);
   if (deleteAuthError) {
-    return NextResponse.json({ error: deleteAuthError.message }, { status: 500 });
+    return noStoreJson({ error: deleteAuthError.message }, 500);
   }
 
   await appendAuditLog({
@@ -299,5 +294,5 @@ export async function DELETE(req: Request) {
     diff: { email: target.email, role: target.role },
   });
 
-  return NextResponse.json({ deleted: true, userId });
+  return noStoreJson({ deleted: true, userId });
 }

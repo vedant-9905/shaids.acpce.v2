@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertTriangle, ArrowLeft, Lock, ShieldCheck } from "lucide-react";
+import { AlertTriangle, ArrowLeft, KeyRound, Lock, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
-import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import { clearAuthStorage, isSupabaseConfigured, supabase } from "@/lib/supabase";
+import { isValidEmail } from "@/lib/utils";
 
 const ADMIN_SESSION_KEY = "shaids_admin_session";
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const IS_PRODUCTION = process.env.NODE_ENV === "production";
 
 export default function AdminLoginClient() {
@@ -16,40 +16,116 @@ export default function AdminLoginClient() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [failedAttempts, setFailedAttempts] = useState(0);
+  const [lockedUntil, setLockedUntil] = useState(0);
+  const [mfaFactorId, setMfaFactorId] = useState<string | null>(null);
+  const [mfaCode, setMfaCode] = useState("");
 
+  // Visiting /admin/login always resets auth state cleanly (ephemeral session policy).
   useEffect(() => {
-    let active = true;
-    async function checkExistingSession() {
-      if (isSupabaseConfigured && supabase) {
-        try {
-          const { data } = await supabase.auth.getSession();
-          if (active && data.session) {
-            router.replace("/admin");
-          }
-        } catch {
-          // Stay on login form if session lookup fails
-        }
-      } else if (typeof window !== "undefined") {
-        try {
-          const raw = window.sessionStorage.getItem(ADMIN_SESSION_KEY);
-          if (raw && JSON.parse(raw)?.authenticated) {
-            router.replace("/admin");
-          }
-        } catch {
-          // Ignore malformed demo session
-        }
-      }
+    clearAuthStorage();
+    if (isSupabaseConfigured && supabase) {
+      void supabase.auth.signOut({ scope: "local" }).catch(() => {});
     }
-    void checkExistingSession();
-    return () => {
-      active = false;
-    };
-  }, [router]);
+  }, []);
+
+  const registerFailedAttempt = (customMessage?: string) => {
+    const nextCount = failedAttempts + 1;
+    setFailedAttempts(nextCount);
+    if (nextCount >= 5) {
+      const penaltyMs = Math.min(120_000, 15_000 * 2 ** (nextCount - 5));
+      setLockedUntil(Date.now() + penaltyMs);
+      toast.error(
+        `Too many failed attempts. Please wait ${Math.ceil(penaltyMs / 1000)}s before retrying.`
+      );
+    } else {
+      toast.error(customMessage || "Invalid admin credentials.");
+    }
+  };
+
+  const finalizeSupabaseLogin = async (userId: string, trimmedEmail: string) => {
+    if (!supabase) return;
+    const { data: roleRow } = await supabase
+      .from("admin_roles")
+      .select("role, display_name")
+      .eq("user_id", userId)
+      .maybeSingle();
+
+    if (!roleRow || (roleRow.role !== "superadmin" && roleRow.role !== "admin")) {
+      clearAuthStorage();
+      await supabase.auth.signOut({ scope: "global" }).catch(() => {});
+      toast.error("Account is not registered in public.admin_roles.");
+      return;
+    }
+
+    setFailedAttempts(0);
+    setLockedUntil(0);
+    setMfaFactorId(null);
+    setMfaCode("");
+    window.sessionStorage.setItem(
+      ADMIN_SESSION_KEY,
+      JSON.stringify({
+        email: trimmedEmail,
+        authenticated: true,
+        role: roleRow.role,
+        displayName: roleRow.display_name || trimmedEmail,
+      })
+    );
+    toast.success(`Signed in as ${roleRow.role.toUpperCase()}.`);
+    router.replace("/admin");
+  };
+
+  const handleMfaVerify = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (submitting || !mfaFactorId || !supabase) return;
+
+    const remainingMs = lockedUntil - Date.now();
+    if (remainingMs > 0) {
+      toast.error(`Too many attempts. Try again in ${Math.ceil(remainingMs / 1000)}s.`);
+      return;
+    }
+
+    const sanitizedCode = mfaCode.replace(/\s+/g, "");
+    if (!/^\d{6}$/.test(sanitizedCode)) {
+      toast.error("Enter the 6-digit code from your authenticator app.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const { error } = await supabase.auth.mfa.challengeAndVerify({
+        factorId: mfaFactorId,
+        code: sanitizedCode,
+      });
+      if (error) {
+        registerFailedAttempt("Invalid verification code.");
+        return;
+      }
+
+      const { data: userRes } = await supabase.auth.getUser();
+      if (!userRes?.user) {
+        registerFailedAttempt("Could not verify authenticated session.");
+        return;
+      }
+
+      await finalizeSupabaseLogin(userRes.user.id, email.trim().toLowerCase());
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const trimmedEmail = email.trim();
-    if (!EMAIL_RE.test(trimmedEmail)) {
+    if (submitting) return;
+
+    const remainingMs = lockedUntil - Date.now();
+    if (remainingMs > 0) {
+      toast.error(`Too many attempts. Try again in ${Math.ceil(remainingMs / 1000)}s.`);
+      return;
+    }
+
+    const trimmedEmail = email.trim().toLowerCase();
+    if (!isValidEmail(trimmedEmail)) {
       toast.error("Please enter a valid admin email address.");
       return;
     }
@@ -62,33 +138,31 @@ export default function AdminLoginClient() {
           password,
         });
         if (error || !data.session || !data.user) {
-          toast.error(error?.message || "Invalid admin credentials.");
+          registerFailedAttempt(error?.message || "Invalid admin credentials.");
           return;
         }
 
-        const { data: roleRow } = await supabase
-          .from("admin_roles")
-          .select("role, display_name")
-          .eq("user_id", data.user.id)
-          .maybeSingle();
+        const { data: aal } = await supabase.auth.mfa
+          .getAuthenticatorAssuranceLevel()
+          .catch(() => ({ data: null }));
 
-        if (!roleRow || (roleRow.role !== "superadmin" && roleRow.role !== "admin")) {
-          await supabase.auth.signOut();
-          toast.error("Account is not registered in public.admin_roles.");
+        if (aal?.nextLevel === "aal2" && aal.currentLevel !== "aal2") {
+          const { data: factors } = await supabase.auth.mfa
+            .listFactors()
+            .catch(() => ({ data: null }));
+          const verifiedTotp = factors?.totp?.find((f) => f.status === "verified");
+          if (verifiedTotp) {
+            setMfaFactorId(verifiedTotp.id);
+            toast.info("Enter your 2FA authenticator code to continue.");
+            return;
+          }
+          clearAuthStorage();
+          void supabase.auth.signOut({ scope: "global" }).catch(() => {});
+          toast.error("Two-factor authentication could not be verified.");
           return;
         }
 
-        window.sessionStorage.setItem(
-          ADMIN_SESSION_KEY,
-          JSON.stringify({
-            email: trimmedEmail,
-            authenticated: true,
-            role: roleRow.role,
-            displayName: roleRow.display_name || trimmedEmail,
-          })
-        );
-        toast.success(`Signed in as ${roleRow.role.toUpperCase()}.`);
-        router.replace("/admin");
+        await finalizeSupabaseLogin(data.user.id, trimmedEmail);
         return;
       }
 
@@ -155,48 +229,96 @@ export default function AdminLoginClient() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4 font-mono text-xs">
-          <div>
-            <label htmlFor="admin-email" className="block text-[#a3a3a3] mb-1.5">
-              ADMIN EMAIL
-            </label>
-            <input
-              id="admin-email"
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@shaids-acpce.org"
-              className="w-full bg-[#080d1a] border border-[#262626] text-white px-3.5 py-2.5 focus:outline-none focus:border-[#0e76ff]"
-            />
-          </div>
+        {mfaFactorId ? (
+          <form onSubmit={handleMfaVerify} className="space-y-4 font-mono text-xs">
+            <div>
+              <label htmlFor="admin-mfa-code" className="block text-[#a3a3a3] mb-1.5">
+                2FA AUTHENTICATOR CODE
+              </label>
+              <div className="relative">
+                <KeyRound className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#a3a3a3]" />
+                <input
+                  id="admin-mfa-code"
+                  type="text"
+                  inputMode="numeric"
+                  pattern="\d{6}"
+                  maxLength={6}
+                  required
+                  autoComplete="one-time-code"
+                  value={mfaCode}
+                  onChange={(e) => setMfaCode(e.target.value)}
+                  placeholder="000000"
+                  className="w-full bg-[#080d1a] border border-[#262626] text-white pl-10 pr-3.5 py-2.5 tracking-[0.25em] focus:outline-none focus:border-[#0e76ff]"
+                />
+              </div>
+            </div>
 
-          <div>
-            <label htmlFor="admin-password" className="block text-[#a3a3a3] mb-1.5">
-              PASSWORD
-            </label>
-            <input
-              id="admin-password"
-              type="password"
-              required
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full bg-[#080d1a] border border-[#262626] text-white px-3.5 py-2.5 focus:outline-none focus:border-[#0e76ff]"
-            />
-          </div>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full py-3 bg-[#0e76ff] hover:bg-[#0062df] disabled:opacity-60 text-white font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            >
+              <Lock className="w-4 h-4" />
+              {submitting ? "VERIFYING CODE..." : "VERIFY & SIGN IN"}
+            </button>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full py-3 bg-[#0e76ff] hover:bg-[#0062df] disabled:opacity-60 text-white font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
-          >
-            <Lock className="w-4 h-4" />
-            {submitting ? "VERIFYING..." : "SIGN IN TO ADMIN PORTAL"}
-          </button>
-        </form>
+            <button
+              type="button"
+              onClick={() => {
+                setMfaFactorId(null);
+                setMfaCode("");
+                clearAuthStorage();
+                if (supabase) void supabase.auth.signOut({ scope: "local" }).catch(() => {});
+              }}
+              className="w-full py-2 text-[#a3a3a3] hover:text-white transition-colors cursor-pointer"
+            >
+              CANCEL &amp; USE ANOTHER ACCOUNT
+            </button>
+          </form>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-4 font-mono text-xs">
+            <div>
+              <label htmlFor="admin-email" className="block text-[#a3a3a3] mb-1.5">
+                ADMIN EMAIL
+              </label>
+              <input
+                id="admin-email"
+                type="email"
+                required
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="admin@acpce.ac.in"
+                className="w-full bg-[#080d1a] border border-[#262626] text-white px-3.5 py-2.5 focus:outline-none focus:border-[#0e76ff]"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="admin-password" className="block text-[#a3a3a3] mb-1.5">
+                PASSWORD
+              </label>
+              <input
+                id="admin-password"
+                type="password"
+                required
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full bg-[#080d1a] border border-[#262626] text-white px-3.5 py-2.5 focus:outline-none focus:border-[#0e76ff]"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full py-3 bg-[#0e76ff] hover:bg-[#0062df] disabled:opacity-60 text-white font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            >
+              <Lock className="w-4 h-4" />
+              {submitting ? "VERIFYING..." : "SIGN IN TO ADMIN PORTAL"}
+            </button>
+          </form>
+        )}
       </div>
     </div>
   );

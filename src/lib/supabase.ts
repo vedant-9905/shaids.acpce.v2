@@ -10,8 +10,38 @@ export const isSupabaseConfigured = Boolean(
 );
 
 export const supabase = isSupabaseConfigured
-    ? createClient(supabaseUrl, supabaseAnonKey)
+    ? createClient(supabaseUrl, supabaseAnonKey, {
+        auth: {
+            persistSession: typeof window !== 'undefined',
+            storage: typeof window !== 'undefined' ? window.sessionStorage : undefined,
+            autoRefreshToken: false,
+            detectSessionInUrl: false,
+        },
+    })
     : null;
+
+/**
+ * Purges all admin session indicators and Supabase JWT keys from both
+ * localStorage (including legacy tokens) and sessionStorage immediately.
+ */
+export function clearAuthStorage(): void {
+    if (typeof window === 'undefined') return;
+    try {
+        window.sessionStorage.removeItem('shaids_admin_session');
+        const purgeFrom = (store: Storage) => {
+            for (let i = store.length - 1; i >= 0; i--) {
+                const key = store.key(i);
+                if (key && key.startsWith('sb-')) {
+                    store.removeItem(key);
+                }
+            }
+        };
+        purgeFrom(window.sessionStorage);
+        purgeFrom(window.localStorage);
+    } catch {
+        // Ignore restricted storage environments
+    }
+}
 
 /**
  * Checks if a string is a valid UUID v4
@@ -23,23 +53,28 @@ export function isValidUUID(id: string): boolean {
 }
 
 /**
- * Generates a standard UUID v4
+ * Generates a cryptographically strong UUID v4.
  */
 export function generateUUID(): string {
     if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
         return crypto.randomUUID();
     }
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-        const r = (Math.random() * 16) | 0,
-            v = c === 'x' ? r : (r & 0x3) | 0x8;
-        return v.toString(16);
-    });
+    if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+        const bytes = new Uint8Array(16);
+        crypto.getRandomValues(bytes);
+        bytes[6] = (bytes[6] & 0x0f) | 0x40;
+        bytes[8] = (bytes[8] & 0x3f) | 0x80;
+        const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+        return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+    }
+    throw new Error('Cryptographically secure random generator unavailable.');
 }
 
 export const MAX_DIRECT_UPLOAD_BYTES = 10 * 1024 * 1024;
 export const MAX_WORKER_UPLOAD_BYTES = 25 * 1024 * 1024;
 export const MAX_BROCHURE_BYTES = 15 * 1024 * 1024;
 export const MAX_IMAGE_DIMENSION = 1600;
+export const MAX_SOURCE_PIXELS = 100_000_000; // Decompression-bomb guard (100 MP max decoded raster)
 const BYPASS_COMPRESSION_BYTES = 80 * 1024;
 
 export const ALLOWED_IMAGE_MIME_TO_EXT: Record<string, string> = {
@@ -48,6 +83,37 @@ export const ALLOWED_IMAGE_MIME_TO_EXT: Record<string, string> = {
     'image/webp': 'webp',
     'image/gif': 'gif',
 };
+
+/**
+ * Verifies actual file header magic bytes match the declared raster MIME type
+ * so spoofed HTML/SVG/script payloads cannot masquerade as allowed images.
+ */
+export async function validateImageMagicBytes(file: File): Promise<void> {
+    if (typeof file.slice !== 'function') return;
+    const buffer = await file.slice(0, 12).arrayBuffer();
+    const b = new Uint8Array(buffer);
+
+    let matches = false;
+    if (file.type === 'image/jpeg') {
+        matches = b.length >= 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
+    } else if (file.type === 'image/png') {
+        matches =
+            b.length >= 8 &&
+            b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47 &&
+            b[4] === 0x0d && b[5] === 0x0a && b[6] === 0x1a && b[7] === 0x0a;
+    } else if (file.type === 'image/gif') {
+        const sig = String.fromCharCode(...b.slice(0, 6));
+        matches = sig === 'GIF87a' || sig === 'GIF89a';
+    } else if (file.type === 'image/webp') {
+        const riff = String.fromCharCode(...b.slice(0, 4));
+        const webp = String.fromCharCode(...b.slice(8, 12));
+        matches = b.length >= 12 && riff === 'RIFF' && webp === 'WEBP';
+    }
+
+    if (!matches) {
+        throw new Error('File contents do not match a valid JPG, PNG, WebP, or GIF image.');
+    }
+}
 
 /**
  * Validates raster image MIME type (explicitly banning SVG script payloads) and size cap.
@@ -88,7 +154,7 @@ function compressImageViaWorker(file: File): Promise<File> {
 
         let settled = false;
         const worker = new Worker(new URL('./image-compression.worker.ts', import.meta.url));
-        const requestId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+        const requestId = generateUUID();
 
         const cleanup = () => {
             worker.terminate();
@@ -147,9 +213,15 @@ async function compressImageOnMainThread(file: File): Promise<File> {
             img.src = objectUrl;
         });
 
-        const scale = Math.min(1, MAX_IMAGE_DIMENSION / Math.max(img.naturalWidth, img.naturalHeight));
-        const width = Math.max(1, Math.round(img.naturalWidth * scale));
-        const height = Math.max(1, Math.round(img.naturalHeight * scale));
+        const srcW = img.naturalWidth || img.width;
+        const srcH = img.naturalHeight || img.height;
+        if (!srcW || !srcH || srcW * srcH > MAX_SOURCE_PIXELS) {
+            throw new Error('Image dimensions exceed safe decoding limits.');
+        }
+
+        const scale = Math.min(1, MAX_IMAGE_DIMENSION / Math.max(srcW, srcH));
+        const width = Math.max(1, Math.round(srcW * scale));
+        const height = Math.max(1, Math.round(srcH * scale));
 
         const canvas = document.createElement('canvas');
         canvas.width = width;
@@ -203,7 +275,10 @@ export async function compressImageFile(file: File): Promise<File> {
     try {
         const compressed = await compressImageViaWorker(file);
         if (compressed.size <= MAX_DIRECT_UPLOAD_BYTES) return compressed;
-    } catch {
+    } catch (err) {
+        if (err instanceof Error && err.message.includes('safe decoding limits')) {
+            throw err;
+        }
         // Fallback cleanly to main-thread canvas compression
     }
 
@@ -218,6 +293,11 @@ export async function compressImageFile(file: File): Promise<File> {
  * Validates, compresses, and uploads a raster image to Supabase Storage (`shaids-assets/uploads/`).
  */
 export async function uploadMediaFile(file: File, bucket = 'shaids-assets'): Promise<string> {
+    const initialCheck = validateUploadImageFile(file, MAX_WORKER_UPLOAD_BYTES);
+    if (!initialCheck.valid) {
+        throw new Error(initialCheck.error);
+    }
+    await validateImageMagicBytes(file);
     const processedFile = await compressImageFile(file);
     const check = validateUploadImageFile(processedFile, MAX_DIRECT_UPLOAD_BYTES);
     if (!check.valid) {
@@ -225,7 +305,7 @@ export async function uploadMediaFile(file: File, bucket = 'shaids-assets'): Pro
     }
 
     if (isSupabaseConfigured && supabase) {
-        const fileName = `${Date.now()}_${Math.random().toString(36).substring(2, 9)}.${check.ext}`;
+        const fileName = `${Date.now()}_${generateUUID()}.${check.ext}`;
         const filePath = `uploads/${fileName}`;
 
         const { error: uploadError } = await supabase.storage.from(bucket).upload(filePath, processedFile, {
@@ -276,7 +356,7 @@ export async function uploadBrochureFile(file: File, bucket = 'shaids-assets'): 
     }
 
     if (isSupabaseConfigured && supabase) {
-        const fileName = `${Date.now()}_${Math.random().toString(36).substring(2, 9)}.pdf`;
+        const fileName = `${Date.now()}_${generateUUID()}.pdf`;
         const filePath = `brochures/${fileName}`;
 
         const { error: uploadError } = await supabase.storage.from(bucket).upload(filePath, file, {

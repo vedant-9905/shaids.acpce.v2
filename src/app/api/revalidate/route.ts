@@ -1,7 +1,13 @@
 import crypto from "node:crypto";
 import { revalidatePath, revalidateTag } from "next/cache";
-import { NextResponse } from "next/server";
-import { checkRateLimit, getClientIp, verifyAdminCaller } from "@/lib/supabase-admin";
+import {
+  checkRateLimit,
+  getClientIp,
+  isSameOriginRequest,
+  noStoreJson,
+  parseBoundedJson,
+  verifyAdminCaller,
+} from "@/lib/supabase-admin";
 
 const ALLOWED_TAGS = new Set([
   "content:all",
@@ -29,27 +35,28 @@ function matchesRevalidateSecret(headerSecret: string | null): boolean {
 export async function POST(req: Request) {
   const rate = checkRateLimit(`revalidate:${getClientIp(req)}`, 90, 60_000);
   if (!rate.allowed) {
-    return NextResponse.json(
-      { error: "Too many revalidation requests." },
-      { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
-    );
+    return noStoreJson({ error: "Too many revalidation requests." }, 429, {
+      "Retry-After": String(rate.retryAfterSec),
+    });
   }
 
   const secretAuthorized = matchesRevalidateSecret(req.headers.get("x-revalidate-secret"));
   if (!secretAuthorized) {
+    if (!isSameOriginRequest(req)) {
+      return noStoreJson({ error: "Cross-origin request denied." }, 403);
+    }
     const adminCheck = await verifyAdminCaller(req);
     if (!adminCheck.ok) {
-      return NextResponse.json({ error: adminCheck.error }, { status: adminCheck.status });
+      return noStoreJson({ error: adminCheck.error }, adminCheck.status);
     }
   }
 
-  let body: { tags?: unknown; paths?: unknown };
-  try {
-    body = (await req.json()) as { tags?: unknown; paths?: unknown };
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 });
+  const parsed = await parseBoundedJson(req, 8192);
+  if (!parsed.ok) {
+    return noStoreJson({ error: parsed.error }, parsed.status);
   }
 
+  const body = parsed.data;
   const rawTags = Array.isArray(body.tags)
     ? body.tags.filter((t): t is string => typeof t === "string" && ALLOWED_TAGS.has(t))
     : [];
@@ -69,7 +76,7 @@ export async function POST(req: Request) {
     revalidatePath(path);
   }
 
-  return NextResponse.json({
+  return noStoreJson({
     revalidated: true,
     tags: tagsToRevalidate,
     paths: rawPaths,

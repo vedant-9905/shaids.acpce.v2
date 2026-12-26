@@ -1,16 +1,16 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Clock, Database, ExternalLink, HardDrive, LogOut, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { useContent } from "@/context/content-context";
-import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import { clearAuthStorage, isSupabaseConfigured, supabase } from "@/lib/supabase";
 
 const ADMIN_SESSION_KEY = "shaids_admin_session";
 const INACTIVITY_TIMEOUT_MS = 3 * 60 * 1000;
-const SESSION_CHECK_TIMEOUT_MS = 3000;
+const SESSION_CHECK_TIMEOUT_MS = 5000;
 
 export interface AdminAuthState {
   userId: string;
@@ -34,6 +34,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const router = useRouter();
   const { setPollingEnabled } = useContent();
   const [authenticated, setAuthenticated] = useState<boolean | null>(null);
+  const hasVerifiedRef = useRef(false);
+  const loggedOutRef = useRef(false);
   const [authState, setAuthState] = useState<AdminAuthState>({
     userId: "",
     email: "",
@@ -41,18 +43,18 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     role: "admin",
   });
 
+  const revokeSessionNow = useCallback(() => {
+    if (loggedOutRef.current) return;
+    loggedOutRef.current = true;
+    clearAuthStorage();
+    if (isSupabaseConfigured && supabase) {
+      void supabase.auth.signOut({ scope: "global" }).catch(() => {});
+    }
+  }, []);
+
   const performSignOut = useCallback(
     async (reason?: string, isError = false) => {
-      if (isSupabaseConfigured && supabase) {
-        try {
-          await supabase.auth.signOut();
-        } catch {
-          // Continue clearing local state
-        }
-      }
-      if (typeof window !== "undefined") {
-        window.sessionStorage.removeItem(ADMIN_SESSION_KEY);
-      }
+      revokeSessionNow();
       setAuthenticated(false);
       if (reason) {
         if (isError) toast.error(reason);
@@ -60,7 +62,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       }
       router.replace("/admin/login");
     },
-    [router]
+    [revokeSessionNow, router]
   );
 
   useEffect(() => {
@@ -80,12 +82,22 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               SESSION_CHECK_TIMEOUT_MS
             );
           });
-          const result = await Promise.race([supabase.auth.getUser(), timeoutPromise]);
+          const [{ data: sessionData }, result, { data: aalData }] = await Promise.all([
+            supabase.auth.getSession().catch(() => ({ data: { session: null } })),
+            Promise.race([supabase.auth.getUser(), timeoutPromise]),
+            supabase.auth.mfa.getAuthenticatorAssuranceLevel().catch(() => ({ data: null })),
+          ]);
           if (!active) return;
 
+          const expiresAtMs = (sessionData?.session?.expires_at ?? 0) * 1000;
+          const isTokenFresh = expiresAtMs > Date.now();
+          const isMfaSatisfied =
+            !aalData || aalData.nextLevel !== "aal2" || aalData.currentLevel === "aal2";
           const user = result.data.user;
-          if (!user) {
-            window.sessionStorage.removeItem(ADMIN_SESSION_KEY);
+
+          if (!isTokenFresh || !isMfaSatisfied || !user) {
+            clearAuthStorage();
+            void supabase.auth.signOut({ scope: "global" }).catch(() => {});
             setAuthenticated(false);
             router.replace("/admin/login");
             return;
@@ -104,6 +116,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             return;
           }
 
+          hasVerifiedRef.current = true;
+          loggedOutRef.current = false;
           setAuthState({
             userId: user.id,
             email: user.email || roleRow.email || "",
@@ -113,7 +127,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           setAuthenticated(true);
         } catch {
           if (!active) return;
-          window.sessionStorage.removeItem(ADMIN_SESSION_KEY);
+          clearAuthStorage();
           setAuthenticated(false);
           router.replace("/admin/login");
         }
@@ -124,6 +138,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             ? (JSON.parse(raw) as { authenticated?: boolean; email?: string })
             : null;
           if (parsed?.authenticated) {
+            hasVerifiedRef.current = true;
+            loggedOutRef.current = false;
             setAuthState({
               userId: "demo-local",
               email: parsed.email || "demo@shaids-acpce.org",
@@ -136,6 +152,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             router.replace("/admin/login");
           }
         } catch {
+          clearAuthStorage();
           setAuthenticated(false);
           router.replace("/admin/login");
         }
@@ -152,7 +169,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       const { data } = supabase.auth.onAuthStateChange((_event, session) => {
         if (!active) return;
         if (!session) {
-          window.sessionStorage.removeItem(ADMIN_SESSION_KEY);
+          clearAuthStorage();
           setAuthenticated(false);
           router.replace("/admin/login");
         } else {
@@ -162,11 +179,28 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
       authUnsubscribe = () => data.subscription.unsubscribe();
     }
 
+    // Immediate logout on closing tab / reloading / leaving domain
+    const handlePageHide = () => {
+      if (hasVerifiedRef.current) {
+        revokeSessionNow();
+      }
+    };
+    window.addEventListener("pagehide", handlePageHide);
+
     return () => {
       active = false;
+      window.removeEventListener("pagehide", handlePageHide);
       authUnsubscribe?.();
+      // Immediate logout on in-app navigation away from /admin
+      if (
+        hasVerifiedRef.current &&
+        typeof window !== "undefined" &&
+        !window.location.pathname.startsWith("/admin")
+      ) {
+        revokeSessionNow();
+      }
     };
-  }, [performSignOut, router]);
+  }, [performSignOut, revokeSessionNow, router]);
 
   useEffect(() => {
     if (authenticated !== true) return;

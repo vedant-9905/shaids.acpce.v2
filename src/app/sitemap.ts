@@ -1,10 +1,13 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
+import { getCachedPublicContent } from "@/lib/server-content";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 300;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
 
-  const routes: Array<{
+  const staticRoutes: Array<{
     path: string;
     changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
     priority: number;
@@ -14,7 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/events/fests/vectors", changeFrequency: "monthly", priority: 0.9 },
     { path: "/events/fests/kurukshetra", changeFrequency: "monthly", priority: 0.9 },
     { path: "/events/fests/rhythms", changeFrequency: "monthly", priority: 0.9 },
-    { path: "/about", changeFrequency: "monthly", priority: 0.8 },
     { path: "/about/overview", changeFrequency: "monthly", priority: 0.8 },
     { path: "/about/messages", changeFrequency: "monthly", priority: 0.8 },
     { path: "/about/achievements", changeFrequency: "monthly", priority: 0.8 },
@@ -28,10 +30,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/terms", changeFrequency: "monthly", priority: 0.8 },
   ];
 
-  return routes.map((route) => ({
+  const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${SITE_URL}${route.path}`,
     lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
+
+  const snapshot = await getCachedPublicContent();
+  if (!snapshot) {
+    return staticEntries;
+  }
+
+  const toDynamic = (
+    prefix: string,
+    items: Array<{ id: string }>,
+    priority: number
+  ): MetadataRoute.Sitemap =>
+    items
+      .filter((item) => Boolean(item?.id))
+      .map((item) => ({
+        url: `${SITE_URL}${prefix}/${encodeURIComponent(item.id)}`,
+        lastModified,
+        changeFrequency: "monthly",
+        priority,
+      }));
+
+  return [
+    ...staticEntries,
+    ...toDynamic("/events", snapshot.events, 0.8),
+    ...toDynamic("/team", snapshot.team, 0.7),
+    ...toDynamic("/staff", snapshot.staff, 0.7),
+    ...toDynamic("/resources", snapshot.resources, 0.7),
+  ];
 }

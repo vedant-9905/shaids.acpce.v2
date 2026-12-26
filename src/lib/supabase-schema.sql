@@ -442,3 +442,23 @@ BEGIN
     END IF;
   END LOOP;
 END $$;
+
+-- ============================================================================
+-- One-Time Admin Invites (Server Service-Role Only)
+-- RLS enabled with zero public policies so client keys cannot list tokens.
+-- ============================================================================
+CREATE TABLE IF NOT EXISTS public.admin_invites (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  token_hash TEXT UNIQUE NOT NULL,
+  invited_email TEXT NOT NULL,
+  invited_name TEXT,
+  role TEXT NOT NULL DEFAULT 'admin' CHECK (role IN ('superadmin', 'admin')),
+  created_by UUID REFERENCES auth.users(id) ON DELETE SET NULL,
+  created_by_email TEXT,
+  expires_at TIMESTAMPTZ NOT NULL,
+  used_at TIMESTAMPTZ,
+  consumed_user_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE public.admin_invites ENABLE ROW LEVEL SECURITY;

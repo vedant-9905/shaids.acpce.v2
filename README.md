@@ -11,11 +11,13 @@ Official web platform for **SHAIDS (Student Hub for Artificial Intelligence & Da
 ## Architecture & Implemented Features
 
 ### Security, RBAC & Audit Logging
-- Security headers in `next.config.ts` (`Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`).
-- `noindex, nofollow` on `/admin` (`src/app/admin/layout.tsx`) and `\u003c`-escaped JSON-LD on root layout (`EducationalOrganization`) and `/events/[id]` (`Event`).
-- Role-based schema in `src/lib/supabase-schema.sql`: `public.admin_roles`, `public.is_admin()`, `public.is_superadmin()`, `public.audit_logs`, and attribution columns (`created_by`, `updated_by`, `updated_by_name`) across all 12 tables with `public.is_admin()` write RLS policies (including `shaids-assets` storage).
-- Server-only admin client (`src/lib/supabase-admin.ts`) with JWT + role verification, audit logging, and in-memory API rate limiting (`checkRateLimit`).
-- Local Demo Mode login is blocked in `production`; `AdminShell` verifies sessions via `supabase.auth.getUser()` + `public.admin_roles`.
+- Security headers in `next.config.ts` (`Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, `Cross-Origin-Opener-Policy: same-origin`, `Cache-Control: no-store` on `/admin/*` and `/api/admin/*`, `productionBrowserSourceMaps: false`) plus RFC 9116 `public/.well-known/security.txt`.
+- `noindex, nofollow` on `/admin` (`src/app/admin/layout.tsx`), dynamic `sitemap.xml` (`getCachedPublicContent()`), `buildPageMetadata` with safe custom OG image URLs, and `\u003c`-escaped JSON-LD on root layout (`EducationalOrganization`) and `/events/[id]` (`Event`).
+- Role-based schema in `src/lib/supabase-schema.sql`: `public.admin_roles`, `public.is_admin()`, `public.is_superadmin()`, `public.audit_logs`, `public.admin_invites` (service-role only), and attribution columns (`created_by`, `updated_by`, `updated_by_name`) across all 12 tables with `public.is_admin()` write RLS policies (including `shaids-assets` storage).
+- Ephemeral `sessionStorage` Supabase auth (`autoRefreshToken: false`, `detectSessionInUrl: false`, `clearAuthStorage()`), immediate logout on `pagehide` / leaving `/admin`, hard JWT `expires_at` verification, **TOTP 2FA (AAL2)** enforcement in `AdminLoginClient`, `AdminShell`, and `verifyAdminCaller()`, and exponential login backoff after 5 failed attempts.
+- Server-only admin client (`src/lib/supabase-admin.ts`) with JWT + AAL2 + role verification, same-origin CSRF checks (`isSameOriginRequest`), bounded JSON parsing (`parseBoundedJson`), `noStoreJson` responses, audit logging, and sliding-window API rate limiting (`checkRateLimit` with eviction).
+- Private single-use email-locked admin invite onboarding (`/admin/invite`, `/api/admin/invites`, `/api/admin/accept-invite`, `src/lib/mailer.ts` over SMTP via `nodemailer`) integrated with `public.admin_roles` and `public.audit_logs`.
+- Local Demo Mode login is blocked in `production`.
 
 ### Hybrid Caching, Sync & Academic Year Rollover
 - Tagged server loader (`src/lib/server-content.ts`) using `unstable_cache` (`content:*`, `revalidate: 3600`) hydrating `ContentProvider` with `initialData`.
@@ -23,7 +25,7 @@ Official web platform for **SHAIDS (Student Hub for Artificial Intelligence & Da
 - June 1 Academic Year Cycle Engine (`FIRST_COMMITTEE_START_YEAR = 2026`, `useSyncExternalStore`) powering `AcademicYearSelector` across `/team`, `/events`, `/about/achievements/{projects,highlights,nptel}`, and flagship fests.
 
 ### Media Pipeline & Admin Console
-- Strict raster upload validation (`.svg` banned), `OffscreenCanvas` Web Worker image compression (`25 MB` cap → `1600px` WebP with main-thread fallback), and `ImageCropperModal` `1600px` WebP export.
+- Strict raster upload validation (`.svg` banned, `validateImageMagicBytes` header verification, `100 MP` decompression-bomb guard), `OffscreenCanvas` Web Worker image compression (`25 MB` cap → `1600px` WebP with main-thread fallback), CSPRNG `generateUUID()` storage keys, and `ImageCropperModal` `1600px` WebP export.
 - PDF brochure uploads (`uploadBrochureFile`) with `%PDF-` magic-byte verification and `15 MB` cap.
 - Drag/arrow gallery reordering, ID-based reordering across filtered academic years, **Audit & Storage** tab (logs + orphan scanner), and Superadmin-only **Manage Admins** tab.
 
@@ -47,10 +49,12 @@ Official web platform for **SHAIDS (Student Hub for Artificial Intelligence & Da
 - `/robots.txt`, `/sitemap.xml`
 
 ### Admin & API Routes
-- `/admin`, `/admin/login`
+- `/admin`, `/admin/login`, `/admin/invite`
 - `GET /api/health`
 - `POST /api/revalidate`
 - `GET | POST | PATCH | DELETE /api/admin/users` (Superadmin-only)
+- `GET | POST | DELETE /api/admin/invites` (Superadmin-only)
+- `GET | POST /api/admin/accept-invite`
 - `GET /api/admin/audit-logs`
 - `GET | DELETE /api/admin/storage-orphans`
 
@@ -69,6 +73,7 @@ Open `http://localhost:3001`.
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY` — Supabase anon/public key
 - `SUPABASE_SERVICE_ROLE_KEY` — server-only key for `/api/admin/*` routes
 - `REVALIDATE_SECRET` — optional server-only secret for `/api/revalidate`
+- `SMTP_USER` / `SMTP_PASS` — SMTP credentials for one-time admin invite emails (optional `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM`)
 
 ## Quality Gate (`.github/workflows/ci.yml`)
 Runs on pushes and pull requests to `main`:
