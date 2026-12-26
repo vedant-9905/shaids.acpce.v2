@@ -258,44 +258,39 @@ export default function CollapsingHeroSection() {
                 className="text-[#ffffff] pointer-events-auto select-none"
                 style={{
                   fontFamily: `'Archivo', sans-serif`,
-                  fontWeight: 400,
                 }}
               >
                 <span
-                  className="block whitespace-nowrap text-white/90"
+                  className="block whitespace-nowrap text-white/80"
                   style={{
-                    fontSize: "clamp(22px, 2.5vw, 34px)",
+                    fontSize: "clamp(24px, 2.7vw, 36px)",
+                    fontWeight: 400,
                     letterSpacing: "-0.025em",
-                    lineHeight: "1.08",
+                    lineHeight: "1.12",
                   }}
                 >
-                  <RandomSplitText text="Innovating Intelligence" initialDelay={0.1} staggerDuration={0.028} />
+                  <RandomSplitText text="Innovating Intelligence" initialDelay={0.08} staggerDuration={0.025} />
                 </span>
-                <span className="block mt-1 whitespace-nowrap" style={{ lineHeight: "0.94" }}>
-                  <span
-                    className="text-white/90"
-                    style={{
-                      fontSize: "clamp(30px, 3.6vw, 48px)",
-                      letterSpacing: "-0.025em",
-                    }}
-                  >
-                    <RandomSplitText text="at " initialDelay={0.3} />
+                <span
+                  className="block mt-1.5 whitespace-nowrap"
+                  style={{
+                    fontSize: "clamp(54px, 7.2vw, 96px)",
+                    letterSpacing: "-0.038em",
+                    lineHeight: "0.9",
+                  }}
+                >
+                  <span className="text-white/50" style={{ fontWeight: 300 }}>
+                    <RandomSplitText text="at " initialDelay={0.28} />
                   </span>
-                  <span
-                    style={{
-                      fontSize: "clamp(56px, 7.6vw, 102px)",
-                      fontWeight: 500,
-                      letterSpacing: "-0.035em",
-                    }}
-                  >
-                    <RandomSplitText text="SHAIDS" initialDelay={0.4} />
+                  <span className="text-white" style={{ fontWeight: 500 }}>
+                    <RandomSplitText text="SHAIDS" initialDelay={0.38} />
                   </span>
                 </span>
               </h1>
 
               {/* SHAIDS Info Statement */}
-              <p className="text-[17px] font-normal text-[#f3f3f3]/90 leading-[1.42] font-sans mt-5 mb-2 max-w-[540px] pointer-events-auto tracking-tight">
-                The official student community of <strong className="font-semibold text-white">Department of Artificial Intelligence & Data Science at ACPCE</strong>. We are the bridge between academic theory and the cutting-edge reality of <strong className="font-semibold text-white">AI & Data Science</strong>.
+              <p className="text-[15.5px] md:text-[16px] font-normal text-white/72 leading-[1.55] font-sans mt-6 mb-2 max-w-[490px] pointer-events-auto tracking-[-0.01em]">
+                The official student community of <strong className="font-medium text-white/95">Department of Artificial Intelligence &amp; Data Science at ACPCE</strong>. We are the bridge between academic theory and the cutting-edge reality of <strong className="font-medium text-white/95">AI &amp; Data Science</strong>.
               </p>
 
               {/* Stacked Action Buttons matching reference structure */}
