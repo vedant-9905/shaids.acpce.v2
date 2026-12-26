@@ -252,79 +252,25 @@ export default function CollapsingHeroSection() {
             {/* Middle Main Header & CTA Buttons */}
             <motion.div
               style={{ opacity: heroTextOpacity, y: heroTextY, visibility: heroTextVisibility, display: heroTextDisplay }}
-              className="title-wrapper flex flex-col items-start max-w-[640px]"
+              className="title-wrapper flex flex-col items-start max-w-[620px]"
             >
-              {/* Hero Tagline */}
-              <p
-                className="text-white/95 pointer-events-auto select-none mb-2"
+              <h1
+                className="text-[#ffffff] pointer-events-auto select-none"
                 style={{
                   fontFamily: `'Archivo', sans-serif`,
-                  fontSize: "clamp(26px, 3.2vw, 44px)",
+                  fontSize: "clamp(54px, 7.6vw, 92px)",
                   fontWeight: 400,
-                  letterSpacing: "-0.03em",
-                  lineHeight: "1.02",
+                  letterSpacing: "-3.0px",
+                  lineHeight: "0.95"
                 }}
               >
-                <RandomSplitText
-                  text="Innovating Intelligence"
-                  initialDelay={0.08}
-                  staggerDuration={0.028}
-                />
-                <span className="ml-2 text-[0.55em] font-normal tracking-normal text-white/65 align-baseline">
-                  at
-                </span>
-              </p>
-
-              <div className="inline-grid grid-cols-[max-content] max-w-full">
-                <h1
-                  className="pointer-events-auto select-none whitespace-nowrap"
-                  style={{
-                    fontFamily: `'Archivo', sans-serif`,
-                    fontSize: "clamp(74px, 10vw, 134px)",
-                    fontWeight: 600,
-                    letterSpacing: "-0.04em",
-                    lineHeight: "0.86",
-                  }}
-                >
-                  <motion.span
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                    className="inline-block bg-clip-text text-transparent"
-                    style={{
-                      backgroundImage:
-                        "linear-gradient(180deg, #ffffff 18%, #e6f0ff 68%, #b3d0f7 100%)",
-                    }}
-                  >
-                    SHAIDS
-                  </motion.span>
-                </h1>
-
-                {/* Full Form Identity Line — matched flush to SHAIDS left & right edges */}
-                <p
-                  aria-label="Student Hub for Artificial Intelligence and Data Science"
-                  className="mt-1 w-full [contain:inline-size] px-[0.12em] pointer-events-auto font-sans font-medium uppercase leading-[1.25] text-white/72 text-[11px] tracking-[0.1em] lg:flex lg:items-center lg:justify-between lg:whitespace-nowrap lg:text-[clamp(9.5px,0.92vw,12.5px)] lg:tracking-[0.04em]"
-                >
-                  {[
-                    "Student",
-                    "Hub",
-                    "for",
-                    "Artificial",
-                    "Intelligence",
-                    "&",
-                    "Data",
-                    "Science",
-                  ].map((word, idx, arr) => (
-                    <span key={word}>
-                      {word}
-                      {idx < arr.length - 1 ? <span className="lg:hidden"> </span> : null}
-                    </span>
-                  ))}
-                </p>
-              </div>
+                <RandomSplitText text="Innovating" initialDelay={0.1} />
+                <br />
+                <RandomSplitText text="Intelligence" initialDelay={0.28} />
+              </h1>
 
               {/* SHAIDS Info Statement */}
-              <p className="text-[15.5px] md:text-[16.5px] font-normal text-[#f3f3f3]/90 leading-[1.45] font-sans mt-5 mb-1 max-w-[520px] pointer-events-auto tracking-tight">
+              <p className="text-[17.5px] font-normal text-[#f3f3f3]/90 leading-[1.42] font-sans mt-6 mb-2 max-w-[540px] pointer-events-auto tracking-tight">
                 The official student community of <strong className="font-semibold text-white">Department of Artificial Intelligence & Data Science at ACPCE</strong>. We are the bridge between academic theory and the cutting-edge reality of <strong className="font-semibold text-white">AI & Data Science</strong>.
               </p>
 
