@@ -260,7 +260,7 @@ export default function CollapsingHeroSection() {
                   style={{
                     fontFamily: `'Archivo', sans-serif`,
                     fontSize: "clamp(72px, 9.6vw, 128px)",
-                    fontWeight: 700,
+                    fontWeight: 600,
                     letterSpacing: "-0.025em",
                     lineHeight: "0.88",
                   }}
