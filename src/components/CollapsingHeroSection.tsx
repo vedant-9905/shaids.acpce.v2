@@ -282,7 +282,7 @@ export default function CollapsingHeroSection() {
                 {/* Full Form Identity Line — matched flush to SHAIDS left & right edges */}
                 <p
                   aria-label="Student Hub for Artificial Intelligence and Data Science"
-                  className="mt-3 w-full [contain:inline-size] px-[0.12em] pointer-events-auto font-sans font-medium uppercase leading-[1.35] text-white/72 text-[11px] tracking-[0.1em] lg:flex lg:items-center lg:justify-between lg:whitespace-nowrap lg:text-[clamp(9.5px,0.92vw,12.5px)] lg:tracking-[0.04em]"
+                  className="mt-1 w-full [contain:inline-size] px-[0.12em] pointer-events-auto font-sans font-medium uppercase leading-[1.25] text-white/72 text-[11px] tracking-[0.1em] lg:flex lg:items-center lg:justify-between lg:whitespace-nowrap lg:text-[clamp(9.5px,0.92vw,12.5px)] lg:tracking-[0.04em]"
                 >
                   {[
                     "Student",
