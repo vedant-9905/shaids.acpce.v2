@@ -252,25 +252,49 @@ export default function CollapsingHeroSection() {
             {/* Middle Main Header & CTA Buttons */}
             <motion.div
               style={{ opacity: heroTextOpacity, y: heroTextY, visibility: heroTextVisibility, display: heroTextDisplay }}
-              className="title-wrapper flex flex-col items-start max-w-[620px]"
+              className="title-wrapper flex flex-col items-start max-w-[640px]"
             >
               <h1
                 className="text-[#ffffff] pointer-events-auto select-none"
                 style={{
                   fontFamily: `'Archivo', sans-serif`,
-                  fontSize: "clamp(54px, 7.6vw, 92px)",
-                  fontWeight: 400,
-                  letterSpacing: "-3.0px",
-                  lineHeight: "0.95"
+                  fontSize: "clamp(58px, 8.8vw, 118px)",
+                  fontWeight: 500,
+                  letterSpacing: "-0.04em",
+                  lineHeight: "0.9",
                 }}
               >
-                <RandomSplitText text="Innovating" initialDelay={0.1} />
-                <br />
-                <RandomSplitText text="Intelligence" initialDelay={0.28} />
+                <RandomSplitText text="SHAIDS" initialDelay={0.05} />
               </h1>
 
+              {/* Full Form Identity Line */}
+              <div className="mt-2.5 flex items-center gap-2 pointer-events-auto">
+                <span className="w-[6px] h-[6px] bg-[#0e76ff] shrink-0" aria-hidden="true" />
+                <p className="font-mono text-[10.5px] sm:text-[12px] font-medium uppercase tracking-[0.12em] leading-[1.35] text-[#bae6fd]">
+                  Student Hub for Artificial Intelligence &amp; Data Science
+                </p>
+              </div>
+
+              {/* Hero Tagline */}
+              <p
+                className="text-white/95 pointer-events-auto select-none mt-4"
+                style={{
+                  fontFamily: `'Archivo', sans-serif`,
+                  fontSize: "clamp(26px, 3.2vw, 44px)",
+                  fontWeight: 400,
+                  letterSpacing: "-0.03em",
+                  lineHeight: "1.02",
+                }}
+              >
+                <RandomSplitText
+                  text="Innovating Intelligence"
+                  initialDelay={0.22}
+                  staggerDuration={0.028}
+                />
+              </p>
+
               {/* SHAIDS Info Statement */}
-              <p className="text-[17.5px] font-normal text-[#f3f3f3]/90 leading-[1.42] font-sans mt-6 mb-2 max-w-[540px] pointer-events-auto tracking-tight">
+              <p className="text-[15.5px] md:text-[16.5px] font-normal text-[#f3f3f3]/90 leading-[1.45] font-sans mt-4 mb-1 max-w-[520px] pointer-events-auto tracking-tight">
                 The official student community of <strong className="font-semibold text-white">Department of Artificial Intelligence & Data Science at ACPCE</strong>. We are the bridge between academic theory and the cutting-edge reality of <strong className="font-semibold text-white">AI & Data Science</strong>.
               </p>
 
