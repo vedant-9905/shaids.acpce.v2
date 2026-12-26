@@ -270,6 +270,9 @@ export default function CollapsingHeroSection() {
                   initialDelay={0.08}
                   staggerDuration={0.028}
                 />
+                <span className="ml-2 text-[0.55em] font-normal tracking-normal text-white/65 align-baseline">
+                  at
+                </span>
               </p>
 
               <div className="inline-grid grid-cols-[max-content] max-w-full">
