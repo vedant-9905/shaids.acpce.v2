@@ -17,6 +17,7 @@ import {
 import TextReveal from "@/components/TextReveal";
 import { DetailLoadingState, DetailNotFoundState } from "@/components/DetailStateCards";
 import { isEventCompleted, useContent } from "@/context/content-context";
+import { SITE_URL } from "@/lib/seo";
 import { formatDisplayDate, sanitizeSafeUrl } from "@/lib/utils";
 
 const ImageLightbox = dynamic(() => import("@/components/ImageLightbox"), { ssr: false });
@@ -74,7 +75,7 @@ export default function EventDetailPage({ params }: { params: Promise<{ id: stri
     organizer: {
       "@type": "Organization",
       name: event.organizer || "SHAIDS — Department of AI & Data Science, ACPCE",
-      url: "https://shaids-acpce.org",
+      url: SITE_URL,
     },
   };
 

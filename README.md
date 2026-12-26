@@ -68,7 +68,7 @@ npm run dev
 Open `http://localhost:3001`.
 
 ### Environment Variables
-- `NEXT_PUBLIC_SITE_URL` — canonical site URL (defaults to `https://shaids-acpce.org`)
+- `NEXT_PUBLIC_SITE_URL` — canonical site URL (defaults to `https://shaids-acpce-v2.vercel.app`)
 - `NEXT_PUBLIC_SUPABASE_URL` — Supabase project URL
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY` — Supabase anon/public key
 - `SUPABASE_SERVICE_ROLE_KEY` — server-only key for `/api/admin/*` routes

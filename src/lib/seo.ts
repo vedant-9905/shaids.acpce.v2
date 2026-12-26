@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { sanitizeSafeUrl } from "./utils";
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://shaids-acpce.org"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://shaids-acpce-v2.vercel.app"
 ).replace(/\/+$/, "");
 
 export const SITE_NAME = "SHAIDS | Student Hub for AI & Data Science - ACPCE";
