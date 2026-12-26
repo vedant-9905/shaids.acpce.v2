@@ -262,26 +262,34 @@ export default function CollapsingHeroSection() {
                 }}
               >
                 <span
-                  className="block"
+                  className="block whitespace-nowrap text-white/90"
                   style={{
-                    fontSize: "clamp(36px, 4.8vw, 60px)",
-                    letterSpacing: "-1.8px",
-                    lineHeight: "0.98",
+                    fontSize: "clamp(22px, 2.5vw, 34px)",
+                    letterSpacing: "-0.025em",
+                    lineHeight: "1.08",
                   }}
                 >
-                  <RandomSplitText text="Innovating" initialDelay={0.1} />
-                  <br />
-                  <RandomSplitText text="Intelligence" initialDelay={0.26} />
+                  <RandomSplitText text="Innovating Intelligence" initialDelay={0.1} staggerDuration={0.028} />
                 </span>
-                <span
-                  className="block mt-1"
-                  style={{
-                    fontSize: "clamp(48px, 6.8vw, 86px)",
-                    letterSpacing: "-2.8px",
-                    lineHeight: "0.95",
-                  }}
-                >
-                  <RandomSplitText text="at SHAIDS" initialDelay={0.42} />
+                <span className="block mt-1 whitespace-nowrap" style={{ lineHeight: "0.94" }}>
+                  <span
+                    className="text-white/90"
+                    style={{
+                      fontSize: "clamp(30px, 3.6vw, 48px)",
+                      letterSpacing: "-0.025em",
+                    }}
+                  >
+                    <RandomSplitText text="at " initialDelay={0.3} />
+                  </span>
+                  <span
+                    style={{
+                      fontSize: "clamp(56px, 7.6vw, 102px)",
+                      fontWeight: 500,
+                      letterSpacing: "-0.035em",
+                    }}
+                  >
+                    <RandomSplitText text="SHAIDS" initialDelay={0.4} />
+                  </span>
                 </span>
               </h1>
 
