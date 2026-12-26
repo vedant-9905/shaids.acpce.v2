@@ -291,8 +291,9 @@ export default function CollapsingHeroSection() {
                   <span
                     className="text-white"
                     style={{
-                      fontSize: "clamp(59px, 7.9vw, 106px)",
+                      fontSize: "clamp(70px, 9.2vw, 124px)",
                       fontWeight: 500,
+                      letterSpacing: "-0.025em",
                     }}
                   >
                     <RandomSplitText text="SHAIDS" initialDelay={0.38} />
