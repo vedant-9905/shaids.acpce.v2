@@ -45,40 +45,69 @@ export default function AdminInvitesPanel() {
     };
   }, []);
 
+  const fetchInvitesData = useCallback(async () => {
+    const headers = await getAuthHeaders();
+    if (!headers) {
+      return {
+        configured: false,
+        tableReady: false,
+        invites: [] as InviteRecord[],
+        nowMs: Date.now(),
+      };
+    }
+    const res = await fetch("/api/admin/invites", { headers, cache: "no-store" });
+    const json = (await res.json()) as {
+      configured?: boolean;
+      tableReady?: boolean;
+      invites?: InviteRecord[];
+      error?: string;
+    };
+    if (!res.ok) {
+      throw new Error(json.error || "Failed to load admin invites.");
+    }
+    return {
+      configured: Boolean(json.configured),
+      tableReady: Boolean(json.tableReady),
+      invites: Array.isArray(json.invites) ? json.invites : [],
+      nowMs: Date.now(),
+    };
+  }, [getAuthHeaders]);
+
   const loadInvites = useCallback(async () => {
     try {
-      const headers = await getAuthHeaders();
-      if (!headers) {
-        setConfigured(false);
-        setTableReady(false);
-        setInvites([]);
-        return;
-      }
-      const res = await fetch("/api/admin/invites", { headers, cache: "no-store" });
-      const json = (await res.json()) as {
-        configured?: boolean;
-        tableReady?: boolean;
-        invites?: InviteRecord[];
-        error?: string;
-      };
-      if (!res.ok) {
-        toast.error(json.error || "Failed to load admin invites.");
-        return;
-      }
-      setConfigured(Boolean(json.configured));
-      setTableReady(Boolean(json.tableReady));
-      setInvites(Array.isArray(json.invites) ? json.invites : []);
-      setSnapshotMs(Date.now());
-    } catch {
-      toast.error("Unable to reach /api/admin/invites.");
+      const data = await fetchInvitesData();
+      setConfigured(data.configured);
+      setTableReady(data.tableReady);
+      setInvites(data.invites);
+      setSnapshotMs(data.nowMs);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Unable to reach /api/admin/invites.");
     } finally {
       setLoading(false);
     }
-  }, [getAuthHeaders]);
+  }, [fetchInvitesData]);
 
   useEffect(() => {
-    void loadInvites();
-  }, [loadInvites]);
+    let cancelled = false;
+    fetchInvitesData()
+      .then((data) => {
+        if (cancelled) return;
+        setConfigured(data.configured);
+        setTableReady(data.tableReady);
+        setInvites(data.invites);
+        setSnapshotMs(data.nowMs);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        toast.error(err instanceof Error ? err.message : "Unable to reach /api/admin/invites.");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [fetchInvitesData]);
 
   const handleCreateInvite = async (e: React.FormEvent) => {
     e.preventDefault();
