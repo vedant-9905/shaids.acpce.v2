@@ -258,19 +258,21 @@ export default function CollapsingHeroSection() {
                 className="text-[#ffffff] pointer-events-auto select-none"
                 style={{
                   fontFamily: `'Archivo', sans-serif`,
-                  fontSize: "clamp(54px, 7.6vw, 92px)",
+                  fontSize: "clamp(48px, 6.8vw, 86px)",
                   fontWeight: 400,
-                  letterSpacing: "-3.0px",
+                  letterSpacing: "-2.8px",
                   lineHeight: "0.95"
                 }}
               >
                 <RandomSplitText text="Innovating" initialDelay={0.1} />
                 <br />
-                <RandomSplitText text="Intelligence" initialDelay={0.28} />
+                <RandomSplitText text="Intelligence" initialDelay={0.26} />
+                <br />
+                <RandomSplitText text="at SHAIDS" initialDelay={0.42} />
               </h1>
 
               {/* SHAIDS Info Statement */}
-              <p className="text-[17.5px] font-normal text-[#f3f3f3]/90 leading-[1.42] font-sans mt-6 mb-2 max-w-[540px] pointer-events-auto tracking-tight">
+              <p className="text-[17px] font-normal text-[#f3f3f3]/90 leading-[1.42] font-sans mt-5 mb-2 max-w-[540px] pointer-events-auto tracking-tight">
                 The official student community of <strong className="font-semibold text-white">Department of Artificial Intelligence & Data Science at ACPCE</strong>. We are the bridge between academic theory and the cutting-edge reality of <strong className="font-semibold text-white">AI & Data Science</strong>.
               </p>
 
