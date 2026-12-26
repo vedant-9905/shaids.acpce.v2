@@ -258,17 +258,31 @@ export default function CollapsingHeroSection() {
                 className="text-[#ffffff] pointer-events-auto select-none"
                 style={{
                   fontFamily: `'Archivo', sans-serif`,
-                  fontSize: "clamp(48px, 6.8vw, 86px)",
                   fontWeight: 400,
-                  letterSpacing: "-2.8px",
-                  lineHeight: "0.95"
                 }}
               >
-                <RandomSplitText text="Innovating" initialDelay={0.1} />
-                <br />
-                <RandomSplitText text="Intelligence" initialDelay={0.26} />
-                <br />
-                <RandomSplitText text="at SHAIDS" initialDelay={0.42} />
+                <span
+                  className="block"
+                  style={{
+                    fontSize: "clamp(36px, 4.8vw, 60px)",
+                    letterSpacing: "-1.8px",
+                    lineHeight: "0.98",
+                  }}
+                >
+                  <RandomSplitText text="Innovating" initialDelay={0.1} />
+                  <br />
+                  <RandomSplitText text="Intelligence" initialDelay={0.26} />
+                </span>
+                <span
+                  className="block mt-1"
+                  style={{
+                    fontSize: "clamp(48px, 6.8vw, 86px)",
+                    letterSpacing: "-2.8px",
+                    lineHeight: "0.95",
+                  }}
+                >
+                  <RandomSplitText text="at SHAIDS" initialDelay={0.42} />
+                </span>
               </h1>
 
               {/* SHAIDS Info Statement */}
