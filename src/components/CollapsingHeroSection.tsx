@@ -268,12 +268,9 @@ export default function CollapsingHeroSection() {
               </h1>
 
               {/* Full Form Identity Line */}
-              <div className="mt-2.5 flex items-center gap-2 pointer-events-auto">
-                <span className="w-[6px] h-[6px] bg-[#0e76ff] shrink-0" aria-hidden="true" />
-                <p className="font-mono text-[10.5px] sm:text-[12px] font-medium uppercase tracking-[0.12em] leading-[1.35] text-[#bae6fd]">
-                  Student Hub for Artificial Intelligence &amp; Data Science
-                </p>
-              </div>
+              <p className="mt-2.5 pointer-events-auto font-sans text-[12px] sm:text-[13.5px] font-medium uppercase tracking-[0.16em] leading-[1.35] text-white/75">
+                Student Hub for Artificial Intelligence &amp; Data Science
+              </p>
 
               {/* Hero Tagline */}
               <p
