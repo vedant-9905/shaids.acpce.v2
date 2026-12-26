@@ -268,13 +268,17 @@ export default function CollapsingHeroSection() {
               </h1>
 
               {/* Full Form Identity Line */}
-              <p className="mt-2.5 pointer-events-auto font-sans text-[12px] sm:text-[13.5px] font-medium uppercase tracking-[0.16em] leading-[1.35] text-white/75">
+              <p className="mt-2 pointer-events-auto font-sans text-[13.5px] sm:text-[15.5px] font-medium tracking-[0.04em] leading-[1.35] bg-gradient-to-r from-white via-[#e0f2fe] to-[#93c5fd] bg-clip-text text-transparent">
                 Student Hub for Artificial Intelligence &amp; Data Science
               </p>
+              <div
+                aria-hidden="true"
+                className="mt-3.5 h-[1.5px] w-16 bg-gradient-to-r from-[#38bdf8] via-[#60a5fa]/70 to-transparent pointer-events-none"
+              />
 
               {/* Hero Tagline */}
               <p
-                className="text-white/95 pointer-events-auto select-none mt-4"
+                className="text-white/95 pointer-events-auto select-none mt-3.5"
                 style={{
                   fontFamily: `'Archivo', sans-serif`,
                   fontSize: "clamp(26px, 3.2vw, 44px)",
