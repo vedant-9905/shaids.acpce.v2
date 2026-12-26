@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Activity, HardDrive, RefreshCw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import AdminMfaCard from "./AdminMfaCard";
 import { useAdminAuth } from "./AdminShell";
 
 interface AuditLogRow {
@@ -157,6 +158,8 @@ export default function AdminAuditStorageTab() {
 
   return (
     <div className="space-y-10">
+      <AdminMfaCard />
+
       {/* Audit Log Stream */}
       <section className="space-y-4">
         <div className="flex flex-wrap justify-between items-center gap-4">

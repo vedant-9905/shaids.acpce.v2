@@ -3,7 +3,7 @@ import { SITE_URL } from "@/lib/seo";
 import { isValidUUID } from "@/lib/supabase";
 import {
   appendAuditLog,
-  checkRateLimit,
+  checkDistributedRateLimit,
   generateInviteToken,
   getClientIp,
   getSupabaseAdmin,
@@ -29,7 +29,7 @@ function isMissingInviteTableError(msg?: string): boolean {
 }
 
 export async function GET(request: Request) {
-  const rate = checkRateLimit(`invites-list:${getClientIp(request)}`, 60, 60_000);
+  const rate = await checkDistributedRateLimit(`invites-list:${getClientIp(request)}`, 60, 60_000);
   if (!rate.allowed) {
     return noStoreJson({ error: "Too many requests." }, 429, {
       "Retry-After": String(rate.retryAfterSec),
@@ -77,7 +77,7 @@ export async function POST(request: Request) {
   }
 
   const ip = getClientIp(request);
-  const rate = checkRateLimit(`create-invite:${auth.user.id}:${ip}`, 25, 10 * 60 * 1000);
+  const rate = await checkDistributedRateLimit(`create-invite:${auth.user.id}:${ip}`, 25, 10 * 60 * 1000);
   if (!rate.allowed) {
     return noStoreJson({ error: "Too many invite requests. Try again shortly." }, 429, {
       "Retry-After": String(rate.retryAfterSec),

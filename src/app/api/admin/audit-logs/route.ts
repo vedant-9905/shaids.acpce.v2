@@ -1,5 +1,5 @@
 import {
-  checkRateLimit,
+  checkDistributedRateLimit,
   getClientIp,
   getSupabaseAdmin,
   noStoreJson,
@@ -7,7 +7,7 @@ import {
 } from "@/lib/supabase-admin";
 
 export async function GET(req: Request) {
-  const rate = checkRateLimit(`audit-logs:${getClientIp(req)}`, 60, 60_000);
+  const rate = await checkDistributedRateLimit(`audit-logs:${getClientIp(req)}`, 60, 60_000);
   if (!rate.allowed) {
     return noStoreJson({ error: "Too many requests." }, 429, {
       "Retry-After": String(rate.retryAfterSec),

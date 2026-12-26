@@ -297,3 +297,65 @@ export function getClientIp(req: Request): string {
   }
   return req.headers.get("x-real-ip") || "unknown";
 }
+
+/**
+ * Distributed sliding-window counter backed by Upstash Redis REST API when
+ * UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN are configured.
+ * Falls back cleanly to the in-memory limiter in single-instance / local environments.
+ */
+export async function checkDistributedRateLimit(
+  key: string,
+  limit = 60,
+  windowMs = 60_000
+): Promise<{ allowed: boolean; retryAfterSec: number }> {
+  const restUrl = process.env.UPSTASH_REDIS_REST_URL?.replace(/\/+$/, "") || "";
+  const restToken = process.env.UPSTASH_REDIS_REST_TOKEN?.trim() || "";
+
+  if (!restUrl || !restToken) {
+    return checkRateLimit(key, limit, windowMs);
+  }
+
+  try {
+    const namespacedKey = `shaids:rl:${key}`;
+    const res = await fetch(`${restUrl}/pipeline`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${restToken}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify([
+        ["INCR", namespacedKey],
+        ["PTTL", namespacedKey],
+      ]),
+      cache: "no-store",
+    });
+
+    if (!res.ok) {
+      return checkRateLimit(key, limit, windowMs);
+    }
+
+    const results = (await res.json()) as Array<{ result?: number }>;
+    const count = Number(results?.[0]?.result ?? 1);
+    let pttl = Number(results?.[1]?.result ?? -1);
+
+    if (count === 1 || pttl < 0) {
+      void fetch(`${restUrl}/pexpire/${encodeURIComponent(namespacedKey)}/${Math.trunc(windowMs)}`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${restToken}` },
+        cache: "no-store",
+      }).catch(() => {});
+      pttl = windowMs;
+    }
+
+    if (count > limit) {
+      return {
+        allowed: false,
+        retryAfterSec: Math.max(1, Math.ceil(pttl / 1000)),
+      };
+    }
+
+    return { allowed: true, retryAfterSec: 0 };
+  } catch {
+    return checkRateLimit(key, limit, windowMs);
+  }
+}

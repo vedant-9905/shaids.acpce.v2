@@ -82,11 +82,59 @@ export const ALLOWED_IMAGE_MIME_TO_EXT: Record<string, string> = {
     'image/png': 'png',
     'image/webp': 'webp',
     'image/gif': 'gif',
+    'image/heic': 'heic',
+    'image/heif': 'heif',
 };
+
+const HEIC_BRANDS = new Set([
+    'heic',
+    'heix',
+    'hevc',
+    'hevx',
+    'heim',
+    'heis',
+    'hevm',
+    'hevs',
+    'mif1',
+    'msf1',
+]);
+
+export function isHeicFile(file: File): boolean {
+    const type = (file.type || '').toLowerCase();
+    const name = (file.name || '').toLowerCase();
+    return (
+        type === 'image/heic' ||
+        type === 'image/heif' ||
+        name.endsWith('.heic') ||
+        name.endsWith('.heif')
+    );
+}
+
+async function convertHeicToJpeg(file: File): Promise<File> {
+    if (typeof window === 'undefined') {
+        throw new Error('HEIC conversion is only supported in the browser.');
+    }
+    const mod = await import('heic2any');
+    const heic2any = mod.default;
+    const converted = await heic2any({
+        blob: file,
+        toType: 'image/jpeg',
+        quality: 0.9,
+    });
+    const jpegBlob = Array.isArray(converted) ? converted[0] : converted;
+    if (!jpegBlob || jpegBlob.size === 0) {
+        throw new Error('Could not convert HEIC/HEIF photo to JPEG.');
+    }
+    const baseName = file.name.replace(/\.[^/.]+$/, '') || 'upload';
+    return new File([jpegBlob], `${baseName}.jpg`, {
+        type: 'image/jpeg',
+        lastModified: Date.now(),
+    });
+}
 
 /**
  * Verifies actual file header magic bytes match the declared raster MIME type
- * so spoofed HTML/SVG/script payloads cannot masquerade as allowed images.
+ * (including ISO BMFF `ftyp` brands for HEIC/HEIF) so spoofed payloads are rejected.
  */
 export async function validateImageMagicBytes(file: File): Promise<void> {
     if (typeof file.slice !== 'function') return;
@@ -108,10 +156,14 @@ export async function validateImageMagicBytes(file: File): Promise<void> {
         const riff = String.fromCharCode(...b.slice(0, 4));
         const webp = String.fromCharCode(...b.slice(8, 12));
         matches = b.length >= 12 && riff === 'RIFF' && webp === 'WEBP';
+    } else if (isHeicFile(file)) {
+        const ftyp = String.fromCharCode(...b.slice(4, 8));
+        const brand = String.fromCharCode(...b.slice(8, 12)).toLowerCase();
+        matches = b.length >= 12 && ftyp === 'ftyp' && HEIC_BRANDS.has(brand);
     }
 
     if (!matches) {
-        throw new Error('File contents do not match a valid JPG, PNG, WebP, or GIF image.');
+        throw new Error('File contents do not match a valid JPG, PNG, WebP, GIF, or HEIC image.');
     }
 }
 
@@ -128,14 +180,16 @@ export function validateUploadImageFile(
     if (file.type === 'image/svg+xml' || file.name.toLowerCase().endsWith('.svg')) {
         return {
             valid: false,
-            error: 'SVG files are blocked for security. Upload PNG, JPG, WebP, or GIF.',
+            error: 'SVG files are blocked for security. Upload PNG, JPG, WebP, GIF, or HEIC.',
         };
     }
-    const ext = ALLOWED_IMAGE_MIME_TO_EXT[file.type];
+    const ext =
+        ALLOWED_IMAGE_MIME_TO_EXT[file.type] ||
+        (isHeicFile(file) ? 'heic' : undefined);
     if (!ext) {
         return {
             valid: false,
-            error: `Unsupported image format (${file.type || 'unknown'}). Use JPG, PNG, WebP, or GIF.`,
+            error: `Unsupported image format (${file.type || 'unknown'}). Use JPG, PNG, WebP, GIF, or HEIC.`,
         };
     }
     if (file.size > maxBytes) {
@@ -298,10 +352,13 @@ export async function uploadMediaFile(file: File, bucket = 'shaids-assets'): Pro
         throw new Error(initialCheck.error);
     }
     await validateImageMagicBytes(file);
-    const processedFile = await compressImageFile(file);
+    const normalizedFile = isHeicFile(file) ? await convertHeicToJpeg(file) : file;
+    const processedFile = await compressImageFile(normalizedFile);
     const check = validateUploadImageFile(processedFile, MAX_DIRECT_UPLOAD_BYTES);
-    if (!check.valid) {
-        throw new Error(check.error);
+    if (!check.valid || check.ext === 'heic' || check.ext === 'heif') {
+        throw new Error(
+            check.valid ? 'HEIC conversion failed to produce a web-safe raster format.' : check.error
+        );
     }
 
     if (isSupabaseConfigured && supabase) {

@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { revalidatePath, revalidateTag } from "next/cache";
 import {
-  checkRateLimit,
+  checkDistributedRateLimit,
   getClientIp,
   isSameOriginRequest,
   noStoreJson,
@@ -33,7 +33,7 @@ function matchesRevalidateSecret(headerSecret: string | null): boolean {
  * Authenticated cache-tag invalidation endpoint for Next.js tagged server cache.
  */
 export async function POST(req: Request) {
-  const rate = checkRateLimit(`revalidate:${getClientIp(req)}`, 90, 60_000);
+  const rate = await checkDistributedRateLimit(`revalidate:${getClientIp(req)}`, 90, 60_000);
   if (!rate.allowed) {
     return noStoreJson({ error: "Too many revalidation requests." }, 429, {
       "Retry-After": String(rate.retryAfterSec),

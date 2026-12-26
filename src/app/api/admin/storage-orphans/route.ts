@@ -1,5 +1,7 @@
 import {
   appendAuditLog,
+  checkDistributedRateLimit,
+  getClientIp,
   getSupabaseAdmin,
   isSameOriginRequest,
   noStoreJson,
@@ -131,6 +133,12 @@ async function findOrphanFiles(): Promise<{
 }
 
 export async function GET(req: Request) {
+  const rate = await checkDistributedRateLimit(`orphans-get:${getClientIp(req)}`, 30, 60_000);
+  if (!rate.allowed) {
+    return noStoreJson({ error: "Too many requests." }, 429, {
+      "Retry-After": String(rate.retryAfterSec),
+    });
+  }
   const auth = await requireSuperadminCaller(req);
   if (!auth.ok) {
     return noStoreJson({ error: auth.error }, auth.status);

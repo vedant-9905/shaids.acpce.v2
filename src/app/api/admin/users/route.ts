@@ -1,6 +1,6 @@
 import {
   appendAuditLog,
-  checkRateLimit,
+  checkDistributedRateLimit,
   getClientIp,
   getSupabaseAdmin,
   isSameOriginRequest,
@@ -24,7 +24,7 @@ async function countSuperadmins(): Promise<number> {
 }
 
 export async function GET(req: Request) {
-  const rate = checkRateLimit(`admin-users:${getClientIp(req)}`, 60, 60_000);
+  const rate = await checkDistributedRateLimit(`admin-users:${getClientIp(req)}`, 60, 60_000);
   if (!rate.allowed) {
     return noStoreJson({ error: "Too many requests." }, 429, {
       "Retry-After": String(rate.retryAfterSec),
@@ -54,7 +54,7 @@ export async function POST(req: Request) {
     return noStoreJson({ error: "Cross-origin request denied." }, 403);
   }
 
-  const rate = checkRateLimit(`admin-users-write:${getClientIp(req)}`, 30, 60_000);
+  const rate = await checkDistributedRateLimit(`admin-users-write:${getClientIp(req)}`, 30, 60_000);
   if (!rate.allowed) {
     return noStoreJson({ error: "Too many requests." }, 429, {
       "Retry-After": String(rate.retryAfterSec),

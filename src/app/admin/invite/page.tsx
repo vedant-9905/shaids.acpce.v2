@@ -15,6 +15,7 @@ import {
   User,
 } from "lucide-react";
 import { toast } from "sonner";
+import TurnstileWidget, { TURNSTILE_SITE_KEY } from "@/components/TurnstileWidget";
 
 interface InviteValidationState {
   status: "checking" | "valid" | "invalid" | "completed";
@@ -41,6 +42,8 @@ function AdminInviteAcceptInner() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
   useEffect(() => {
     if (!token) return;
@@ -120,6 +123,10 @@ function AdminInviteAcceptInner() {
       toast.error("Passwords do not match.");
       return;
     }
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      toast.error("Please complete the human verification challenge.");
+      return;
+    }
 
     setSubmitting(true);
     try {
@@ -131,11 +138,13 @@ function AdminInviteAcceptInner() {
           email: inviteState.invitedEmail,
           displayName: cleanName,
           password,
+          turnstileToken,
         }),
       });
       const json = (await res.json()) as { success?: boolean; error?: string };
 
       if (!res.ok || !json.success) {
+        setTurnstileResetKey((prev) => prev + 1);
         toast.error(json.error || "Onboarding failed.");
         return;
       }
@@ -324,6 +333,11 @@ function AdminInviteAcceptInner() {
                 </span>
               ))}
             </div>
+
+            <TurnstileWidget
+              resetKey={turnstileResetKey}
+              onTokenChange={setTurnstileToken}
+            />
 
             <button
               type="submit"

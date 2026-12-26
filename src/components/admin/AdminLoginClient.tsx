@@ -7,6 +7,7 @@ import { AlertTriangle, ArrowLeft, KeyRound, Lock, ShieldCheck } from "lucide-re
 import { toast } from "sonner";
 import { clearAuthStorage, isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { isValidEmail } from "@/lib/utils";
+import TurnstileWidget, { TURNSTILE_SITE_KEY } from "@/components/TurnstileWidget";
 
 const ADMIN_SESSION_KEY = "shaids_admin_session";
 const IS_PRODUCTION = process.env.NODE_ENV === "production";
@@ -20,6 +21,8 @@ export default function AdminLoginClient() {
   const [lockedUntil, setLockedUntil] = useState(0);
   const [mfaFactorId, setMfaFactorId] = useState<string | null>(null);
   const [mfaCode, setMfaCode] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
   // Visiting /admin/login always resets auth state cleanly (ephemeral session policy).
   useEffect(() => {
@@ -130,14 +133,34 @@ export default function AdminLoginClient() {
       return;
     }
 
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      toast.error("Please complete the human verification challenge.");
+      return;
+    }
+
     setSubmitting(true);
     try {
+      if (TURNSTILE_SITE_KEY) {
+        const verifyRes = await fetch("/api/auth/verify-turnstile", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token: turnstileToken }),
+        });
+        const verifyJson = (await verifyRes.json()) as { ok?: boolean; error?: string };
+        if (!verifyRes.ok || !verifyJson.ok) {
+          setTurnstileResetKey((prev) => prev + 1);
+          toast.error(verifyJson.error || "Human verification failed. Please retry.");
+          return;
+        }
+      }
+
       if (isSupabaseConfigured && supabase) {
         const { data, error } = await supabase.auth.signInWithPassword({
           email: trimmedEmail,
           password,
         });
         if (error || !data.session || !data.user) {
+          setTurnstileResetKey((prev) => prev + 1);
           registerFailedAttempt(error?.message || "Invalid admin credentials.");
           return;
         }
@@ -308,6 +331,11 @@ export default function AdminLoginClient() {
                 className="w-full bg-[#080d1a] border border-[#262626] text-white px-3.5 py-2.5 focus:outline-none focus:border-[#0e76ff]"
               />
             </div>
+
+            <TurnstileWidget
+              resetKey={turnstileResetKey}
+              onTokenChange={setTurnstileToken}
+            />
 
             <button
               type="submit"

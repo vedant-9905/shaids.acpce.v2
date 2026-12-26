@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import {
   appendAuditLog,
-  checkRateLimit,
+  checkDistributedRateLimit,
   getClientIp,
   getSupabaseAdmin,
   hashInviteToken,
@@ -11,6 +11,7 @@ import {
   parseBoundedJson,
   type AdminRole,
 } from "@/lib/supabase-admin";
+import { verifyTurnstileToken } from "@/lib/turnstile";
 import { isValidEmail } from "@/lib/utils";
 
 export const runtime = "nodejs";
@@ -79,7 +80,7 @@ function validatePasswordPolicy(password: string, email: string, name: string): 
 
 export async function GET(request: NextRequest) {
   const ip = getClientIp(request);
-  const rate = checkRateLimit(`verify-invite:${ip}`, 20, 10 * 60 * 1000);
+  const rate = await checkDistributedRateLimit(`verify-invite:${ip}`, 20, 10 * 60 * 1000);
   if (!rate.allowed) {
     return noStoreJson(
       { valid: false, error: "Too many requests. Please wait a few minutes." },
@@ -129,7 +130,7 @@ export async function POST(request: NextRequest) {
   }
 
   const ip = getClientIp(request);
-  const rate = checkRateLimit(`accept-invite:${ip}`, 10, 10 * 60 * 1000);
+  const rate = await checkDistributedRateLimit(`accept-invite:${ip}`, 10, 10 * 60 * 1000);
   if (!rate.allowed) {
     return noStoreJson(
       { error: "Too many onboarding attempts. Please try again later." },
@@ -148,6 +149,16 @@ export async function POST(request: NextRequest) {
   }
 
   const payload = parsed.data;
+  const turnstileToken =
+    typeof payload.turnstileToken === "string" ? payload.turnstileToken : "";
+  const turnstileCheck = await verifyTurnstileToken(turnstileToken, ip);
+  if (!turnstileCheck.ok) {
+    return noStoreJson(
+      { error: turnstileCheck.error || "Please complete the human verification challenge." },
+      400
+    );
+  }
+
   const token = typeof payload.token === "string" ? payload.token.trim() : "";
   const email = typeof payload.email === "string" ? payload.email.trim().toLowerCase() : "";
   const displayName = typeof payload.displayName === "string" ? payload.displayName.trim() : "";
