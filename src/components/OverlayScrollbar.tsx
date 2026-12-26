@@ -67,7 +67,7 @@ export default function OverlayScrollbar() {
       }, 900);
     };
 
-    syncMetrics();
+    scheduleSync();
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", scheduleSync, { passive: true });
 

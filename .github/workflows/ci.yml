@@ -2,7 +2,7 @@ name: SHAIDS v2.0 CI Quality Gate
 
 on:
   push:
-    branches: [main, migration, ui-ux]
+    branches: [main]
   pull_request:
     branches: [main]
 
