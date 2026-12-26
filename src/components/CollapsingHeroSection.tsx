@@ -263,7 +263,7 @@ export default function CollapsingHeroSection() {
                 <span
                   className="block whitespace-nowrap text-white"
                   style={{
-                    fontSize: "clamp(38px, 4.25vw, 57px)",
+                    fontSize: "clamp(42px, 4.7vw, 63px)",
                     fontWeight: 400,
                     letterSpacing: "-0.025em",
                     lineHeight: "1.12",
