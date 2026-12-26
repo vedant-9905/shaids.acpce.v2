@@ -292,7 +292,7 @@ export default function CollapsingHeroSection() {
                     className="text-white"
                     style={{
                       fontSize: "clamp(70px, 9.2vw, 124px)",
-                      fontWeight: 500,
+                      fontWeight: 600,
                       letterSpacing: "-0.025em",
                     }}
                   >
