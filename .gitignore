@@ -41,3 +41,8 @@ yarn-error.log*
 next-env.d.ts
 
 .npm-cache/
+
+# local-only planning & agent instructions
+AGENTS.md
+V2_BLUEPRINT.md
+V2_IDEAS.md
