@@ -256,22 +256,33 @@ export default function CollapsingHeroSection() {
             >
               <div className="inline-grid grid-cols-[max-content] max-w-full">
                 <h1
-                  className="text-[#ffffff] pointer-events-auto select-none whitespace-nowrap"
+                  className="pointer-events-auto select-none whitespace-nowrap"
                   style={{
                     fontFamily: `'Archivo', sans-serif`,
-                    fontSize: "clamp(72px, 9.6vw, 128px)",
+                    fontSize: "clamp(74px, 10vw, 134px)",
                     fontWeight: 600,
-                    letterSpacing: "-0.025em",
-                    lineHeight: "0.88",
+                    letterSpacing: "-0.04em",
+                    lineHeight: "0.86",
                   }}
                 >
-                  <RandomSplitText text="SHAIDS" initialDelay={0.05} />
+                  <motion.span
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                    className="inline-block bg-clip-text text-transparent"
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(180deg, #ffffff 18%, #e6f0ff 68%, #b3d0f7 100%)",
+                    }}
+                  >
+                    SHAIDS
+                  </motion.span>
                 </h1>
 
                 {/* Full Form Identity Line — matched flush to SHAIDS left & right edges */}
                 <p
                   aria-label="Student Hub for Artificial Intelligence and Data Science"
-                  className="mt-2.5 w-full [contain:inline-size] px-[0.15em] pointer-events-auto font-sans font-medium uppercase leading-[1.35] text-white/75 text-[11px] tracking-[0.1em] lg:flex lg:items-center lg:justify-between lg:whitespace-nowrap lg:text-[clamp(9.5px,0.92vw,12.5px)] lg:tracking-[0.04em]"
+                  className="mt-3 w-full [contain:inline-size] px-[0.12em] pointer-events-auto font-sans font-medium uppercase leading-[1.35] text-white/72 text-[11px] tracking-[0.1em] lg:flex lg:items-center lg:justify-between lg:whitespace-nowrap lg:text-[clamp(9.5px,0.92vw,12.5px)] lg:tracking-[0.04em]"
                 >
                   {[
                     "Student",
