@@ -261,7 +261,7 @@ export default function CollapsingHeroSection() {
                 }}
               >
                 <span
-                  className="block whitespace-nowrap text-white/80"
+                  className="block whitespace-nowrap text-white"
                   style={{
                     fontSize: "clamp(36px, 4.05vw, 54px)",
                     fontWeight: 400,
@@ -279,7 +279,7 @@ export default function CollapsingHeroSection() {
                     lineHeight: "0.9",
                   }}
                 >
-                  <span className="text-white/50" style={{ fontWeight: 300 }}>
+                  <span className="text-white" style={{ fontWeight: 400 }}>
                     <RandomSplitText text="at " initialDelay={0.28} />
                   </span>
                   <span className="text-white" style={{ fontWeight: 500 }}>
@@ -289,8 +289,8 @@ export default function CollapsingHeroSection() {
               </h1>
 
               {/* SHAIDS Info Statement */}
-              <p className="text-[15.5px] md:text-[16px] font-normal text-white/72 leading-[1.55] font-sans mt-6 mb-2 max-w-[490px] pointer-events-auto tracking-[-0.01em]">
-                The official student community of <strong className="font-medium text-white/95">Department of Artificial Intelligence &amp; Data Science at ACPCE</strong>. We are the bridge between academic theory and the cutting-edge reality of <strong className="font-medium text-white/95">AI &amp; Data Science</strong>.
+              <p className="text-[16.5px] md:text-[17px] font-normal text-[#f3f3f3]/90 leading-[1.45] font-sans mt-6 mb-2 max-w-[520px] pointer-events-auto tracking-tight">
+                The official student community of <strong className="font-semibold text-white">Department of Artificial Intelligence &amp; Data Science at ACPCE</strong>. We are the bridge between academic theory and the cutting-edge reality of <strong className="font-semibold text-white">AI &amp; Data Science</strong>.
               </p>
 
               {/* Stacked Action Buttons matching reference structure */}
