@@ -385,10 +385,13 @@ INSERT INTO storage.buckets (id, name, public)
 VALUES ('shaids-assets', 'shaids-assets', true)
 ON CONFLICT (id) DO UPDATE SET public = true;
 
+-- Public buckets serve /storage/v1/object/public/* directly without needing an anon SELECT policy.
+-- Restricting SELECT to public.is_admin() blocks public file enumeration while keeping admin remove() working.
 DROP POLICY IF EXISTS "Public read shaids-assets" ON storage.objects;
-CREATE POLICY "Public read shaids-assets"
+DROP POLICY IF EXISTS "Admin read shaids-assets" ON storage.objects;
+CREATE POLICY "Admin read shaids-assets"
   ON storage.objects FOR SELECT
-  USING (bucket_id = 'shaids-assets');
+  USING (bucket_id = 'shaids-assets' AND public.is_admin());
 
 DROP POLICY IF EXISTS "Authenticated upload shaids-assets" ON storage.objects;
 DROP POLICY IF EXISTS "Admin upload shaids-assets" ON storage.objects;
