@@ -254,27 +254,36 @@ export default function CollapsingHeroSection() {
               style={{ opacity: heroTextOpacity, y: heroTextY, visibility: heroTextVisibility, display: heroTextDisplay }}
               className="title-wrapper flex flex-col items-start max-w-[640px]"
             >
-              <h1
-                className="text-[#ffffff] pointer-events-auto select-none"
-                style={{
-                  fontFamily: `'Archivo', sans-serif`,
-                  fontSize: "clamp(58px, 8.8vw, 118px)",
-                  fontWeight: 500,
-                  letterSpacing: "-0.04em",
-                  lineHeight: "0.9",
-                }}
-              >
-                <RandomSplitText text="SHAIDS" initialDelay={0.05} />
-              </h1>
+              {/* SHAIDS Brand Lockup (full form matches exact left/right ends on sm+) */}
+              <div className="inline-flex flex-col items-stretch w-fit max-w-full pointer-events-auto">
+                <h1
+                  className="text-[#ffffff] select-none"
+                  style={{
+                    fontFamily: `'Archivo', sans-serif`,
+                    fontSize: "clamp(64px, 9.2vw, 126px)",
+                    fontWeight: 700,
+                    letterSpacing: "-0.035em",
+                    lineHeight: "0.88",
+                  }}
+                >
+                  <RandomSplitText text="SHAIDS" initialDelay={0.05} />
+                </h1>
 
-              {/* Full Form Identity Line */}
-              <p className="mt-2 pointer-events-auto font-sans text-[13.5px] sm:text-[15.5px] font-medium tracking-[0.04em] leading-[1.35] bg-gradient-to-r from-white via-[#e0f2fe] to-[#93c5fd] bg-clip-text text-transparent">
-                Student Hub for Artificial Intelligence &amp; Data Science
-              </p>
-              <div
-                aria-hidden="true"
-                className="mt-3.5 h-[1.5px] w-16 bg-gradient-to-r from-[#38bdf8] via-[#60a5fa]/70 to-transparent pointer-events-none"
-              />
+                {/* Full Form Identity Line */}
+                <p
+                  className="mt-2.5 w-full font-sans font-medium leading-[1.3] bg-gradient-to-r from-white via-[#e0f2fe] to-[#93c5fd] bg-clip-text text-transparent sm:whitespace-nowrap sm:text-justify sm:[text-align-last:justify]"
+                  style={{
+                    fontSize: "clamp(12px, 1.24vw, 16.5px)",
+                  }}
+                >
+                  Student Hub for Artificial Intelligence &amp; Data Science
+                </p>
+
+                <div
+                  aria-hidden="true"
+                  className="mt-3.5 h-[1px] w-full bg-gradient-to-r from-[#38bdf8]/80 via-[#93c5fd]/45 to-transparent pointer-events-none"
+                />
+              </div>
 
               {/* Hero Tagline */}
               <p
@@ -365,35 +374,35 @@ export default function CollapsingHeroSection() {
                   href="/events"
                   className="card-latest-press has-pin has-pin--light w-full group text-left"
                 >
-                <div className="header">
-                  <div className="eyebrow flex items-center gap-1.5 text-[12px] tracking-wider text-white">
-                    <span>ANNUAL TECH FEST</span>
+                  <div className="header">
+                    <div className="eyebrow flex items-center gap-1.5 text-[12px] tracking-wider text-white">
+                      <span>ANNUAL TECH FEST</span>
+                    </div>
+                    <div className="date text-[12px] tracking-wider text-[#f3f3f3]/60">AUG 10, 2026</div>
                   </div>
-                  <div className="date text-[12px] tracking-wider text-[#f3f3f3]/60">AUG 10, 2026</div>
-                </div>
-                <div className="body mt-4">
-                  <div className="summary text-[15px] font-medium text-white leading-snug">
-                    VECTORS 2026: National AI Hackathon & Tech Fest Announced
-                  </div>
-                  <div className="ui-button primary allow-parent-hover has-icon cta shrink-0">
-                    <div className="icon theme-dark btn-secondary group-hover:bg-[#0e76ff] transition-colors">
-                      <div className="btn-icon-roll">
-                        <span>
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <line x1="5" y1="12" x2="19" y2="12" />
-                            <polyline points="12 5 19 12 12 19" />
-                          </svg>
-                        </span>
-                        <span>
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <line x1="5" y1="12" x2="19" y2="12" />
-                            <polyline points="12 5 19 12 12 19" />
-                          </svg>
-                        </span>
+                  <div className="body mt-4">
+                    <div className="summary text-[15px] font-medium text-white leading-snug">
+                      VECTORS 2026: National AI Hackathon & Tech Fest Announced
+                    </div>
+                    <div className="ui-button primary allow-parent-hover has-icon cta shrink-0">
+                      <div className="icon theme-dark btn-secondary group-hover:bg-[#0e76ff] transition-colors">
+                        <div className="btn-icon-roll">
+                          <span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <line x1="5" y1="12" x2="19" y2="12" />
+                              <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                          </span>
+                          <span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                              <line x1="5" y1="12" x2="19" y2="12" />
+                              <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                          </span>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
                 </Link>
               </motion.div>
             </div>
