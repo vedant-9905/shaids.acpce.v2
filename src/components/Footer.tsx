@@ -66,7 +66,7 @@ export default function Footer() {
       </div>
 
       {/* Subtle Top Precision Divider */}
-      <div className="relative z-10 w-full border-t border-dotted border-white/[0.14]" />
+      <div className="relative z-10 w-full border-t border-dotted border-white/[0.08]" />
 
       {/* 1. Upper 3-Column Blueprint Grid */}
       <div className="relative z-10 w-full px-4 md:px-7 border-b border-dotted border-white/[0.16]">
