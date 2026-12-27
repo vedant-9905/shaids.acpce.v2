@@ -21,25 +21,54 @@ export function AcademicYearSelector({
   if (years.length === 0) return null;
 
   return (
-    <div className="flex flex-wrap items-center gap-1.5 bg-[#080d1a] border border-[#262626] p-1 font-mono text-xs">
-      <span className="px-2.5 py-1 text-[10px] text-[#a3a3a3] uppercase tracking-wider hidden sm:inline-flex items-center gap-1.5">
-        <Calendar className="w-3 h-3 text-[#0e76ff]" />
+    <div
+      role="group"
+      aria-label={label}
+      className="flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-[2px] max-w-full"
+    >
+      <span className="h-[34px] px-3.5 bg-[rgba(238,238,240,0.07)] backdrop-blur-md text-white/65 font-mono text-[13px] font-medium tracking-[1.04px] uppercase hidden sm:inline-flex items-center gap-1.5 shrink-0 select-none">
+        <Calendar className="w-3.5 h-3.5 text-[#0e76ff] shrink-0" aria-hidden="true" />
         {label}
       </span>
-      {years.map((yr) => (
-        <button
-          key={yr}
-          type="button"
-          onClick={() => onSelect(yr)}
-          className={`px-3.5 py-1.5 transition-colors cursor-pointer ${
-            selectedYear === yr
-              ? "bg-[#0e76ff] text-white font-bold"
-              : "text-[#a3a3a3] hover:text-white"
-          }`}
-        >
-          {yr}
-        </button>
-      ))}
+      {years.map((yr) => {
+        const active = selectedYear === yr;
+        return (
+          <button
+            key={yr}
+            type="button"
+            onClick={() => onSelect(yr)}
+            aria-pressed={active}
+            className="ui-button secondary allow-parent-hover shrink-0"
+          >
+            <div
+              className={`content btn-secondary theme-dark ${
+                active ? "!text-white !bg-[rgba(238,238,240,0.16)]" : "!text-white/75"
+              }`}
+            >
+              <div className="btn-content">
+                <span className="flex items-center justify-center gap-1.5">
+                  {active && (
+                    <span
+                      className="w-1.5 h-1.5 bg-[#0e76ff] rounded-[1px] inline-block shrink-0"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{yr}</span>
+                </span>
+                <span className="flex items-center justify-center gap-1.5">
+                  {active && (
+                    <span
+                      className="w-1.5 h-1.5 bg-[#0e76ff] rounded-[1px] inline-block shrink-0"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{yr}</span>
+                </span>
+              </div>
+            </div>
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -59,11 +88,15 @@ export function FutureYearAnnouncement({
   onJumpToLatest: (year: string) => void;
 }) {
   return (
-    <div className="card-frosted p-8 border border-[#0e76ff]/30 bg-[#061122] text-center space-y-4 font-mono text-xs">
-      <div className="text-[#0e76ff] font-bold uppercase tracking-wider">
+    <div className="relative pt-8 pb-12 border-t border-dotted border-white/[0.16] space-y-4">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-[-3px] left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+      />
+      <p className="font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#9aa9bc]">
         Academic Session {selectedYear}
-      </div>
-      <p className="text-sm font-sans text-[#a3a3a3] max-w-xl mx-auto">
+      </p>
+      <p className="text-[14px] font-sans text-[#b9cde6]/75 max-w-xl leading-relaxed">
         No {itemLabel} have been published for {selectedYear} yet. Incoming cohorts are added as
         the new academic session transitions.
       </p>
@@ -71,9 +104,11 @@ export function FutureYearAnnouncement({
         <button
           type="button"
           onClick={() => onJumpToLatest(latestPopulatedYear)}
-          className="px-4 py-2 bg-[#0e76ff] hover:bg-[#0062df] text-white font-bold transition-colors cursor-pointer"
+          className="inline-flex items-center gap-[2px] min-h-[34px] group/btn cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
         >
-          VIEW {latestPopulatedYear} ARCHIVE
+          <span className="h-[34px] px-4 bg-[#1a2029] group-hover/btn:bg-[#0e76ff] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
+            View {latestPopulatedYear} Archive
+          </span>
         </button>
       )}
     </div>

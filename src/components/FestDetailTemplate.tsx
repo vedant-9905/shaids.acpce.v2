@@ -4,9 +4,10 @@ import { useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, MapPin, Music, Sparkles, Trophy, Users, X } from "lucide-react";
+import { ArrowLeft, Plus, X } from "lucide-react";
 import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/AcademicYearSelector";
-import TextReveal from "@/components/TextReveal";
+import PageAtmosphericBackdrop from "@/components/PageAtmosphericBackdrop";
+import ScrollTextReveal from "@/components/ScrollTextReveal";
 import { useContent, type FestSubEvent } from "@/context/content-context";
 import { useCurrentAcademicYear } from "@/lib/use-academic-year";
 import { useDialogBehavior } from "@/lib/use-dialog";
@@ -33,10 +34,13 @@ export interface FestDetailConfig {
   accentBadgeClass: string;
 }
 
-const ICON_BY_FEST = {
-  vectors: Sparkles,
-  kurukshetra: Trophy,
-  rhythms: Music,
+const CLOSING_LINE_BY_FEST = {
+  vectors:
+    "Vectors brings builders, researchers, and designers together to turn bold technical prototypes into working systems.",
+  kurukshetra:
+    "Kurukshetra celebrates grit, teamwork, and sportsmanship across every pitch, court, and track at ACPCE.",
+  rhythms:
+    "Rhythms fills the campus with music, choreography, theatre, and the creative pulse of the department.",
 } as const;
 
 export default function FestDetailTemplate({ config }: { config: FestDetailConfig }) {
@@ -81,7 +85,6 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
     () => (festGalleries[config.festId] || []).filter(Boolean),
     [festGalleries, config.festId]
   );
-  const Icon = ICON_BY_FEST[config.festId];
 
   const openLightbox = (images: string[], index: number, title: string) => {
     const clean = images.filter(Boolean);
@@ -91,177 +94,195 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
 
   return (
     <div
-      className="w-full min-h-dvh bg-[#02040a] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-24 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-8"
+      className="relative w-full min-h-dvh overflow-x-clip bg-[#000000] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
       data-theme="dark"
     >
-      <div className="layout-block max-w-7xl mx-auto space-y-12">
-        <Link
-          href="/events"
-          className="inline-flex items-center gap-2 font-mono text-xs text-[#a3a3a3] hover:text-[#0e76ff] transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" /> BACK TO EVENTS HUB
-        </Link>
+      <PageAtmosphericBackdrop />
 
-        {/* Header Banner */}
-        <div className="border-b border-[#262626] pb-10 space-y-4">
-          <div className={`mono-small font-bold flex items-center gap-2 ${config.accentTextClass}`}>
-            <Icon className="w-4 h-4" />
-            {config.badge.toUpperCase()}
-          </div>
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto">
+        {/* Top Editorial Heading Band (Matches /staff exactly) */}
+        <header className="pb-12 md:pb-16 border-b border-dotted border-white/[0.16]">
+          <Link
+            href="/events"
+            className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#8a98ab] hover:text-white transition-colors mb-6 focus-visible:outline-none focus-visible:underline"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            BACK TO EVENTS &amp; FESTS
+          </Link>
 
-          <TextReveal
-            text={config.title}
-            as="h1"
-            className="text-[clamp(2.25rem,9vw,6rem)] font-bold tracking-tighter leading-none font-sans"
-          />
-
-          <p className="body-large text-[#a3a3a3] max-w-3xl font-medium leading-relaxed">
-            {config.description}
-          </p>
-
-          <div className="flex flex-wrap gap-6 pt-2 font-mono text-xs text-[#a3a3a3]">
-            <span className="flex items-center gap-2">
-              <MapPin className={`w-4 h-4 ${config.accentTextClass}`} />
-              {config.location}
-            </span>
-            <span className="flex items-center gap-2">
-              <Users className={`w-4 h-4 ${config.accentTextClass}`} />
-              {config.participants}
-            </span>
-          </div>
-        </div>
-
-        {/* Departmental Sub-Events Grid */}
-        <div className="space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className={`mono-small font-bold ${config.accentTextClass}`}>
-              {config.subEventsHeading}
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+            <div>
+              <h1
+                className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-white"
+                style={{ fontSize: "clamp(2.25rem, 6.2vw, 4.5rem)" }}
+              >
+                {config.title}
+              </h1>
+              <p className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
+                {config.description}
+              </p>
+              <p className="mt-4 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#9aa9bc] tabular-nums">
+                {config.badge} · {config.location} · {config.participants}
+              </p>
             </div>
+
             <AcademicYearSelector
               years={years}
               selectedYear={effectiveYear}
               onSelect={setManualYear}
             />
           </div>
+        </header>
 
-          {allFestSubEvents.length === 0 ? (
-            <div className="card-frosted p-8 border border-white/10 text-center font-mono text-xs text-[#a3a3a3]">
-              {config.emptySubEventsMessage}
-            </div>
-          ) : subEvents.length === 0 ? (
-            <FutureYearAnnouncement
-              selectedYear={effectiveYear}
-              latestPopulatedYear={latestPopulatedYear}
-              itemLabel={`${config.title} sub-events`}
-              onJumpToLatest={setManualYear}
-            />
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {subEvents.map((sub) => {
-                const subPhotos = [sub.image, ...(sub.eventGallery || [])].filter(Boolean);
-                return (
-                  <div
-                    key={sub.id}
-                    className="card-frosted p-6 border border-white/10 has-pin has-pin--light flex flex-col justify-between space-y-4"
-                  >
-                    <div className="space-y-4">
-                      {sub.image && (
+        {/* Sub-Events Asymmetric Section (Unboxed, matching /staff) */}
+        <section
+          className={`py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 ${
+            gallery.length > 0 ? "border-b border-dotted border-white/[0.16]" : ""
+          }`}
+        >
+          <div className="lg:col-span-3">
+            <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
+              Events &amp; Lineup
+            </h2>
+            <p className="font-mono text-[13px] text-[#8a98ab] mt-1 tabular-nums">
+              {subEvents.length}
+            </p>
+          </div>
+
+          <div className="lg:col-span-9">
+            {allFestSubEvents.length === 0 ? (
+              <div className="py-16 border-t border-dotted border-white/[0.14] font-mono text-xs text-[#94a3b8]">
+                {config.emptySubEventsMessage}
+              </div>
+            ) : subEvents.length === 0 ? (
+              <FutureYearAnnouncement
+                selectedYear={effectiveYear}
+                latestPopulatedYear={latestPopulatedYear}
+                itemLabel={`${config.title} sub-events`}
+                onJumpToLatest={setManualYear}
+              />
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-12">
+                {subEvents.map((sub) => {
+                  const subPhotos = [sub.image, ...(sub.eventGallery || [])].filter(Boolean);
+                  return (
+                    <article key={sub.id} className="flex flex-col h-full group">
+                      {sub.image ? (
                         <button
                           type="button"
                           onClick={() => openLightbox(subPhotos, 0, sub.title)}
-                          className="relative w-full aspect-[16/9] bg-[#080d1a] border border-[#262626] overflow-hidden block cursor-pointer group"
+                          className="relative w-full aspect-[16/10] bg-[#080d1a] overflow-hidden block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
                           aria-label={`Open gallery for ${sub.title}`}
                         >
                           <Image
                             src={sub.image}
                             alt={sub.title}
                             fill
-                            sizes="(max-width: 768px) 100vw, 33vw"
-                            className="object-cover group-hover:scale-105 transition-transform duration-500"
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                            className="object-cover grayscale contrast-105 group-hover:grayscale-0 group-hover:scale-[1.03] transition-[filter,transform] duration-500"
                             unoptimized={sub.image.startsWith("data:")}
                           />
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff] z-20"
+                          />
                         </button>
+                      ) : (
+                        <div className="relative w-full border-t border-dotted border-white/[0.16] pt-4">
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute top-[-3px] left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+                          />
+                        </div>
                       )}
 
-                      <div
-                        className={`mono-small border px-2 py-0.5 text-[10px] w-fit font-bold ${config.accentBadgeClass}`}
-                      >
-                        {config.title} EVENT
+                      <div className="pt-4 flex flex-col flex-1 justify-between">
+                        <div>
+                          <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white group-hover:text-[#9ec5ff] transition-colors">
+                            {sub.title}
+                          </h3>
+                          <p className="font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#9aa9bc] mt-1">
+                            {config.title} EVENT
+                            {sub.organizer ? ` · ${sub.organizer}` : ""}
+                          </p>
+                          <p className="mt-2.5 text-[14px] text-[#b9cde6]/75 leading-relaxed line-clamp-3">
+                            {sub.desc || sub.detailedInfo}
+                          </p>
+                          {(sub.winner || sub.runnerUp) && (
+                            <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.1px] text-[#9aa9bc]">
+                              {sub.winner ? `WINNER: ${sub.winner}` : ""}
+                              {sub.winner && sub.runnerUp ? " · " : ""}
+                              {sub.runnerUp ? `RUNNER-UP: ${sub.runnerUp}` : ""}
+                            </p>
+                          )}
+                        </div>
+
+                        <div className="pt-5 mt-auto">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedSubEvent(sub)}
+                            className="inline-flex items-center gap-[2px] min-h-[34px] group/btn cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                          >
+                            <span className="h-[34px] px-4 bg-[#1a2029] group-hover/btn:bg-[#27303f] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
+                              READ INFO
+                            </span>
+                            <span className="w-[34px] h-[34px] bg-[#1a2029] group-hover/btn:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
+                              <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                            </span>
+                          </button>
+                        </div>
                       </div>
-
-                      <h2 className="text-xl font-bold font-sans text-white">{sub.title}</h2>
-                      <p className="text-xs text-[#a3a3a3] leading-relaxed line-clamp-3">
-                        {sub.desc || sub.detailedInfo}
-                      </p>
-
-                      {sub.organizer && (
-                        <div className="text-[11px] font-mono text-[#a3a3a3]">
-                          Organizers: <span className="text-white">{sub.organizer}</span>
-                        </div>
-                      )}
-
-                      {(sub.winner || sub.runnerUp) && (
-                        <div className="pt-3 border-t border-[#262626] space-y-1 font-mono text-xs">
-                          {sub.winner && (
-                            <div className={`${config.accentTextClass} font-bold flex items-center gap-1.5`}>
-                              <Trophy className="w-3.5 h-3.5 shrink-0" /> WINNER: {sub.winner}
-                            </div>
-                          )}
-                          {sub.runnerUp && (
-                            <div className="text-[#a3a3a3] flex items-center gap-1.5">
-                              <Trophy className="w-3.5 h-3.5 shrink-0 text-[#a3a3a3]" /> RUNNER UP:{" "}
-                              {sub.runnerUp}
-                            </div>
-                          )}
-                        </div>
-                      )}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setSelectedSubEvent(sub)}
-                      className="w-full py-2.5 border border-white/15 bg-[#080d1a] text-white hover:border-[#0e76ff] hover:text-[#0e76ff] font-mono text-xs font-bold transition-colors cursor-pointer"
-                    >
-                      View Event Info &amp; Gallery
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-
-        {/* Fest Gallery */}
-        {gallery.length > 0 && (
-          <div className="space-y-6 pt-8 border-t border-[#262626]">
-            <div className="flex items-center justify-between gap-4">
-              <div className={`mono-small font-bold ${config.accentTextClass}`}>
-                {config.galleryHeading}
+                    </article>
+                  );
+                })}
               </div>
-              <span className="mono-small text-[#a3a3a3]">{gallery.length} Photos</span>
+            )}
+          </div>
+        </section>
+
+        {/* Fest Gallery Asymmetric Section */}
+        {gallery.length > 0 && (
+          <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
+            <div className="lg:col-span-3">
+              <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
+                Photo Gallery
+              </h2>
+              <p className="font-mono text-[13px] text-[#8a98ab] mt-1 tabular-nums">
+                {gallery.length}
+              </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            <div className="lg:col-span-9 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
               {gallery.map((url, idx) => (
                 <button
                   key={`${url}-${idx}`}
                   type="button"
                   onClick={() => openLightbox(gallery, idx, `${config.title} Gallery`)}
-                  className="relative card-frosted overflow-hidden aspect-video border border-white/10 cursor-pointer group"
+                  className="relative overflow-hidden aspect-video bg-[#080d1a] cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                  aria-label={`View ${config.title} photo ${idx + 1}`}
                 >
                   <Image
                     src={url}
                     alt={`${config.title} Gallery ${idx + 1}`}
                     fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 18vw"
+                    className="object-cover grayscale contrast-105 group-hover:grayscale-0 group-hover:scale-105 transition-[filter,transform] duration-500"
                     unoptimized={url.startsWith("data:")}
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff] z-10"
                   />
                 </button>
               ))}
             </div>
-          </div>
+          </section>
         )}
+
+        {/* Closing Scroll-Scrubbed Statement flowing directly into Footer (#0a234e) */}
+        <div className="pt-8 pb-4">
+          <ScrollTextReveal tone="dark" text={CLOSING_LINE_BY_FEST[config.festId]} />
+        </div>
       </div>
 
       {/* Sub-Event Detail Modal */}
@@ -278,47 +299,50 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
           <div
             ref={modalRef}
             tabIndex={-1}
-            className="card-frosted max-w-2xl w-full p-6 md:p-8 border border-white/15 has-pin has-pin--light bg-[#060b16] space-y-6 my-8 max-h-[90vh] overflow-y-auto"
+            className="relative max-w-2xl w-full p-6 md:p-8 bg-[#060f20] border-t border-dotted border-white/[0.24] space-y-6 my-8 max-h-[90dvh] overflow-y-auto"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[#262626] pb-4">
-              <div className="space-y-2">
-                <span className={`mono-small border px-2.5 py-0.5 text-[10px] font-bold inline-block ${config.accentBadgeClass}`}>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+            />
+
+            <div className="flex items-start justify-between gap-4 border-b border-dotted border-white/[0.16] pb-4">
+              <div className="space-y-1.5">
+                <p className="font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#9aa9bc]">
                   {config.title}
-                </span>
-                <h2 className="text-2xl font-bold font-sans text-white">
+                </p>
+                <h2 className="text-[22px] md:text-[26px] font-normal tracking-[-0.025em] font-sans text-white">
                   {selectedSubEvent.title}
                 </h2>
                 {selectedSubEvent.organizer && (
-                  <p className="text-xs font-mono text-[#a3a3a3]">
-                    Organized by: {selectedSubEvent.organizer}
+                  <p className="text-[10.5px] font-mono uppercase tracking-[1.2px] text-[#8a98ab]">
+                    Organized by {selectedSubEvent.organizer}
                   </p>
                 )}
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedSubEvent(null)}
-                className="p-2 border border-[#262626] text-[#a3a3a3] hover:text-white cursor-pointer shrink-0"
+                className="w-[34px] h-[34px] bg-[#1a2029] hover:bg-[#0e76ff] text-white transition-colors flex items-center justify-center cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
                 aria-label="Close sub-event details"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
-            <p className="text-sm text-[#a3a3a3] leading-relaxed whitespace-pre-wrap">
+            <p className="text-[15px] text-[#b9cde6]/80 leading-relaxed whitespace-pre-wrap">
               {selectedSubEvent.detailedInfo || selectedSubEvent.desc}
             </p>
 
             {(selectedSubEvent.winner || selectedSubEvent.runnerUp) && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-[#080d1a] border border-[#262626] font-mono text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4 border-y border-dotted border-white/[0.14] font-mono text-[11px] uppercase tracking-[1.1px]">
                 <div>
-                  <div className="text-[#a3a3a3] text-[10px] mb-1">WINNER</div>
-                  <div className={`${config.accentTextClass} font-bold`}>
-                    {selectedSubEvent.winner || "TBD"}
-                  </div>
+                  <div className="text-[#8a98ab] text-[10px] mb-1">WINNER</div>
+                  <div className="text-white font-medium">{selectedSubEvent.winner || "TBD"}</div>
                 </div>
                 <div>
-                  <div className="text-[#a3a3a3] text-[10px] mb-1">RUNNER-UP</div>
-                  <div className="text-white font-bold">
+                  <div className="text-[#8a98ab] text-[10px] mb-1">RUNNER-UP</div>
+                  <div className="text-[#b9cde6] font-medium">
                     {selectedSubEvent.runnerUp || "TBD"}
                   </div>
                 </div>
@@ -326,8 +350,8 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
             )}
 
             {selectedSubEvent.eventGallery && selectedSubEvent.eventGallery.length > 0 && (
-              <div className="space-y-3 pt-2 border-t border-[#262626]">
-                <div className={`mono-small font-bold ${config.accentTextClass}`}>
+              <div className="space-y-3">
+                <div className="font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#9aa9bc]">
                   EVENT SNAPSHOTS
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -338,7 +362,8 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
                       onClick={() =>
                         openLightbox(selectedSubEvent.eventGallery, idx, selectedSubEvent.title)
                       }
-                      className="relative aspect-video border border-white/10 overflow-hidden bg-[#080d1a] cursor-pointer"
+                      className="relative aspect-video overflow-hidden bg-[#080d1a] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                      aria-label={`View snapshot ${idx + 1} for ${selectedSubEvent.title}`}
                     >
                       <Image
                         src={url}

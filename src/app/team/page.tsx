@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/AcademicYearSelector";
 import SharpLinkPersonCard from "@/components/SharpLinkPersonCard";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
+import PageAtmosphericBackdrop from "@/components/PageAtmosphericBackdrop";
 import { useContent } from "@/context/content-context";
 import { DEFAULT_TEAM } from "@/lib/fallback-content";
 import { isSupabaseConfigured } from "@/lib/supabase";
@@ -45,12 +46,14 @@ export default function TeamPage() {
 
   return (
     <div
-      className="relative w-full min-h-dvh overflow-x-clip bg-[#000000] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-12 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
+      className="relative w-full min-h-dvh overflow-x-clip bg-[#000000] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
       data-theme="dark"
     >
+      <PageAtmosphericBackdrop />
+
       <div className="relative z-10 w-full max-w-[1440px] mx-auto">
-        {/* Top Editorial Heading Band (Pure Obsidian matching sharplink.com/about Leadership) */}
-        <header className="pb-8 md:pb-10 border-b border-dotted border-white/[0.16]">
+        {/* Top Editorial Heading Band */}
+        <header className="pb-12 md:pb-16 border-b border-dotted border-white/[0.16]">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-5">
             <div>
               <h1
@@ -62,7 +65,7 @@ export default function TeamPage() {
                   SHAIDS
                 </span>
               </h1>
-              <p className="mt-4 text-[15.5px] md:text-[17px] text-[#a9b6c7] max-w-2xl leading-[1.5]">
+              <p className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
                 Working together to build a thriving ecosystem for the next generation of AI &amp;
                 Data Science innovators.
               </p>
@@ -127,8 +130,8 @@ export default function TeamPage() {
           </div>
         </section>
 
-        {/* Closing Scroll-Scrubbed Statement (matches sharplink.com/about dark finale) */}
-        <div className="pt-8">
+        {/* Closing Scroll-Scrubbed Statement flowing directly into Footer (#0a234e) */}
+        <div className="pt-8 pb-4">
           <ScrollTextReveal
             tone="dark"
             text="SHAIDS is led by students who build, organize, and mentor across every cohort at ACPCE. Our focus is curiosity, collaboration, discipline, and durability."

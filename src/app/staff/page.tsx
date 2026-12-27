@@ -2,6 +2,7 @@
 
 import SharpLinkPersonCard from "@/components/SharpLinkPersonCard";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
+import PageAtmosphericBackdrop from "@/components/PageAtmosphericBackdrop";
 import { useContent } from "@/context/content-context";
 import { DEFAULT_STAFF } from "@/lib/fallback-content";
 import { isSupabaseConfigured } from "@/lib/supabase";
@@ -23,21 +24,7 @@ export default function StaffPage() {
       className="relative w-full min-h-dvh overflow-x-clip bg-[#000000] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
       data-theme="dark"
     >
-      {/* Smooth Obsidian Top → Gradual Royal Navy → Exact #0a234e Footer Seam */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-        style={{
-          backgroundImage: [
-            // Lock bottom edge pixel-for-pixel to Footer.tsx (#0a234e)
-            "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(10, 35, 78, 0) 80%, #0a234e 100%)",
-            // Gentle lower-center cobalt lift rising smoothly toward the footer
-            "radial-gradient(ellipse 90% 48% at 50% 92%, rgba(18, 70, 152, 0.38) 0%, rgba(8, 32, 78, 0.16) 52%, transparent 82%)",
-            // Pure black behind header fading smoothly down into #0a234e
-            "linear-gradient(180deg, #000000 0%, #000000 20%, #020816 40%, #04132c 62%, #071e46 82%, #0a234e 100%)",
-          ].join(", "),
-        }}
-      />
+      <PageAtmosphericBackdrop />
 
       <div className="relative z-10 w-full max-w-[1440px] mx-auto">
         {/* Top Editorial Heading Band */}
@@ -48,7 +35,7 @@ export default function StaffPage() {
           >
             Faculty &amp; Staff
           </h1>
-          <p className="mt-4 text-[15.5px] md:text-[17px] text-[#b9cde6]/80 max-w-2xl leading-[1.5]">
+          <p className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
             The guiding forces and academic mentors who empower our students to innovate and excel
             in AI &amp; Data Science.
           </p>

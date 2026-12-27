@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import PageAtmosphericBackdrop from "@/components/PageAtmosphericBackdrop";
+import ScrollTextReveal from "@/components/ScrollTextReveal";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -44,7 +46,7 @@ export default function TermsOfUsePage() {
     },
     {
       title: "8. Disclaimer of Liability",
-      body: "The platform and study resources are provided on an \"as-is\" basis without warranties of any kind. Neither the developers nor the department shall be liable for indirect or incidental damages arising from portal use.",
+      body: 'The platform and study resources are provided on an "as-is" basis without warranties of any kind. Neither the developers nor the department shall be liable for indirect or incidental damages arising from portal use.',
     },
     {
       title: "9. Governing Law",
@@ -62,43 +64,75 @@ export default function TermsOfUsePage() {
 
   return (
     <div
-      className="w-full min-h-dvh bg-[#02040a] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-24 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-8"
+      className="relative w-full min-h-dvh overflow-x-clip bg-[#000000] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
       data-theme="dark"
     >
-      <div className="layout-block max-w-4xl mx-auto space-y-10">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 font-mono text-xs text-[#a3a3a3] hover:text-[#0e76ff] transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" /> BACK TO HOME
-        </Link>
+      <PageAtmosphericBackdrop />
 
-        <div className="border-b border-[#262626] pb-8 space-y-3">
-          <div className="mono-small text-[#0e76ff] font-bold">PORTAL GOVERNANCE</div>
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tighter font-sans">
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto">
+        <header className="pb-12 md:pb-16 border-b border-dotted border-white/[0.16]">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#8a98ab] hover:text-white transition-colors mb-6 focus-visible:outline-none focus-visible:underline"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            BACK TO HOME
+          </Link>
+
+          <h1
+            className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-white"
+            style={{ fontSize: "clamp(2.25rem, 6.2vw, 4.5rem)" }}
+          >
             Terms of Use
           </h1>
-          <p className="text-xs font-mono text-[#a3a3a3]">Last updated: October {year}</p>
-        </div>
+          <p className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
+            Conditions governing access, resources, and departmental content on the SHAIDS portal.
+          </p>
+          <p className="mt-4 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#9aa9bc] tabular-nums">
+            Last updated: October {year}
+          </p>
+        </header>
 
-        <div className="space-y-6">
-          {sections.map((section) => (
-            <section
-              key={section.title}
-              className="card-frosted p-6 border border-white/10 has-pin has-pin--light space-y-2"
-            >
-              <h2 className="text-lg font-bold font-sans text-white">{section.title}</h2>
-              <p className="text-sm text-[#a3a3a3] leading-relaxed">{section.body}</p>
-            </section>
-          ))}
-        </div>
+        <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 border-b border-dotted border-white/[0.16]">
+          <div className="lg:col-span-3">
+            <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
+              Terms &amp; Clauses
+            </h2>
+            <p className="font-mono text-[13px] text-[#8a98ab] mt-1 tabular-nums">
+              {sections.length}
+            </p>
+          </div>
 
-        <p className="text-xs font-mono text-[#a3a3a3] pt-4 border-t border-[#262626]">
-          © {year} Vedant Mahamunkar. Developed for SHAIDS — Dept. of AI &amp; DS, ACPCE.{" "}
-          <Link href="/privacy" className="text-[#0e76ff] hover:underline ml-2">
+          <div className="lg:col-span-9 divide-y divide-dotted divide-white/[0.16]">
+            {sections.map((section) => (
+              <div key={section.title} className="py-7 first:pt-0 last:pb-0 space-y-2">
+                <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white">
+                  {section.title}
+                </h3>
+                <p className="text-[14px] text-[#b9cde6]/75 leading-[1.7] max-w-3xl">
+                  {section.body}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <div className="py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#9aa9bc]">
+          <p>© {year} Vedant Mahamunkar &amp; Jay Nagavkar · SHAIDS, ACPCE.</p>
+          <Link
+            href="/privacy"
+            className="text-white hover:text-[#9ec5ff] transition-colors shrink-0"
+          >
             View Privacy Policy
           </Link>
-        </p>
+        </div>
+
+        <div className="pt-4 pb-4">
+          <ScrollTextReveal
+            tone="dark"
+            text="Responsible use keeps our shared academic archives, event platforms, and student tools dependable for every batch."
+          />
+        </div>
       </div>
     </div>
   );
