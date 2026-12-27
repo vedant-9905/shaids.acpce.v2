@@ -57,10 +57,10 @@ export default function Footer() {
         />
         {/* Deep Abyssal Center Core for Soft Bottom-Center Submergence */}
         <div
-          className="absolute inset-x-0 bottom-0 h-[55%]"
+          className="absolute inset-x-0 bottom-0 h-[74%]"
           style={{
             background:
-              "radial-gradient(ellipse 60% 80% at 50% 95%, rgba(2, 8, 20, 0.86) 0%, rgba(2, 10, 26, 0.32) 55%, transparent 100%)",
+              "radial-gradient(ellipse 78% 92% at 50% 96%, rgba(1, 4, 12, 0.96) 0%, rgba(2, 7, 18, 0.68) 44%, rgba(2, 10, 26, 0.22) 74%, transparent 100%)",
           }}
         />
       </div>
@@ -230,7 +230,8 @@ export default function Footer() {
             </div>
 
             <div className="mt-auto pt-2 font-mono text-[11px] font-medium tracking-[0.08em] uppercase text-white/72 space-y-1">
-              <div>© {currentYear} Vedant Mahamunkar &amp; Jay Nagavkar. All rights reserved.</div>
+              <div>© {currentYear} Vedant Mahamunkar &amp; Jay Nagavkar.</div>
+              <div>All rights reserved.</div>
               <div>Developed for SHAIDS — Dept. of AI &amp; DS, ACPCE.</div>
             </div>
           </div>
