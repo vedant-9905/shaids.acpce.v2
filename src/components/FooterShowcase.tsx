@@ -137,11 +137,9 @@ export default function FooterShowcase() {
       const h = rectHeight;
       if (w <= 10 || h <= 10) return;
 
-      // Grid proportions matching ~58px square & ~150px triangle span (+30%) on 1920px desktop
+      // Grid proportions matching ~58px square on 1920px desktop
       const squareSize = Math.max(34, Math.min(62, w * 0.031));
       const halfSq = squareSize / 2;
-      const dx = squareSize * 2.574;
-      const dy = squareSize * 2.236;
 
       const snapStepX = Math.max(36, w / 20);
       const snapStepY = Math.max(28, h / 4);
@@ -153,34 +151,28 @@ export default function FooterShowcase() {
       if (!force && cellKey === lastCellKey) return;
       lastCellKey = cellKey;
 
-      // Flip horizontally between pointing right and pointing left on grid transitions
-      const pointingRight = Math.abs(cellX + cellY) % 2 === 0;
+      // Anchor loosely to current pointer cell with subtle random drift
+      const anchorX = (cellX + 0.5 + (Math.random() - 0.5) * 0.4) * snapStepX;
+      const anchorY = (cellY + 0.5 + (Math.random() - 0.5) * 0.4) * snapStepY;
 
-      // Anchor triangle center cleanly to the invisible grid
-      let anchorX = (cellX + 0.5) * snapStepX;
-      let anchorY = (cellY + 0.5) * snapStepY;
+      const minX = halfSq + 4;
+      const maxX = Math.max(minX, w - halfSq - 4);
+      const minY = halfSq - 6;
+      const maxY = Math.max(minY, h - halfSq + 6);
 
-      // Keep all 3 squares within comfortable visual bounds over the wordmark
-      const minX = dx * 0.5 + halfSq + 4;
-      const maxX = Math.max(minX, w - dx * 0.5 - halfSq - 4);
-      const minY = dy * 0.5 + halfSq - 6;
-      const maxY = Math.max(minY, h - dy * 0.5 - halfSq + 6);
+      // Generate 3 distinct, non-degenerate random vertices around the anchor
+      const baseAngle = Math.random() * Math.PI * 2;
+      const baseRadiusX = squareSize * (1.45 + Math.random() * 0.75);
+      const baseRadiusY = squareSize * (1.05 + Math.random() * 0.65);
 
-      anchorX = Math.min(maxX, Math.max(minX, anchorX));
-      anchorY = Math.min(maxY, Math.max(minY, anchorY));
-
-      // Compute triangle vertices (centers of the 3 squares)
-      const pts: Array<[number, number]> = pointingRight
-        ? [
-            [anchorX - dx * 0.5, anchorY - dy * 0.5], // top-left
-            [anchorX + dx * 0.5, anchorY], // middle-right (apex)
-            [anchorX - dx * 0.5, anchorY + dy * 0.5], // bottom-left
-          ]
-        : [
-            [anchorX - dx * 0.5, anchorY], // middle-left (apex)
-            [anchorX + dx * 0.5, anchorY - dy * 0.5], // top-right
-            [anchorX + dx * 0.5, anchorY + dy * 0.5], // bottom-right
-          ];
+      const pts: Array<[number, number]> = [0, 1, 2].map((i) => {
+        const sectorJitter = (Math.random() - 0.5) * (Math.PI * 0.34);
+        const angle = baseAngle + (i * Math.PI * 2) / 3 + sectorJitter;
+        const reach = 0.72 + Math.random() * 0.62;
+        const vx = Math.min(maxX, Math.max(minX, anchorX + Math.cos(angle) * baseRadiusX * reach));
+        const vy = Math.min(maxY, Math.max(minY, anchorY + Math.sin(angle) * baseRadiusY * reach));
+        return [vx, vy];
+      });
 
       for (let i = 0; i < 3; i++) {
         const [cx, cy] = pts[i];
