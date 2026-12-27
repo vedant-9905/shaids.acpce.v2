@@ -696,55 +696,54 @@ export default function FeatureNarrativeSection() {
           );
         })}
 
-        {/* Seamless Hero Top Ice Seam (#eaf1f7) with soft blur dissolve */}
-        <div
-          className="absolute inset-x-0 top-0 h-56 md:h-72"
-          style={{
-            backdropFilter: "blur(20px)",
-            WebkitBackdropFilter: "blur(20px)",
-            maskImage:
-              "linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 36%, rgba(0,0,0,0.22) 72%, rgba(0,0,0,0) 100%)",
-            WebkitMaskImage:
-              "linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.75) 36%, rgba(0,0,0,0.22) 72%, rgba(0,0,0,0) 100%)",
-          }}
-        />
-        <div
-          className="absolute inset-x-0 top-0 h-60 md:h-80"
-          style={{
-            background:
-              "linear-gradient(180deg, #eaf1f7 0%, rgba(234, 241, 247, 0.94) 16%, rgba(234, 241, 247, 0.78) 34%, rgba(234, 241, 247, 0.5) 54%, rgba(234, 241, 247, 0.22) 74%, rgba(234, 241, 247, 0.05) 90%, rgba(234, 241, 247, 0) 100%)",
-          }}
-        />
-
-        {/* Subtle Dark Contrast Veil Behind Orbit Controls & Text */}
+        {/* Subtle Dark Contrast Veil Behind Lower Wheel (kept BELOW top ice seam so y=0 stays exact #eaf1f7) */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 95% 65% at 50% 42%, rgba(4, 18, 42, 0.14) 0%, rgba(3, 14, 34, 0.34) 100%)",
+              "radial-gradient(ellipse 95% 65% at 50% 62%, rgba(4, 18, 42, 0.14) 0%, rgba(3, 14, 34, 0.34) 100%)",
+            maskImage:
+              "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,1) 52%, rgba(0,0,0,1) 100%)",
+            WebkitMaskImage:
+              "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,1) 52%, rgba(0,0,0,1) 100%)",
+          }}
+        />
+
+        {/* Seamless Hero Top Ice Seam (#eaf1f7) with soft blur dissolve (last layer = exact RGB match at y=0) */}
+        <div
+          className="absolute inset-x-0 top-0 h-72 md:h-[360px]"
+          style={{
+            backdropFilter: "blur(24px)",
+            WebkitBackdropFilter: "blur(24px)",
+            maskImage:
+              "linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.88) 32%, rgba(0,0,0,0.42) 64%, rgba(0,0,0,0.08) 88%, rgba(0,0,0,0) 100%)",
+            WebkitMaskImage:
+              "linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.88) 32%, rgba(0,0,0,0.42) 64%, rgba(0,0,0,0.08) 88%, rgba(0,0,0,0) 100%)",
+          }}
+        />
+        <div
+          className="absolute inset-x-0 top-0 h-72 md:h-[380px]"
+          style={{
+            background:
+              "linear-gradient(180deg, #eaf1f7 0%, #eaf1f7 14%, rgba(234, 241, 247, 0.94) 28%, rgba(234, 241, 247, 0.8) 42%, rgba(234, 241, 247, 0.56) 58%, rgba(234, 241, 247, 0.3) 74%, rgba(234, 241, 247, 0.1) 88%, rgba(234, 241, 247, 0) 100%)",
           }}
         />
       </div>
 
-      {/* Top Precision Divider Matching Hero Margin Grid */}
-      <div data-theme="light" className="relative z-10 w-full pt-8 md:pt-10">
-        <div className="w-full relative border-t border-dashed border-[#0a1426]/10">
-          <div className="absolute top-[-3px] left-4 md:left-7 w-[6px] h-[6px] bg-[#0e76ff]" />
-          <div className="absolute top-[-3px] right-4 md:right-7 w-[6px] h-[6px] bg-[#0e76ff]" />
-        </div>
-      </div>
-
-      {/* Header Row: Title & Wheel Navigation Controls */}
-      <div className="relative z-20 w-full px-4 md:px-7 pt-8 md:pt-12 pb-6 md:pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      {/* Header Row on Pure #eaf1f7 Mist (seamless continuation from Hero) */}
+      <div
+        data-theme="light"
+        className="relative z-20 w-full px-4 md:px-7 pt-14 md:pt-20 pb-8 md:pb-10 flex flex-col md:flex-row md:items-end justify-between gap-6"
+      >
         <div className="max-w-[640px]">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[#051226]/75 backdrop-blur-md mb-3.5">
-            <span className="w-1.5 h-1.5 bg-[#0e76ff] shrink-0" />
-            <span className="font-mono text-[10.5px] font-bold uppercase tracking-[1.8px] text-white">
+          <div className="inline-flex items-center gap-2 mb-3">
+            <span className="w-[6px] h-[6px] bg-[#0e76ff] shrink-0" />
+            <span className="font-mono text-[11px] font-bold uppercase tracking-[1.8px] text-[#0c2868]">
               DEPARTMENT ARCHITECTURE · 01 — 06
             </span>
           </div>
           <h2
-            className="font-sans text-white drop-shadow-[0_2px_22px_rgba(2,14,34,0.4)]"
+            className="font-sans text-[#05080f]"
             style={{
               fontFamily: `'Archivo', sans-serif`,
               fontSize: "clamp(34px, 4.4vw, 60px)",
@@ -757,14 +756,14 @@ export default function FeatureNarrativeSection() {
           </h2>
         </div>
 
-        {/* Crisp SharpLink Dual-Cell Orbit Controls */}
+        {/* Crisp SharpLink Dual-Cell Orbit Controls (light surface over ice mist) */}
         <div className="flex items-center gap-2 shrink-0">
-          <div className="h-[34px] px-3 bg-[#051226]/75 backdrop-blur-md flex items-center gap-2 text-white">
+          <div className="h-[34px] px-3 bg-[#0a1426]/[0.08] backdrop-blur-md flex items-center gap-2 text-[#05080f]">
             <span className="font-mono text-[11px] font-bold tracking-[1.4px] tabular-nums">
               {activeItem.index} / 0{CARD_COUNT}
             </span>
             <span className="w-1 h-1 bg-[#0e76ff]" />
-            <span className="font-mono text-[10.5px] tracking-[1.2px] text-white/75 uppercase hidden sm:inline">
+            <span className="font-mono text-[10.5px] tracking-[1.2px] text-[#0c2868] uppercase hidden sm:inline">
               {activeItem.eyebrow}
             </span>
           </div>
@@ -775,7 +774,7 @@ export default function FeatureNarrativeSection() {
             aria-label="Previous pillar"
             className="ui-button secondary allow-parent-hover has-icon"
           >
-            <span className="icon btn-secondary theme-dark !bg-[#051226]/75 hover:!bg-[#0e76ff]">
+            <span className="icon btn-secondary theme-light !bg-[#0a1426]/[0.1] hover:!bg-[#0e76ff] hover:!text-white">
               <span className="btn-icon-roll">
                 <span>
                   <svg
