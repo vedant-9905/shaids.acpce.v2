@@ -733,25 +733,24 @@ export default function FeatureNarrativeSection() {
       {/* Header Row on Pure #eaf1f7 Mist (seamless continuation from Hero) */}
       <div
         data-theme="light"
-        className="relative z-20 w-full px-4 md:px-7 pt-14 md:pt-20 pb-8 md:pb-10 flex flex-col md:flex-row md:items-center justify-between gap-6"
+        className="relative z-20 w-full px-4 md:px-7 pt-14 md:pt-20 pb-8 md:pb-10 flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6"
       >
         <div className="max-w-[640px]">
           <h2
-            className="font-sans text-[#05080f]"
+            className="font-sans text-[#05080f] leading-none"
             style={{
               fontFamily: `'Archivo', sans-serif`,
               fontSize: "clamp(34px, 4.4vw, 60px)",
               fontWeight: 400,
               letterSpacing: "-0.04em",
-              lineHeight: "0.98",
             }}
           >
             Six Pillars of SHAIDS
           </h2>
         </div>
 
-        {/* Crisp SharpLink Dual-Cell Orbit Controls (light surface over ice mist) */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Crisp SharpLink Joined Control Bar (baseline-locked to heading & flush to right margin) */}
+        <div className="flex items-center gap-[2px] shrink-0 md:mb-[8px]">
           <div className="h-[34px] px-3 bg-[#0a1426]/[0.08] backdrop-blur-md flex items-center gap-2 text-[#05080f]">
             <span className="font-mono text-[11px] font-bold tracking-[1.4px] tabular-nums">
               {activeItem.index} / 0{CARD_COUNT}
