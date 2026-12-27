@@ -72,20 +72,25 @@ export default function Footer() {
       <div className="relative z-10 w-full px-4 md:px-7 border-b border-dotted border-white/[0.16]">
         <div className="grid grid-cols-1 md:grid-cols-3">
           {/* Column 1: Institutional Lockup */}
-          <div className="relative flex flex-col justify-between pt-10 md:pt-12 pb-6 md:pb-7 md:pr-8 lg:pr-12 border-b md:border-b-0 md:border-r border-dotted border-white/[0.16]">
+          <div className="relative flex flex-col justify-between pt-10 md:pt-12 pb-6 md:pb-8 md:pr-8 lg:pr-12 border-b md:border-b-0 md:border-r border-dotted border-white/[0.16]">
             <div>
-              <div className="flex items-center gap-2 mb-3">
-                <span className="w-1.5 h-1.5 bg-[#0e76ff] shrink-0" aria-hidden="true" />
-                <span className="font-sans text-[14px] font-bold tracking-tight text-white uppercase">
-                  ACPCE, NAVI MUMBAI
-                </span>
+              <span className="block w-[5px] h-[5px] bg-white mb-5" aria-hidden="true" />
+              <div className="font-sans text-[22px] md:text-[25px] font-medium tracking-[-0.025em] leading-[1.16] text-white mb-6">
+                ACPCE,
+                <br />
+                Navi Mumbai
               </div>
-              <div className="mono-small text-white/65 space-y-2.5 leading-relaxed">
+              <div className="font-mono text-[12px] font-normal tracking-[0.07em] uppercase text-white/70 space-y-2.5 leading-[1.5]">
                 <p>
-                  Department of <span className="text-white/95">Artificial Intelligence &amp; Data Science</span>
+                  Department of{" "}
+                  <strong className="font-semibold text-white">
+                    Artificial Intelligence &amp; Data Science
+                  </strong>
                 </p>
-                <p className="leading-relaxed">
-                  <span className="text-white/85">A. C. Patil College of Engineering</span>
+                <p>
+                  <strong className="font-semibold text-white">
+                    A. C. Patil College of Engineering
+                  </strong>
                   <br />
                   Plot No. 17, Sion-Panvel Expressway,
                   <br />
@@ -98,77 +103,77 @@ export default function Footer() {
           </div>
 
           {/* Column 2: Structural Navigation & Policy Baseline */}
-          <div className="relative flex flex-col justify-between py-8 md:pt-12 md:pb-7 md:px-8 lg:px-12 border-b md:border-b-0 md:border-r border-dotted border-white/[0.16]">
+          <div className="relative flex flex-col justify-between py-8 md:pt-12 md:pb-8 md:px-8 lg:px-10 border-b md:border-b-0 md:border-r border-dotted border-white/[0.16]">
             <div>
-              <h3 className="mono-small text-[#8ec5ff] font-medium mb-6">
+              <h3 className="font-mono text-[11px] font-medium tracking-[0.09em] uppercase text-white/65 mb-3.5">
                 NAVIGATION
               </h3>
 
               <nav
                 aria-label="Footer navigation"
-                className="grid grid-cols-2 gap-x-6 gap-y-3 text-[15px] font-medium font-sans text-white/90 mb-8"
+                className="grid grid-cols-2 gap-x-6 gap-y-1 text-[16px] md:text-[17px] font-medium font-sans tracking-[-0.015em] leading-[1.35] text-white mb-10"
               >
                 <Link
                   href="/"
-                  className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
+                  className="hover:text-white/75 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
                 >
                   Home
                 </Link>
                 <Link
                   href="/about"
-                  className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
+                  className="hover:text-white/75 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
                 >
                   About
                 </Link>
                 <Link
                   href="/events"
-                  className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
+                  className="hover:text-white/75 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
                 >
                   Events &amp; Fests
                 </Link>
                 <Link
                   href="/resources"
-                  className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
+                  className="hover:text-white/75 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
                 >
                   Resources
                 </Link>
                 <Link
                   href="/staff"
-                  className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
+                  className="hover:text-white/75 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
                 >
                   Faculty
                 </Link>
                 <Link
                   href="/team"
-                  className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
+                  className="hover:text-white/75 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
                 >
                   Team
                 </Link>
                 <Link
                   href="/admin"
-                  className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
+                  className="hover:text-white/75 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
                 >
                   Admin Portal
                 </Link>
               </nav>
             </div>
 
-            <div className="mt-auto pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 mono-small text-white/65">
+            <div className="mt-auto pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] font-medium tracking-[0.08em] uppercase text-white/78">
               <Link
                 href="/about/overview"
-                className="underline underline-offset-4 decoration-white/30 hover:text-white hover:decoration-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                className="underline underline-offset-4 decoration-white/40 hover:text-white hover:decoration-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
               >
                 Overview
               </Link>
               <Link
                 href="/privacy"
-                className="underline underline-offset-4 decoration-white/30 hover:text-white hover:decoration-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                className="underline underline-offset-4 decoration-white/40 hover:text-white hover:decoration-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
               >
                 Privacy Policy
               </Link>
               <Link
                 href="/terms"
-                className="underline underline-offset-4 decoration-white/30 hover:text-white hover:decoration-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                className="underline underline-offset-4 decoration-white/40 hover:text-white hover:decoration-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
               >
                 Terms of Use
               </Link>
@@ -176,58 +181,56 @@ export default function Footer() {
           </div>
 
           {/* Column 3: Institutional Channels, Back To Top & Copyright */}
-          <div className="relative flex flex-col justify-between pt-8 md:pt-12 pb-6 md:pb-7 md:pl-8 lg:pl-12">
-            <div>
-              <div className="flex items-center justify-between gap-4 mb-6">
-                <h3 className="mono-small text-[#8ec5ff] font-medium">
-                  CONNECT &amp; SOCIAL
-                </h3>
+          <div className="relative flex flex-col justify-between pt-8 md:pt-12 pb-6 md:pb-8 md:pl-8 lg:pl-10">
+            <div className="relative pr-24">
+              <h3 className="font-mono text-[11px] font-medium tracking-[0.09em] uppercase text-white/65 mb-3.5">
+                SOCIAL
+              </h3>
 
-                <button
-                  type="button"
-                  onClick={scrollToTop}
-                  aria-label="Back to top"
-                  className="inline-flex items-center gap-2 min-h-[44px] pl-2 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#04122b]"
-                >
-                  <span className="mono-small text-white/70 group-hover:text-white transition-colors">
-                    BACK TO TOP
-                  </span>
-                  <span className="w-7 h-7 bg-white/[0.08] border border-white/[0.16] flex items-center justify-center group-hover:bg-[#0e76ff] group-hover:border-[#0e76ff] transition-colors">
-                    <ArrowUp className="w-3.5 h-3.5 text-white" aria-hidden="true" />
-                  </span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={scrollToTop}
+                aria-label="Back to top"
+                className="absolute top-0 right-0 inline-flex flex-col items-end gap-3.5 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#04122b]"
+              >
+                <span className="font-mono text-[11px] font-medium tracking-[0.09em] uppercase text-white/75 group-hover:text-white transition-colors leading-[1.4]">
+                  BACK TO TOP
+                </span>
+                <span className="w-[34px] h-[34px] bg-white/[0.14] group-hover:bg-[#0e76ff] flex items-center justify-center transition-colors backdrop-blur-sm">
+                  <ArrowUp className="w-4 h-4 text-white" aria-hidden="true" />
+                </span>
+              </button>
 
-              <div className="flex flex-col gap-3 text-[15px] font-medium font-sans text-white/90 mb-8">
+              <div className="flex flex-col gap-1 text-[16px] md:text-[17px] font-medium font-sans tracking-[-0.015em] leading-[1.35] text-white mb-10">
                 <a
                   href="https://instagram.com/shaids_acpce/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="SHAIDS on Instagram"
-                  className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
+                  className="hover:text-white/75 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
                 >
-                  Instagram (@shaids_acpce)
+                  Instagram
                 </a>
                 <Link
                   href="/about/achievements"
-                  className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
+                  className="hover:text-white/75 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
                 >
-                  Achievements &amp; Projects
+                  Achievements
                 </Link>
                 <a
                   href="https://acpce.ac.in"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="A. C. Patil College of Engineering Official Website"
-                  className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
+                  className="hover:text-white/75 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
                 >
-                  ACPCE Official Site
+                  ACPCE Site
                 </a>
               </div>
             </div>
 
-            <div className="mt-auto pt-2 mono-small text-white/65 space-y-1">
-              <div>© {currentYear} Vedant Mahamunkar. All rights reserved.</div>
+            <div className="mt-auto pt-2 font-mono text-[11px] font-medium tracking-[0.08em] uppercase text-white/72 space-y-1">
+              <div>© {currentYear} Vedant Mahamunkar &amp; Jay Nagavkar. All rights reserved.</div>
               <div>Developed for SHAIDS — Dept. of AI &amp; DS, ACPCE.</div>
             </div>
           </div>
