@@ -9,7 +9,8 @@ const NAV_ITEMS = [
   { name: "ABOUT", href: "/about" },
   { name: "EVENTS & FESTS", href: "/events" },
   { name: "RESOURCES", href: "/resources" },
-  { name: "FACULTY & TEAM", href: "/team" },
+  { name: "FACULTY", href: "/staff" },
+  { name: "TEAM", href: "/team" },
 ];
 
 export default function Header() {
@@ -132,7 +133,7 @@ export default function Header() {
         </div>
       </Link>
 
-      {/* 2. Menu Navbar Block (Right side: ABOUT | EVENTS & FESTS | RESOURCES | FACULTY & TEAM | ACPCE WEBSITE | ->) */}
+      {/* 2. Menu Navbar Block (Right side: ABOUT | EVENTS & FESTS | RESOURCES | FACULTY | TEAM | ACPCE WEBSITE | ->) */}
       <nav className="menu hidden md:flex items-center gap-[2px] pointer-events-auto">
         {NAV_ITEMS.map((item) => {
           const active = isActive(item.href);

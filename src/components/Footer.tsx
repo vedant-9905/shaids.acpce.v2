@@ -133,10 +133,16 @@ export default function Footer() {
                   Resources
                 </Link>
                 <Link
+                  href="/staff"
+                  className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
+                >
+                  Faculty
+                </Link>
+                <Link
                   href="/team"
                   className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
                 >
-                  Faculty &amp; Team
+                  Team
                 </Link>
                 <Link
                   href="/admin"
