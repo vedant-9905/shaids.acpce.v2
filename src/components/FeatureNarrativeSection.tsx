@@ -733,10 +733,10 @@ export default function FeatureNarrativeSection() {
       {/* Header Row on Pure #eaf1f7 Mist (seamless continuation from Hero) */}
       <div
         data-theme="light"
-        className="relative z-20 w-full px-4 md:px-7 pt-14 md:pt-20 pb-8 md:pb-10 flex flex-col md:flex-row md:items-end justify-between gap-6"
+        className="relative z-20 w-full px-4 md:px-7 pt-14 md:pt-20 pb-8 md:pb-10 flex flex-col md:flex-row md:items-start justify-between gap-6"
       >
         <div className="max-w-[640px]">
-          <div className="inline-flex items-center gap-2 mb-3">
+          <div className="flex items-center gap-2 mb-3">
             <span className="w-[6px] h-[6px] bg-[#0e76ff] shrink-0" />
             <span className="font-mono text-[11px] font-bold uppercase tracking-[1.8px] text-[#0c2868]">
               DEPARTMENT ARCHITECTURE · 01 — 06
