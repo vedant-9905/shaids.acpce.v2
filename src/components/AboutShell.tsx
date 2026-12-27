@@ -16,29 +16,35 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
 
   return (
     <div
-      className="w-full min-h-dvh bg-[#02040a] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-24 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-8"
+      className="relative w-full min-h-dvh overflow-x-clip bg-[#020816] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-24 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
       data-theme="dark"
     >
-      <div className="layout-block max-w-7xl mx-auto">
-        <div className="mb-12 border-b border-[#262626] pb-10">
-          <div className="mono-small text-[#0e76ff] font-bold mb-3 flex items-center gap-2">
-            <span className="w-2 h-2 bg-[#0e76ff] animate-ping" />
-            DEPARTMENT OF AI & DATA SCIENCE • ACPCE NAVI MUMBAI
-          </div>
+      {/* Subtle SharpLink /about Royal-Cobalt Atmospheric Top Wash */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 h-[560px] z-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 90% 65% at 28% 0%, rgba(22, 86, 178, 0.34) 0%, rgba(10, 42, 96, 0.16) 46%, transparent 78%), linear-gradient(180deg, #061b3e 0%, #020816 100%)",
+        }}
+      />
 
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto">
+        <div className="mb-10 md:mb-14 border-b border-dotted border-white/[0.16] pb-8 md:pb-10">
           <TextReveal
             text="Department of Artificial Intelligence & Data Science"
             as={isAchievementsRoute ? "p" : "h1"}
-            className="text-[clamp(2rem,7.8vw,3.75rem)] font-bold tracking-tighter leading-none mb-6 font-sans"
+            className="text-[clamp(2rem,6.5vw,4rem)] font-normal tracking-[-0.04em] leading-[0.98] mb-5 font-sans text-white"
           />
 
-          <p className="body-large text-[#a3a3a3] max-w-3xl font-medium leading-relaxed">
+          <p className="text-[15.5px] md:text-[17px] text-[#cbd8eb] max-w-3xl font-normal leading-[1.5]">
             Empowering students through academic excellence, innovation, and industry leadership.
           </p>
 
+          {/* SharpLink Joined Architectural Tab Strip */}
           <nav
             aria-label="About sections"
-            className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-2.5 sm:gap-3 mt-8 pt-4 border-t border-white/10 font-mono text-xs -mx-1 px-1"
+            className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-[2px] mt-8 pt-6 border-t border-dotted border-white/[0.14] font-mono text-[11px] -mx-1 px-1"
           >
             {ABOUT_TABS.map((tab) => {
               const active =
@@ -50,12 +56,15 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
                 <Link
                   key={tab.href}
                   href={tab.href}
-                  className={`px-4 sm:px-5 py-2.5 min-h-[42px] inline-flex items-center shrink-0 transition-colors border ${
+                  className={`px-4 sm:px-5 min-h-[40px] inline-flex items-center gap-2 shrink-0 uppercase tracking-[1.3px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] ${
                     active
-                      ? "bg-[#0e76ff] border-[#0e76ff] text-white font-bold"
-                      : "bg-[#080d1a] border-[#262626] text-[#a3a3a3] hover:text-white"
+                      ? "bg-[#f3f5f8] text-[#050a14] font-bold"
+                      : "bg-white/[0.08] text-white/80 hover:bg-white/[0.14] hover:text-white"
                   }`}
                 >
+                  {active && (
+                    <span className="w-[5px] h-[5px] bg-[#0e76ff] shrink-0" aria-hidden="true" />
+                  )}
                   {tab.label}
                 </Link>
               );

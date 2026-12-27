@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import {
-  BookOpen,
   Brain,
-  Building2,
-  Compass,
   Cpu,
   Database,
   Globe,
-  ShieldCheck,
-  Target,
 } from "lucide-react";
+import ScrollTextReveal from "@/components/ScrollTextReveal";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -53,183 +49,292 @@ const PSOS = [
 
 const DOMAINS = [
   {
+    index: "01",
     title: "Machine Learning & Neural Networks",
     icon: Brain,
     desc: "Supervised, unsupervised, reinforcement learning algorithms, neural network design, and automated MLOps pipelines.",
   },
   {
+    index: "02",
     title: "Big Data & Cloud Infrastructure",
     icon: Database,
     desc: "Distributed computing architectures, high-performance data engineering, and enterprise cloud data pipelines.",
   },
   {
+    index: "03",
     title: "Natural Language Processing & GenAI",
     icon: Cpu,
     desc: "Transformer architectures, large language models (LLMs), semantic analysis, and conversational AI agents.",
   },
   {
+    index: "04",
     title: "Computer Vision & Edge Computing",
     icon: Globe,
     desc: "Real-time image classification, object detection (YOLOv8), pose estimation, and micro-controller edge deployment.",
   },
 ];
 
+const STATS = [
+  { value: "120", label: "Annual Student Intake", meta: "EXPANDED 2024–25" },
+  { value: "480+", label: "Total Active Students", meta: "ALL COHORTS" },
+  { value: "24+", label: "Faculty & Lab Researchers", meta: "AI & DS DEPT" },
+];
+
 export default function AboutOverviewPage() {
   return (
-    <div className="space-y-16">
-      {/* Intro Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 card-frosted p-8 border border-white/10 has-pin has-pin--light">
-          <div className="flex items-center justify-between gap-4 mb-6">
-            <div className="flex items-center gap-3">
-              <div className="p-2 bg-[#0e76ff]/20 text-[#0e76ff] border border-[#0e76ff]/30">
-                <Building2 className="w-5 h-5" />
-              </div>
-              <span className="mono-small text-[#0e76ff] font-bold">ESTABLISHED 2021</span>
-            </div>
-            <div className="relative w-10 h-10 shrink-0">
+    <div className="flex flex-col">
+      {/* 1. Light Ice-Blue Scroll-Scrubbed Reading Band (matches sharplink.com/about THE INSIGHT) */}
+      <section
+        data-theme="light"
+        className="w-full overflow-hidden text-[#05080f]"
+        style={{
+          background:
+            "linear-gradient(180deg, #cdddec 0%, #e4edf6 40%, #f6f8fb 76%, #faf9f5 100%)",
+        }}
+      >
+        <ScrollTextReveal
+          tone="light"
+          badge="DEPARTMENT OVERVIEW"
+          showProgressRule
+          text="The Department of Artificial Intelligence & Data Science was established in 2021 with an initial intake of 60 students and expanded to 120 students from A.Y. 2024–25. Committed to strong theoretical foundations paired with hands-on laboratory learning, our faculty, modern labs, and student community drive innovation across Machine Learning, Deep Learning, Computer Vision, and emerging AI technologies."
+        />
+
+        {/* 2. Sky-to-White Atmospheric Emblem Divider (matches sharplink.com/about centerpiece) */}
+        <div
+          className="relative w-full py-20 md:py-28 px-6 flex items-center justify-center overflow-hidden"
+          style={{
+            background:
+              "linear-gradient(180deg, #6da3e0 0%, #9ac3ee 36%, #dce9f7 72%, #f9fafc 100%)",
+          }}
+        >
+          {/* Faint geometric crosshair frame */}
+          <div className="relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 border border-dashed border-[#0c2868]/30"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-1 -left-1 w-[7px] h-[7px] bg-white border border-[#0c2868]/40"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-1 -right-1 w-[7px] h-[7px] bg-white border border-[#0c2868]/40"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-1 -left-1 w-[7px] h-[7px] bg-white border border-[#0c2868]/40"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-1 -right-1 w-[7px] h-[7px] bg-[#0e76ff]"
+            />
+            <div className="relative w-28 h-28 sm:w-32 sm:h-32">
               <Image
                 src="/images/shaids-logo.png"
                 alt="SHAIDS Emblem"
                 fill
-                sizes="40px"
-                className="object-contain"
+                sizes="128px"
+                className="object-contain drop-shadow-[0_14px_30px_rgba(12,40,104,0.22)]"
               />
             </div>
           </div>
-
-          <h2 className="text-3xl font-bold font-sans mb-4">About the Department</h2>
-          <div className="space-y-4 text-[#a3a3a3] text-sm leading-relaxed">
-            <p>
-              The Department of Artificial Intelligence &amp; Data Science (AI&amp;DS) was established in{" "}
-              <strong className="text-white">2021</strong> with an initial intake of 60 students. In
-              recognition of the growing demand for AI professionals and the department&apos;s steady academic
-              progress, the intake was expanded to <strong className="text-white">120 students</strong> from
-              the Academic Year <strong className="text-white">2024–25</strong>.
-            </p>
-            <p>
-              The department is committed to providing quality education in Artificial Intelligence, Machine
-              Learning, Data Science, Deep Learning, Computer Vision, and emerging technologies through an
-              industry-oriented curriculum that combines strong theoretical foundations with practical
-              learning.
-            </p>
-            <p>
-              Supported by modern laboratories and a team of qualified, dedicated faculty members, the
-              department fosters innovation, research, technical excellence, and holistic student
-              development. Students actively participate in projects, internships, workshops, seminars,
-              hackathons, coding competitions, certification programs, and research activities.
-            </p>
-          </div>
         </div>
+      </section>
 
-        {/* Statistics Card */}
-        <div className="card-frosted p-8 border border-white/10 has-pin has-pin--light flex flex-col justify-between">
-          <div>
-            <span className="mono-small text-[#0e76ff] font-bold block mb-4">DEPARTMENT STATS</span>
-            <div className="space-y-6">
-              <div>
-                <div className="text-4xl font-bold font-sans text-white">120</div>
-                <div className="text-xs font-mono text-[#a3a3a3] uppercase mt-1">Annual Student Intake</div>
-              </div>
-              <div className="border-t border-[#262626] pt-4">
-                <div className="text-4xl font-bold font-sans text-white">480+</div>
-                <div className="text-xs font-mono text-[#a3a3a3] uppercase mt-1">Total Active Students</div>
-              </div>
-              <div className="border-t border-[#262626] pt-4">
-                <div className="text-4xl font-bold font-sans text-white">24+</div>
-                <div className="text-xs font-mono text-[#a3a3a3] uppercase mt-1">
-                  Faculty &amp; Lab Researchers
-                </div>
-              </div>
+      {/* 3. Unboxed Blueprint Metrics Strip (Seamless Transition Into Dark Cobalt) */}
+      <section
+        data-theme="dark"
+        className="w-full grid grid-cols-1 sm:grid-cols-3 border-t border-b border-dotted border-white/[0.16] bg-[#020816]"
+      >
+        {STATS.map((stat, idx) => (
+          <div
+            key={stat.label}
+            className={`relative px-6 sm:px-8 py-10 md:py-12 flex flex-col justify-between gap-4 ${
+              idx < STATS.length - 1
+                ? "border-b sm:border-b-0 sm:border-r border-dotted border-white/[0.14]"
+                : ""
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              className="absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+            />
+            <span className="font-mono text-[10.5px] uppercase tracking-[1.5px] text-[#8ec5ff]">
+              {stat.meta}
+            </span>
+            <div
+              className="font-sans font-normal text-white tracking-[-0.04em] leading-none"
+              style={{ fontSize: "clamp(42px, 5vw, 64px)" }}
+            >
+              {stat.value}
+            </div>
+            <div className="font-mono text-[11px] uppercase tracking-[1.3px] text-[#b9cde6]/75">
+              {stat.label}
             </div>
           </div>
-        </div>
-      </div>
+        ))}
+      </section>
 
-      {/* Vision & Mission */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div className="card-frosted p-8 border border-[#0e76ff]/40 bg-[#061122] has-pin has-pin--light">
-          <Target className="w-8 h-8 text-[#0e76ff] mb-6" />
-          <h3 className="text-2xl font-bold font-sans mb-3 text-white">Department Vision</h3>
-          <p className="text-[#a3a3a3] text-base leading-relaxed italic">
-            &ldquo;To develop professionals in Artificial Intelligence &amp; Data Science Engineering who are
-            socially responsible to meet the needs of society and industries.&rdquo;
+      {/* 4. Vision & Mission Blueprint Grid */}
+      <section
+        className="w-full grid grid-cols-1 md:grid-cols-12 border-b border-dotted border-white/[0.16]"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 80% 70% at 15% 0%, rgba(22, 86, 178, 0.34) 0%, transparent 70%), linear-gradient(180deg, #061b3e 0%, #020816 100%)",
+        }}
+      >
+        <div className="md:col-span-6 px-6 sm:px-8 md:px-10 py-12 md:py-16 border-b md:border-b-0 md:border-r border-dotted border-white/[0.14]">
+          <div className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#8ec5ff] mb-5 flex items-center gap-2">
+            <span className="w-[5px] h-[5px] bg-[#0e76ff]" aria-hidden="true" />
+            DEPARTMENT VISION
+          </div>
+          <p
+            className="font-sans font-normal text-white tracking-[-0.025em] leading-[1.2]"
+            style={{ fontSize: "clamp(22px, 2.3vw, 32px)" }}
+          >
+            &ldquo;To develop professionals in Artificial Intelligence &amp; Data Science
+            Engineering who are socially responsible to meet the needs of society and industries.&rdquo;
           </p>
         </div>
 
-        <div className="card-frosted p-8 border border-white/10 has-pin has-pin--light">
-          <Compass className="w-8 h-8 text-[#0e76ff] mb-6" />
-          <h3 className="text-2xl font-bold font-sans mb-3 text-white">Department Mission</h3>
-          <ul className="text-[#a3a3a3] text-sm leading-relaxed space-y-3 font-medium">
-            <li className="flex items-start gap-2">
-              <span className="w-1.5 h-1.5 bg-[#0e76ff] mt-2 shrink-0" />
+        <div className="md:col-span-6 px-6 sm:px-8 md:px-10 py-12 md:py-16">
+          <div className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#8ec5ff] mb-5 flex items-center gap-2">
+            <span className="w-[5px] h-[5px] bg-[#0e76ff]" aria-hidden="true" />
+            DEPARTMENT MISSION
+          </div>
+          <ul className="space-y-4 text-[15px] md:text-[16px] text-[#d6e3f5]/85 leading-[1.6]">
+            <li className="flex items-start gap-3">
+              <span className="font-mono text-[11px] text-[#0e76ff] font-bold mt-1 shrink-0">
+                01
+              </span>
               <span>
-                To offer a strong base knowledge through theory, hands-on lab experience, and the use of the
-                latest technology.
+                To offer a strong base knowledge through theory, hands-on lab experience, and the
+                use of the latest technology.
               </span>
             </li>
-            <li className="flex items-start gap-2">
-              <span className="w-1.5 h-1.5 bg-[#0e76ff] mt-2 shrink-0" />
-              <span>To offer a platform for engaging with professionals from the industry.</span>
+            <li className="flex items-start gap-3">
+              <span className="font-mono text-[11px] text-[#0e76ff] font-bold mt-1 shrink-0">
+                02
+              </span>
+              <span>
+                To offer a platform for engaging with professionals from the industry.
+              </span>
             </li>
-            <li className="flex items-start gap-2">
-              <span className="w-1.5 h-1.5 bg-[#0e76ff] mt-2 shrink-0" />
-              <span>To inculcate social awareness through co-curricular and extracurricular activities.</span>
+            <li className="flex items-start gap-3">
+              <span className="font-mono text-[11px] text-[#0e76ff] font-bold mt-1 shrink-0">
+                03
+              </span>
+              <span>
+                To inculcate social awareness through co-curricular and extracurricular activities.
+              </span>
             </li>
           </ul>
         </div>
-      </div>
+      </section>
 
-      {/* Core Domains */}
-      <div>
-        <div className="mono-small text-[#0e76ff] font-bold mb-6">CORE TECHNICAL DOMAINS</div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {/* 5. Core Technical Domains (Left Rail + 4-Column Unboxed Blueprint Grid) */}
+      <section className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-dotted border-white/[0.16] py-14 md:py-20 bg-[#020816]">
+        <div className="lg:col-span-3 px-6 sm:px-8 pb-8 lg:pb-0">
+          <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
+            Core Domains
+          </h2>
+          <p className="font-mono text-[12px] text-[#94a3b8] mt-1.5">
+            {DOMAINS.length}
+          </p>
+        </div>
+
+        <div className="lg:col-span-9 px-6 sm:px-8 lg:px-0 lg:pr-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
           {DOMAINS.map((dom) => {
             const Icon = dom.icon;
             return (
-              <div key={dom.title} className="card-frosted p-6 border border-white/10 has-pin has-pin--light">
-                <Icon className="w-6 h-6 text-[#0e76ff] mb-4" />
-                <h4 className="font-bold text-lg font-sans mb-2 text-white">{dom.title}</h4>
-                <p className="text-xs text-[#a3a3a3] leading-relaxed">{dom.desc}</p>
+              <div
+                key={dom.title}
+                className="relative pt-5 border-t border-dotted border-white/[0.18] flex flex-col gap-3"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute top-[-3px] left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+                />
+                <div className="flex items-center justify-between text-[#8ec5ff]">
+                  <span className="font-mono text-[10.5px] font-bold tracking-[1.4px]">
+                    {dom.index}
+                  </span>
+                  <Icon className="w-4 h-4" aria-hidden="true" />
+                </div>
+                <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white">
+                  {dom.title}
+                </h3>
+                <p className="text-[13.5px] text-[#a9bad0] leading-[1.55]">
+                  {dom.desc}
+                </p>
               </div>
             );
           })}
         </div>
-      </div>
+      </section>
 
-      {/* PEOs & PSOs */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div className="card-frosted p-8 border border-white/10 has-pin has-pin--light space-y-6">
-          <h3 className="text-2xl font-bold font-sans text-white flex items-center gap-3">
-            <BookOpen className="w-6 h-6 text-[#0e76ff]" />
-            Program Educational Objectives (PEOs)
-          </h3>
-          <div className="space-y-4">
+      {/* 6. PEOs & PSOs Blueprint Columns */}
+      <section className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-dotted border-white/[0.16] bg-[#000000]">
+        <div className="lg:col-span-6 px-6 sm:px-8 md:px-10 py-14 md:py-16 border-b lg:border-b-0 lg:border-r border-dotted border-white/[0.14] space-y-6">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
+              Program Educational Objectives
+            </h2>
+            <span className="font-mono text-[11px] text-[#8ec5ff] shrink-0">
+              {PEOS.length} PEOs
+            </span>
+          </div>
+          <div className="divide-y divide-dotted divide-white/[0.14]">
             {PEOS.map((peo) => (
-              <div key={peo.number} className="p-4 bg-[#080d1a] border border-[#262626] space-y-1">
-                <span className="mono-small text-[#0e76ff] font-bold">{peo.number}</span>
-                <h4 className="font-bold text-sm text-white">{peo.title}</h4>
-                <p className="text-xs text-[#a3a3a3] leading-relaxed">{peo.desc}</p>
+              <div key={peo.number} className="py-5 first:pt-2 space-y-1.5">
+                <span className="font-mono text-[10.5px] font-bold tracking-[1.4px] text-[#0e76ff]">
+                  {peo.number}
+                </span>
+                <h3 className="font-sans text-[17px] font-medium text-white">
+                  {peo.title}
+                </h3>
+                <p className="text-[13.5px] text-[#9aa9bc] leading-[1.55]">
+                  {peo.desc}
+                </p>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="card-frosted p-8 border border-white/10 has-pin has-pin--light space-y-6">
-          <h3 className="text-2xl font-bold font-sans text-white flex items-center gap-3">
-            <ShieldCheck className="w-6 h-6 text-[#0e76ff]" />
-            Program Specific Outcomes (PSOs)
-          </h3>
-          <div className="space-y-4">
+        <div className="lg:col-span-6 px-6 sm:px-8 md:px-10 py-14 md:py-16 space-y-6">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
+              Program Specific Outcomes
+            </h2>
+            <span className="font-mono text-[11px] text-[#8ec5ff] shrink-0">
+              {PSOS.length} PSOs
+            </span>
+          </div>
+          <div className="divide-y divide-dotted divide-white/[0.14]">
             {PSOS.map((pso) => (
-              <div key={pso.number} className="p-4 bg-[#080d1a] border border-[#262626] space-y-1">
-                <span className="mono-small text-[#0e76ff] font-bold">{pso.number}</span>
-                <h4 className="font-bold text-sm text-white">{pso.title}</h4>
-                <p className="text-xs text-[#a3a3a3] leading-relaxed">{pso.desc}</p>
+              <div key={pso.number} className="py-5 first:pt-2 space-y-1.5">
+                <span className="font-mono text-[10.5px] font-bold tracking-[1.4px] text-[#0e76ff]">
+                  {pso.number}
+                </span>
+                <h3 className="font-sans text-[17px] font-medium text-white">
+                  {pso.title}
+                </h3>
+                <p className="text-[13.5px] text-[#9aa9bc] leading-[1.55]">
+                  {pso.desc}
+                </p>
               </div>
             ))}
           </div>
         </div>
+      </section>
+
+      {/* 7. Closing Scroll-Scrubbed Statement (matches sharplink.com/about dark finale) */}
+      <div className="w-full bg-[#000000] px-6 sm:px-8 md:px-10 pt-10">
+        <ScrollTextReveal
+          tone="dark"
+          text="SHAIDS is shaped by students and mentors building the AI & Data Science community at ACPCE. Our focus is curiosity, engineering rigor, ethics, and real-world impact."
+        />
       </div>
     </div>
   );
