@@ -160,9 +160,7 @@ function wrapWheelOffset(cardIndex: number, stepValue: number): number {
   return mod > CARD_COUNT / 2 ? mod - CARD_COUNT : mod;
 }
 
-function OrbitCardArtwork({ item }: { item: OrbitCardItem }) {
-  const isDataUrl = Boolean(item.image?.startsWith("data:"));
-
+function OrbitCardBackdrop({ item }: { item: OrbitCardItem }) {
   switch (item.artwork) {
     case "about-numeral":
       return (
@@ -170,76 +168,29 @@ function OrbitCardArtwork({ item }: { item: OrbitCardItem }) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden"
         >
+          <div className="absolute -left-14 top-12 w-48 h-48 opacity-[0.065]">
+            <Image
+              src="/images/shaids-logo.png"
+              alt=""
+              fill
+              sizes="192px"
+              className="object-contain grayscale"
+              draggable={false}
+            />
+          </div>
           <div className="absolute inset-0 math-grid-dark opacity-70" />
-          <div className="absolute right-5 top-5 w-16 h-16 border-t border-r border-[#0e76ff]/40" />
-          <div className="absolute right-5 top-5 w-[6px] h-[6px] bg-[#0e76ff]" />
-        </div>
-      );
-
-    case "leadership-portraits":
-      return (
-        <div className="relative z-10 grid grid-cols-2 gap-2.5 mt-4 mb-1">
-          <div className="flex flex-col gap-1.5">
-            <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#0e1a2e]">
-              <Image
-                src="/images/principal.png"
-                alt="Principal Dr. Sawata R. Deore"
-                fill
-                sizes="170px"
-                className="object-cover object-[58%_22%] grayscale contrast-110 brightness-95"
-                draggable={false}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050a14]/70 via-transparent to-transparent" />
-            </div>
-            <span className="font-mono text-[9.5px] uppercase tracking-[1.2px] text-white/75 leading-tight">
-              Dr. S. R. Deore
-            </span>
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#0e1a2e]">
-              <Image
-                src="/images/hod.png"
-                alt="HoD Mrs. Shilpali Bansu"
-                fill
-                sizes="170px"
-                className="object-cover object-[50%_20%] grayscale contrast-110 brightness-95"
-                draggable={false}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050a14]/70 via-transparent to-transparent" />
-            </div>
-            <span className="font-mono text-[9.5px] uppercase tracking-[1.2px] text-white/75 leading-tight">
-              Mrs. S. Bansu
-            </span>
-          </div>
         </div>
       );
 
     case "photo-cobalt":
       return (
-        <>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 overflow-hidden"
-          >
-            {/* Moved rings to top-left diagonal so bottom-right numeral 03 stays unobstructed */}
-            <div className="absolute -left-14 -top-14 w-52 h-52 rounded-full border border-white/[0.16]" />
-            <div className="absolute -left-6 -top-6 w-36 h-36 rounded-full border border-dashed border-white/[0.22]" />
-          </div>
-          {item.image && (
-            <div className="relative z-10 w-full aspect-[16/9] overflow-hidden bg-[#041838] mt-3.5">
-              <Image
-                src={item.image}
-                alt={item.title}
-                fill
-                sizes="(max-width: 640px) 248px, (max-width: 1024px) 280px, 320px"
-                className="object-cover mix-blend-luminosity opacity-90 hover:mix-blend-normal hover:opacity-100 transition-all duration-500"
-                unoptimized={isDataUrl}
-                draggable={false}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#051e48]/60 via-transparent to-transparent" />
-            </div>
-          )}
-        </>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <div className="absolute -left-14 -top-14 w-52 h-52 rounded-full border border-white/[0.16]" />
+          <div className="absolute -left-6 -top-6 w-36 h-36 rounded-full border border-dashed border-white/[0.22]" />
+        </div>
       );
 
     case "fests-poster":
@@ -271,36 +222,19 @@ function OrbitCardArtwork({ item }: { item: OrbitCardItem }) {
 
     case "photo-navy":
       return (
-        <>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
           <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 overflow-hidden"
-          >
-            <div
-              className="absolute inset-0 opacity-45"
-              style={{
-                background:
-                  "radial-gradient(ellipse 90% 60% at 80% 15%, rgba(14, 118, 255, 0.38) 0%, transparent 70%)",
-              }}
-            />
-            {/* Terminate dashed line cleanly above bottom-right numeral 05 */}
-            <div className="absolute right-6 top-16 bottom-36 border-r border-dashed border-white/15" />
-          </div>
-          {item.image && (
-            <div className="relative z-10 w-full aspect-[16/9] overflow-hidden bg-[#0a1830] mt-3.5">
-              <Image
-                src={item.image}
-                alt={item.title}
-                fill
-                sizes="(max-width: 640px) 248px, (max-width: 1024px) 280px, 320px"
-                className="object-cover grayscale contrast-110 brightness-90 hover:grayscale-0 hover:brightness-100 transition-[filter,transform] duration-500"
-                unoptimized={isDataUrl}
-                draggable={false}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#041226]/70 via-transparent to-transparent" />
-            </div>
-          )}
-        </>
+            className="absolute inset-0 opacity-45"
+            style={{
+              background:
+                "radial-gradient(ellipse 90% 60% at 80% 15%, rgba(14, 118, 255, 0.38) 0%, transparent 70%)",
+            }}
+          />
+          <div className="absolute right-6 top-16 bottom-36 border-r border-dashed border-white/15" />
+        </div>
       );
 
     case "achievements-mist":
@@ -309,7 +243,6 @@ function OrbitCardArtwork({ item }: { item: OrbitCardItem }) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden"
         >
-          {/* Moved SHAIDS emblem to upper-left so it balances diagonally against bottom-right numeral 06 */}
           <div className="absolute -left-14 top-12 w-48 h-48 opacity-[0.065]">
             <Image
               src="/images/shaids-logo.png"
@@ -326,47 +259,100 @@ function OrbitCardArtwork({ item }: { item: OrbitCardItem }) {
 
     case "photo-ice-blue":
       return (
-        <>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 overflow-hidden"
-          >
-            {/* Moved dashed ring to upper-left diagonal so bottom-right numeral 07 stays clean */}
-            <div className="absolute -left-14 -top-12 w-48 h-48 rounded-full border border-dashed border-white/[0.22]" />
-          </div>
-          {item.image && (
-            <div className="relative z-10 w-full aspect-[16/9] overflow-hidden bg-[#041838] mt-3.5">
-              <Image
-                src={item.image}
-                alt={item.title}
-                fill
-                sizes="(max-width: 640px) 248px, (max-width: 1024px) 280px, 320px"
-                className="object-cover mix-blend-luminosity opacity-90 hover:mix-blend-normal hover:opacity-100 transition-all duration-500"
-                unoptimized={isDataUrl}
-                draggable={false}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#051e48]/60 via-transparent to-transparent" />
-            </div>
-          )}
-        </>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <div className="absolute -left-14 -top-12 w-48 h-48 rounded-full border border-dashed border-white/[0.22]" />
+        </div>
       );
 
-    case "photo-obsidian":
-      return item.image ? (
-        <div className="relative z-10 w-full aspect-[16/9] overflow-hidden bg-[#0e1a2e] mt-3.5">
-          <Image
-            src={item.image}
-            alt={item.title}
-            fill
-            sizes="(max-width: 640px) 248px, (max-width: 1024px) 280px, 320px"
-            className="object-cover grayscale contrast-115 brightness-90 hover:grayscale-0 hover:brightness-100 transition-[filter,transform] duration-500"
-            unoptimized={isDataUrl}
-            draggable={false}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050a14]/70 via-transparent to-transparent" />
-        </div>
-      ) : null;
+    default:
+      return null;
   }
+}
+
+function OrbitCardInlineMedia({ item }: { item: OrbitCardItem }) {
+  const isDataUrl = Boolean(item.image?.startsWith("data:"));
+
+  if (item.artwork === "leadership-portraits") {
+    return (
+      <div className="relative z-10 grid grid-cols-2 gap-2.5 mt-4 mb-1">
+        <div className="flex flex-col gap-1.5">
+          <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#0e1a2e]">
+            <Image
+              src="/images/principal.png"
+              alt="Principal Dr. Sawata R. Deore"
+              fill
+              sizes="170px"
+              className="object-cover object-[58%_22%] grayscale contrast-110 brightness-95"
+              draggable={false}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#050a14]/70 via-transparent to-transparent" />
+          </div>
+          <span className="font-mono text-[9.5px] uppercase tracking-[1.2px] text-white/75 leading-tight">
+            Dr. S. R. Deore
+          </span>
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#0e1a2e]">
+            <Image
+              src="/images/hod.png"
+              alt="HoD Mrs. Shilpali Bansu"
+              fill
+              sizes="170px"
+              className="object-cover object-[50%_20%] grayscale contrast-110 brightness-95"
+              draggable={false}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#050a14]/70 via-transparent to-transparent" />
+          </div>
+          <span className="font-mono text-[9.5px] uppercase tracking-[1.2px] text-white/75 leading-tight">
+            Mrs. S. Bansu
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  if (!item.image) return null;
+
+  if (item.artwork === "photo-cobalt" || item.artwork === "photo-ice-blue") {
+    return (
+      <div className="relative z-10 w-full aspect-[16/9] overflow-hidden bg-[#041838] mt-3.5">
+        <Image
+          src={item.image}
+          alt={item.title}
+          fill
+          sizes="(max-width: 640px) 248px, (max-width: 1024px) 280px, 320px"
+          className="object-cover mix-blend-luminosity opacity-90 hover:mix-blend-normal hover:opacity-100 transition-all duration-500"
+          unoptimized={isDataUrl}
+          draggable={false}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#051e48]/60 via-transparent to-transparent" />
+      </div>
+    );
+  }
+
+  const bgClass = item.artwork === "photo-navy" ? "bg-[#0a1830]" : "bg-[#0e1a2e]";
+  const overlayClass =
+    item.artwork === "photo-navy"
+      ? "from-[#041226]/70"
+      : "from-[#050a14]/70";
+
+  return (
+    <div className={`relative z-10 w-full aspect-[16/9] overflow-hidden ${bgClass} mt-3.5`}>
+      <Image
+        src={item.image}
+        alt={item.title}
+        fill
+        sizes="(max-width: 640px) 248px, (max-width: 1024px) 280px, 320px"
+        className="object-cover grayscale contrast-110 brightness-90 hover:grayscale-0 hover:brightness-100 transition-[filter,transform] duration-500"
+        unoptimized={isDataUrl}
+        draggable={false}
+      />
+      <div className={`absolute inset-0 bg-gradient-to-t ${overlayClass} via-transparent to-transparent`} />
+    </div>
+  );
 }
 
 function getCardSurfaceClasses(variant: OrbitCardItem["variant"]) {
@@ -554,8 +540,8 @@ function OrbitWheelCard({
           className={`absolute top-0 left-0 w-[6px] h-[6px] z-20 ${palette.pin}`}
         />
 
-        {/* Background-only artworks sit behind copy */}
-        {!isInlineArtwork && <OrbitCardArtwork item={item} />}
+        {/* Full-card background artwork (never trapped inside inner text wrapper) */}
+        <OrbitCardBackdrop item={item} />
 
         {/* Uniform Ghosted Poster Numbering (01–08) matching card 01 */}
         <span
@@ -592,7 +578,7 @@ function OrbitWheelCard({
             {item.title}
           </h3>
 
-          {isInlineArtwork && <OrbitCardArtwork item={item} />}
+          {isInlineArtwork && <OrbitCardInlineMedia item={item} />}
 
           <p
             className={`text-[13px] sm:text-[13.5px] leading-[1.48] font-normal tracking-tight mt-3.5 ${isInlineArtwork ? "line-clamp-3" : ""
@@ -700,7 +686,7 @@ export default function FeatureNarrativeSection() {
         eyebrow: "FLAGSHIP FESTS",
         title: "Vectors, Kurukshetra & Rhythms",
         description:
-          "Our annual technical, competitive, and cultural flagship festivals uniting coders, builders, speakers, and performers across campus and beyond.",
+          "Our annual technical, sports, and cultural flagship festivals uniting coders, athletes, speakers, and performers across campus and beyond.",
         link: "/events/fests/vectors",
         ctaLabel: "VIEW FESTS",
         metaLeft: "ANNUAL EDITION",
