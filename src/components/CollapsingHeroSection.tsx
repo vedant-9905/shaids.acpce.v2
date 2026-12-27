@@ -296,7 +296,7 @@ export default function CollapsingHeroSection() {
                       letterSpacing: "-0.025em",
                     }}
                   >
-                    <RandomSplitText text="SHAIDS" initialDelay={0.38} />
+                    <RandomSplitText text="SHAIDS." initialDelay={0.38} />
                   </span>
                 </span>
               </h1>
