@@ -9,10 +9,14 @@ export default function SmoothScroll({
   children: React.ReactNode;
 }) {
   useEffect(() => {
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    // Preserve native OS momentum scrolling on reduced-motion & touch devices
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+    if (prefersReduced || isCoarsePointer) {
       return;
     }
 

@@ -38,7 +38,11 @@ const slides = [
   },
 ];
 
-export default memo(function HeroImageCarousel() {
+export default memo(function HeroImageCarousel({
+  className = "h-[307px] -mt-[55px] -mb-[60px]",
+}: {
+  className?: string;
+}) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const prefersReducedMotion = useReducedMotion();
 
@@ -58,7 +62,7 @@ export default memo(function HeroImageCarousel() {
   const currentSlide = slides[currentIndex];
 
   return (
-    <div className="relative w-full h-[307px] -mt-[55px] -mb-[60px] p-0 flex flex-col justify-between border border-dashed border-white/25 bg-[#031126]/60 backdrop-blur-md overflow-hidden group select-none">
+    <div className={`relative w-full p-0 flex flex-col justify-between border border-dashed border-white/25 bg-[#031126]/60 backdrop-blur-md overflow-hidden group select-none ${className}`}>
       {/* Dashed Background Grid Effect */}
       <div className="absolute inset-0 pointer-events-none opacity-20 bg-[linear-gradient(to_right,rgba(255,255,255,0.15)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.15)_1px,transparent_1px)] bg-[size:16px_16px]" />
 

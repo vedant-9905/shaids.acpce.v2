@@ -26,7 +26,7 @@ export default function GlobalError({
 
   return (
     <html lang="en" className="dark">
-      <body className="min-h-screen bg-[#02040a] text-white flex items-center justify-center p-6 font-sans antialiased">
+      <body className="min-h-dvh bg-[#02040a] text-white flex items-center justify-center p-6 font-sans antialiased">
         <div className="max-w-lg w-full border border-white/10 bg-[#080d1a] p-8 md:p-10 space-y-6">
           <div className="text-xs font-mono tracking-widest uppercase text-[#0e76ff] font-bold">
             CRITICAL APPLICATION FALLBACK

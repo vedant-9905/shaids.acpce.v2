@@ -218,7 +218,7 @@ export default function AdminLoginClient() {
 
   return (
     <div
-      className="w-full min-h-screen bg-[#02040a] text-white pt-32 pb-24 px-4 flex items-center justify-center"
+      className="w-full min-h-dvh bg-[#02040a] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] pb-24 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] flex items-center justify-center"
       data-theme="dark"
     >
       <div className="card-frosted max-w-md w-full p-8 border border-white/10 has-pin has-pin--light space-y-6">

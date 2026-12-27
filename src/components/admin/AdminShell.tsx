@@ -234,7 +234,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   if (authenticated !== true) {
     return (
       <div
-        className="w-full min-h-screen bg-[#02040a] text-white flex items-center justify-center font-mono text-xs"
+        className="w-full min-h-dvh bg-[#02040a] text-white flex items-center justify-center font-mono text-xs"
         data-theme="dark"
       >
         <div className="w-5 h-5 border-2 border-[#0e76ff] border-t-transparent rounded-full animate-spin mr-3" />
@@ -246,7 +246,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   return (
     <AdminAuthContext.Provider value={authState}>
       <div
-        className="w-full min-h-screen bg-[#02040a] text-white pt-28 pb-24 px-4 md:px-8"
+        className="w-full min-h-dvh bg-[#02040a] text-white pt-[max(6.5rem,calc(env(safe-area-inset-top)+5rem))] md:pt-28 pb-24 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-8"
         data-theme="dark"
       >
         <div className="layout-block max-w-7xl mx-auto space-y-8">

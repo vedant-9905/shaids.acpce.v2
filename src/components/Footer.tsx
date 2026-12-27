@@ -24,7 +24,7 @@ export default function Footer() {
   return (
     <footer
       data-theme="dark"
-      className="relative w-full overflow-hidden bg-[#0a234e] text-[#fdfbf7]"
+      className="relative w-full overflow-hidden bg-[#0a234e] text-[#fdfbf7] pb-[env(safe-area-inset-bottom)]"
     >
       {/* Unified Silky Atmospheric Light Canvas (Seamless #0a234e Top Flow -> Sapphire -> Abyssal Floor) */}
       <div
@@ -187,7 +187,7 @@ export default function Footer() {
                   type="button"
                   onClick={scrollToTop}
                   aria-label="Back to top"
-                  className="inline-flex items-center gap-2 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#04122b]"
+                  className="inline-flex items-center gap-2 min-h-[44px] pl-2 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#04122b]"
                 >
                   <span className="mono-small text-white/70 group-hover:text-white transition-colors">
                     BACK TO TOP

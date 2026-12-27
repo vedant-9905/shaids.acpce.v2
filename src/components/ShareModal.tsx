@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { Check, Copy, Share2, X } from "lucide-react";
 import { toast } from "sonner";
 import { useDialogBehavior } from "@/lib/use-dialog";
@@ -13,6 +13,11 @@ interface ShareModalProps {
   url: string;
 }
 
+const subscribeNoop = () => () => {};
+const getClientNativeShare = () =>
+  typeof navigator !== "undefined" && typeof navigator.share === "function";
+const getServerNativeShare = () => false;
+
 export default function ShareModal({
   isOpen,
   onClose,
@@ -22,6 +27,11 @@ export default function ShareModal({
 }: ShareModalProps) {
   const [copied, setCopied] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const supportsNativeShare = useSyncExternalStore(
+    subscribeNoop,
+    getClientNativeShare,
+    getServerNativeShare
+  );
 
   useDialogBehavior(isOpen, onClose, containerRef);
 
@@ -60,9 +70,6 @@ export default function ShareModal({
     }
   };
 
-  const supportsNativeShare =
-    typeof navigator !== "undefined" && typeof navigator.share === "function";
-
   return (
     <div
       role="dialog"
@@ -71,12 +78,12 @@ export default function ShareModal({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-[1050] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-[1050] bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
     >
       <div
         ref={containerRef}
         tabIndex={-1}
-        className="card-frosted max-w-md w-full p-6 border border-white/15 has-pin has-pin--light space-y-5 bg-[#060b16]"
+        className="card-frosted max-w-md w-full p-5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] border border-white/15 has-pin has-pin--light space-y-5 bg-[#060b16]"
       >
         <div className="flex items-center justify-between border-b border-[#262626] pb-3">
           <div className="mono-small text-[#0e76ff] font-bold flex items-center gap-2">

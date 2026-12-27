@@ -76,9 +76,287 @@ export default function CollapsingHeroSection() {
   const collapsedContentDisplay = useTransform(scrollYProgress, (v) => v >= 0.42 ? "flex" : "none");
 
   return (
-    <section ref={containerRef} className="relative w-full" style={{ height: "400vh" }}>
+    <>
+      {/* =================================================================
+          MOBILE & TABLET (< 1024px): Native Full-Viewport Hero + Stacked Showcase
+          Eliminates 32% crushed card & horizontal headline overflow on touch screens
+          ================================================================= */}
+      <div className="lg:hidden w-full flex flex-col">
+        <section
+          data-theme="dark"
+          className="relative w-full min-h-dvh flex flex-col justify-between overflow-hidden pt-[max(5.5rem,calc(env(safe-area-inset-top)+4.5rem))] pb-[max(1.5rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:px-6"
+          style={{
+            background: `
+              radial-gradient(ellipse 130% 90% at 50% 45%, rgba(8, 66, 147, 0.35) 0%, transparent 70%),
+              linear-gradient(180deg, #000000 0%, #051a38 28%, #0a4084 56%, #3175c4 82%, #95bdea 100%)
+            `,
+          }}
+        >
+          {/* Top-left & bottom-right precision pins */}
+          <div className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff] z-20" />
+          <div className="pointer-events-none absolute bottom-0 right-0 w-[6px] h-[6px] bg-[#0e76ff] z-20" />
+
+          {/* Kinetic Wave Overlay */}
+          <div className="absolute inset-0 opacity-55 pointer-events-none z-0 mix-blend-screen">
+            <Image
+              src="/images/heroOverlay_homepage.avif"
+              alt=""
+              fill
+              className="object-cover object-center"
+              priority
+            />
+          </div>
+
+          {/* Primary Headline, Copy & CTAs */}
+          <div className="relative z-10 flex flex-col items-start my-auto pt-4 pb-8 max-w-[640px]">
+            <h1
+              className="text-white select-none"
+              style={{ fontFamily: `'Archivo', sans-serif` }}
+            >
+              <span
+                className="block text-white"
+                style={{
+                  fontSize: "clamp(28px, 7.8vw, 52px)",
+                  fontWeight: 400,
+                  letterSpacing: "-0.025em",
+                  lineHeight: "1.12",
+                }}
+              >
+                Innovating Intelligence
+              </span>
+              <span
+                className="block mt-1"
+                style={{
+                  letterSpacing: "-0.038em",
+                  lineHeight: "0.94",
+                }}
+              >
+                <span
+                  className="text-white font-normal"
+                  style={{ fontSize: "clamp(34px, 9.5vw, 66px)" }}
+                >
+                  at{" "}
+                </span>
+                <span
+                  className="text-white font-bold"
+                  style={{
+                    fontSize: "clamp(46px, 13.5vw, 94px)",
+                    letterSpacing: "-0.025em",
+                  }}
+                >
+                  SHAIDS.
+                </span>
+              </span>
+            </h1>
+
+            <p className="text-[15px] sm:text-[16.5px] font-normal text-[#f3f3f3]/92 leading-[1.5] font-sans mt-5 max-w-[560px] tracking-tight">
+              The <strong className="font-semibold text-white">Student&apos;s Hub of AI &amp; DS</strong> is the official student community of{" "}
+              <strong className="font-semibold text-white">Department of Artificial Intelligence &amp; Data Science at ACPCE</strong>. We are the bridge between academic theory and the cutting-edge reality of{" "}
+              <strong className="font-semibold text-white">AI &amp; DS</strong>.
+            </p>
+
+            <div className="flex flex-wrap sm:flex-col items-stretch sm:items-start gap-2 mt-6 w-full sm:w-max">
+              <Link href="/events" className="ui-button primary allow-parent-hover has-icon flex-1 sm:flex-none min-h-[44px]">
+                <div className="content btn-primary theme-dark !h-[44px] flex-1 sm:flex-none justify-center">
+                  <div className="btn-content">
+                    <span>EXPLORE EVENTS</span>
+                    <span>EXPLORE EVENTS</span>
+                  </div>
+                </div>
+                <div className="icon btn-accent !h-[44px] !w-[44px] shrink-0">
+                  <div className="btn-icon-roll">
+                    <span>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </span>
+                    <span>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </span>
+                  </div>
+                </div>
+              </Link>
+
+              <Link href="/about" className="ui-button secondary allow-parent-hover min-h-[44px]">
+                <div className="content btn-secondary theme-dark !h-[44px] px-5">
+                  <div className="btn-content">
+                    <span>SEE ABOUT</span>
+                    <span>SEE ABOUT</span>
+                  </div>
+                </div>
+              </Link>
+            </div>
+          </div>
+
+          {/* Bottom Institution Label + News Card */}
+          <div className="relative z-10 flex flex-col gap-4 w-full">
+            <div className="w-full sm:max-w-sm bg-[#262629]/48 backdrop-blur-md">
+              <Link href="/events" className="card-latest-press has-pin has-pin--light w-full group text-left">
+                <div className="header">
+                  <div className="eyebrow flex items-center gap-1.5 text-[11px] tracking-wider text-white">
+                    <span>ANNUAL TECH FEST</span>
+                  </div>
+                  <div className="date text-[11px] tracking-wider text-[#f3f3f3]/70">AUG 10, 2026</div>
+                </div>
+                <div className="body mt-3">
+                  <div className="summary text-[14.5px] font-medium text-white leading-snug">
+                    VECTORS 2026: National AI Hackathon &amp; Tech Fest Announced
+                  </div>
+                  <div className="icon theme-dark btn-secondary w-[38px] h-[38px] shrink-0 flex items-center justify-center bg-white/15 text-white group-hover:bg-[#0e76ff] transition-colors">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </div>
+                </div>
+              </Link>
+            </div>
+
+            <span className="font-mono text-[10.5px] font-bold tracking-[1.2px] text-white/85 uppercase">
+              DEPARTMENT OF AI &amp; DS • ACPCE NAVI MUMBAI
+            </span>
+          </div>
+        </section>
+
+        {/* Native Mobile/Tablet Light Pioneering + Stats + Feature Cards */}
+        <section
+          data-theme="light"
+          className="w-full py-12 sm:py-16 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:px-6 flex flex-col gap-8"
+          style={{
+            background:
+              "linear-gradient(180deg, #cadbe9 0%, #dbe6f2 24%, #eaf1f7 60%, #eaf1f7 100%)",
+          }}
+        >
+          <div className="flex flex-col gap-4 max-w-[680px]">
+            <div className="w-[6px] h-[6px] bg-[#0e76ff]" />
+            <div>
+              <h2
+                className="text-[#0a0a0a] font-sans"
+                style={{
+                  fontFamily: `'Archivo', sans-serif`,
+                  fontSize: "clamp(36px, 9vw, 56px)",
+                  fontWeight: 400,
+                  letterSpacing: "-0.04em",
+                  lineHeight: "0.95",
+                }}
+              >
+                Pioneering:
+              </h2>
+              <p
+                className="text-[#0a0a0a] font-sans mt-1.5"
+                style={{
+                  fontFamily: `'Archivo', sans-serif`,
+                  fontSize: "clamp(24px, 5.6vw, 38px)",
+                  fontWeight: 400,
+                  letterSpacing: "-0.03em",
+                  lineHeight: "1.06",
+                }}
+              >
+                AI Research &amp; Data Science
+              </p>
+            </div>
+            <p className="text-[14.5px] sm:text-[15px] text-[#1c1c1c] leading-[1.55] font-sans tracking-tight">
+              Built by students, powered by late-night code sessions, department hackathons, and pure curiosity. SHAIDS is the official student body of the AI &amp; Data Science Department at ACPCE — driving hands-on workshops, peer mentorship, coding competitions, and collaborative projects where enthusiasts build and level up together.
+            </p>
+          </div>
+
+          {/* Mobile Stats & Carousel Card */}
+          <div
+            className="has-pin has-pin--top-left has-pin--bottom-right has-pin__light relative w-full p-5 sm:p-6 flex flex-col gap-5 text-white overflow-hidden"
+            style={{
+              background:
+                "linear-gradient(180deg, #041328 0%, #0a4084 62%, #2463ad 100%)",
+            }}
+          >
+            <div className="flex flex-col gap-3">
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="text-[10.5px] font-mono tracking-[1.04px] text-[#b9d2ee] uppercase font-medium">
+                  TOTAL ENROLLED STUDENTS
+                </span>
+                <span className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-sans">
+                  480+
+                </span>
+              </div>
+              <div className="w-full border-b border-dashed border-white/20" />
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="text-[10.5px] font-mono tracking-[1.04px] text-[#b9d2ee] uppercase font-medium">
+                  FACULTY &amp; RESEARCHERS
+                </span>
+                <span className="text-xl sm:text-2xl font-bold tracking-tight text-white font-sans">
+                  24+ STAFF
+                </span>
+              </div>
+            </div>
+
+            <HeroImageCarousel className="h-[220px] sm:h-[260px]" />
+
+            <Link
+              href="/about"
+              className="w-full flex items-center gap-[2px] group text-white min-h-[44px]"
+            >
+              <span className="flex-1 h-11 bg-[#617283]/85 group-hover:bg-[#617283] transition-colors flex items-center justify-center px-4 font-mono text-[11.5px] tracking-[0.9px] font-semibold uppercase">
+                MORE IN ABOUT
+              </span>
+              <span className="w-11 h-11 bg-[#617283]/95 group-hover:bg-[#0e76ff] transition-colors flex items-center justify-center shrink-0">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </span>
+            </Link>
+          </div>
+
+          {/* Responsive Feature Cards 01, 02, 03 */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+            {[
+              {
+                num: "01",
+                title: "Community Driven",
+                desc: "Built by students, for students. We foster a collaborative environment where knowledge is shared freely.",
+              },
+              {
+                num: "02",
+                title: "Innovation First",
+                desc: "From Generative AI to Big Data, we explore the cutting edge of technology through hands-on projects.",
+              },
+              {
+                num: "03",
+                title: "Excellence",
+                desc: "Participate in seminars, webinars, workshops, and competitions to hone your skills and showcase your talent.",
+              },
+            ].map((card) => (
+              <div
+                key={card.num}
+                className="p-5 bg-[#dce6f0]/75 backdrop-blur-md flex flex-col justify-between gap-6"
+              >
+                <span className="w-fit bg-[#383838] text-white px-2 py-0.5 text-[11px] font-mono font-bold tracking-widest flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 bg-white inline-block" />
+                  {card.num}
+                </span>
+                <div>
+                  <h3 className="text-[19px] font-bold tracking-tight text-[#0a0a0a] font-sans leading-tight">
+                    {card.title}
+                  </h3>
+                  <p className="text-[13.5px] text-[#262626] leading-[1.45] font-sans mt-1.5 tracking-tight">
+                    {card.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      {/* =================================================================
+          DESKTOP (>= 1024px): Original Collapsing 3-Column Scroll Choreography
+          ================================================================= */}
+      <section ref={containerRef} className="hidden lg:block relative w-full" style={{ height: "400vh" }}>
       <motion.div
-        className="sticky top-0 w-full h-screen overflow-hidden flex items-center justify-center"
+        className="sticky top-0 w-full h-dvh overflow-hidden flex items-center justify-center"
         style={{
           background: `
             radial-gradient(ellipse 90% 50% at 20% 0%, rgba(185, 212, 238, 0.75) 0%, transparent 60%),
@@ -468,6 +746,7 @@ export default function CollapsingHeroSection() {
 
         </motion.div>
       </motion.div>
-    </section>
+      </section>
+    </>
   );
 }

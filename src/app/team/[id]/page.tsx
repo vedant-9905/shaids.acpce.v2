@@ -37,7 +37,7 @@ export default function TeamMemberDetailPage({ params }: { params: Promise<{ id:
 
   return (
     <div
-      className="w-full min-h-screen bg-[#02040a] text-white pt-32 pb-24 px-4 md:px-8"
+      className="w-full min-h-dvh bg-[#02040a] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-24 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-8"
       data-theme="dark"
     >
       <div className="layout-block max-w-5xl mx-auto space-y-10">

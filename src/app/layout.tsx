@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, Archivo_Narrow } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -24,9 +24,27 @@ const archivoNarrow = Archivo_Narrow({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#eaf1f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#02040a" },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    title: "SHAIDS",
+    statusBarStyle: "black-translucent",
+  },
+  formatDetection: {
+    telephone: false,
+  },
   title: {
     default: SITE_NAME,
     template: "%s | SHAIDS ACPCE",
@@ -111,11 +129,11 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen flex flex-col" suppressHydrationWarning>
+      <body className="min-h-dvh flex flex-col" suppressHydrationWarning>
         <ContentProvider initialData={initialData}>
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[2000] focus:px-4 focus:py-2 focus:bg-[#0e76ff] focus:text-white focus:font-mono focus:text-xs"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-[max(0.75rem,env(safe-area-inset-top))] focus:left-[max(0.75rem,env(safe-area-inset-left))] focus:z-[2000] focus:px-4 focus:py-2 focus:bg-[#0e76ff] focus:text-white focus:font-mono focus:text-xs"
           >
             Skip to content
           </a>
@@ -127,7 +145,13 @@ export default async function RootLayout({
             </main>
             <Footer />
           </SmoothScroll>
-          <Toaster position="top-right" theme="dark" richColors />
+          <Toaster
+            position="top-right"
+            theme="dark"
+            richColors
+            offset={{ top: "max(16px, env(safe-area-inset-top))", right: "max(16px, env(safe-area-inset-right))" }}
+            mobileOffset={{ top: "max(12px, env(safe-area-inset-top))", left: "12px", right: "12px" }}
+          />
         </ContentProvider>
       </body>
     </html>

@@ -16,7 +16,7 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
 
   return (
     <div
-      className="w-full min-h-screen bg-[#02040a] text-white pt-32 pb-24 px-4 md:px-8"
+      className="w-full min-h-dvh bg-[#02040a] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-24 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-8"
       data-theme="dark"
     >
       <div className="layout-block max-w-7xl mx-auto">
@@ -29,7 +29,7 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
           <TextReveal
             text="Department of Artificial Intelligence & Data Science"
             as={isAchievementsRoute ? "p" : "h1"}
-            className="text-4xl md:text-6xl font-bold tracking-tighter leading-none mb-6 font-sans"
+            className="text-[clamp(2rem,7.8vw,3.75rem)] font-bold tracking-tighter leading-none mb-6 font-sans"
           />
 
           <p className="body-large text-[#a3a3a3] max-w-3xl font-medium leading-relaxed">
@@ -38,7 +38,7 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
 
           <nav
             aria-label="About sections"
-            className="flex flex-wrap gap-3 mt-8 pt-4 border-t border-white/10 font-mono text-xs"
+            className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-2.5 sm:gap-3 mt-8 pt-4 border-t border-white/10 font-mono text-xs -mx-1 px-1"
           >
             {ABOUT_TABS.map((tab) => {
               const active =
@@ -50,7 +50,7 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
                 <Link
                   key={tab.href}
                   href={tab.href}
-                  className={`px-5 py-2.5 transition-colors border ${
+                  className={`px-4 sm:px-5 py-2.5 min-h-[42px] inline-flex items-center shrink-0 transition-colors border ${
                     active
                       ? "bg-[#0e76ff] border-[#0e76ff] text-white font-bold"
                       : "bg-[#080d1a] border-[#262626] text-[#a3a3a3] hover:text-white"

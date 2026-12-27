@@ -6,7 +6,7 @@ import { ArrowLeft } from "lucide-react";
 export function DetailLoadingState({ message }: { message: string }) {
   return (
     <div
-      className="w-full min-h-screen bg-[#02040a] text-white pt-32 pb-24 px-4 flex items-center justify-center font-mono text-xs"
+      className="w-full min-h-dvh bg-[#02040a] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] pb-24 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] flex items-center justify-center font-mono text-xs"
       data-theme="dark"
     >
       <div className="flex items-center gap-3 text-[#a3a3a3]">
@@ -30,7 +30,7 @@ export function DetailNotFoundState({
 }) {
   return (
     <div
-      className="w-full min-h-screen bg-[#02040a] text-white pt-32 pb-24 px-4 flex flex-col items-center justify-center font-mono text-xs text-center"
+      className="w-full min-h-dvh bg-[#02040a] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] pb-24 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] flex flex-col items-center justify-center font-mono text-xs text-center"
       data-theme="dark"
     >
       <h1 className="text-3xl font-bold font-sans text-white mb-3">{title}</h1>

@@ -121,7 +121,7 @@ export default function EventsPage() {
 
   return (
     <div
-      className="w-full min-h-screen bg-[#02040a] text-white pt-32 pb-24 px-4 md:px-8"
+      className="w-full min-h-dvh bg-[#02040a] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-24 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-8"
       data-theme="dark"
     >
       <div className="layout-block max-w-7xl mx-auto">
@@ -136,7 +136,7 @@ export default function EventsPage() {
               <TextReveal
                 text="Events, Workshops & Fests"
                 as="h1"
-                className="text-4xl md:text-7xl font-bold tracking-tighter leading-none font-sans"
+                className="text-[clamp(2.15rem,8vw,4.5rem)] font-bold tracking-tighter leading-none font-sans"
               />
             </div>
 
@@ -152,13 +152,13 @@ export default function EventsPage() {
           </p>
 
           {/* Filter Bar */}
-          <div className="flex flex-wrap gap-2 mt-8 font-mono text-xs">
+          <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-2 mt-8 font-mono text-xs -mx-1 px-1">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-4 py-2 border transition-colors flex items-center gap-2 cursor-pointer ${
+                className={`px-4 py-2 min-h-[42px] shrink-0 border transition-colors flex items-center gap-2 cursor-pointer ${
                   selectedCategory === cat.id
                     ? "bg-[#0e76ff] border-[#0e76ff] text-white font-bold"
                     : "bg-[#080d1a] border-[#262626] text-[#a3a3a3] hover:text-white"

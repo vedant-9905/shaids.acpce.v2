@@ -28,6 +28,7 @@ export default function ImageLightbox({
   const [index, setIndex] = useState(safeInitial);
   const [zoom, setZoom] = useState(1);
   const containerRef = useRef<HTMLDivElement>(null);
+  const swipeStartRef = useRef<{ x: number; y: number } | null>(null);
 
   useDialogBehavior(isOpen && validImages.length > 0, onClose, containerRef);
 
@@ -81,22 +82,22 @@ export default function ImageLightbox({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-[1100] bg-black/90 backdrop-blur-md flex flex-col justify-between p-4 md:p-6"
+      className="fixed inset-0 z-[1100] bg-black/92 backdrop-blur-md flex flex-col justify-between pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:p-6"
     >
       {/* Top Toolbar */}
-      <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-3">
+      <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-3">
         <div className="font-mono text-xs text-[#a3a3a3] flex items-center gap-3">
-          <span className="text-white font-bold">
+          <span className="text-white font-bold tabular-nums">
             {currentIndex + 1} / {validImages.length}
           </span>
           <span className="hidden sm:inline truncate max-w-xs text-[#a3a3a3]">{title}</span>
         </div>
 
-        <div className="flex items-center gap-2 font-mono text-xs">
+        <div className="flex items-center gap-1.5 sm:gap-2 font-mono text-xs">
           <button
             type="button"
             onClick={() => setZoom((z) => Math.max(0.6, Number((z - 0.3).toFixed(2))))}
-            className="p-2 border border-[#262626] bg-[#080d1a] text-white hover:border-[#0e76ff] cursor-pointer"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center border border-[#262626] bg-[#080d1a] text-white hover:border-[#0e76ff] cursor-pointer"
             aria-label="Zoom out"
           >
             <ZoomOut className="w-4 h-4" />
@@ -104,7 +105,7 @@ export default function ImageLightbox({
           <button
             type="button"
             onClick={() => setZoom(1)}
-            className="px-3 py-2 border border-[#262626] bg-[#080d1a] text-white hover:border-[#0e76ff] min-w-[60px] cursor-pointer"
+            className="px-2.5 min-h-[40px] border border-[#262626] bg-[#080d1a] text-white hover:border-[#0e76ff] min-w-[54px] cursor-pointer tabular-nums"
             aria-label="Reset zoom"
           >
             {Math.round(zoom * 100)}%
@@ -112,7 +113,7 @@ export default function ImageLightbox({
           <button
             type="button"
             onClick={() => setZoom((z) => Math.min(3, Number((z + 0.3).toFixed(2))))}
-            className="p-2 border border-[#262626] bg-[#080d1a] text-white hover:border-[#0e76ff] cursor-pointer"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center border border-[#262626] bg-[#080d1a] text-white hover:border-[#0e76ff] cursor-pointer"
             aria-label="Zoom in"
           >
             <ZoomIn className="w-4 h-4" />
@@ -120,7 +121,7 @@ export default function ImageLightbox({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 border border-[#262626] bg-[#080d1a] text-white hover:bg-[#0e76ff] hover:border-[#0e76ff] ml-2 cursor-pointer"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center border border-[#262626] bg-[#080d1a] text-white hover:bg-[#0e76ff] hover:border-[#0e76ff] ml-1 sm:ml-2 cursor-pointer"
             aria-label="Close lightbox"
           >
             <X className="w-4 h-4" />
@@ -128,9 +129,27 @@ export default function ImageLightbox({
         </div>
       </div>
 
-      {/* Main Viewport */}
+      {/* Main Viewport (supports native horizontal touch swipe when unzoomed) */}
       <div
-        className="relative flex-1 flex items-center justify-center overflow-auto my-4"
+        className="relative flex-1 flex items-center justify-center overflow-auto my-3 sm:my-4 touch-pan-y"
+        onPointerDown={(e) => {
+          if (zoom === 1 && validImages.length > 1) {
+            swipeStartRef.current = { x: e.clientX, y: e.clientY };
+          }
+        }}
+        onPointerUp={(e) => {
+          if (!swipeStartRef.current) return;
+          const dx = e.clientX - swipeStartRef.current.x;
+          const dy = e.clientY - swipeStartRef.current.y;
+          swipeStartRef.current = null;
+          if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            if (dx < 0) handleNext();
+            else handlePrev();
+          }
+        }}
+        onPointerCancel={() => {
+          swipeStartRef.current = null;
+        }}
         onClick={(e) => {
           if (e.target === e.currentTarget) onClose();
         }}
@@ -139,7 +158,7 @@ export default function ImageLightbox({
           <button
             type="button"
             onClick={handlePrev}
-            className="fixed left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 p-3 bg-[#080d1a]/90 border border-white/15 text-white hover:bg-[#0e76ff] hover:border-[#0e76ff] cursor-pointer"
+            className="fixed left-[max(0.75rem,env(safe-area-inset-left))] md:left-8 top-1/2 -translate-y-1/2 z-20 min-w-[44px] min-h-[44px] flex items-center justify-center bg-[#080d1a]/88 border border-white/15 text-white hover:bg-[#0e76ff] hover:border-[#0e76ff] cursor-pointer"
             aria-label="Previous image"
           >
             <ChevronLeft className="w-5 h-5" />
@@ -151,14 +170,14 @@ export default function ImageLightbox({
           src={currentSrc}
           alt={`${title} ${currentIndex + 1}`}
           style={{ transform: `scale(${zoom})` }}
-          className="max-h-[72vh] max-w-full object-contain transition-transform duration-200 select-none"
+          className="max-h-[70dvh] max-w-full object-contain transition-transform duration-200 select-none"
         />
 
         {validImages.length > 1 && (
           <button
             type="button"
             onClick={handleNext}
-            className="fixed right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 p-3 bg-[#080d1a]/90 border border-white/15 text-white hover:bg-[#0e76ff] hover:border-[#0e76ff] cursor-pointer"
+            className="fixed right-[max(0.75rem,env(safe-area-inset-right))] md:right-8 top-1/2 -translate-y-1/2 z-20 min-w-[44px] min-h-[44px] flex items-center justify-center bg-[#080d1a]/88 border border-white/15 text-white hover:bg-[#0e76ff] hover:border-[#0e76ff] cursor-pointer"
             aria-label="Next image"
           >
             <ChevronRight className="w-5 h-5" />
@@ -168,7 +187,7 @@ export default function ImageLightbox({
 
       {/* Thumbnail Strip */}
       {validImages.length > 1 && (
-        <div className="flex items-center justify-center gap-2 overflow-x-auto pb-1">
+        <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1">
           {validImages.map((src, idx) => (
             <button
               key={`${src}-${idx}`}
