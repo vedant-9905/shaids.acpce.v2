@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import {
   Brain,
   Cpu,
@@ -7,6 +6,8 @@ import {
   Globe,
 } from "lucide-react";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
+import AnimatedCounter from "@/components/AnimatedCounter";
+import ShaidsMedallion3D from "@/components/ShaidsMedallion3D";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -75,9 +76,9 @@ const DOMAINS = [
 ];
 
 const STATS = [
-  { value: "120", label: "Annual Student Intake", meta: "EXPANDED 2024–25" },
-  { value: "480+", label: "Total Active Students", meta: "ALL COHORTS" },
-  { value: "24+", label: "Faculty & Lab Researchers", meta: "AI & DS DEPT" },
+  { value: 120, suffix: "", label: "Annual Student Intake", meta: "EXPANDED 2024–25" },
+  { value: 480, suffix: "+", label: "Total Active Students", meta: "ALL COHORTS" },
+  { value: 24, suffix: "+", label: "Faculty & Lab Researchers", meta: "AI & DS DEPT" },
 ];
 
 export default function AboutOverviewPage() {
@@ -99,46 +100,15 @@ export default function AboutOverviewPage() {
           text="The Department of Artificial Intelligence & Data Science was established in 2021 with an initial intake of 60 students and expanded to 120 students from A.Y. 2024–25. Committed to strong theoretical foundations paired with hands-on laboratory learning, our faculty, modern labs, and student community drive innovation across Machine Learning, Deep Learning, Computer Vision, and emerging AI technologies."
         />
 
-        {/* 2. Sky-to-White Atmospheric Emblem Divider (matches sharplink.com/about centerpiece) */}
+        {/* 2. Sky-to-White Atmospheric 3D Emblem Centerpiece (matches sharplink.com/about) */}
         <div
-          className="relative w-full py-20 md:py-28 px-6 flex items-center justify-center overflow-hidden"
+          className="relative w-full flex items-center justify-center overflow-hidden"
           style={{
             background:
               "linear-gradient(180deg, #6da3e0 0%, #9ac3ee 36%, #dce9f7 72%, #f9fafc 100%)",
           }}
         >
-          {/* Faint geometric crosshair frame */}
-          <div className="relative w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 border border-dashed border-[#0c2868]/30"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-1 -left-1 w-[7px] h-[7px] bg-white border border-[#0c2868]/40"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-1 -right-1 w-[7px] h-[7px] bg-white border border-[#0c2868]/40"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-1 -left-1 w-[7px] h-[7px] bg-white border border-[#0c2868]/40"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-1 -right-1 w-[7px] h-[7px] bg-[#0e76ff]"
-            />
-            <div className="relative w-28 h-28 sm:w-32 sm:h-32">
-              <Image
-                src="/images/shaids-logo.png"
-                alt="SHAIDS Emblem"
-                fill
-                sizes="128px"
-                className="object-contain drop-shadow-[0_14px_30px_rgba(12,40,104,0.22)]"
-              />
-            </div>
-          </div>
+          <ShaidsMedallion3D />
         </div>
       </section>
 
@@ -167,7 +137,7 @@ export default function AboutOverviewPage() {
               className="font-sans font-normal text-white tracking-[-0.04em] leading-none"
               style={{ fontSize: "clamp(42px, 5vw, 64px)" }}
             >
-              {stat.value}
+              <AnimatedCounter value={stat.value} suffix={stat.suffix} />
             </div>
             <div className="font-mono text-[11px] uppercase tracking-[1.3px] text-[#b9cde6]/75">
               {stat.label}
@@ -189,13 +159,12 @@ export default function AboutOverviewPage() {
             <span className="w-[5px] h-[5px] bg-[#0e76ff]" aria-hidden="true" />
             DEPARTMENT VISION
           </div>
-          <p
-            className="font-sans font-normal text-white tracking-[-0.025em] leading-[1.2]"
-            style={{ fontSize: "clamp(22px, 2.3vw, 32px)" }}
-          >
-            &ldquo;To develop professionals in Artificial Intelligence &amp; Data Science
-            Engineering who are socially responsible to meet the needs of society and industries.&rdquo;
-          </p>
+          <ScrollTextReveal
+            variant="inline"
+            tone="dark"
+            text="“To develop professionals in Artificial Intelligence & Data Science Engineering who are socially responsible to meet the needs of society and industries.”"
+            textClassName="font-sans font-normal text-white tracking-[-0.025em] leading-[1.2] text-[clamp(22px,2.3vw,32px)]"
+          />
         </div>
 
         <div className="md:col-span-6 px-6 sm:px-8 md:px-10 py-12 md:py-16">
@@ -203,31 +172,42 @@ export default function AboutOverviewPage() {
             <span className="w-[5px] h-[5px] bg-[#0e76ff]" aria-hidden="true" />
             DEPARTMENT MISSION
           </div>
-          <ul className="space-y-4 text-[15px] md:text-[16px] text-[#d6e3f5]/85 leading-[1.6]">
+          <ul className="space-y-4 text-[15px] md:text-[16px] text-[#d6e3f5] leading-[1.6]">
             <li className="flex items-start gap-3">
               <span className="font-mono text-[11px] text-[#0e76ff] font-bold mt-1 shrink-0">
                 01
               </span>
-              <span>
-                To offer a strong base knowledge through theory, hands-on lab experience, and the
-                use of the latest technology.
-              </span>
+              <ScrollTextReveal
+                variant="inline"
+                tone="dark"
+                className="flex-1 min-w-0"
+                text="To offer a strong base knowledge through theory, hands-on lab experience, and the use of the latest technology."
+                textClassName="text-[15px] md:text-[16px] text-white leading-[1.6] font-normal"
+              />
             </li>
             <li className="flex items-start gap-3">
               <span className="font-mono text-[11px] text-[#0e76ff] font-bold mt-1 shrink-0">
                 02
               </span>
-              <span>
-                To offer a platform for engaging with professionals from the industry.
-              </span>
+              <ScrollTextReveal
+                variant="inline"
+                tone="dark"
+                className="flex-1 min-w-0"
+                text="To offer a platform for engaging with professionals from the industry."
+                textClassName="text-[15px] md:text-[16px] text-white leading-[1.6] font-normal"
+              />
             </li>
             <li className="flex items-start gap-3">
               <span className="font-mono text-[11px] text-[#0e76ff] font-bold mt-1 shrink-0">
                 03
               </span>
-              <span>
-                To inculcate social awareness through co-curricular and extracurricular activities.
-              </span>
+              <ScrollTextReveal
+                variant="inline"
+                tone="dark"
+                className="flex-1 min-w-0"
+                text="To inculcate social awareness through co-curricular and extracurricular activities."
+                textClassName="text-[15px] md:text-[16px] text-white leading-[1.6] font-normal"
+              />
             </li>
           </ul>
         </div>

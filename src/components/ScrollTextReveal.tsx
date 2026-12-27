@@ -6,23 +6,28 @@ import type { MotionValue } from "framer-motion";
 
 interface RevealWordProps {
   word: string;
+  isLast: boolean;
   progress: MotionValue<number>;
   range: [number, number];
   unreadOpacity: number;
 }
 
-function RevealWord({ word, progress, range, unreadOpacity }: RevealWordProps) {
+function RevealWord({ word, isLast, progress, range, unreadOpacity }: RevealWordProps) {
   const opacity = useTransform(progress, range, [unreadOpacity, 1]);
   return (
-    <motion.span style={{ opacity }} className="inline-block mr-[0.26em] will-change-[opacity]">
-      {word}
-    </motion.span>
+    <>
+      <motion.span style={{ opacity }} className="will-change-[opacity]">
+        {word}
+      </motion.span>
+      {!isLast && " "}
+    </>
   );
 }
 
 interface ScrollTextRevealProps {
   text: string;
   tone?: "light" | "dark";
+  variant?: "section" | "inline";
   badge?: string;
   showProgressRule?: boolean;
   className?: string;
@@ -32,10 +37,12 @@ interface ScrollTextRevealProps {
 /**
  * Scroll-scrubbed word-by-word reading reveal matching sharplink.com/about.
  * Light tone matches the THE INSIGHT band; dark tone matches the closing editorial statement.
+ * Use variant="inline" to preserve exact surrounding font size, wrapping, and spacing.
  */
 export default function ScrollTextReveal({
   text,
   tone = "light",
+  variant = "section",
   badge,
   showProgressRule = false,
   className = "",
@@ -46,12 +53,37 @@ export default function ScrollTextReveal({
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start 84%", "end 42%"],
+    offset: variant === "inline" ? ["start 98%", "end 68%"] : ["start 94%", "end 62%"],
   });
 
   const lineScaleX = useTransform(scrollYProgress, [0, 1], [0.06, 1]);
   const words = text.split(/\s+/).filter(Boolean);
   const unreadOpacity = tone === "light" ? 0.34 : 0.32;
+
+  const renderedWords = prefersReducedMotion
+    ? text
+    : words.map((word, idx) => {
+        const start = (idx / words.length) * 0.88;
+        const end = Math.min(1, start + 0.14);
+        return (
+          <RevealWord
+            key={`${word}-${idx}`}
+            word={word}
+            isLast={idx === words.length - 1}
+            progress={scrollYProgress}
+            range={[start, end]}
+            unreadOpacity={unreadOpacity}
+          />
+        );
+      });
+
+  if (variant === "inline") {
+    return (
+      <div ref={containerRef} className={className}>
+        <p className={textClassName}>{renderedWords}</p>
+      </div>
+    );
+  }
 
   if (tone === "dark") {
     return (
@@ -67,21 +99,7 @@ export default function ScrollTextReveal({
           className={`font-sans font-normal tracking-[-0.03em] leading-[1.14] text-white max-w-[920px] ${textClassName}`}
           style={{ fontSize: "clamp(26px, 3.25vw, 44px)" }}
         >
-          {prefersReducedMotion
-            ? text
-            : words.map((word, idx) => {
-                const start = (idx / words.length) * 0.88;
-                const end = Math.min(1, start + 0.14);
-                return (
-                  <RevealWord
-                    key={`${word}-${idx}`}
-                    word={word}
-                    progress={scrollYProgress}
-                    range={[start, end]}
-                    unreadOpacity={unreadOpacity}
-                  />
-                );
-              })}
+          {renderedWords}
         </p>
       </div>
     );
@@ -107,21 +125,7 @@ export default function ScrollTextReveal({
             className={`font-sans font-medium tracking-[-0.025em] leading-[1.2] text-[#05080f] ${textClassName}`}
             style={{ fontSize: "clamp(22px, 2.45vw, 35px)" }}
           >
-            {prefersReducedMotion
-              ? text
-              : words.map((word, idx) => {
-                  const start = (idx / words.length) * 0.88;
-                  const end = Math.min(1, start + 0.14);
-                  return (
-                    <RevealWord
-                      key={`${word}-${idx}`}
-                      word={word}
-                      progress={scrollYProgress}
-                      range={[start, end]}
-                      unreadOpacity={unreadOpacity}
-                    />
-                  );
-                })}
+            {renderedWords}
           </p>
         </div>
 
