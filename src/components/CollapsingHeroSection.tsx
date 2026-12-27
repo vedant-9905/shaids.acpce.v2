@@ -252,7 +252,7 @@ export default function CollapsingHeroSection() {
             {/* Middle Main Header & CTA Buttons */}
             <motion.div
               style={{ opacity: heroTextOpacity, y: heroTextY, visibility: heroTextVisibility, display: heroTextDisplay }}
-              className="title-wrapper flex flex-col items-start max-w-[620px]"
+              className="title-wrapper flex flex-col items-start max-w-[960px]"
             >
               <h1
                 className="text-[#ffffff] pointer-events-auto select-none"
@@ -302,8 +302,12 @@ export default function CollapsingHeroSection() {
               </h1>
 
               {/* SHAIDS Info Statement */}
-              <p className="text-[16.5px] md:text-[17px] font-normal text-[#f3f3f3]/90 leading-[1.45] font-sans mt-6 mb-2 max-w-[520px] pointer-events-auto tracking-tight">
-                The official student community of <strong className="font-semibold text-white">Department of Artificial Intelligence &amp; Data Science at ACPCE</strong>. We are the bridge between academic theory and the cutting-edge reality of <strong className="font-semibold text-white">AI &amp; Data Science</strong>.
+              <p className="text-[16.5px] md:text-[17px] font-normal text-[#f3f3f3]/90 leading-[1.45] font-sans mt-6 mb-2 max-w-[960px] pointer-events-auto tracking-tight">
+                The <strong className="font-semibold text-white">Student&apos;s Hub of AI &amp; DS</strong> is the official student community of{" "}
+                <br className="hidden md:inline" />
+                <strong className="font-semibold text-white">Department of Artificial Intelligence &amp; Data Science at ACPCE</strong>. We are the bridge between{" "}
+                <br className="hidden md:inline" />
+                academic theory and the cutting-edge reality of <strong className="font-semibold text-white">AI &amp; DS</strong>.
               </p>
 
               {/* Stacked Action Buttons matching reference structure */}
