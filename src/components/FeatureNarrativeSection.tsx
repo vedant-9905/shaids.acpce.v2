@@ -882,12 +882,6 @@ export default function FeatureNarrativeSection() {
           />
         ))}
       </div>
-
-      {/* Bottom Precision Guideline Connecting Into Footer */}
-      <div className="relative z-20 w-full border-b border-dashed border-white/20 pb-1">
-        <div className="absolute bottom-[-3px] left-4 md:left-7 w-[6px] h-[6px] bg-[#0e76ff]" />
-        <div className="absolute bottom-[-3px] right-4 md:right-7 w-[6px] h-[6px] bg-[#0e76ff]" />
-      </div>
     </section>
   );
 }
