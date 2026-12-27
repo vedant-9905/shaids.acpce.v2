@@ -296,14 +296,7 @@ export default function CollapsingHeroSection() {
                       letterSpacing: "-0.025em",
                     }}
                   >
-                    <RandomSplitText text="SHAIDS" initialDelay={0.38} />
-                    <motion.span
-                      aria-hidden="true"
-                      initial={{ opacity: 0, scale: 0.5 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.35, delay: 0.58, ease: [0.22, 1, 0.36, 1] }}
-                      className="inline-block w-[0.18em] h-[0.18em] rounded-full bg-white ml-[0.04em] align-baseline"
-                    />
+                    <RandomSplitText text="SHAIDS." initialDelay={0.38} />
                   </span>
                 </span>
               </h1>
