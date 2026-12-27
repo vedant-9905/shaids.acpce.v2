@@ -536,9 +536,38 @@
   will-change: transform;
 }
 
+/* Flowing Blue-to-Ice Spectrum Text Animation (Team Hero "SHAIDS") */
+@keyframes shaids-spectrum-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.shaids-spectrum-text {
+  background-image: linear-gradient(
+    110deg,
+    #0b4db8 0%,
+    #0e76ff 24%,
+    #93c5fd 46%,
+    #f8fbff 54%,
+    #60a5fa 68%,
+    #0e76ff 84%,
+    #0b4db8 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shaids-spectrum-flow 5.5s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gradient-column-track-up,
-  .gradient-column-track-down {
+  .gradient-column-track-down,
+  .shaids-spectrum-text {
     animation: none !important;
   }
 }

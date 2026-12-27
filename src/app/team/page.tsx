@@ -15,12 +15,9 @@ import {
   resolveLatestPopulatedAcademicYear,
 } from "@/lib/utils";
 
-const CATEGORIES = ["All", "Core Committee", "Tech Team", "Operations"] as const;
-
 export default function TeamPage() {
   const { team, loading, synced } = useContent();
   const currentYear = useCurrentAcademicYear();
-  const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [manualYear, setManualYear] = useState<string | null>(null);
 
   const activeTeam = useMemo(
@@ -46,19 +43,6 @@ export default function TeamPage() {
     [activeTeam, effectiveYear]
   );
 
-  const filteredTeam = useMemo(
-    () =>
-      yearTeam.filter(
-        (m) =>
-          selectedCategory === "All" ||
-          m.category === selectedCategory ||
-          (!m.category && selectedCategory === "Core Committee")
-      ),
-    [yearTeam, selectedCategory]
-  );
-
-  const railLabel = selectedCategory === "All" ? "Student Committee" : selectedCategory;
-
   return (
     <div
       className="relative w-full min-h-dvh overflow-x-clip bg-[#000000] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-12 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
@@ -70,10 +54,13 @@ export default function TeamPage() {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-5">
             <div>
               <h1
-                className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-white"
+                className="font-sans font-normal tracking-[-0.04em] leading-[1.02] text-white"
                 style={{ fontSize: "clamp(2.25rem, 6.2vw, 4.5rem)" }}
               >
-                Student Team
+                Meet the minds behind{" "}
+                <span className="shaids-spectrum-text font-bold tracking-[-0.03em]">
+                  SHAIDS
+                </span>
               </h1>
               <p className="mt-4 text-[15.5px] md:text-[17px] text-[#a9b6c7] max-w-2xl leading-[1.5]">
                 Working together to build a thriving ecosystem for the next generation of AI &amp;
@@ -87,40 +74,16 @@ export default function TeamPage() {
               onSelect={setManualYear}
             />
           </div>
-
-          {/* SharpLink Joined Architectural Category Bar */}
-          <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-[2px] mt-8 pt-6 border-t border-dotted border-white/[0.14] font-mono text-[11px] -mx-1 px-1">
-            {CATEGORIES.map((cat) => {
-              const active = selectedCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 min-h-[40px] inline-flex items-center gap-2 shrink-0 uppercase tracking-[1.3px] font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] ${
-                    active
-                      ? "bg-[#f3f5f8] text-[#050a14] font-bold"
-                      : "bg-white/[0.08] text-white/80 hover:bg-white/[0.14] hover:text-white"
-                  }`}
-                >
-                  {active && (
-                    <span className="w-[5px] h-[5px] bg-[#0e76ff] shrink-0" aria-hidden="true" />
-                  )}
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
         </header>
 
         {/* Asymmetric Roster Grid: Left Title + Count | Right 4-Column Blue-Grid Portrait Cards */}
         <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
           <div className="lg:col-span-3">
             <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
-              {railLabel}
+              Student Committee
             </h2>
             <p className="font-mono text-[13px] text-[#8a98ab] mt-1 tabular-nums">
-              {filteredTeam.length}
+              {yearTeam.length}
             </p>
           </div>
 
@@ -136,15 +99,13 @@ export default function TeamPage() {
                 itemLabel="student committee members"
                 onJumpToLatest={setManualYear}
               />
-            ) : filteredTeam.length === 0 ? (
+            ) : yearTeam.length === 0 ? (
               <div className="py-16 border-t border-dotted border-white/[0.14] font-mono text-xs text-[#94a3b8]">
-                {activeTeam.length === 0
-                  ? "Student Committee Updating"
-                  : `No team members listed under "${selectedCategory}" for A.Y. ${effectiveYear}.`}
+                Student Committee Updating
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-12">
-                {filteredTeam.map((m) => {
+                {yearTeam.map((m) => {
                   const imgSrc =
                     m.image_url ||
                     "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80";
