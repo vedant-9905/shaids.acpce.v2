@@ -724,26 +724,6 @@ export default function FeatureNarrativeSection() {
               "radial-gradient(ellipse 95% 65% at 50% 42%, rgba(4, 18, 42, 0.14) 0%, rgba(3, 14, 34, 0.34) 100%)",
           }}
         />
-
-        {/* Seamless Footer Bottom Seam (#0a234e) with soft blur dissolve */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-56 md:h-72"
-          style={{
-            backdropFilter: "blur(22px)",
-            WebkitBackdropFilter: "blur(22px)",
-            maskImage:
-              "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.24) 30%, rgba(0,0,0,0.76) 66%, rgba(0,0,0,1) 100%)",
-            WebkitMaskImage:
-              "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.24) 30%, rgba(0,0,0,0.76) 66%, rgba(0,0,0,1) 100%)",
-          }}
-        />
-        <div
-          className="absolute inset-x-0 bottom-0 h-64 md:h-80"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(10, 35, 78, 0.08) 16%, rgba(10, 35, 78, 0.26) 36%, rgba(10, 35, 78, 0.54) 56%, rgba(10, 35, 78, 0.8) 76%, rgba(10, 35, 78, 0.96) 90%, #0a234e 100%)",
-          }}
-        />
       </div>
 
       {/* Top Precision Divider Matching Hero Margin Grid */}
@@ -887,13 +867,7 @@ export default function FeatureNarrativeSection() {
         onPointerCancel={() => {
           dragStartXRef.current = null;
         }}
-        style={{
-          height: `${metrics.stageHeight}px`,
-          maskImage:
-            "linear-gradient(180deg, #000 0%, #000 78%, rgba(0,0,0,0.4) 92%, transparent 100%)",
-          WebkitMaskImage:
-            "linear-gradient(180deg, #000 0%, #000 78%, rgba(0,0,0,0.4) 92%, transparent 100%)",
-        }}
+        style={{ height: `${metrics.stageHeight}px` }}
         className="relative z-10 w-full overflow-hidden touch-pan-y cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
       >
         {NARRATIVE_ITEMS.map((item, idx) => (
@@ -909,8 +883,11 @@ export default function FeatureNarrativeSection() {
         ))}
       </div>
 
-      {/* Soft Breathing Space Melting Directly Into Footer (#0a234e) */}
-      <div className="relative z-20 w-full h-10 md:h-14" aria-hidden="true" />
+      {/* Bottom Precision Guideline Connecting Into Footer */}
+      <div className="relative z-20 w-full border-b border-dashed border-white/20 pb-1">
+        <div className="absolute bottom-[-3px] left-4 md:left-7 w-[6px] h-[6px] bg-[#0e76ff]" />
+        <div className="absolute bottom-[-3px] right-4 md:right-7 w-[6px] h-[6px] bg-[#0e76ff]" />
+      </div>
     </section>
   );
 }
