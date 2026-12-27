@@ -3,12 +3,15 @@
 import {
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
 } from "react";
 import type { CSSProperties, KeyboardEvent, PointerEvent } from "react";
+import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import {
   motion,
   useMotionValue,
@@ -17,81 +20,31 @@ import {
   useTransform,
 } from "framer-motion";
 import type { MotionValue } from "framer-motion";
+import { useContent } from "@/context/content-context";
+import { DEFAULT_HOME_CONFIG } from "@/lib/content-types";
 
-interface NarrativeItem {
+interface OrbitCardItem {
   id: string;
   index: string;
   eyebrow: string;
   title: string;
   description: string;
-  meta: string[];
-  variant: "ice" | "leadership" | "cobalt" | "poster" | "navy" | "mist";
+  link?: string;
+  ctaLabel?: string;
+  metaLeft: string;
+  metaRight?: string;
+  image?: string;
+  artwork:
+  | "about-numeral"
+  | "leadership-portraits"
+  | "photo-cobalt"
+  | "fests-poster"
+  | "photo-navy"
+  | "achievements-mist"
+  | "photo-ice-blue"
+  | "photo-obsidian";
+  variant: "ice" | "obsidian" | "cobalt" | "poster" | "navy" | "mist";
 }
-
-const NARRATIVE_ITEMS: NarrativeItem[] = [
-  {
-    id: "propositions",
-    index: "01",
-    eyebrow: "PROPOSITIONS",
-    title: "The Platform for Intelligence & Data Science",
-    description:
-      "Established in 2021 with an expanded 120 intake, SHAIDS at ACPCE empowers tomorrow's engineers with high-performance computational infrastructure, specialized laboratory curriculum, and student-driven innovation.",
-    meta: ["EST. 2021", "120 INTAKE"],
-    variant: "ice",
-  },
-  {
-    id: "leadership",
-    index: "02",
-    eyebrow: "LEADERSHIP",
-    title: "Built by Proven Academic Pioneers",
-    description:
-      "Led by institutional visionary Principal Dr. Sawata R. Deore (BE, ME, PhD Tech.) and HoD Mrs. Shilpali Bansu, combining rigorous university curriculum with hackathon-tested execution and active student council mentorship.",
-    meta: ["PRINCIPAL", "HOD · AI & DS"],
-    variant: "leadership",
-  },
-  {
-    id: "operations",
-    index: "03",
-    eyebrow: "OPERATIONS",
-    title: "Compute as an Operating System",
-    description:
-      "The department runs dedicated machine learning clusters, modern GPU labs, and collaborative technical cells in-house, allowing projects to be built with speed, precision, and operational rigor.",
-    meta: ["GPU LABS", "ML CLUSTERS"],
-    variant: "cobalt",
-  },
-  {
-    id: "capstones",
-    index: "04",
-    eyebrow: "INNOVATION",
-    title: "Production-Grade Capstones as an Advantage",
-    description:
-      "From autonomous systems (MAEG) and vision security (SafeSight) to distributed algorithmic optimizers (Timetable Forge, DealSimulator), students engineer real-world solutions deployed across campus and industry.",
-    meta: ["MAEG", "SAFESIGHT"],
-    variant: "poster",
-  },
-  {
-    id: "excellence",
-    index: "05",
-    eyebrow: "TRANSPARENCY",
-    title: "Committed to Measurable Mastery",
-    description:
-      "We provide proven academic excellence through national Smart India Hackathon triumphs, university topper ranks, and gold-standard SWAYAM NPTEL elite certifications across student and faculty cohorts.",
-    meta: ["SIH WINNERS", "NPTEL ELITE"],
-    variant: "navy",
-  },
-  {
-    id: "collaboration",
-    index: "06",
-    eyebrow: "COLLABORATION",
-    title: "Partnered with the Best",
-    description:
-      "Publishers of the annual departmental research magazine SIGMOID, collaborating with IEEE chapters, industry experts, and open-source communities to access advanced knowledge and modern industry workflows.",
-    meta: ["SIGMOID", "IEEE CHAPTERS"],
-    variant: "mist",
-  },
-];
-
-const CARD_COUNT = NARRATIVE_ITEMS.length;
 
 /* 5 hard-cut vertical procedural gradient columns looping seamlessly (-50% translateY) */
 interface GradientColumnSpec {
@@ -156,9 +109,10 @@ interface WheelMetrics {
   topOffset: number;
 }
 
+/* Exact portrait poster proportions & arc geometry from the previous orbiter */
 const WHEEL_METRICS: Record<ViewportTier, WheelMetrics> = {
   mobile: {
-    cardWidth: 288,
+    cardWidth: 260,
     cardHeight: 444,
     radius: 700,
     stepDeg: 24.5,
@@ -166,7 +120,7 @@ const WHEEL_METRICS: Record<ViewportTier, WheelMetrics> = {
     topOffset: 24,
   },
   tablet: {
-    cardWidth: 326,
+    cardWidth: 295,
     cardHeight: 458,
     radius: 860,
     stepDeg: 20.5,
@@ -174,7 +128,7 @@ const WHEEL_METRICS: Record<ViewportTier, WheelMetrics> = {
     topOffset: 28,
   },
   desktop: {
-    cardWidth: 368,
+    cardWidth: 333,
     cardHeight: 476,
     radius: 1140,
     stepDeg: 17.5,
@@ -182,6 +136,8 @@ const WHEEL_METRICS: Record<ViewportTier, WheelMetrics> = {
     topOffset: 30,
   },
 };
+
+const CARD_COUNT = 8;
 
 function subscribeResize(cb: () => void) {
   window.addEventListener("resize", cb, { passive: true });
@@ -204,9 +160,11 @@ function wrapWheelOffset(cardIndex: number, stepValue: number): number {
   return mod > CARD_COUNT / 2 ? mod - CARD_COUNT : mod;
 }
 
-function OrbitCardArtwork({ item }: { item: NarrativeItem }) {
-  switch (item.variant) {
-    case "ice":
+function OrbitCardArtwork({ item }: { item: OrbitCardItem }) {
+  const isDataUrl = Boolean(item.image?.startsWith("data:"));
+
+  switch (item.artwork) {
+    case "about-numeral":
       return (
         <div
           aria-hidden="true"
@@ -224,9 +182,9 @@ function OrbitCardArtwork({ item }: { item: NarrativeItem }) {
         </div>
       );
 
-    case "leadership":
+    case "leadership-portraits":
       return (
-        <div className="relative z-10 grid grid-cols-2 gap-2.5 mt-4 mb-2">
+        <div className="relative z-10 grid grid-cols-2 gap-2.5 mt-4 mb-1">
           <div className="flex flex-col gap-1.5">
             <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#0e1a2e]">
               <Image
@@ -235,6 +193,7 @@ function OrbitCardArtwork({ item }: { item: NarrativeItem }) {
                 fill
                 sizes="170px"
                 className="object-cover object-[58%_22%] grayscale contrast-110 brightness-95"
+                draggable={false}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#050a14]/70 via-transparent to-transparent" />
             </div>
@@ -250,6 +209,7 @@ function OrbitCardArtwork({ item }: { item: NarrativeItem }) {
                 fill
                 sizes="170px"
                 className="object-cover object-[50%_20%] grayscale contrast-110 brightness-95"
+                draggable={false}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#050a14]/70 via-transparent to-transparent" />
             </div>
@@ -260,32 +220,47 @@ function OrbitCardArtwork({ item }: { item: NarrativeItem }) {
         </div>
       );
 
-    case "cobalt":
+    case "photo-cobalt":
       return (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden"
-        >
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[size:32px_32px]" />
-          <div className="absolute -right-14 -bottom-16 w-56 h-56 rounded-full border border-white/20" />
-          <div className="absolute -right-6 -bottom-8 w-40 h-40 rounded-full border border-dashed border-white/30" />
-          <div className="absolute right-8 bottom-8 w-16 h-16 rounded-full bg-white/[0.08] blur-[1px]" />
-          <div className="absolute left-0 top-0 w-full h-1 bg-gradient-to-r from-[#93c5fd] via-white/80 to-transparent" />
-        </div>
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+          >
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[size:32px_32px]" />
+            <div className="absolute -right-14 -bottom-16 w-56 h-56 rounded-full border border-white/20" />
+            <div className="absolute -right-6 -bottom-8 w-40 h-40 rounded-full border border-dashed border-white/30" />
+            <div className="absolute left-0 top-0 w-full h-1 bg-gradient-to-r from-[#93c5fd] via-white/80 to-transparent" />
+          </div>
+          {item.image && (
+            <div className="relative z-10 w-full aspect-[16/9] overflow-hidden bg-[#041838] mt-3.5">
+              <Image
+                src={item.image}
+                alt={item.title}
+                fill
+                sizes="(max-width: 640px) 248px, (max-width: 1024px) 280px, 320px"
+                className="object-cover mix-blend-luminosity opacity-90 hover:mix-blend-normal hover:opacity-100 transition-all duration-500"
+                unoptimized={isDataUrl}
+                draggable={false}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#051e48]/60 via-transparent to-transparent" />
+            </div>
+          )}
+        </>
       );
 
-    case "poster":
+    case "fests-poster":
       return (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden flex flex-col justify-between py-2 select-none"
         >
-          {["MAEG", "SAFE", "SIGHT", "FORGE", "DEAL"].map((word, idx) => (
+          {["VECTORS", "KURU", "SHETRA", "RHYTHMS", "ACPCE"].map((word, idx) => (
             <span
               key={word}
               className="block font-sans font-bold uppercase tracking-[-0.06em] leading-[0.82] whitespace-nowrap text-[#0a234e]/[0.07]"
               style={{
-                fontSize: "84px",
+                fontSize: "80px",
                 transform: idx % 2 === 0 ? "translateX(-6px)" : "translateX(10px)",
               }}
             >
@@ -295,30 +270,40 @@ function OrbitCardArtwork({ item }: { item: NarrativeItem }) {
         </div>
       );
 
-    case "navy":
+    case "photo-navy":
       return (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden"
-        >
+        <>
           <div
-            className="absolute inset-0 opacity-45"
-            style={{
-              background:
-                "radial-gradient(ellipse 90% 60% at 80% 15%, rgba(14, 118, 255, 0.38) 0%, transparent 70%)",
-            }}
-          />
-          <div className="absolute right-6 top-16 bottom-16 border-r border-dashed border-white/15" />
-          <div className="absolute right-[21px] top-1/3 w-[6px] h-[6px] bg-[#0e76ff]" />
-          <span
-            className="absolute right-3 bottom-12 font-mono text-[10px] tracking-[2.4px] uppercase text-white/30 [writing-mode:vertical-rl] rotate-180"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
           >
-            SIH · TOPPERS · NPTEL
-          </span>
-        </div>
+            <div
+              className="absolute inset-0 opacity-45"
+              style={{
+                background:
+                  "radial-gradient(ellipse 90% 60% at 80% 15%, rgba(14, 118, 255, 0.38) 0%, transparent 70%)",
+              }}
+            />
+            <div className="absolute right-6 top-16 bottom-16 border-r border-dashed border-white/15" />
+          </div>
+          {item.image && (
+            <div className="relative z-10 w-full aspect-[16/9] overflow-hidden bg-[#0a1830] mt-3.5">
+              <Image
+                src={item.image}
+                alt={item.title}
+                fill
+                sizes="(max-width: 640px) 248px, (max-width: 1024px) 280px, 320px"
+                className="object-cover grayscale contrast-110 brightness-90 hover:grayscale-0 hover:brightness-100 transition-[filter,transform] duration-500"
+                unoptimized={isDataUrl}
+                draggable={false}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#041226]/70 via-transparent to-transparent" />
+            </div>
+          )}
+        </>
       );
 
-    case "mist":
+    case "achievements-mist":
       return (
         <div
           aria-hidden="true"
@@ -331,24 +316,60 @@ function OrbitCardArtwork({ item }: { item: NarrativeItem }) {
               fill
               sizes="210px"
               className="object-contain grayscale"
+              draggable={false}
             />
           </div>
           <div className="absolute inset-0 math-grid-dark opacity-50" />
+          <div className="relative z-0 pt-2" />
         </div>
       );
+
+    case "photo-ice-blue":
+      return (
+        <>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+          >
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[size:32px_32px]" />
+            <div className="absolute -right-12 -bottom-12 w-48 h-48 rounded-full border border-dashed border-white/25" />
+          </div>
+          {item.image && (
+            <div className="relative z-10 w-full aspect-[16/9] overflow-hidden bg-[#041838] mt-3.5">
+              <Image
+                src={item.image}
+                alt={item.title}
+                fill
+                sizes="(max-width: 640px) 248px, (max-width: 1024px) 280px, 320px"
+                className="object-cover mix-blend-luminosity opacity-90 hover:mix-blend-normal hover:opacity-100 transition-all duration-500"
+                unoptimized={isDataUrl}
+                draggable={false}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#051e48]/60 via-transparent to-transparent" />
+            </div>
+          )}
+        </>
+      );
+
+    case "photo-obsidian":
+      return item.image ? (
+        <div className="relative z-10 w-full aspect-[16/9] overflow-hidden bg-[#0e1a2e] mt-3.5">
+          <Image
+            src={item.image}
+            alt={item.title}
+            fill
+            sizes="(max-width: 640px) 248px, (max-width: 1024px) 280px, 320px"
+            className="object-cover grayscale contrast-115 brightness-90 hover:grayscale-0 hover:brightness-100 transition-[filter,transform] duration-500"
+            unoptimized={isDataUrl}
+            draggable={false}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050a14]/70 via-transparent to-transparent" />
+        </div>
+      ) : null;
   }
 }
 
-function getCardSurfaceClasses(variant: NarrativeItem["variant"]): {
-  shell: string;
-  eyebrow: string;
-  title: string;
-  body: string;
-  divider: string;
-  meta: string;
-  pin: string;
-  badge: string;
-} {
+function getCardSurfaceClasses(variant: OrbitCardItem["variant"]) {
   switch (variant) {
     case "ice":
       return {
@@ -359,10 +380,11 @@ function getCardSurfaceClasses(variant: NarrativeItem["variant"]): {
         body: "text-[#172336]",
         divider: "border-[#0a1a33]/18",
         meta: "text-[#0c2868]/80",
+        cta: "text-[#05080f] hover:text-[#0e76ff]",
         pin: "bg-[#0e76ff]",
         badge: "bg-[#0a1426] text-white",
       };
-    case "leadership":
+    case "obsidian":
       return {
         shell:
           "bg-[#050a14] text-white shadow-[0_28px_70px_-18px_rgba(0,0,0,0.68)]",
@@ -371,6 +393,7 @@ function getCardSurfaceClasses(variant: NarrativeItem["variant"]): {
         body: "text-[#d5e1f0]",
         divider: "border-white/18",
         meta: "text-[#93c5fd]",
+        cta: "text-white hover:text-[#8ec5ff]",
         pin: "bg-[#0e76ff]",
         badge: "bg-white text-[#050a14]",
       };
@@ -383,6 +406,7 @@ function getCardSurfaceClasses(variant: NarrativeItem["variant"]): {
         body: "text-[#ebf4ff]",
         divider: "border-white/24",
         meta: "text-white/85",
+        cta: "text-white hover:text-[#cfe6ff]",
         pin: "bg-white",
         badge: "bg-[#04142d] text-white",
       };
@@ -395,6 +419,7 @@ function getCardSurfaceClasses(variant: NarrativeItem["variant"]): {
         body: "text-[#111e33]",
         divider: "border-[#081b38]/22",
         meta: "text-[#0c2868]",
+        cta: "text-[#050a14] hover:text-[#0e76ff]",
         pin: "bg-[#0e76ff]",
         badge: "bg-[#0e76ff] text-white",
       };
@@ -407,6 +432,7 @@ function getCardSurfaceClasses(variant: NarrativeItem["variant"]): {
         body: "text-[#d5e2f2]",
         divider: "border-white/20",
         meta: "text-[#bae6fd]",
+        cta: "text-white hover:text-[#7cc4ff]",
         pin: "bg-[#0e76ff]",
         badge: "bg-[#0e76ff] text-white",
       };
@@ -419,6 +445,7 @@ function getCardSurfaceClasses(variant: NarrativeItem["variant"]): {
         body: "text-[#19283d]",
         divider: "border-[#0a1a33]/16",
         meta: "text-[#0c2868]/85",
+        cta: "text-[#050a14] hover:text-[#0e76ff]",
         pin: "bg-[#0e76ff]",
         badge: "bg-[#050a14] text-white",
       };
@@ -426,7 +453,7 @@ function getCardSurfaceClasses(variant: NarrativeItem["variant"]): {
 }
 
 interface OrbitWheelCardProps {
-  item: NarrativeItem;
+  item: OrbitCardItem;
   index: number;
   smoothStep: MotionValue<number>;
   metrics: WheelMetrics;
@@ -443,10 +470,15 @@ function OrbitWheelCard({
   onSelect,
 }: OrbitWheelCardProps) {
   const palette = getCardSurfaceClasses(item.variant);
+  const isInlineArtwork =
+    item.artwork === "leadership-portraits" ||
+    item.artwork === "photo-cobalt" ||
+    item.artwork === "photo-navy" ||
+    item.artwork === "photo-ice-blue" ||
+    item.artwork === "photo-obsidian";
 
   const rotate = useTransform(smoothStep, (v) => {
-    const offset = wrapWheelOffset(index, v);
-    return offset * metrics.stepDeg;
+    return wrapWheelOffset(index, v) * metrics.stepDeg;
   });
 
   const scale = useTransform(smoothStep, (v) => {
@@ -456,10 +488,17 @@ function OrbitWheelCard({
 
   const opacity = useTransform(smoothStep, (v) => {
     const dist = Math.abs(wrapWheelOffset(index, v));
-    if (dist >= 2.85) return 0;
+    if (dist >= 3.1) return 0;
     if (dist <= 1.2) return 1 - dist * 0.07;
-    if (dist <= 2.25) return 0.916 - (dist - 1.2) * 0.22;
-    return Math.max(0, 0.685 * (1 - (dist - 2.25) / 0.6));
+    if (dist <= 2.3) return 0.916 - (dist - 1.2) * 0.22;
+    return Math.max(0, 0.674 * (1 - (dist - 2.3) / 0.8));
+  });
+
+  const filter = useTransform(smoothStep, (v) => {
+    const dist = Math.abs(wrapWheelOffset(index, v));
+    if (dist <= 0.12) return "none";
+    const px = Math.min(5.5, Math.pow(dist, 1.6) * 0.85);
+    return `blur(${px.toFixed(2)}px)`;
   });
 
   const zIndex = useTransform(smoothStep, (v) => {
@@ -469,7 +508,7 @@ function OrbitWheelCard({
 
   const pointerEvents = useTransform(smoothStep, (v) => {
     const dist = Math.abs(wrapWheelOffset(index, v));
-    return dist > 2.4 ? "none" : "auto";
+    return dist > 2.5 ? "none" : "auto";
   });
 
   const cardStyle: CSSProperties = {
@@ -487,17 +526,27 @@ function OrbitWheelCard({
         rotate,
         scale,
         opacity,
+        filter,
         zIndex,
         pointerEvents,
       }}
       className="absolute left-1/2 transform-gpu will-change-transform"
     >
-      <button
-        type="button"
-        onClick={() => onSelect(index)}
-        aria-label={`${item.index} ${item.eyebrow}: ${item.title}`}
-        aria-pressed={isActive}
-        className={`relative w-full h-full flex flex-col justify-between text-left p-5 sm:p-6 overflow-hidden cursor-pointer select-none transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a234e] ${palette.shell}`}
+      <div
+        onClick={() => {
+          if (!isActive) onSelect(index);
+        }}
+        role={isActive ? undefined : "button"}
+        tabIndex={isActive ? undefined : 0}
+        onKeyDown={(e) => {
+          if (!isActive && (e.key === "Enter" || e.key === " ")) {
+            e.preventDefault();
+            onSelect(index);
+          }
+        }}
+        aria-label={isActive ? undefined : `Focus ${item.index} ${item.title}`}
+        className={`relative w-full h-full flex flex-col justify-between text-left p-5 sm:p-6 overflow-hidden select-none transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a234e] ${isActive ? "cursor-default" : "cursor-pointer"
+          } ${palette.shell}`}
       >
         {/* Corner Precision Pin */}
         <span
@@ -505,10 +554,10 @@ function OrbitWheelCard({
           className={`absolute top-0 left-0 w-[6px] h-[6px] z-20 ${palette.pin}`}
         />
 
-        {/* Variant-specific background graphic (rendered behind copy except leadership inline grid) */}
-        {item.variant !== "leadership" && <OrbitCardArtwork item={item} />}
+        {/* Background-only artworks sit behind copy */}
+        {!isInlineArtwork && <OrbitCardArtwork item={item} />}
 
-        {/* Top Bar: Index + Eyebrow */}
+        {/* Top Bar: Eyebrow + Index Badge */}
         <div className="relative z-10 flex items-center justify-between gap-3 w-full">
           <span
             className={`font-mono text-[10.5px] font-bold tracking-[1.6px] uppercase ${palette.eyebrow}`}
@@ -522,44 +571,66 @@ function OrbitWheelCard({
           </span>
         </div>
 
-        {/* Middle Content */}
-        <div className="relative z-10 flex flex-col my-auto pt-4">
+        {/* Middle Poster Composition */}
+        <div className="relative z-10 flex flex-col my-auto pt-3">
           <h3
             className={`font-sans text-[24px] sm:text-[27px] lg:text-[29px] font-normal tracking-[-0.04em] leading-[1.03] ${palette.title}`}
           >
             {item.title}
           </h3>
 
-          {item.variant === "leadership" && <OrbitCardArtwork item={item} />}
+          {isInlineArtwork && <OrbitCardArtwork item={item} />}
 
           <p
-            className={`text-[13px] sm:text-[13.5px] leading-[1.48] font-normal tracking-tight mt-3.5 ${palette.body}`}
+            className={`text-[13px] sm:text-[13.5px] leading-[1.48] font-normal tracking-tight mt-3.5 ${isInlineArtwork ? "line-clamp-3" : ""
+              } ${palette.body}`}
           >
             {item.description}
           </p>
         </div>
 
-        {/* Bottom Architectural Hairline & Metadata */}
+        {/* Bottom Architectural Hairline — Routed Link or Pure Informational Metadata */}
         <div
-          className={`relative z-10 pt-3 mt-3 border-t border-dashed flex items-center justify-between gap-2 w-full ${palette.divider}`}
+          className={`relative z-10 pt-3 mt-2 border-t border-dashed flex items-center justify-between gap-2 w-full ${palette.divider}`}
         >
           <span
             className={`font-mono text-[10px] font-semibold uppercase tracking-[1.4px] ${palette.meta}`}
           >
-            {item.meta[0]}
+            {item.metaLeft}
           </span>
-          <span
-            className={`font-mono text-[10px] font-semibold uppercase tracking-[1.4px] ${palette.meta}`}
-          >
-            {item.meta[1]}
-          </span>
+
+          {item.link ? (
+            <Link
+              href={item.link}
+              onClick={(e) => {
+                if (!isActive) {
+                  e.preventDefault();
+                  onSelect(index);
+                } else {
+                  e.stopPropagation();
+                }
+              }}
+              tabIndex={isActive ? 0 : -1}
+              className={`font-mono text-[10.5px] font-bold uppercase tracking-[1.4px] inline-flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:underline ${palette.cta}`}
+            >
+              {item.ctaLabel || "OPEN"}
+              <ArrowRight className="w-3 h-3" aria-hidden="true" />
+            </Link>
+          ) : (
+            <span
+              className={`font-mono text-[10px] font-semibold uppercase tracking-[1.4px] ${palette.meta}`}
+            >
+              {item.metaRight}
+            </span>
+          )}
         </div>
-      </button>
+      </div>
     </motion.div>
   );
 }
 
 export default function FeatureNarrativeSection() {
+  const { homeConfig } = useContent();
   const prefersReducedMotion = useReducedMotion();
   const tier = useSyncExternalStore(
     subscribeResize,
@@ -567,6 +638,120 @@ export default function FeatureNarrativeSection() {
     getServerViewportTier
   );
   const metrics = WHEEL_METRICS[tier];
+
+  // 8 completely distinct SHAIDS cards alternating light / dark / cobalt / poster around the full 360° arc
+  const items: OrbitCardItem[] = useMemo(
+    () => [
+      {
+        id: "about",
+        index: "01",
+        eyebrow: "ABOUT SHAIDS",
+        title: "The Platform for Intelligence & Data Science",
+        description:
+          "Established in 2021 with an expanded 120 intake, SHAIDS at ACPCE empowers tomorrow's engineers with specialized labs, university curriculum, and student-driven innovation.",
+        link: "/about/overview",
+        ctaLabel: "OVERVIEW",
+        metaLeft: "EST. 2021 · 120 INTAKE",
+        artwork: "about-numeral",
+        variant: "ice",
+      },
+      {
+        id: "leadership",
+        index: "02",
+        eyebrow: "LEADERSHIP",
+        title: "Built by Proven Academic Pioneers",
+        description:
+          "Led by institutional visionary Principal Dr. Sawata R. Deore (BE, ME, PhD Tech.) and HoD Mrs. Shilpali Bansu, combining rigorous academics with active student mentorship.",
+        metaLeft: "PRINCIPAL",
+        metaRight: "HOD · AI & DS",
+        artwork: "leadership-portraits",
+        variant: "obsidian",
+      },
+      {
+        id: "events",
+        index: "03",
+        eyebrow: "EVENTS & WORKSHOPS",
+        title: "Explore Events",
+        description:
+          "Stay updated with the latest news, events, and activities. From coding competitions to expert seminars, there's something for everyone.",
+        link: "/events",
+        ctaLabel: "EXPLORE",
+        metaLeft: "CALENDAR & ARCHIVE",
+        image: homeConfig?.image_events || DEFAULT_HOME_CONFIG.image_events!,
+        artwork: "photo-cobalt",
+        variant: "cobalt",
+      },
+      {
+        id: "fests",
+        index: "04",
+        eyebrow: "FLAGSHIP FESTS",
+        title: "Vectors, Kurukshetra & Rhythms",
+        description:
+          "Our annual technical, competitive, and cultural flagship festivals uniting coders, builders, speakers, and performers across campus and beyond.",
+        link: "/events/fests/vectors",
+        ctaLabel: "VIEW FESTS",
+        metaLeft: "ANNUAL EDITION",
+        artwork: "fests-poster",
+        variant: "poster",
+      },
+      {
+        id: "team",
+        index: "05",
+        eyebrow: "STUDENT COMMITTEE",
+        title: "Meet the Team",
+        description:
+          "Get to know the passionate students driving SHAIDS forward. Our student committee works tirelessly to bring you the best opportunities.",
+        link: "/team",
+        ctaLabel: "MEET TEAM",
+        metaLeft: "CORE & LEADS",
+        image: homeConfig?.image_team || DEFAULT_HOME_CONFIG.image_team!,
+        artwork: "photo-navy",
+        variant: "navy",
+      },
+      {
+        id: "achievements",
+        index: "06",
+        eyebrow: "ACHIEVEMENTS & TOPPERS",
+        title: "Measurable Academic Mastery",
+        description:
+          "Explore Smart India Hackathon triumphs, university topper ranks, SWAYAM NPTEL elite certifications, and campus-built capstones like MAEG, SafeSight, and Timetable Forge.",
+        link: "/about/achievements",
+        ctaLabel: "ACHIEVEMENTS",
+        metaLeft: "SIH · NPTEL · TOPPERS",
+        artwork: "achievements-mist",
+        variant: "mist",
+      },
+      {
+        id: "resources",
+        index: "07",
+        eyebrow: "KNOWLEDGE BASE",
+        title: "Curated Resources",
+        description:
+          "Access a treasure trove of learning materials. Start your journey with our hand-picked roadmaps, notes, and tools for AI & Data Science.",
+        link: "/resources",
+        ctaLabel: "BROWSE",
+        metaLeft: "NOTES & ROADMAPS",
+        image: homeConfig?.image_resources || DEFAULT_HOME_CONFIG.image_resources!,
+        artwork: "photo-ice-blue",
+        variant: "cobalt",
+      },
+      {
+        id: "faculty",
+        index: "08",
+        eyebrow: "ACADEMIC MENTORSHIP",
+        title: "Faculty & Staff",
+        description:
+          "Guided by wisdom, fueled by passion. Meet the mentors and faculty advisors who support and steer our vision towards excellence.",
+        link: "/staff",
+        ctaLabel: "MEET FACULTY",
+        metaLeft: "AI & DS DEPT",
+        image: homeConfig?.image_staff || DEFAULT_HOME_CONFIG.image_staff!,
+        artwork: "photo-obsidian",
+        variant: "obsidian",
+      },
+    ],
+    [homeConfig]
+  );
 
   const [activeStep, setActiveStep] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -579,6 +764,7 @@ export default function FeatureNarrativeSection() {
   });
 
   const dragStartXRef = useRef<number | null>(null);
+  const dragStartYRef = useRef<number | null>(null);
   const lastDragAtRef = useRef<number>(0);
 
   useEffect(() => {
@@ -602,7 +788,7 @@ export default function FeatureNarrativeSection() {
   }, [isPaused, prefersReducedMotion]);
 
   const activeIndex = ((activeStep % CARD_COUNT) + CARD_COUNT) % CARD_COUNT;
-  const activeItem = NARRATIVE_ITEMS[activeIndex];
+  const activeItem = items[activeIndex];
 
   const stepBy = useCallback((delta: number) => {
     setActiveStep((prev) => prev + delta);
@@ -620,15 +806,18 @@ export default function FeatureNarrativeSection() {
 
   const handlePointerDown = useCallback((e: PointerEvent<HTMLDivElement>) => {
     dragStartXRef.current = e.clientX;
+    dragStartYRef.current = e.clientY;
     setIsPaused(true);
   }, []);
 
   const handlePointerUp = useCallback(
     (e: PointerEvent<HTMLDivElement>) => {
-      if (dragStartXRef.current === null) return;
+      if (dragStartXRef.current === null || dragStartYRef.current === null) return;
       const dx = e.clientX - dragStartXRef.current;
+      const dy = e.clientY - dragStartYRef.current;
       dragStartXRef.current = null;
-      if (Math.abs(dx) >= 48) {
+      dragStartYRef.current = null;
+      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
         lastDragAtRef.current = performance.now();
         stepBy(dx < 0 ? 1 : -1);
       }
@@ -652,7 +841,7 @@ export default function FeatureNarrativeSection() {
   return (
     <section
       data-theme="dark"
-      aria-label="Six pillars of SHAIDS"
+      aria-label="Explore SHAIDS"
       className="relative w-full overflow-hidden bg-[#0a234e]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -733,7 +922,7 @@ export default function FeatureNarrativeSection() {
       {/* Header Row on Pure #eaf1f7 Mist (seamless continuation from Hero) */}
       <div
         data-theme="light"
-        className="relative z-20 w-full px-4 md:px-7 pt-14 md:pt-20 pb-8 md:pb-10 flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6"
+        className="relative z-20 w-full pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7 pt-14 md:pt-20 pb-8 md:pb-10 flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6"
       >
         <div className="max-w-[640px]">
           <h2
@@ -745,7 +934,7 @@ export default function FeatureNarrativeSection() {
               letterSpacing: "-0.04em",
             }}
           >
-            Six Pillars of SHAIDS
+            Explore SHAIDS
           </h2>
         </div>
 
@@ -764,7 +953,7 @@ export default function FeatureNarrativeSection() {
           <button
             type="button"
             onClick={() => stepBy(-1)}
-            aria-label="Previous pillar"
+            aria-label="Previous card"
             className="ui-button secondary allow-parent-hover has-icon"
           >
             <span className="icon btn-secondary theme-light !bg-[#0a1426]/[0.1] hover:!bg-[#0e76ff] hover:!text-white">
@@ -806,7 +995,7 @@ export default function FeatureNarrativeSection() {
           <button
             type="button"
             onClick={() => stepBy(1)}
-            aria-label="Next pillar"
+            aria-label="Next card"
             className="ui-button primary allow-parent-hover has-icon"
           >
             <span className="icon btn-accent">
@@ -851,18 +1040,19 @@ export default function FeatureNarrativeSection() {
       <div
         role="region"
         aria-roledescription="carousel"
-        aria-label="Interactive rotating wheel of SHAIDS pillars"
+        aria-label="Interactive rotating wheel of 8 distinct SHAIDS highlights and destinations"
         tabIndex={0}
         onKeyDown={handleKeyDown}
         onPointerDown={handlePointerDown}
         onPointerUp={handlePointerUp}
         onPointerCancel={() => {
           dragStartXRef.current = null;
+          dragStartYRef.current = null;
         }}
         style={{ height: `${metrics.stageHeight}px` }}
         className="relative z-10 w-full overflow-hidden touch-pan-y cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
       >
-        {NARRATIVE_ITEMS.map((item, idx) => (
+        {items.map((item, idx) => (
           <OrbitWheelCard
             key={item.id}
             item={item}
