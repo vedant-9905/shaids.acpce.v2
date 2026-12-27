@@ -466,6 +466,75 @@
   line-height: 1.35;
 }
 
+/* Procedural Vertical Column Gradient Loop (Feature Narrative Backdrop) */
+@keyframes gradient-column-up {
+  0% {
+    transform: translate3d(0, 0%, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes gradient-column-down {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+.gradient-column-track-up {
+  animation: gradient-column-up var(--col-duration, 18s) linear infinite;
+  animation-delay: var(--col-delay, 0s);
+  will-change: transform;
+}
+
+.gradient-column-track-down {
+  animation: gradient-column-down var(--col-duration, 22s) linear infinite;
+  animation-delay: var(--col-delay, 0s);
+  will-change: transform;
+}
+
+/* Footer Tech Text Vector Path & Floating Handle Micro-Animations */
+@keyframes tech-text-dash {
+  to {
+    stroke-dashoffset: -34;
+  }
+}
+
+@keyframes tech-text-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+.tech-text-dash {
+  animation: tech-text-dash 1.8s linear infinite;
+}
+
+.tech-text-float-a {
+  animation: tech-text-float 2.8s ease-in-out infinite;
+}
+
+.tech-text-float-b {
+  animation: tech-text-float 3.4s ease-in-out -0.9s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient-column-track-up,
+  .gradient-column-track-down,
+  .tech-text-dash,
+  .tech-text-float-a,
+  .tech-text-float-b {
+    animation: none !important;
+  }
+}
+
 
 
 
