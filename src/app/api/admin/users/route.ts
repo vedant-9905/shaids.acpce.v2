@@ -147,6 +147,13 @@ export async function PATCH(req: Request) {
     return noStoreJson({ error: "Cross-origin request denied." }, 403);
   }
 
+  const rate = await checkDistributedRateLimit(`admin-users-write:${getClientIp(req)}`, 30, 60_000);
+  if (!rate.allowed) {
+    return noStoreJson({ error: "Too many requests." }, 429, {
+      "Retry-After": String(rate.retryAfterSec),
+    });
+  }
+
   const auth = await requireSuperadminCaller(req);
   if (!auth.ok) {
     return noStoreJson({ error: auth.error }, auth.status);
@@ -227,6 +234,13 @@ export async function DELETE(req: Request) {
     return noStoreJson({ error: "Cross-origin request denied." }, 403);
   }
 
+  const rate = await checkDistributedRateLimit(`admin-users-write:${getClientIp(req)}`, 30, 60_000);
+  if (!rate.allowed) {
+    return noStoreJson({ error: "Too many requests." }, 429, {
+      "Retry-After": String(rate.retryAfterSec),
+    });
+  }
+
   const auth = await requireSuperadminCaller(req);
   if (!auth.ok) {
     return noStoreJson({ error: auth.error }, auth.status);
@@ -254,7 +268,7 @@ export async function DELETE(req: Request) {
   const adminClient = getSupabaseAdmin()!;
   const { data: target, error: fetchError } = await adminClient
     .from("admin_roles")
-    .select("user_id, email, role")
+    .select("user_id, email, display_name, role, created_by, created_at")
     .eq("user_id", userId)
     .maybeSingle();
 
@@ -280,6 +294,15 @@ export async function DELETE(req: Request) {
 
   const { error: deleteAuthError } = await adminClient.auth.admin.deleteUser(userId);
   if (deleteAuthError) {
+    // Compensating rollback so admin_roles stays consistent if auth deletion fails
+    await adminClient.from("admin_roles").insert({
+      user_id: target.user_id,
+      email: target.email,
+      display_name: target.display_name,
+      role: target.role,
+      created_by: target.created_by,
+      created_at: target.created_at,
+    });
     return noStoreJson({ error: deleteAuthError.message }, 500);
   }
 

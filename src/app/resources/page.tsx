@@ -4,52 +4,10 @@ import { useDeferredValue, useMemo, useState } from "react";
 import Link from "next/link";
 import { BookOpen, Download, ExternalLink, FileText, Layers, Map, Search } from "lucide-react";
 import TextReveal from "@/components/TextReveal";
-import { useContent, type ResourceItem } from "@/context/content-context";
+import { useContent } from "@/context/content-context";
+import { DEFAULT_RESOURCES } from "@/lib/fallback-content";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { sanitizeSafeUrl } from "@/lib/utils";
-
-const DEFAULT_RESOURCES: ResourceItem[] = [
-  {
-    id: "res-1",
-    title: "Deep Learning & Neural Networks Lab Manual",
-    description:
-      "Official PyTorch and TensorFlow lab exercises covering CNNs, RNNs, and Transformers.",
-    category: "Lab Manuals",
-    link: "https://github.com",
-    author: "Prof. Shilpali Bansu",
-    tags: ["PyTorch", "TensorFlow", "Deep Learning"],
-  },
-  {
-    id: "res-2",
-    title: "Full-Stack AI Engineer Roadmap 2026",
-    description:
-      "Step-by-step learning path from Python & SQL fundamentals to MLOps, LLM fine-tuning, and vector databases.",
-    category: "Roadmaps",
-    link: "https://roadmap.sh/ai-data-scientist",
-    author: "SHAIDS Core Team",
-    tags: ["MLOps", "LLMs", "Roadmap"],
-  },
-  {
-    id: "res-3",
-    title: "Data Structures & Algorithms in Python",
-    description:
-      "Comprehensive notes, time complexity charts, and interview preparation questions.",
-    category: "Notes",
-    link: "https://github.com",
-    author: "Mihir Gosavi",
-    tags: ["Python", "DSA", "Notes"],
-  },
-  {
-    id: "res-4",
-    title: "Computer Vision with OpenCV & YOLOv8",
-    description:
-      "Real-time object tracking, image segmentation, and edge device deployment scripts.",
-    category: "Code Repositories",
-    link: "https://github.com",
-    author: "ACPCE AI Lab",
-    tags: ["YOLOv8", "OpenCV", "Vision"],
-  },
-];
 
 const CATEGORIES = [
   "All",

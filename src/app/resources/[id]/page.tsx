@@ -16,6 +16,8 @@ import { toast } from "sonner";
 import TextReveal from "@/components/TextReveal";
 import { DetailLoadingState, DetailNotFoundState } from "@/components/DetailStateCards";
 import { useContent } from "@/context/content-context";
+import { DEFAULT_RESOURCES } from "@/lib/fallback-content";
+import { isSupabaseConfigured } from "@/lib/supabase";
 import { sanitizeSafeUrl } from "@/lib/utils";
 
 function ResourceCategoryIcon({ category, className }: { category: string; className?: string }) {
@@ -30,7 +32,9 @@ export default function ResourceDetailPage({ params }: { params: Promise<{ id: s
   const { id } = use(params);
   const { resources, loading, synced } = useContent();
 
-  const resource = resources.find((r) => r.id === id);
+  const activeResources =
+    resources.length > 0 ? resources : isSupabaseConfigured && synced ? [] : DEFAULT_RESOURCES;
+  const resource = activeResources.find((r) => r.id === id);
 
   if (!resource && (loading || !synced)) {
     return <DetailLoadingState message="Loading resource details..." />;

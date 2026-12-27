@@ -7,13 +7,17 @@ import { ArrowLeft, BookOpen, GraduationCap, Mail } from "lucide-react";
 import TextReveal from "@/components/TextReveal";
 import { DetailLoadingState, DetailNotFoundState } from "@/components/DetailStateCards";
 import { useContent } from "@/context/content-context";
+import { DEFAULT_STAFF } from "@/lib/fallback-content";
+import { isSupabaseConfigured } from "@/lib/supabase";
 import { buildSafeMailto } from "@/lib/utils";
 
 export default function StaffMemberDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const { staff, loading, synced } = useContent();
 
-  const member = staff.find((s) => s.id === id);
+  const activeStaff =
+    staff.length > 0 ? staff : isSupabaseConfigured && synced ? [] : DEFAULT_STAFF;
+  const member = activeStaff.find((s) => s.id === id);
 
   if (!member && (loading || !synced)) {
     return <DetailLoadingState message="Loading faculty profile..." />;

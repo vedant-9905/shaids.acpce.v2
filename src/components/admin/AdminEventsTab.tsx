@@ -201,6 +201,7 @@ export default function AdminEventsTab() {
                   <option value="Hackathon">Hackathon</option>
                   <option value="Cultural">Cultural</option>
                   <option value="Guest Lecture">Guest Lecture</option>
+                  <option value="Industrial Visit">Industrial Visit</option>
                 </select>
               </div>
               <div>

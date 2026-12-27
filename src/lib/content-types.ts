@@ -30,10 +30,20 @@ export function isEventCompleted(event: EventItem): boolean {
   if (!event.date) return false;
 
   try {
-    const dateToCheck = event.end_date || event.date;
-    const targetDate = new Date(`${dateToCheck}T23:59:59`).getTime();
-    if (Number.isNaN(targetDate)) return false;
-    return Date.now() > targetDate;
+    const dateToCheck = (event.end_date || event.date).trim();
+    if (!dateToCheck) return false;
+
+    const isIsoDateOnly = /^\d{4}-\d{2}-\d{2}$/.test(dateToCheck);
+    const parsed = isIsoDateOnly
+      ? new Date(`${dateToCheck}T23:59:59`)
+      : new Date(dateToCheck);
+
+    if (Number.isNaN(parsed.getTime())) return false;
+
+    if (!isIsoDateOnly) {
+      parsed.setHours(23, 59, 59, 999);
+    }
+    return Date.now() > parsed.getTime();
   } catch {
     return false;
   }

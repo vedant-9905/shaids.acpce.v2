@@ -134,6 +134,8 @@ export default function AdminResourcesTab() {
                   <option value="Question Papers">Question Papers</option>
                   <option value="Lab Manuals">Lab Manuals</option>
                   <option value="Tutorial Video">Tutorial Video</option>
+                  <option value="Roadmaps">Roadmaps</option>
+                  <option value="Code Repositories">Code Repositories</option>
                 </select>
               </div>
               <div>

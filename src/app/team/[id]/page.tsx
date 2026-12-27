@@ -7,13 +7,17 @@ import { ArrowLeft, Award, Code, Globe, GraduationCap, Mail, Share2, Sparkles } 
 import TextReveal from "@/components/TextReveal";
 import { DetailLoadingState, DetailNotFoundState } from "@/components/DetailStateCards";
 import { useContent } from "@/context/content-context";
+import { DEFAULT_TEAM } from "@/lib/fallback-content";
+import { isSupabaseConfigured } from "@/lib/supabase";
 import { buildSafeMailto, sanitizeSafeUrl } from "@/lib/utils";
 
 export default function TeamMemberDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const { team, loading, synced } = useContent();
 
-  const member = team.find((m) => m.id === id);
+  const activeTeam =
+    team.length > 0 ? team : isSupabaseConfigured && synced ? [] : DEFAULT_TEAM;
+  const member = activeTeam.find((m) => m.id === id);
 
   if (!member && (loading || !synced)) {
     return <DetailLoadingState message="Loading team profile..." />;

@@ -2,41 +2,9 @@
 
 import SharpLinkPersonCard from "@/components/SharpLinkPersonCard";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
-import { useContent, type StaffMember } from "@/context/content-context";
+import { useContent } from "@/context/content-context";
+import { DEFAULT_STAFF } from "@/lib/fallback-content";
 import { isSupabaseConfigured } from "@/lib/supabase";
-
-const DEFAULT_STAFF: StaffMember[] = [
-  {
-    id: "st-1",
-    name: "Mrs. Shilpali Bansu",
-    designation: "Head of Department & Assistant Professor",
-    qualification: "M.E. Computer Engineering (Ph.D. Pursuing)",
-    expertise: ["Deep Learning", "Natural Language Processing", "Machine Learning"],
-    email: "shilpali.bansu@acpce.ac.in",
-    image_url: "/images/hod.png",
-    bio: "12+ years of academic and research experience. Leading AI & Data Science curriculum and departmental research initiatives.",
-  },
-  {
-    id: "st-2",
-    name: "Prof. Rajesh Deshmukh",
-    designation: "Assistant Professor",
-    qualification: "M.Tech Computer Technology",
-    expertise: ["Big Data Analytics", "Cloud Computing", "SQL & NoSQL Systems"],
-    email: "rajesh.deshmukh@acpce.ac.in",
-    image_url: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80",
-    bio: "Specializing in distributed computing architectures and enterprise data pipelines.",
-  },
-  {
-    id: "st-3",
-    name: "Prof. Sunita Patil",
-    designation: "Assistant Professor",
-    qualification: "M.E. Information Technology",
-    expertise: ["Computer Vision", "OpenCV", "Pattern Recognition"],
-    email: "sunita.patil@acpce.ac.in",
-    image_url: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&q=80",
-    bio: "Guiding real-world computer vision projects and edge AI hardware deployments.",
-  },
-];
 
 function getStaffObjectPosition(imageUrl: string): string {
   if (imageUrl.includes("principal.png")) return "58% 22%";

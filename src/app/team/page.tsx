@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/AcademicYearSelector";
 import SharpLinkPersonCard from "@/components/SharpLinkPersonCard";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
-import { useContent, type TeamMember } from "@/context/content-context";
+import { useContent } from "@/context/content-context";
+import { DEFAULT_TEAM } from "@/lib/fallback-content";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { useCurrentAcademicYear } from "@/lib/use-academic-year";
 import {
@@ -13,45 +14,6 @@ import {
   resolveDefaultAcademicYear,
   resolveLatestPopulatedAcademicYear,
 } from "@/lib/utils";
-
-const DEFAULT_TEAM: TeamMember[] = [
-  {
-    id: "tm-1",
-    name: "Mihir Gosavi",
-    role: "Student Committee President",
-    category: "Core Committee",
-    academicYear: "2026-27",
-    image_url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80",
-    bio: "Leading SHAIDS technical initiatives, hackathons, and departmental symposiums.",
-  },
-  {
-    id: "tm-2",
-    name: "Tanay Kotian",
-    role: "Vice President",
-    category: "Core Committee",
-    academicYear: "2026-27",
-    image_url: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80",
-    bio: "Overseeing event operations, industry partnerships, and student welfare.",
-  },
-  {
-    id: "tm-3",
-    name: "Vedant Patil",
-    role: "Technical Lead",
-    category: "Tech Team",
-    academicYear: "2026-27",
-    image_url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80",
-    bio: "Architecting web platforms, automated evaluation portals, and MLOps labs.",
-  },
-  {
-    id: "tm-4",
-    name: "Siddhi Kadam",
-    role: "Documentation & Content Head",
-    category: "Operations",
-    academicYear: "2026-27",
-    image_url: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600&q=80",
-    bio: "Managing departmental publications, SIGMOID magazine, and research papers.",
-  },
-];
 
 const CATEGORIES = ["All", "Core Committee", "Tech Team", "Operations"] as const;
 

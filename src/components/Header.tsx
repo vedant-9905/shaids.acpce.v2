@@ -84,7 +84,7 @@ export default function Header() {
       window.removeEventListener("resize", onScrollOrResize);
       window.removeEventListener("shaids-theme-change", onScrollOrResize);
     };
-  }, []);
+  }, [pathname]);
 
   // Lock body scroll and close on Escape while mobile drawer is open
   useEffect(() => {

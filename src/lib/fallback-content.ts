@@ -1,0 +1,132 @@
+import type { ResourceItem, StaffMember, TeamMember } from "./content-types";
+
+export const DEFAULT_TEAM: TeamMember[] = [
+  {
+    id: "tm-1",
+    name: "Mihir Gosavi",
+    role: "Student Committee President",
+    category: "Core Committee",
+    academicYear: "2026-27",
+    image_url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
+    github: "https://github.com",
+    linkedin: "https://linkedin.com",
+    instagram: "https://instagram.com",
+    email: "mihir.gosavi@acpce.ac.in",
+    bio: "Leading SHAIDS technical initiatives, hackathons, and departmental symposiums.",
+  },
+  {
+    id: "tm-2",
+    name: "Tanay Kotian",
+    role: "Vice President",
+    category: "Core Committee",
+    academicYear: "2026-27",
+    image_url: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
+    github: "https://github.com",
+    linkedin: "https://linkedin.com",
+    instagram: "https://instagram.com",
+    email: "tanay.kotian@acpce.ac.in",
+    bio: "Overseeing event operations, industry partnerships, and student welfare.",
+  },
+  {
+    id: "tm-3",
+    name: "Vedant Patil",
+    role: "Technical Lead",
+    category: "Tech Team",
+    academicYear: "2026-27",
+    image_url: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80",
+    github: "https://github.com",
+    linkedin: "https://linkedin.com",
+    instagram: "https://instagram.com",
+    email: "vedant.patil@acpce.ac.in",
+    bio: "Architecting web platforms, automated evaluation portals, and MLOps labs.",
+  },
+  {
+    id: "tm-4",
+    name: "Siddhi Kadam",
+    role: "Documentation & Content Head",
+    category: "Operations",
+    academicYear: "2026-27",
+    image_url: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&q=80",
+    github: "https://github.com",
+    linkedin: "https://linkedin.com",
+    instagram: "https://instagram.com",
+    email: "siddhi.kadam@acpce.ac.in",
+    bio: "Managing departmental publications, SIGMOID magazine, and research papers.",
+  },
+];
+
+export const DEFAULT_STAFF: StaffMember[] = [
+  {
+    id: "st-1",
+    name: "Mrs. Shilpali Bansu",
+    designation: "Head of Department & Assistant Professor",
+    qualification: "M.E. Computer Engineering (Ph.D. Pursuing)",
+    expertise: ["Deep Learning", "Natural Language Processing", "Machine Learning"],
+    email: "shilpali.bansu@acpce.ac.in",
+    image_url: "/images/hod.png",
+    bio: "12+ years of academic and research experience. Leading AI & Data Science curriculum and departmental research initiatives.",
+  },
+  {
+    id: "st-2",
+    name: "Prof. Rajesh Deshmukh",
+    designation: "Assistant Professor",
+    qualification: "M.Tech Computer Technology",
+    expertise: ["Big Data Analytics", "Cloud Computing", "SQL & NoSQL Systems"],
+    email: "rajesh.deshmukh@acpce.ac.in",
+    image_url: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80",
+    bio: "Specializing in distributed computing architectures and enterprise data pipelines.",
+  },
+  {
+    id: "st-3",
+    name: "Prof. Sunita Patil",
+    designation: "Assistant Professor",
+    qualification: "M.E. Information Technology",
+    expertise: ["Computer Vision", "OpenCV", "Pattern Recognition"],
+    email: "sunita.patil@acpce.ac.in",
+    image_url: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80",
+    bio: "Guiding real-world computer vision projects and edge AI hardware deployments.",
+  },
+];
+
+export const DEFAULT_RESOURCES: ResourceItem[] = [
+  {
+    id: "res-1",
+    title: "Deep Learning & Neural Networks Lab Manual",
+    description:
+      "Official PyTorch and TensorFlow lab exercises covering CNNs, RNNs, and Transformers.",
+    category: "Lab Manuals",
+    link: "https://github.com",
+    author: "Prof. Shilpali Bansu",
+    tags: ["PyTorch", "TensorFlow", "Deep Learning"],
+  },
+  {
+    id: "res-2",
+    title: "Full-Stack AI Engineer Roadmap 2026",
+    description:
+      "Step-by-step learning path from Python & SQL fundamentals to MLOps, LLM fine-tuning, and vector databases.",
+    category: "Roadmaps",
+    link: "https://roadmap.sh/ai-data-scientist",
+    author: "SHAIDS Core Team",
+    tags: ["MLOps", "LLMs", "Roadmap"],
+  },
+  {
+    id: "res-3",
+    title: "Data Structures & Algorithms in Python",
+    description:
+      "Comprehensive notes, time complexity charts, and interview preparation questions.",
+    category: "Notes",
+    link: "https://github.com",
+    author: "Mihir Gosavi",
+    tags: ["Python", "DSA", "Notes"],
+  },
+  {
+    id: "res-4",
+    title: "Computer Vision with OpenCV & YOLOv8",
+    description:
+      "Real-time object tracking, image segmentation, and edge device deployment scripts.",
+    category: "Code Repositories",
+    link: "https://github.com",
+    author: "ACPCE AI Lab",
+    tags: ["YOLOv8", "OpenCV", "Vision"],
+  },
+];

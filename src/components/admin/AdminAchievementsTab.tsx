@@ -13,7 +13,8 @@ import {
   type TopperItem,
 } from "@/context/content-context";
 import { generateUUID } from "@/lib/supabase";
-import { validateOptionalUrl } from "@/lib/utils";
+import { useCurrentAcademicYear } from "@/lib/use-academic-year";
+import { buildCommitteeYears, validateOptionalUrl } from "@/lib/utils";
 import {
   AdminModalShell,
   ConfirmDeleteDialog,
@@ -48,6 +49,20 @@ export default function AdminAchievementsTab() {
     deleteDomainAward,
   } = useContent();
 
+  const currentYear = useCurrentAcademicYear();
+  const projectYearOptions = buildCommitteeYears(
+    currentYear,
+    projects.map((p) => p.academicYear)
+  );
+  const nptelYearOptions = buildCommitteeYears(
+    currentYear,
+    nptel.map((n) => n.academicYear)
+  );
+  const highlightYearOptions = buildCommitteeYears(
+    currentYear,
+    highlights.map((h) => h.academicYear)
+  );
+
   const [projectModal, setProjectModal] = useState<ProjectModalState | null>(null);
   const [nptelModal, setNptelModal] = useState<Partial<NptelItem> | null>(null);
   const [highlightModal, setHighlightModal] = useState<Partial<HighlightItem> | null>(null);
@@ -57,7 +72,7 @@ export default function AdminAchievementsTab() {
 
   const openProjectModal = (proj?: ProjectItem) => {
     if (!proj) {
-      setProjectModal({ gallery: [], academicYear: "2026-27", rawTeam: "", rawTechStack: "" });
+      setProjectModal({ gallery: [], academicYear: currentYear, rawTeam: "", rawTechStack: "" });
       return;
     }
     setProjectModal({
@@ -100,7 +115,7 @@ export default function AdminAchievementsTab() {
       gallery: projectModal.gallery || [],
       github: projectModal.github || "",
       demo: projectModal.demo || "",
-      academicYear: (projectModal.academicYear || "2026-27") as AcademicYear,
+      academicYear: (projectModal.academicYear || currentYear) as AcademicYear,
     });
     setProjectModal(null);
   };
@@ -120,7 +135,7 @@ export default function AdminAchievementsTab() {
       score: nptelModal.score || "85%",
       year: nptelModal.year || (nptelModal.isFaculty ? "Faculty Member" : "TE AI & DS"),
       isFaculty: Boolean(nptelModal.isFaculty),
-      academicYear: (nptelModal.academicYear || "2026-27") as AcademicYear,
+      academicYear: (nptelModal.academicYear || currentYear) as AcademicYear,
     });
     setNptelModal(null);
   };
@@ -147,7 +162,7 @@ export default function AdminAchievementsTab() {
       description: highlightModal.description.trim(),
       image: highlightModal.image || DEFAULT_HIGHLIGHT_IMAGE,
       gallery: highlightModal.gallery || [],
-      academicYear: (highlightModal.academicYear || "2026-27") as AcademicYear,
+      academicYear: (highlightModal.academicYear || currentYear) as AcademicYear,
     });
     setHighlightModal(null);
   };
@@ -250,7 +265,7 @@ export default function AdminAchievementsTab() {
                 cert: "NPTEL Elite",
                 score: "85%",
                 year: "TE AI & DS",
-                academicYear: "2026-27",
+                academicYear: currentYear,
                 isFaculty: false,
               })
             }
@@ -308,7 +323,7 @@ export default function AdminAchievementsTab() {
           <button
             type="button"
             onClick={() =>
-              setHighlightModal({ gallery: [], date: "2026", academicYear: "2026-27" })
+              setHighlightModal({ gallery: [], date: "2026", academicYear: currentYear })
             }
             className="px-4 py-2 bg-[#0e76ff] hover:bg-[#0062df] text-white font-mono text-xs font-bold flex items-center gap-2 cursor-pointer"
           >
@@ -478,7 +493,7 @@ export default function AdminAchievementsTab() {
                 className="w-full bg-[#02040a] border border-[#262626] text-white px-3 py-2"
               />
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label className="block text-[#a3a3a3] mb-1">CATEGORY</label>
                 <input
@@ -498,6 +513,25 @@ export default function AdminAchievementsTab() {
                   placeholder="Prof. Suriya Kala A. V."
                   className="w-full bg-[#02040a] border border-[#262626] text-white px-3 py-2"
                 />
+              </div>
+              <div>
+                <label className="block text-[#a3a3a3] mb-1">ACADEMIC YEAR</label>
+                <select
+                  value={projectModal.academicYear || currentYear}
+                  onChange={(e) =>
+                    setProjectModal({
+                      ...projectModal,
+                      academicYear: e.target.value as AcademicYear,
+                    })
+                  }
+                  className="w-full bg-[#02040a] border border-[#262626] text-white px-3 py-2"
+                >
+                  {projectYearOptions.map((yr) => (
+                    <option key={yr} value={yr}>
+                      {yr}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
             <div>
@@ -620,15 +654,36 @@ export default function AdminAchievementsTab() {
                 />
               </div>
             </div>
-            <label className="flex items-center gap-2 cursor-pointer text-white">
-              <input
-                type="checkbox"
-                checked={Boolean(nptelModal.isFaculty)}
-                onChange={(e) => setNptelModal({ ...nptelModal, isFaculty: e.target.checked })}
-                className="accent-[#0e76ff]"
-              />
-              Faculty NPTEL Achiever
-            </label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label className="flex items-center gap-2 cursor-pointer text-white">
+                <input
+                  type="checkbox"
+                  checked={Boolean(nptelModal.isFaculty)}
+                  onChange={(e) => setNptelModal({ ...nptelModal, isFaculty: e.target.checked })}
+                  className="accent-[#0e76ff]"
+                />
+                Faculty NPTEL Achiever
+              </label>
+              <div>
+                <label className="block text-[#a3a3a3] mb-1">ACADEMIC YEAR</label>
+                <select
+                  value={nptelModal.academicYear || currentYear}
+                  onChange={(e) =>
+                    setNptelModal({
+                      ...nptelModal,
+                      academicYear: e.target.value as AcademicYear,
+                    })
+                  }
+                  className="w-full bg-[#02040a] border border-[#262626] text-white px-3 py-2"
+                >
+                  {nptelYearOptions.map((yr) => (
+                    <option key={yr} value={yr}>
+                      {yr}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
           </>
         )}
       </AdminModalShell>
@@ -679,7 +734,7 @@ export default function AdminAchievementsTab() {
                 />
               </div>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
               <div>
                 <label className="block text-[#a3a3a3] mb-1">TEAM</label>
                 <input
@@ -711,6 +766,25 @@ export default function AdminAchievementsTab() {
                   placeholder="2026-03-15 or 2026"
                   className="w-full bg-[#02040a] border border-[#262626] text-white px-3 py-2"
                 />
+              </div>
+              <div>
+                <label className="block text-[#a3a3a3] mb-1">ACADEMIC YEAR</label>
+                <select
+                  value={highlightModal.academicYear || currentYear}
+                  onChange={(e) =>
+                    setHighlightModal({
+                      ...highlightModal,
+                      academicYear: e.target.value as AcademicYear,
+                    })
+                  }
+                  className="w-full bg-[#02040a] border border-[#262626] text-white px-3 py-2"
+                >
+                  {highlightYearOptions.map((yr) => (
+                    <option key={yr} value={yr}>
+                      {yr}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
             <CropImageField

@@ -60,7 +60,11 @@ async function collectReferencedStorageKeys(): Promise<Set<string>> {
 
   const results = await Promise.all(queries);
   for (const res of results) {
-    if (res.error || !res.data) continue;
+    if (res.error || !res.data) {
+      throw new Error(
+        res.error?.message || "Failed to load referenced storage URLs from database."
+      );
+    }
     for (const row of res.data as Array<Record<string, unknown>>) {
       for (const value of Object.values(row)) {
         collectKeysFromValue(value, keys);
@@ -144,8 +148,15 @@ export async function GET(req: Request) {
     return noStoreJson({ error: auth.error }, auth.status);
   }
 
-  const scan = await findOrphanFiles();
-  return noStoreJson(scan);
+  try {
+    const scan = await findOrphanFiles();
+    return noStoreJson(scan);
+  } catch (err) {
+    return noStoreJson(
+      { error: err instanceof Error ? err.message : "Failed to scan storage orphans." },
+      500
+    );
+  }
 }
 
 export async function DELETE(req: Request) {
@@ -177,7 +188,16 @@ export async function DELETE(req: Request) {
     return noStoreJson({ error: "No valid orphan paths supplied." }, 400);
   }
 
-  const { orphans } = await findOrphanFiles();
+  let orphans: OrphanFile[];
+  try {
+    const scan = await findOrphanFiles();
+    orphans = scan.orphans;
+  } catch (err) {
+    return noStoreJson(
+      { error: err instanceof Error ? err.message : "Failed to verify storage references." },
+      500
+    );
+  }
   const allowedOrphanSet = new Set(orphans.map((o) => o.path));
   const safeToRemove = Array.from(new Set(requested)).filter((p) => allowedOrphanSet.has(p));
 
