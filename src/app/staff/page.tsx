@@ -20,16 +20,22 @@ export default function StaffPage() {
 
   return (
     <div
-      className="relative w-full min-h-dvh overflow-x-clip bg-[#000000] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-12 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
+      className="relative w-full min-h-dvh overflow-x-clip bg-[#000000] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
       data-theme="dark"
     >
-      {/* Deep Obsidian → Royal Cobalt Atmospheric Wash (matches sharplink.com/about Board of Directors) */}
+      {/* Smooth Obsidian Top → Gradual Royal Navy → Exact #0a234e Footer Seam */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
         style={{
-          background:
-            "radial-gradient(ellipse 85% 65% at 50% 100%, rgba(12, 58, 134, 0.58) 0%, rgba(6, 28, 70, 0.3) 48%, rgba(0, 0, 0, 0) 82%), linear-gradient(180deg, #000000 0%, #010510 56%, #051c44 100%)",
+          backgroundImage: [
+            // Lock bottom edge pixel-for-pixel to Footer.tsx (#0a234e)
+            "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(10, 35, 78, 0) 80%, #0a234e 100%)",
+            // Gentle lower-center cobalt lift rising smoothly toward the footer
+            "radial-gradient(ellipse 90% 48% at 50% 92%, rgba(18, 70, 152, 0.38) 0%, rgba(8, 32, 78, 0.16) 52%, transparent 82%)",
+            // Pure black behind header fading smoothly down into #0a234e
+            "linear-gradient(180deg, #000000 0%, #000000 20%, #020816 40%, #04132c 62%, #071e46 82%, #0a234e 100%)",
+          ].join(", "),
         }}
       />
 
@@ -93,8 +99,8 @@ export default function StaffPage() {
           </div>
         </section>
 
-        {/* Closing Scroll-Scrubbed Statement (matches sharplink.com/about dark finale) */}
-        <div className="pt-8">
+        {/* Closing Scroll-Scrubbed Statement flowing directly into Footer (#0a234e) */}
+        <div className="pt-8 pb-4">
           <ScrollTextReveal
             tone="dark"
             text="Our department is guided by educators and researchers committed to strong foundations, hands-on mentorship, and ethical AI engineering."
