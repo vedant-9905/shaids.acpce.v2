@@ -881,44 +881,6 @@ export default function FeatureNarrativeSection() {
         ))}
       </div>
 
-      {/* Minimal Arc Index Selector Rail */}
-      <div className="relative z-20 w-full px-4 md:px-7 pt-2 pb-12 md:pb-16">
-        <div className="grid grid-cols-3 md:grid-cols-6 gap-2">
-          {NARRATIVE_ITEMS.map((item, idx) => {
-            const isSelected = idx === activeIndex;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => selectCard(idx)}
-                aria-label={`Jump to ${item.index} ${item.eyebrow}`}
-                aria-current={isSelected ? "true" : undefined}
-                className={`group relative flex flex-col items-start gap-1.5 px-3 py-2.5 text-left transition-colors duration-250 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] ${
-                  isSelected
-                    ? "bg-[#051226]/85 text-white backdrop-blur-md"
-                    : "bg-[#051226]/42 text-white/70 hover:bg-[#051226]/68 hover:text-white backdrop-blur-sm"
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-x-0 top-0 h-[2px] transition-colors duration-250 ${
-                    isSelected
-                      ? "bg-[#0e76ff]"
-                      : "bg-white/15 group-hover:bg-white/45"
-                  }`}
-                />
-                <span className="font-mono text-[10px] font-bold tracking-[1.4px] tabular-nums opacity-80">
-                  {item.index}
-                </span>
-                <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[1.2px] truncate w-full">
-                  {item.eyebrow}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
       {/* Bottom Precision Guideline Connecting Into Footer */}
       <div className="relative z-20 w-full border-b border-dashed border-white/20 pb-1">
         <div className="absolute bottom-[-3px] left-4 md:left-7 w-[6px] h-[6px] bg-[#0e76ff]" />
