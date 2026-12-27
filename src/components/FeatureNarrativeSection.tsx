@@ -171,12 +171,6 @@ function OrbitCardArtwork({ item }: { item: OrbitCardItem }) {
           className="pointer-events-none absolute inset-0 overflow-hidden"
         >
           <div className="absolute inset-0 math-grid-dark opacity-70" />
-          <span
-            className="absolute -right-3 -bottom-8 font-sans font-bold tracking-[-0.08em] text-[#0c2868]/[0.06] select-none leading-none"
-            style={{ fontSize: "clamp(140px, 16vw, 190px)" }}
-          >
-            01
-          </span>
           <div className="absolute right-5 top-5 w-16 h-16 border-t border-r border-[#0e76ff]/40" />
           <div className="absolute right-5 top-5 w-[6px] h-[6px] bg-[#0e76ff]" />
         </div>
@@ -227,10 +221,9 @@ function OrbitCardArtwork({ item }: { item: OrbitCardItem }) {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 overflow-hidden"
           >
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[size:32px_32px]" />
-            <div className="absolute -right-14 -bottom-16 w-56 h-56 rounded-full border border-white/20" />
-            <div className="absolute -right-6 -bottom-8 w-40 h-40 rounded-full border border-dashed border-white/30" />
-            <div className="absolute left-0 top-0 w-full h-1 bg-gradient-to-r from-[#93c5fd] via-white/80 to-transparent" />
+            {/* Moved rings to top-left diagonal so bottom-right numeral 03 stays unobstructed */}
+            <div className="absolute -left-14 -top-14 w-52 h-52 rounded-full border border-white/[0.16]" />
+            <div className="absolute -left-6 -top-6 w-36 h-36 rounded-full border border-dashed border-white/[0.22]" />
           </div>
           {item.image && (
             <div className="relative z-10 w-full aspect-[16/9] overflow-hidden bg-[#041838] mt-3.5">
@@ -253,15 +246,21 @@ function OrbitCardArtwork({ item }: { item: OrbitCardItem }) {
       return (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden flex flex-col justify-between py-2 select-none"
+          className="pointer-events-none absolute inset-0 overflow-hidden flex flex-col justify-start gap-2 pt-3 pb-28 select-none"
+          style={{
+            maskImage:
+              "linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 56%, rgba(0,0,0,0) 92%)",
+            WebkitMaskImage:
+              "linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 56%, rgba(0,0,0,0) 92%)",
+          }}
         >
-          {["VECTORS", "KURU", "SHETRA", "RHYTHMS", "ACPCE"].map((word, idx) => (
+          {["VECTORS", "KURU", "SHETRA", "RHYTHMS"].map((word, idx) => (
             <span
               key={word}
-              className="block font-sans font-bold uppercase tracking-[-0.06em] leading-[0.82] whitespace-nowrap text-[#0a234e]/[0.07]"
+              className="block font-sans font-bold uppercase tracking-[-0.06em] leading-[0.84] whitespace-nowrap text-[#0a234e]/[0.048]"
               style={{
-                fontSize: "80px",
-                transform: idx % 2 === 0 ? "translateX(-6px)" : "translateX(10px)",
+                fontSize: "76px",
+                transform: idx % 2 === 0 ? "translateX(-6px)" : "translateX(12px)",
               }}
             >
               {word}
@@ -284,7 +283,8 @@ function OrbitCardArtwork({ item }: { item: OrbitCardItem }) {
                   "radial-gradient(ellipse 90% 60% at 80% 15%, rgba(14, 118, 255, 0.38) 0%, transparent 70%)",
               }}
             />
-            <div className="absolute right-6 top-16 bottom-16 border-r border-dashed border-white/15" />
+            {/* Terminate dashed line cleanly above bottom-right numeral 05 */}
+            <div className="absolute right-6 top-16 bottom-36 border-r border-dashed border-white/15" />
           </div>
           {item.image && (
             <div className="relative z-10 w-full aspect-[16/9] overflow-hidden bg-[#0a1830] mt-3.5">
@@ -309,18 +309,18 @@ function OrbitCardArtwork({ item }: { item: OrbitCardItem }) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden"
         >
-          <div className="absolute -right-12 -bottom-12 w-52 h-52 opacity-[0.09]">
+          {/* Moved SHAIDS emblem to upper-left so it balances diagonally against bottom-right numeral 06 */}
+          <div className="absolute -left-14 top-12 w-48 h-48 opacity-[0.065]">
             <Image
               src="/images/shaids-logo.png"
               alt=""
               fill
-              sizes="210px"
+              sizes="192px"
               className="object-contain grayscale"
               draggable={false}
             />
           </div>
           <div className="absolute inset-0 math-grid-dark opacity-50" />
-          <div className="relative z-0 pt-2" />
         </div>
       );
 
@@ -331,8 +331,8 @@ function OrbitCardArtwork({ item }: { item: OrbitCardItem }) {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 overflow-hidden"
           >
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[size:32px_32px]" />
-            <div className="absolute -right-12 -bottom-12 w-48 h-48 rounded-full border border-dashed border-white/25" />
+            {/* Moved dashed ring to upper-left diagonal so bottom-right numeral 07 stays clean */}
+            <div className="absolute -left-14 -top-12 w-48 h-48 rounded-full border border-dashed border-white/[0.22]" />
           </div>
           {item.image && (
             <div className="relative z-10 w-full aspect-[16/9] overflow-hidden bg-[#041838] mt-3.5">
@@ -556,6 +556,19 @@ function OrbitWheelCard({
 
         {/* Background-only artworks sit behind copy */}
         {!isInlineArtwork && <OrbitCardArtwork item={item} />}
+
+        {/* Uniform Ghosted Poster Numbering (01–08) matching card 01 */}
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute -right-3 -bottom-8 font-sans font-bold tracking-[-0.08em] select-none leading-none z-0 ${
+            item.variant === "ice" || item.variant === "poster" || item.variant === "mist"
+              ? "text-[#0c2868]/[0.055]"
+              : "text-white/[0.055]"
+          }`}
+          style={{ fontSize: "clamp(140px, 16vw, 190px)" }}
+        >
+          {item.index}
+        </span>
 
         {/* Top Bar: Eyebrow + Index Badge */}
         <div className="relative z-10 flex items-center justify-between gap-3 w-full">
