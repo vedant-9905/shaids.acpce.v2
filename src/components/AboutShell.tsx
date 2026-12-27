@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import TextReveal from "@/components/TextReveal";
+import PageAtmosphericBackdrop from "@/components/PageAtmosphericBackdrop";
 
 const ABOUT_TABS = [
   { label: "DEPARTMENT OVERVIEW", href: "/about/overview" },
@@ -13,38 +13,33 @@ const ABOUT_TABS = [
 export default function AboutShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAchievementsRoute = pathname.startsWith("/about/achievements");
+  const HeadingTag = isAchievementsRoute ? "p" : "h1";
 
   return (
     <div
-      className="relative w-full min-h-dvh overflow-x-clip bg-[#020816] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-24 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
+      className="relative w-full min-h-dvh overflow-x-clip bg-[#000000] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
       data-theme="dark"
     >
-      {/* Subtle SharpLink /about Royal-Cobalt Atmospheric Top Wash */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 h-[560px] z-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 90% 65% at 28% 0%, rgba(22, 86, 178, 0.34) 0%, rgba(10, 42, 96, 0.16) 46%, transparent 78%), linear-gradient(180deg, #061b3e 0%, #020816 100%)",
-        }}
-      />
+      <PageAtmosphericBackdrop />
 
       <div className="relative z-10 w-full max-w-[1440px] mx-auto">
-        <div className="mb-10 md:mb-14 border-b border-dotted border-white/[0.16] pb-8 md:pb-10">
-          <TextReveal
-            text="Department of Artificial Intelligence & Data Science"
-            as={isAchievementsRoute ? "p" : "h1"}
-            className="text-[clamp(2rem,6.5vw,4rem)] font-normal tracking-[-0.04em] leading-[0.98] mb-5 font-sans text-white"
-          />
+        {/* Standardized /staff Top Editorial Heading Band */}
+        <header className="pb-12 md:pb-16 border-b border-dotted border-white/[0.16]">
+          <HeadingTag
+            className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-white"
+            style={{ fontSize: "clamp(2.25rem, 6.2vw, 4.5rem)" }}
+          >
+            Department of Artificial Intelligence &amp; Data Science
+          </HeadingTag>
 
-          <p className="text-[15.5px] md:text-[17px] text-[#cbd8eb] max-w-3xl font-normal leading-[1.5]">
+          <p className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
             Empowering students through academic excellence, innovation, and industry leadership.
           </p>
 
-          {/* SharpLink Joined Architectural Tab Strip */}
+          {/* Joined rolling frosted tab strip matching Header, AcademicYearSelector, and FilterStrip */}
           <nav
             aria-label="About sections"
-            className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-[2px] mt-8 pt-6 border-t border-dotted border-white/[0.14] font-mono text-[11px] -mx-1 px-1"
+            className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-[2px] mt-8 max-w-full"
           >
             {ABOUT_TABS.map((tab) => {
               const active =
@@ -56,21 +51,40 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
                 <Link
                   key={tab.href}
                   href={tab.href}
-                  className={`px-4 sm:px-5 min-h-[40px] inline-flex items-center gap-2 shrink-0 uppercase tracking-[1.3px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] ${
-                    active
-                      ? "bg-[#f3f5f8] text-[#050a14] font-bold"
-                      : "bg-white/[0.08] text-white/80 hover:bg-white/[0.14] hover:text-white"
-                  }`}
+                  aria-current={active ? "page" : undefined}
+                  className="ui-button secondary allow-parent-hover shrink-0"
                 >
-                  {active && (
-                    <span className="w-[5px] h-[5px] bg-[#0e76ff] shrink-0" aria-hidden="true" />
-                  )}
-                  {tab.label}
+                  <div
+                    className={`content btn-secondary theme-dark ${
+                      active ? "!text-white !bg-[rgba(238,238,240,0.16)]" : "!text-white/75"
+                    }`}
+                  >
+                    <div className="btn-content">
+                      <span className="flex items-center justify-center gap-1.5">
+                        {active && (
+                          <span
+                            className="w-1.5 h-1.5 bg-[#0e76ff] rounded-[1px] inline-block shrink-0"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span>{tab.label}</span>
+                      </span>
+                      <span className="flex items-center justify-center gap-1.5">
+                        {active && (
+                          <span
+                            className="w-1.5 h-1.5 bg-[#0e76ff] rounded-[1px] inline-block shrink-0"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span>{tab.label}</span>
+                      </span>
+                    </div>
+                  </div>
                 </Link>
               );
             })}
           </nav>
-        </div>
+        </header>
 
         {children}
       </div>

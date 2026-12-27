@@ -309,8 +309,8 @@ export default function AboutOverviewPage() {
         </div>
       </section>
 
-      {/* 7. Closing Scroll-Scrubbed Statement (matches sharplink.com/about dark finale) */}
-      <div className="w-full bg-[#000000] px-6 sm:px-8 md:px-10 pt-10">
+      {/* 7. Closing Scroll-Scrubbed Statement flowing directly into Footer (#0a234e) */}
+      <div className="w-full px-6 sm:px-8 md:px-10 pt-10 pb-4">
         <ScrollTextReveal
           tone="dark"
           text="SHAIDS is shaped by students and mentors building the AI & Data Science community at ACPCE. Our focus is curiosity, engineering rigor, ethics, and real-world impact."

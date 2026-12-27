@@ -61,32 +61,35 @@ export default function ProjectsClient() {
   };
 
   return (
-    <div className="space-y-12">
-      <Link
-        href="/about/achievements"
-        className="inline-flex items-center gap-2 font-mono text-xs text-[#a3a3a3] hover:text-[#0e76ff] transition-colors"
-      >
-        <ArrowLeft className="w-4 h-4" /> BACK TO ACHIEVEMENTS HUB
-      </Link>
+    <div className="pt-12 md:pt-16 pb-16 space-y-12">
+      <div className="pb-10 md:pb-12 border-b border-dotted border-white/[0.16]">
+        <Link
+          href="/about/achievements"
+          className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#8a98ab] hover:text-white transition-colors mb-6 focus-visible:outline-none focus-visible:underline"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+          BACK TO ACHIEVEMENTS HUB
+        </Link>
 
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
-        <div className="space-y-4">
-          <span className="mono-small bg-[#0e76ff]/20 text-[#0e76ff] border border-[#0e76ff]/30 px-3 py-1 text-[10px] font-bold inline-block">
-            CAPSTONE &amp; INNOVATION SHOWCASE
-          </span>
-          <h1 className="text-3xl md:text-5xl font-bold font-sans tracking-tight">
-            Best Capstone Projects
-          </h1>
-          <p className="text-sm text-[#a3a3a3] max-w-3xl leading-relaxed">
-            Showcasing outstanding final-year capstones, research prototypes, and award-winning student
-            innovations.
-          </p>
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-5">
+          <div>
+            <h1
+              className="font-sans font-normal tracking-[-0.04em] leading-[1.02] text-white"
+              style={{ fontSize: "clamp(2rem, 4.8vw, 3.5rem)" }}
+            >
+              Best Capstone Projects
+            </h1>
+            <p className="mt-4 text-[17px] md:text-[19px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
+              Showcasing outstanding final-year capstones, research prototypes, and award-winning
+              student innovations.
+            </p>
+          </div>
+          <AcademicYearSelector
+            years={years}
+            selectedYear={effectiveYear}
+            onSelect={setManualYear}
+          />
         </div>
-        <AcademicYearSelector
-          years={years}
-          selectedYear={effectiveYear}
-          onSelect={setManualYear}
-        />
       </div>
 
       {projects.length === 0 ? (

@@ -76,16 +76,16 @@ export default function AchievementsHubClient() {
   const semToppers = toppers.filter((t) => t.semType === selectedSem);
 
   return (
-    <div className="space-y-16">
-      {/* Header */}
-      <div className="space-y-4">
-        <span className="mono-small bg-[#0e76ff]/20 text-[#0e76ff] border border-[#0e76ff]/30 px-3 py-1 text-[10px] font-bold inline-block">
-          DEPARTMENT ACCOLADES
-        </span>
-        <h1 className="text-3xl md:text-5xl font-bold font-sans tracking-tight">
+    <div className="pt-12 md:pt-16 pb-16 space-y-16">
+      {/* Standardized Heading */}
+      <div className="pb-10 md:pb-12 border-b border-dotted border-white/[0.16]">
+        <h1
+          className="font-sans font-normal tracking-[-0.04em] leading-[1.02] text-white"
+          style={{ fontSize: "clamp(2rem, 4.8vw, 3.5rem)" }}
+        >
           Excellence &amp; Achievements Hub
         </h1>
-        <p className="text-sm text-[#a3a3a3] max-w-3xl leading-relaxed">
+        <p className="mt-4 text-[17px] md:text-[19px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
           Celebrating academic toppers, flagship college fests, national competition highlights, and
           student capstone innovation.
         </p>
