@@ -40,6 +40,54 @@ function createDiscGlowTexture(): THREE.CanvasTexture {
   return tex;
 }
 
+function createEnameledCoinTexture(
+  img: HTMLImageElement,
+  maxAnisotropy: number,
+  paddingFraction = 0.16
+): THREE.CanvasTexture {
+  const size = 512;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    // Crisp enameled white base with whisper-soft edge bevel shading
+    const bg = ctx.createRadialGradient(
+      size * 0.45,
+      size * 0.42,
+      size * 0.08,
+      size / 2,
+      size / 2,
+      size * 0.5
+    );
+    bg.addColorStop(0, "#ffffff");
+    bg.addColorStop(0.84, "#f8fbff");
+    bg.addColorStop(1, "#e5eef9");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, size, size);
+
+    // Subtle hairline inner ring matching machined coin aesthetic
+    ctx.beginPath();
+    ctx.arc(size / 2, size / 2, size * 0.455, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(14, 118, 255, 0.18)";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Aspect-preserving centered logo inside padded safe circle
+    const maxDraw = size * (1 - paddingFraction * 2);
+    const scale = Math.min(maxDraw / img.naturalWidth, maxDraw / img.naturalHeight);
+    const drawW = img.naturalWidth * scale;
+    const drawH = img.naturalHeight * scale;
+    ctx.drawImage(img, (size - drawW) / 2, (size - drawH) / 2, drawW, drawH);
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = Math.min(8, maxAnisotropy);
+  tex.needsUpdate = true;
+  return tex;
+}
+
 /**
  * Full-width interactive Three.js SHAIDS centerpiece:
  * - Sleek, properly proportioned machined-chrome medallion (72 fluted edge teeth,
@@ -284,6 +332,150 @@ export default function ShaidsMedallion3D() {
     const equatorRing = new THREE.Mesh(equatorGeo, accentBlueMat);
     coinGroup.add(equatorRing);
 
+    // Satellite 3D Mini Coins (ACM top-left & ACPCE bottom-right, between texts & main medallion)
+    const miniRadius = 0.44;
+    const miniThickness = 0.085;
+    const miniDiscGeo = new THREE.CylinderGeometry(miniRadius, miniRadius, miniThickness, 64, 1);
+    const miniRidgeCount = 48;
+    const miniRidgeGeo = new THREE.BoxGeometry(0.014, 0.018, miniThickness * 0.84);
+    const miniEmblemGeo = new THREE.CircleGeometry(miniRadius - 0.014, 64);
+    const miniLensGeo = new THREE.CircleGeometry(miniRadius - 0.01, 64);
+    const miniBezelGeo = new THREE.TorusGeometry(miniRadius + 0.008, 0.024, 18, 96);
+    const miniEquatorGeo = new THREE.TorusGeometry(miniRadius + 0.018, 0.007, 10, 96);
+
+    let disposed = false;
+    let baseSatY = 0.56;
+    const satelliteTextures: THREE.CanvasTexture[] = [];
+    const satelliteMaterials: THREE.MeshStandardMaterial[] = [];
+
+    const buildSatelliteCoin = (
+      imgPath: string,
+      paddingFraction: number,
+      initTiltY: number,
+      initTiltX: number
+    ) => {
+      const mount = new THREE.Group();
+      const body = new THREE.Group();
+      mount.add(body);
+
+      const frontMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        metalness: 0.12,
+        roughness: 0.24,
+        envMapIntensity: 0.85,
+      });
+      const backMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        metalness: 0.12,
+        roughness: 0.24,
+        envMapIntensity: 0.85,
+      });
+      satelliteMaterials.push(frontMat, backMat);
+
+      const mDisc = new THREE.Mesh(miniDiscGeo, [brushedSteelMat, chromeMat, chromeMat]);
+      mDisc.rotation.x = Math.PI / 2;
+      body.add(mDisc);
+
+      const mRidges = new THREE.InstancedMesh(miniRidgeGeo, chromeMat, miniRidgeCount);
+      for (let i = 0; i < miniRidgeCount; i++) {
+        const angle = (i / miniRidgeCount) * Math.PI * 2;
+        const r = miniRadius + 0.004;
+        dummy.position.set(Math.cos(angle) * r, Math.sin(angle) * r, 0);
+        dummy.rotation.set(0, 0, angle);
+        dummy.updateMatrix();
+        mRidges.setMatrixAt(i, dummy.matrix);
+      }
+      mRidges.instanceMatrix.needsUpdate = true;
+      body.add(mRidges);
+
+      const mFront = new THREE.Mesh(miniEmblemGeo, frontMat);
+      mFront.position.z = miniThickness / 2 + 0.004;
+      body.add(mFront);
+
+      const mBack = new THREE.Mesh(miniEmblemGeo, backMat);
+      mBack.position.z = -(miniThickness / 2 + 0.004);
+      mBack.rotation.y = Math.PI;
+      body.add(mBack);
+
+      const mFrontLens = new THREE.Mesh(miniLensGeo, glassLensMat);
+      mFrontLens.position.z = miniThickness / 2 + 0.011;
+      body.add(mFrontLens);
+
+      const mBackLens = new THREE.Mesh(miniLensGeo, glassLensMat);
+      mBackLens.position.z = -(miniThickness / 2 + 0.011);
+      mBackLens.rotation.y = Math.PI;
+      body.add(mBackLens);
+
+      const mFrontBezel = new THREE.Mesh(miniBezelGeo, chromeMat);
+      mFrontBezel.position.z = miniThickness / 2 - 0.002;
+      body.add(mFrontBezel);
+
+      const mBackBezel = new THREE.Mesh(miniBezelGeo, chromeMat);
+      mBackBezel.position.z = -(miniThickness / 2 - 0.002);
+      body.add(mBackBezel);
+
+      const mEquator = new THREE.Mesh(miniEquatorGeo, accentBlueMat);
+      body.add(mEquator);
+
+      const img = new window.Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        if (disposed) return;
+        const tex = createEnameledCoinTexture(
+          img,
+          renderer.capabilities.getMaxAnisotropy(),
+          paddingFraction
+        );
+        satelliteTextures.push(tex);
+        frontMat.map = tex;
+        frontMat.needsUpdate = true;
+        backMat.map = tex;
+        backMat.needsUpdate = true;
+      };
+      img.src = imgPath;
+
+      // Apply subtle inviting tilt
+      const qInit = new THREE.Quaternion().setFromEuler(
+        new THREE.Euler(initTiltX, initTiltY, 0)
+      );
+      body.quaternion.copy(qInit);
+
+      scene.add(mount);
+      return { mount, body };
+    };
+
+    const acmCoin = buildSatelliteCoin("/images/acm-logo.png", 0.16, 0.24, 0.08);
+    const acpceCoin = buildSatelliteCoin("/images/acpce-logo.png", 0.15, -0.24, -0.06);
+
+    const applySatelliteLayout = (w: number) => {
+      if (w < 640) {
+        baseSatY = 0.72;
+        acmCoin.mount.position.set(-1.52, baseSatY, 0.18);
+        acmCoin.mount.scale.setScalar(0.68);
+        acpceCoin.mount.position.set(1.52, -baseSatY, 0.18);
+        acpceCoin.mount.scale.setScalar(0.68);
+      } else if (w < 1024) {
+        baseSatY = 0.62;
+        acmCoin.mount.position.set(-1.82, baseSatY, 0.2);
+        acmCoin.mount.scale.setScalar(0.82);
+        acpceCoin.mount.position.set(1.82, -baseSatY, 0.2);
+        acpceCoin.mount.scale.setScalar(0.82);
+      } else if (w < 1380) {
+        baseSatY = 0.56;
+        acmCoin.mount.position.set(-1.98, baseSatY, 0.22);
+        acmCoin.mount.scale.setScalar(0.92);
+        acpceCoin.mount.position.set(1.98, -baseSatY, 0.22);
+        acpceCoin.mount.scale.setScalar(0.92);
+      } else {
+        baseSatY = 0.56;
+        acmCoin.mount.position.set(-2.3, baseSatY, 0.22);
+        acmCoin.mount.scale.setScalar(1.0);
+        acpceCoin.mount.position.set(2.3, -baseSatY, 0.22);
+        acpceCoin.mount.scale.setScalar(1.0);
+      }
+    };
+    applySatelliteLayout(initialW);
+
     // Soft cobalt backlight halo
     const glowTex = createDiscGlowTexture();
     const glowGeo = new THREE.PlaneGeometry(4.4, 4.4);
@@ -313,20 +505,31 @@ export default function ShaidsMedallion3D() {
     let velZ = 0;
     let idleTime = 0;
 
-    const applyRotation = (rx: number, ry: number, rz: number) => {
+    const applyQuaternionDelta = (
+      target: THREE.Group,
+      rx: number,
+      ry: number,
+      rz: number
+    ) => {
       if (Math.abs(ry) > 1e-6) {
         deltaQ.setFromAxisAngle(axisY, ry);
-        coinGroup.quaternion.premultiply(deltaQ);
+        target.quaternion.premultiply(deltaQ);
       }
       if (Math.abs(rx) > 1e-6) {
         deltaQ.setFromAxisAngle(axisX, rx);
-        coinGroup.quaternion.premultiply(deltaQ);
+        target.quaternion.premultiply(deltaQ);
       }
       if (Math.abs(rz) > 1e-6) {
         deltaQ.setFromAxisAngle(axisZ, rz);
-        coinGroup.quaternion.premultiply(deltaQ);
+        target.quaternion.premultiply(deltaQ);
       }
-      coinGroup.quaternion.normalize();
+      target.quaternion.normalize();
+    };
+
+    const applyRotation = (rx: number, ry: number, rz: number) => {
+      applyQuaternionDelta(coinGroup, rx, ry, rz);
+      applyQuaternionDelta(acmCoin.body, rx * 0.65, ry * 0.72, rz * 0.5);
+      applyQuaternionDelta(acpceCoin.body, rx * 0.65, ry * 0.72, rz * 0.5);
     };
 
     // Slight inviting initial 3/4 perspective tilt
@@ -396,6 +599,7 @@ export default function ShaidsMedallion3D() {
         camera.aspect = w / h;
         camera.position.z = getCameraZ(w);
         camera.updateProjectionMatrix();
+        applySatelliteLayout(w);
         renderer.setSize(w, h, false);
       }
     });
@@ -434,6 +638,14 @@ export default function ShaidsMedallion3D() {
             restQ.set(-restQ.x, -restQ.y, -restQ.z, -restQ.w);
           }
           coinGroup.quaternion.slerp(restQ, settleAlpha).normalize();
+
+          for (const sat of [acmCoin.body, acpceCoin.body]) {
+            restQ.copy(identityQ);
+            if (sat.quaternion.dot(restQ) < 0) {
+              restQ.set(-restQ.x, -restQ.y, -restQ.z, -restQ.w);
+            }
+            sat.quaternion.slerp(restQ, settleAlpha * 0.92).normalize();
+          }
         }
       }
 
@@ -442,6 +654,15 @@ export default function ShaidsMedallion3D() {
       rootGroup.position.y = bob;
       rootGroup.rotation.y = Math.sin(elapsed * 0.65) * 0.045;
       rootGroup.rotation.x = Math.cos(elapsed * 0.55) * 0.025;
+
+      // Offset gentle floating & breathing on the flanking ACM / ACPCE coins
+      acmCoin.mount.position.y = baseSatY + Math.sin(elapsed * 1.55 + 0.9) * 0.065;
+      acmCoin.mount.rotation.y = Math.sin(elapsed * 0.8 + 0.6) * 0.12;
+      acmCoin.mount.rotation.x = Math.cos(elapsed * 0.68 + 0.4) * 0.06;
+
+      acpceCoin.mount.position.y = -baseSatY + Math.sin(elapsed * 1.45 + 2.7) * 0.065;
+      acpceCoin.mount.rotation.y = Math.sin(elapsed * 0.75 + 2.1) * 0.12;
+      acpceCoin.mount.rotation.x = Math.cos(elapsed * 0.62 + 1.8) * 0.06;
 
       // Subtle glow intensity pulse with spin velocity
       const spinMag = Math.hypot(velX, velY, velZ);
@@ -453,6 +674,7 @@ export default function ShaidsMedallion3D() {
     rafId = window.requestAnimationFrame(animate);
 
     return () => {
+      disposed = true;
       window.cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
       host.removeEventListener("pointerdown", handlePointerDown);
@@ -467,6 +689,12 @@ export default function ShaidsMedallion3D() {
       lensGeo.dispose();
       bezelGeo.dispose();
       equatorGeo.dispose();
+      miniDiscGeo.dispose();
+      miniRidgeGeo.dispose();
+      miniEmblemGeo.dispose();
+      miniLensGeo.dispose();
+      miniBezelGeo.dispose();
+      miniEquatorGeo.dispose();
       glowGeo.dispose();
 
       chromeMat.dispose();
@@ -476,9 +704,11 @@ export default function ShaidsMedallion3D() {
       faceMatBack.dispose();
       glassLensMat.dispose();
       glowMat.dispose();
+      satelliteMaterials.forEach((m) => m.dispose());
 
       glowTex.dispose();
       logoTexture?.dispose();
+      satelliteTextures.forEach((t) => t.dispose());
 
       envGeometries.forEach((g) => g.dispose());
       envMaterials.forEach((m) => m.dispose());
@@ -494,7 +724,16 @@ export default function ShaidsMedallion3D() {
 
   if (fallback) {
     return (
-      <div className="relative w-full py-16 px-6 flex items-center justify-center">
+      <div className="relative w-full py-16 px-6 flex items-center justify-center gap-6 sm:gap-10">
+        <div className="relative -translate-y-6 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white shadow-[0_10px_24px_rgba(12,40,104,0.18)] ring-2 ring-[#dce6f4]">
+          <Image
+            src="/images/acm-logo.png"
+            alt="ACM Logo"
+            fill
+            sizes="64px"
+            className="object-contain p-2.5"
+          />
+        </div>
         <div className="relative w-32 h-32 sm:w-40 sm:h-40 flex items-center justify-center">
           <Image
             src="/images/shaids-logo.png"
@@ -502,6 +741,15 @@ export default function ShaidsMedallion3D() {
             fill
             sizes="160px"
             className="object-contain drop-shadow-[0_14px_30px_rgba(12,40,104,0.22)]"
+          />
+        </div>
+        <div className="relative translate-y-6 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white shadow-[0_10px_24px_rgba(12,40,104,0.18)] ring-2 ring-[#dce6f4]">
+          <Image
+            src="/images/acpce-logo.png"
+            alt="ACPCE Institutional Logo"
+            fill
+            sizes="64px"
+            className="object-contain p-2.5"
           />
         </div>
       </div>
