@@ -118,14 +118,14 @@ export default function EventsPage() {
 
   return (
     <div
-      className="relative w-full min-h-dvh flex flex-col overflow-x-clip bg-[#f8fafc] pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
+      className="relative w-full min-h-dvh flex flex-col overflow-x-clip bg-[#eaf0f6] pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
     >
-      {/* White Top Fading into Full-Height Half-Radial Dome Starting Behind Flagship Fests -> Footer (#0a234e) */}
+      {/* Palette Off-White Top Fading into Full-Height Half-Radial Dome Starting Behind Flagship Fests -> Footer (#0a234e) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div
           className="absolute inset-x-0 top-0 h-[360px]"
           style={{
-            background: "linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)",
+            background: "linear-gradient(180deg, #f7f7f5 0%, #f3f3f3 58%, #eaf0f6 100%)",
           }}
         />
         <div
