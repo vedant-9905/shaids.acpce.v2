@@ -211,12 +211,15 @@ export default function Footer() {
                 >
                   Instagram
                 </a>
-                <Link
-                  href="/about/achievements"
+                <a
+                  href="https://www.linkedin.com/company/shaids-acpce"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="SHAIDS on LinkedIn"
                   className="hover:text-white/75 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] w-fit"
                 >
-                  Achievements
-                </Link>
+                  LinkedIn
+                </a>
                 <a
                   href="https://acpce.ac.in"
                   target="_blank"
