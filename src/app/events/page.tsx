@@ -134,8 +134,8 @@ export default function EventsPage() {
             backgroundImage: [
               // Lock full-width bottom seam (including left/right corners) cleanly into Footer.tsx (#0a234e)
               "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(10, 35, 78, 0) 72%, #0a234e 100%)",
-              // Expansive half-radial dome starting softly behind Flagship Fests and darkening to #0a234e at bottom
-              "radial-gradient(ellipse 96% 100% at 50% 100%, #0a234e 0%, #0d3f86 24%, #0e76ff 48%, #38bdf8 66%, #9adcfd 80%, rgba(186, 230, 253, 0.36) 90%, transparent 100%)",
+              // Half-radial dome using exact repo palette tokens (#0a234e -> #071e46 -> #124698 -> #0e76ff -> #99c5ff -> #bdd1e3 -> #eaf0f6)
+              "radial-gradient(ellipse 96% 100% at 50% 100%, #0a234e 0%, #071e46 20%, #124698 42%, #0e76ff 60%, #99c5ff 74%, #bdd1e3 86%, rgba(234, 240, 246, 0.45) 94%, transparent 100%)",
             ].join(", "),
           }}
         />
@@ -307,7 +307,7 @@ export default function EventsPage() {
               <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
                 Session Calendar
               </h2>
-              <p className="font-mono text-[13px] text-[#dbeafe]/80 mt-1 tabular-nums">0</p>
+              <p className="font-mono text-[13px] text-[#eaf0f6]/80 mt-1 tabular-nums">0</p>
             </div>
             <div className="lg:col-span-9">
               <FutureYearAnnouncement
@@ -331,14 +331,14 @@ export default function EventsPage() {
                 <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
                   Upcoming &amp; Live
                 </h2>
-                <p className="font-mono text-[13px] text-[#dbeafe]/80 mt-1 tabular-nums">
+                <p className="font-mono text-[13px] text-[#eaf0f6]/80 mt-1 tabular-nums">
                   {upcomingEvents.length}
                 </p>
               </div>
 
               <div className="lg:col-span-9">
                 {upcomingEvents.length === 0 ? (
-                  <div className="py-16 border-t border-dotted border-white/25 font-mono text-xs text-[#e0f2fe]/85">
+                  <div className="py-16 border-t border-dotted border-white/25 font-mono text-xs text-[#eaf0f6]/85">
                     {filteredEvents.length === 0
                       ? `No events found in "${selectedCategory}" at this time.`
                       : `No upcoming events registered under "${selectedCategory}" for A.Y. ${effectiveYear}.`}
@@ -358,7 +358,7 @@ export default function EventsPage() {
                           />
 
                           <div>
-                            <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#dbeafe]/85">
+                            <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/85">
                               <span>{ev.type || "TECHNICAL"}</span>
                               <span className="tabular-nums">
                                 {formatDisplayDate(ev.date, ev.end_date)}
@@ -369,14 +369,14 @@ export default function EventsPage() {
                               href={`/events/${ev.id}`}
                               className="block mt-2.5 focus-visible:outline-none focus-visible:underline"
                             >
-                              <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white group-hover:text-[#bae6fd] transition-colors">
+                              <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white group-hover:text-[#99c5ff] transition-colors">
                                 {ev.title}
                               </h3>
                             </Link>
-                            <p className="mt-2 text-[14px] text-[#e0f2fe]/85 leading-relaxed line-clamp-3">
+                            <p className="mt-2 text-[14px] text-[#eaf0f6]/85 leading-relaxed line-clamp-3">
                               {ev.description}
                             </p>
-                            <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#dbeafe]/75 truncate">
+                            <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#eaf0f6]/75 truncate">
                               {ev.location}
                             </p>
                           </div>
@@ -425,7 +425,7 @@ export default function EventsPage() {
                   <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
                     Past Highlights
                   </h2>
-                  <p className="font-mono text-[13px] text-[#dbeafe]/80 mt-1 tabular-nums">
+                  <p className="font-mono text-[13px] text-[#eaf0f6]/80 mt-1 tabular-nums">
                     {pastEvents.length}
                   </p>
                 </div>
@@ -437,7 +437,7 @@ export default function EventsPage() {
                       className="relative p-5 bg-white/[0.08] backdrop-blur-[8px] border-t border-dotted border-white/25 flex flex-col justify-between gap-5 group"
                     >
                       <div>
-                        <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#dbeafe]/85">
+                        <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/85">
                           <span>COMPLETED</span>
                           <span className="tabular-nums">
                             {formatDisplayDate(ev.date, ev.end_date)}
@@ -447,14 +447,14 @@ export default function EventsPage() {
                           href={`/events/${ev.id}`}
                           className="block mt-2.5 focus-visible:outline-none focus-visible:underline"
                         >
-                          <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white group-hover:text-[#bae6fd] transition-colors">
+                          <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white group-hover:text-[#99c5ff] transition-colors">
                             {ev.title}
                           </h3>
                         </Link>
-                        <p className="mt-2 text-[14px] text-[#e0f2fe]/85 leading-relaxed line-clamp-2">
+                        <p className="mt-2 text-[14px] text-[#eaf0f6]/85 leading-relaxed line-clamp-2">
                           {ev.description}
                         </p>
-                        <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#dbeafe]/75 truncate">
+                        <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#eaf0f6]/75 truncate">
                           {ev.location}
                         </p>
                       </div>
