@@ -196,7 +196,7 @@ export default function AboutOverviewPage() {
       <section
         data-theme="light"
         data-medallion-band
-        className="relative w-full flex items-center justify-center overflow-hidden pt-6 pb-2 md:pt-8 md:pb-4"
+        className="relative w-full flex items-center justify-center overflow-hidden py-4 md:py-6"
       >
         <ShaidsMedallion3D />
       </section>

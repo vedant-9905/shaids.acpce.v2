@@ -16,32 +16,6 @@ const RIGHT_META = [
   { label: "CONTROLS", value: "DRAG ANY AXIS · RIM TO ROLL" },
 ] as const;
 
-function createShadowTexture(): THREE.CanvasTexture {
-  const size = 256;
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext("2d");
-  if (ctx) {
-    const grad = ctx.createRadialGradient(
-      size / 2,
-      size / 2,
-      size * 0.04,
-      size / 2,
-      size / 2,
-      size * 0.5
-    );
-    grad.addColorStop(0, "rgba(8, 30, 74, 0.34)");
-    grad.addColorStop(0.45, "rgba(12, 46, 108, 0.14)");
-    grad.addColorStop(1, "rgba(12, 46, 108, 0)");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, size, size);
-  }
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.needsUpdate = true;
-  return tex;
-}
-
 function createDiscGlowTexture(): THREE.CanvasTexture {
   const size = 256;
   const canvas = document.createElement("canvas");
@@ -72,9 +46,8 @@ function createDiscGlowTexture(): THREE.CanvasTexture {
  * Full-width interactive Three.js SHAIDS centerpiece:
  * - Sleek, properly proportioned machined-chrome medallion (72 fluted edge teeth,
  *   beveled chrome rim outside the full SHAIDS ring artwork, recessed blue inlay,
- *   clearcoat optical glass faces, grounded soft contact shadow).
+ *   clearcoat optical glass faces).
  * - Full gimbal-lock-free quaternion all-axis rotation (X pitch, Y yaw, Z roll via rim drag).
- * - Clean flanking 3D tensor wave strands (no orbiting rings, no atom dots/satellites).
  * - Procedural PMREM studio lighting (zero external HDR requests, CSP-safe).
  */
 export default function ShaidsMedallion3D() {
@@ -324,91 +297,8 @@ export default function ShaidsMedallion3D() {
       depthWrite: false,
     });
     const glowPlane = new THREE.Mesh(glowGeo, glowMat);
-    glowPlane.position.set(0, 0.08, -1.2);
+    glowPlane.position.set(0, 0, -1.2);
     scene.add(glowPlane);
-
-    // Grounded soft contact shadow comfortably below coin with zero clipping
-    const shadowTex = createShadowTexture();
-    const shadowGeo = new THREE.PlaneGeometry(2.6, 0.62);
-    const shadowMat = new THREE.MeshBasicMaterial({
-      map: shadowTex,
-      transparent: true,
-      opacity: 0.85,
-      depthWrite: false,
-    });
-    const shadowPlane = new THREE.Mesh(shadowGeo, shadowMat);
-    shadowPlane.position.set(0, -1.58, 0);
-    scene.add(shadowPlane);
-
-    // Flanking Smooth 3D Tensor Wave Strands (pure curves, zero orbiting rings or atom dots)
-    const waveGroup = new THREE.Group();
-    scene.add(waveGroup);
-
-    const strandCount = 11;
-    const segments = 64;
-    const waveGeometries: THREE.BufferGeometry[] = [];
-    const waveMaterials: THREE.LineBasicMaterial[] = [];
-    const waveLines: Array<{
-      geo: THREE.BufferGeometry;
-      mat: THREE.LineBasicMaterial;
-      baseY: number;
-      phase: number;
-      z: number;
-      amp: number;
-      freq: number;
-      baseOpacity: number;
-    }> = [];
-
-    for (let i = 0; i < strandCount; i++) {
-      const t = i / (strandCount - 1) - 0.5;
-      const positions = new Float32Array((segments + 1) * 3);
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-      const baseOpacity = 0.14 + (1 - Math.abs(t) * 1.65) * 0.24;
-      const mat = new THREE.LineBasicMaterial({
-        color: i % 3 === 0 ? 0x0e76ff : i % 3 === 1 ? 0x1e40af : 0x3b82f6,
-        transparent: true,
-        opacity: Math.max(0.08, baseOpacity),
-        depthWrite: false,
-      });
-      const line = new THREE.Line(geo, mat);
-      waveGroup.add(line);
-      waveGeometries.push(geo);
-      waveMaterials.push(mat);
-      waveLines.push({
-        geo,
-        mat,
-        baseY: t * 2.15,
-        phase: i * 0.55,
-        z: -1.6 - Math.abs(t) * 1.4,
-        amp: 0.16 + (i % 4) * 0.055,
-        freq: 0.55 + (i % 3) * 0.18,
-        baseOpacity: Math.max(0.08, baseOpacity),
-      });
-    }
-
-    // Subtle flanking vertical telemetry bars (architectural rhythm on both sides)
-    const barCount = 24;
-    const barGeo = new THREE.BoxGeometry(0.018, 1, 0.018);
-    const barMat = new THREE.MeshBasicMaterial({
-      color: 0x1d4ed8,
-      transparent: true,
-      opacity: 0.22,
-      depthWrite: false,
-    });
-    const barMeta: Array<{ x: number; z: number; phase: number; baseH: number }> = [];
-    for (let i = 0; i < barCount; i++) {
-      const side: -1 | 1 = i < barCount / 2 ? -1 : 1;
-      const idx = i % (barCount / 2);
-      barMeta.push({
-        x: side * (2.55 + idx * 0.34),
-        z: -2.1 - (idx % 3) * 0.3,
-        phase: idx * 0.48 + (side === 1 ? 1.6 : 0),
-        baseH: 0.22 + ((idx * 37) % 9) * 0.08,
-      });
-    }
-    const barInstanced = new THREE.InstancedMesh(barGeo, barMat, barCount);
-    waveGroup.add(barInstanced);
 
     // Full Gimbal-Lock-Free Quaternion All-Axis Rotation (X Pitch, Y Yaw, Z Roll)
     const axisX = new THREE.Vector3(1, 0, 0);
@@ -424,7 +314,6 @@ export default function ShaidsMedallion3D() {
     let velX = 0;
     let velY = 0.004;
     let velZ = 0;
-    let waveEnergy = 0;
     let idleTime = 0;
 
     const applyRotation = (rx: number, ry: number, rz: number) => {
@@ -454,7 +343,6 @@ export default function ShaidsMedallion3D() {
       velY = 0;
       velZ = 0;
       idleTime = 0;
-      waveEnergy = Math.max(waveEnergy, 0.55);
       host.setPointerCapture?.(e.pointerId);
     };
 
@@ -485,11 +373,6 @@ export default function ShaidsMedallion3D() {
       velX = Math.max(-0.18, Math.min(0.18, dPitch));
       velY = Math.max(-0.18, Math.min(0.18, dYaw));
       velZ = Math.max(-0.14, Math.min(0.14, dRoll));
-
-      const speed = Math.hypot(dx, dy);
-      if (speed > 2) {
-        waveEnergy = Math.min(1.4, waveEnergy + speed * 0.012);
-      }
     };
 
     const handlePointerUp = (e: PointerEvent) => {
@@ -557,57 +440,15 @@ export default function ShaidsMedallion3D() {
         }
       }
 
-      waveEnergy = waveEnergy > 0.01 ? waveEnergy * Math.exp(-dt * 1.4) : 0;
-
-      // Gentle float, whisper-soft alive breathing tilt, & synced contact shadow
+      // Gentle centered float & whisper-soft alive breathing tilt
       const bob = Math.sin(elapsed * 1.3) * 0.075;
-      rootGroup.position.y = 0.08 + bob;
+      rootGroup.position.y = bob;
       rootGroup.rotation.y = Math.sin(elapsed * 0.65) * 0.045;
       rootGroup.rotation.x = Math.cos(elapsed * 0.55) * 0.025;
-      const shadowScale = 1 - bob * 0.6;
-      shadowPlane.scale.set(shadowScale, shadowScale, 1);
-      shadowMat.opacity = 0.85 - bob * 0.9;
 
       // Subtle glow intensity pulse with spin velocity
       const spinMag = Math.hypot(velX, velY, velZ);
       glowMat.opacity = 0.58 + Math.min(0.3, spinMag * 2.4) + Math.sin(elapsed * 1.8) * 0.05;
-
-      // Update smooth 3D tensor wave strands spanning left-to-right behind the medallion
-      const span = 14.5;
-      for (let i = 0; i < waveLines.length; i++) {
-        const wl = waveLines[i];
-        const pos = wl.geo.attributes.position.array as Float32Array;
-        for (let s = 0; s <= segments; s++) {
-          const u = s / segments;
-          const x = (u - 0.5) * span;
-          // Envelope smoothly lifts on left/right sides and calms behind the center medallion
-          const sideEnvelope = Math.min(1, Math.max(0.18, (Math.abs(x) - 0.9) / 2.2));
-          const amp = (wl.amp + waveEnergy * 0.24) * sideEnvelope;
-          const y =
-            wl.baseY +
-            Math.sin(x * wl.freq + elapsed * (1.2 + i * 0.06) + wl.phase) * amp +
-            Math.cos(x * wl.freq * 0.5 - elapsed * 0.8 + wl.phase) * amp * 0.45;
-          const z = wl.z + Math.sin(x * 0.35 + elapsed * 0.7 + wl.phase) * 0.28;
-          const base = s * 3;
-          pos[base] = x;
-          pos[base + 1] = y;
-          pos[base + 2] = z;
-        }
-        wl.geo.attributes.position.needsUpdate = true;
-        wl.mat.opacity = Math.min(0.68, wl.baseOpacity + waveEnergy * 0.24);
-      }
-
-      // Animate flanking telemetry bars
-      for (let i = 0; i < barMeta.length; i++) {
-        const bm = barMeta[i];
-        const h = bm.baseH * (0.45 + 0.65 * Math.abs(Math.sin(elapsed * 1.35 + bm.phase)));
-        dummy.position.set(bm.x, -1.42 + h / 2, bm.z);
-        dummy.rotation.set(0, 0, 0);
-        dummy.scale.set(1, h + waveEnergy * 0.28, 1);
-        dummy.updateMatrix();
-        barInstanced.setMatrixAt(i, dummy.matrix);
-      }
-      barInstanced.instanceMatrix.needsUpdate = true;
 
       renderer.render(scene, camera);
     };
@@ -630,9 +471,6 @@ export default function ShaidsMedallion3D() {
       bezelGeo.dispose();
       equatorGeo.dispose();
       glowGeo.dispose();
-      shadowGeo.dispose();
-      barGeo.dispose();
-      waveGeometries.forEach((g) => g.dispose());
 
       chromeMat.dispose();
       brushedSteelMat.dispose();
@@ -641,12 +479,8 @@ export default function ShaidsMedallion3D() {
       faceMatBack.dispose();
       glassLensMat.dispose();
       glowMat.dispose();
-      shadowMat.dispose();
-      barMat.dispose();
-      waveMaterials.forEach((m) => m.dispose());
 
       glowTex.dispose();
-      shadowTex.dispose();
       logoTexture?.dispose();
 
       envGeometries.forEach((g) => g.dispose());
