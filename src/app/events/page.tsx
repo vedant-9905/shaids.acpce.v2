@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Music, Plus, Sparkles, Trophy } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Music, Sparkles, Trophy } from "lucide-react";
 import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/AcademicYearSelector";
 import FilterStrip from "@/components/FilterStrip";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
@@ -287,7 +287,7 @@ export default function EventsPage() {
                             EXPLORE
                           </span>
                           <span className="w-[34px] h-[34px] bg-[#0a1426] group-hover/btn:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
-                            <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                           </span>
                         </Link>
                       </div>
@@ -390,7 +390,7 @@ export default function EventsPage() {
                                 DETAILS
                               </span>
                               <span className="w-[34px] h-[34px] bg-[#0a1426] group-hover/btn:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
-                                <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                               </span>
                             </Link>
                             {ev.has_registration &&
@@ -468,7 +468,7 @@ export default function EventsPage() {
                             READ RECAP
                           </span>
                           <span className="w-[34px] h-[34px] bg-[#0a1426] group-hover/btn:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
-                            <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                           </span>
                         </Link>
                       </div>
