@@ -147,7 +147,7 @@ export default function AboutOverviewPage() {
           className="!pb-8 md:!pb-10"
         />
 
-        <div className="max-w-[920px] pb-12 md:pb-16 space-y-5 text-[15.5px] md:text-[17px] text-[#eaf0f6]/88 leading-[1.65]">
+        <div className="max-w-[920px] pb-8 md:pb-10 space-y-4 text-[16px] md:text-[18px] text-[#eaf0f6]/90 leading-[1.6]">
           <p>
             The department is committed to providing quality education in Artificial Intelligence,
             Machine Learning, Data Science, Deep Learning, Computer Vision, and emerging
@@ -171,7 +171,7 @@ export default function AboutOverviewPage() {
         {STATS.map((stat, idx) => (
           <div
             key={stat.label}
-            className={`relative px-6 sm:px-8 py-10 md:py-12 flex flex-col justify-between gap-4 ${
+            className={`relative px-6 sm:px-8 py-8 md:py-10 flex flex-col justify-between gap-3 ${
               idx < STATS.length - 1
                 ? "border-b sm:border-b-0 sm:border-r border-dotted border-white/[0.14]"
                 : ""
@@ -202,7 +202,7 @@ export default function AboutOverviewPage() {
         data-theme="dark"
         className="w-full grid grid-cols-1 md:grid-cols-12"
       >
-        <div className="md:col-span-6 px-6 sm:px-8 md:px-10 py-12 md:py-16 border-b md:border-b-0 md:border-r border-dotted border-white/[0.14]">
+        <div className="md:col-span-6 px-6 sm:px-8 md:px-10 py-9 md:py-12 border-b md:border-b-0 md:border-r border-dotted border-white/[0.14]">
           <div className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#8ec5ff] mb-5 flex items-center gap-2">
             <span className="w-[5px] h-[5px] bg-[#0e76ff]" aria-hidden="true" />
             DEPARTMENT VISION
@@ -215,7 +215,7 @@ export default function AboutOverviewPage() {
           />
         </div>
 
-        <div className="md:col-span-6 px-6 sm:px-8 md:px-10 py-12 md:py-16">
+        <div className="md:col-span-6 px-6 sm:px-8 md:px-10 py-9 md:py-12">
           <div className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#8ec5ff] mb-5 flex items-center gap-2">
             <span className="w-[5px] h-[5px] bg-[#0e76ff]" aria-hidden="true" />
             DEPARTMENT MISSION
@@ -273,21 +273,21 @@ export default function AboutOverviewPage() {
       {/* 5. Core Technical Domains (Left Rail + 4-Column Unboxed Blueprint Grid) */}
       <section
         data-theme="dark"
-        className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-dotted border-white/[0.16] py-12 md:py-16"
+        className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-dotted border-white/[0.16] py-9 md:py-12"
       >
-        <div className="lg:col-span-3 px-6 sm:px-8 pb-8 lg:pb-0">
+        <div className="lg:col-span-3 px-6 sm:px-8 pb-6 lg:pb-0">
           <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
             Core Domains
           </h2>
         </div>
 
-        <div className="lg:col-span-9 px-6 sm:px-8 lg:px-0 lg:pr-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+        <div className="lg:col-span-9 px-6 sm:px-8 lg:px-0 lg:pr-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
           {DOMAINS.map((dom) => {
             const Icon = dom.icon;
             return (
               <div
                 key={dom.title}
-                className="relative pt-5 border-t border-dotted border-white/[0.18] flex flex-col gap-3"
+                className="relative pt-4 border-t border-dotted border-white/[0.18] flex flex-col gap-2.5"
               >
                 <span
                   aria-hidden="true"
@@ -302,7 +302,7 @@ export default function AboutOverviewPage() {
                 <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white">
                   {dom.title}
                 </h3>
-                <p className="text-[13.5px] text-[#a9bad0] leading-[1.55]">
+                <p className="text-[15px] text-[#dce7f5]/85 leading-[1.55]">
                   {dom.desc}
                 </p>
               </div>
@@ -316,25 +316,25 @@ export default function AboutOverviewPage() {
         data-theme="dark"
         className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-dotted border-white/[0.16]"
       >
-        <div className="lg:col-span-6 px-6 sm:px-8 md:px-10 py-14 md:py-16 border-b lg:border-b-0 lg:border-r border-dotted border-white/[0.14] space-y-6">
-          <div className="space-y-2">
+        <div className="lg:col-span-6 px-6 sm:px-8 md:px-10 py-9 md:py-12 border-b lg:border-b-0 lg:border-r border-dotted border-white/[0.14] space-y-5">
+          <div className="space-y-1.5">
             <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
               Program Educational Objectives (PEOs)
             </h2>
-            <p className="text-[14px] text-[#b9cde6]/80 leading-relaxed">
+            <p className="text-[15px] text-[#dce7f5]/85 leading-relaxed">
               After successful completion of the program, the graduates will be able to:
             </p>
           </div>
           <div className="divide-y divide-dotted divide-white/[0.14]">
             {PEOS.map((peo) => (
-              <div key={peo.number} className="py-5 first:pt-2 space-y-1.5">
-                <span className="font-mono text-[10.5px] font-bold tracking-[1.4px] text-[#0e76ff]">
+              <div key={peo.number} className="py-4 first:pt-2 space-y-1">
+                <span className="font-mono text-[11px] font-bold tracking-[1.4px] text-[#0e76ff]">
                   {peo.number}
                 </span>
-                <h3 className="font-sans text-[17px] font-medium text-white">
+                <h3 className="font-sans text-[18.5px] font-medium text-white">
                   {peo.title}
                 </h3>
-                <p className="text-[13.5px] text-[#b9cde6]/80 leading-[1.55]">
+                <p className="text-[15px] text-[#dce7f5]/85 leading-[1.55]">
                   {peo.desc}
                 </p>
               </div>
@@ -342,20 +342,20 @@ export default function AboutOverviewPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-6 px-6 sm:px-8 md:px-10 py-14 md:py-16 space-y-6">
+        <div className="lg:col-span-6 px-6 sm:px-8 md:px-10 py-9 md:py-12 space-y-5">
           <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
             Program Specific Outcomes (PSOs)
           </h2>
           <div className="divide-y divide-dotted divide-white/[0.14]">
             {PSOS.map((pso) => (
-              <div key={pso.number} className="py-5 first:pt-2 space-y-1.5">
-                <span className="font-mono text-[10.5px] font-bold tracking-[1.4px] text-[#0e76ff]">
+              <div key={pso.number} className="py-4 first:pt-2 space-y-1">
+                <span className="font-mono text-[11px] font-bold tracking-[1.4px] text-[#0e76ff]">
                   {pso.number}
                 </span>
-                <h3 className="font-sans text-[17px] font-medium text-white">
+                <h3 className="font-sans text-[18.5px] font-medium text-white">
                   {pso.title}
                 </h3>
-                <p className="text-[13.5px] text-[#b9cde6]/80 leading-[1.55]">
+                <p className="text-[15px] text-[#dce7f5]/85 leading-[1.55]">
                   {pso.desc}
                 </p>
               </div>
@@ -367,22 +367,22 @@ export default function AboutOverviewPage() {
       {/* 7. Program Outcomes (PO 1 – PO 11) */}
       <section
         data-theme="dark"
-        className="w-full px-6 sm:px-8 md:px-10 py-14 md:py-16 border-b border-dotted border-white/[0.16] space-y-10"
+        className="w-full px-6 sm:px-8 md:px-10 py-9 md:py-12 border-b border-dotted border-white/[0.16] space-y-7"
       >
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
           <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
             Program Outcomes (POs)
           </h2>
-          <p className="font-mono text-[10.5px] uppercase tracking-[1.4px] text-[#8ec5ff]">
+          <p className="font-mono text-[11px] uppercase tracking-[1.4px] text-[#8ec5ff]">
             11 Graduate Attributes (PO 1 – PO 11)
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
           {POS.map((po, idx) => (
             <div
               key={po.number}
-              className={`relative pt-5 border-t border-dotted border-white/[0.16] space-y-1.5 ${
+              className={`relative pt-4 border-t border-dotted border-white/[0.16] space-y-1 ${
                 idx === POS.length - 1 ? "md:col-span-2" : ""
               }`}
             >
@@ -390,13 +390,13 @@ export default function AboutOverviewPage() {
                 aria-hidden="true"
                 className="pointer-events-none absolute top-[-3px] left-0 w-[6px] h-[6px] bg-[#0e76ff]"
               />
-              <span className="font-mono text-[10.5px] font-bold tracking-[1.4px] text-[#0e76ff]">
+              <span className="font-mono text-[11px] font-bold tracking-[1.4px] text-[#0e76ff]">
                 {po.number}
               </span>
-              <h3 className="font-sans text-[17px] font-medium text-white">
+              <h3 className="font-sans text-[18.5px] font-medium text-white">
                 {po.title}
               </h3>
-              <p className="text-[13.5px] text-[#b9cde6]/80 leading-[1.6]">
+              <p className="text-[15px] text-[#dce7f5]/85 leading-[1.55]">
                 {po.desc}
               </p>
             </div>
@@ -405,7 +405,7 @@ export default function AboutOverviewPage() {
       </section>
 
       {/* 8. Closing Scroll-Scrubbed Statement */}
-      <div className="w-full px-6 sm:px-8 md:px-10 pt-10 pb-20 md:pb-24">
+      <div className="w-full px-6 sm:px-8 md:px-10 pt-8 pb-12 md:pb-14">
         <ScrollTextReveal
           tone="dark"
           text="SHAIDS is shaped by students and mentors building the AI & Data Science community at ACPCE. Our focus is curiosity, engineering rigor, ethics, and real-world impact."
