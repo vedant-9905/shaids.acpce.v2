@@ -27,24 +27,24 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#f7f7f5]"
         >
-          {/* Top downward-facing half-radial dome (exact mirror of bottom dome, gradual fade to #f7f7f5) */}
+          {/* Top downward-facing half-radial dome (exact mirror of bottom dome, ultra-gradual fade to #f7f7f5) */}
           <div
             className="absolute inset-x-0 top-0 h-[46%]"
             style={{
               backgroundImage: [
-                "radial-gradient(ellipse 79% 46% at 50% 0%, #000000 0%, rgba(2, 8, 22, 0.82) 40%, rgba(7, 30, 70, 0.32) 72%, transparent 100%)",
-                "radial-gradient(ellipse 94% 96% at 50% 0%, #000000 0%, #020816 18%, #05132c 31%, #071e46 43%, #0a234e 53%, #0e387a 62%, #134a9c 70%, #1b5ec0 77%, #2e76db 83%, #5c99e9 88%, #96c1f6 92.5%, #cce2fc 96.5%, #f7f7f5 100%)",
+                "radial-gradient(ellipse 79% 46% at 50% 0%, #000000 0%, rgba(1, 4, 12, 0.88) 24%, rgba(3, 10, 26, 0.62) 48%, rgba(6, 20, 48, 0.34) 70%, rgba(8, 28, 66, 0.12) 86%, transparent 100%)",
+                "radial-gradient(ellipse 94% 96% at 50% 0%, #000000 0%, #01040c 10%, #030a1a 18%, #051128 26%, #07193a 34%, #09214a 41%, #0b2a5d 48%, #0d3472 54%, #10408c 60%, #144ea4 66%, #1b5ec0 71%, #256ed4 76%, #3c82e1 81%, #5c99e9 85%, #84b4f3 89%, #aed0fa 93%, #d6e7fd 96.5%, #f7f7f5 100%)",
               ].join(", "),
             }}
           />
 
-          {/* Bottom upward-facing half-radial dome (exact mirror of top dome, gradual fade from #f7f7f5) */}
+          {/* Bottom upward-facing half-radial dome (exact mirror of top dome, ultra-gradual fade from #f7f7f5) */}
           <div
             className="absolute inset-x-0 bottom-0 h-[46%]"
             style={{
               backgroundImage: [
-                "radial-gradient(ellipse 79% 46% at 50% 100%, #000000 0%, rgba(2, 8, 22, 0.82) 40%, rgba(7, 30, 70, 0.32) 72%, transparent 100%)",
-                "radial-gradient(ellipse 94% 96% at 50% 100%, #000000 0%, #020816 18%, #05132c 31%, #071e46 43%, #0a234e 53%, #0e387a 62%, #134a9c 70%, #1b5ec0 77%, #2e76db 83%, #5c99e9 88%, #96c1f6 92.5%, #cce2fc 96.5%, #f7f7f5 100%)",
+                "radial-gradient(ellipse 79% 46% at 50% 100%, #000000 0%, rgba(1, 4, 12, 0.88) 24%, rgba(3, 10, 26, 0.62) 48%, rgba(6, 20, 48, 0.34) 70%, rgba(8, 28, 66, 0.12) 86%, transparent 100%)",
+                "radial-gradient(ellipse 94% 96% at 50% 100%, #000000 0%, #01040c 10%, #030a1a 18%, #051128 26%, #07193a 34%, #09214a 41%, #0b2a5d 48%, #0d3472 54%, #10408c 60%, #144ea4 66%, #1b5ec0 71%, #256ed4 76%, #3c82e1 81%, #5c99e9 85%, #84b4f3 89%, #aed0fa 93%, #d6e7fd 96.5%, #f7f7f5 100%)",
               ].join(", "),
             }}
           />
