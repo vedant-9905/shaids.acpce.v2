@@ -123,16 +123,16 @@ export default function EventsPage() {
         backgroundImage: "linear-gradient(180deg, #f7f7f5 0%, #f3f3f3 28%, #eaf0f6 100%)",
       }}
     >
-      {/* Ultra-Smooth Blurred Half-Radial Dome with Centered Dark Pool */}
+      {/* Ultra-Smooth Blurred Half-Radial Dome Using Exact Repo Footer & Light-Gradient Palette */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div
           className="half-radial absolute -inset-x-[12%] top-[135px] md:top-[175px] -bottom-16 blur-[64px] md:blur-[84px]"
           style={{
             backgroundImage: [
-              // Deeper, larger centered abyssal pool
-              "radial-gradient(ellipse calc(58% + 50px) calc(56% + 50px) at 50% 100%, rgba(1, 4, 12, 0.96) 0%, rgba(2, 8, 22, 0.78) 46%, rgba(4, 16, 40, 0.38) 74%, transparent 100%)",
-              // Expanded dark royal navy core with tighter lighter-blue rim
-              "radial-gradient(ellipse 106% 96% at 50% 96%, #051636 0%, #071e46 18%, #0a234e 32%, #0d3a80 46%, #1250a8 58%, #1062cf 67%, #0e76ff 74%, #2b86ff 80%, #4d99ff 86%, rgba(153, 197, 255, 0.42) 92%, rgba(153, 197, 255, 0) 100%)",
+              // Centered abyssal black pool expanded by +50px radius on both axes
+              "radial-gradient(ellipse calc(46% + 50px) calc(42% + 50px) at 50% 100%, rgba(1, 4, 12, 0.94) 0%, rgba(2, 8, 22, 0.68) 44%, rgba(4, 16, 40, 0.28) 74%, transparent 100%)",
+              // Larger dark sapphire/cobalt core (0-74%) fading through exact .gradient-bg-light steel-blue tones (no bright whiteish #99c5ff flare)
+              "radial-gradient(ellipse 106% 96% at 50% 96%, #051638 0%, #071e46 18%, #0a234e 32%, #092556 44%, #0e387a 56%, #124698 66%, #1b59b5 74%, #3d6387 82%, #769cc0 89%, rgba(189, 209, 227, 0.55) 94%, rgba(247, 247, 245, 0) 100%)",
             ].join(", "),
           }}
         />
