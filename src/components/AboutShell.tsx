@@ -13,8 +13,11 @@ const ABOUT_TABS = [
   { label: "ACHIEVEMENTS & TOPPERS", href: "/about/achievements" },
 ] as const;
 
-const DOME_STOPS =
-  "#000000 0%, #01040c 9%, #030a1a 16%, #051128 24%, #07193a 33%, #09214a 41%, #0b2a5d 49%, #0e387a 57%, #124898 65%, #1759b5 73%, #2068cc 80%, #3b82e0 86%, #74aaf0 91.5%, #b5d5fb 95.5%, rgba(247, 247, 245, 0) 100%";
+const TOP_DOME_STOPS =
+  "#000000 0%, #01040c 10%, #030a1a 18%, #051128 27%, #07193a 36%, #09214a 45%, #0b2a5d 54%, #0e387a 62%, #124898 70%, #1654ad 77%, #1c62c2 83%, #2b73d5 87.5%, #65a2f0 92%, #b0d1fa 96%, rgba(247, 247, 245, 0) 100%";
+
+const BOTTOM_DOME_STOPS =
+  "#000000 0%, #01040c 10%, #030a1a 19%, #051128 29%, #07193a 39%, #09214a 49%, #0b2a5d 58%, #0e387a 67%, #124898 75%, #1654ad 82%, #1c62c2 88%, #2b73d5 91.5%, #65a2f0 94.5%, #b0d1fa 97.2%, rgba(247, 247, 245, 0) 100%";
 
 export default function AboutShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -66,26 +69,26 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#f7f7f5]"
         >
-          {/* Top downward-facing half-radial dome softly overlapping into medallion band */}
+          {/* Top downward-facing half-radial dome widened to span full width behind Vision & Mission */}
           <div
             className="absolute inset-x-0 top-0"
             style={{
-              height: domeBounds ? `${domeBounds.topH + 104}px` : "50%",
+              height: domeBounds ? `${domeBounds.topH + 150}px` : "50%",
               backgroundImage: [
-                "radial-gradient(ellipse 79% 44% at 50% 0%, #000000 0%, rgba(1, 4, 12, 0.88) 24%, rgba(3, 10, 26, 0.62) 48%, rgba(6, 20, 48, 0.34) 70%, rgba(8, 28, 66, 0.12) 86%, transparent 100%)",
-                `radial-gradient(ellipse 96% 100% at 50% 0%, ${DOME_STOPS})`,
+                "radial-gradient(ellipse 140% 48% at 50% 0%, #000000 0%, rgba(1, 4, 12, 0.88) 24%, rgba(3, 10, 26, 0.62) 48%, rgba(6, 20, 48, 0.34) 70%, rgba(8, 28, 66, 0.12) 86%, transparent 100%)",
+                `radial-gradient(ellipse 220% 100% at 50% 0%, ${TOP_DOME_STOPS})`,
               ].join(", "),
             }}
           />
 
-          {/* Bottom upward-facing half-radial dome softly overlapping into medallion band */}
+          {/* Bottom upward-facing half-radial dome widened to span full width behind Core Domains */}
           <div
             className="absolute inset-x-0 bottom-0"
             style={{
-              height: domeBounds ? `${domeBounds.bottomH + 104}px` : "50%",
+              height: domeBounds ? `${domeBounds.bottomH + 150}px` : "50%",
               backgroundImage: [
-                "radial-gradient(ellipse 79% 44% at 50% 100%, #000000 0%, rgba(1, 4, 12, 0.88) 24%, rgba(3, 10, 26, 0.62) 48%, rgba(6, 20, 48, 0.34) 70%, rgba(8, 28, 66, 0.12) 86%, transparent 100%)",
-                `radial-gradient(ellipse 96% 100% at 50% 100%, ${DOME_STOPS})`,
+                "radial-gradient(ellipse 140% 48% at 50% 100%, #000000 0%, rgba(1, 4, 12, 0.88) 24%, rgba(3, 10, 26, 0.62) 48%, rgba(6, 20, 48, 0.34) 70%, rgba(8, 28, 66, 0.12) 86%, transparent 100%)",
+                `radial-gradient(ellipse 235% 100% at 50% 100%, ${BOTTOM_DOME_STOPS})`,
               ].join(", "),
             }}
           />

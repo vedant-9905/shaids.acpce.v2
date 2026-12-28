@@ -202,62 +202,62 @@ export default function AboutOverviewPage() {
 
       {/* 3. Vision & Mission Blueprint Grid */}
       <section
-        data-theme="light"
-        className="w-full grid grid-cols-1 md:grid-cols-12 text-[#05080f]"
+        data-theme="dark"
+        className="w-full grid grid-cols-1 md:grid-cols-12 text-white"
       >
-        <div className="md:col-span-6 px-6 sm:px-8 md:px-10 py-9 md:py-12 border-b md:border-b-0 md:border-r border-dotted border-[#0a1426]/20">
-          <div className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#05080f] mb-5 flex items-center gap-2">
-            <span className="w-[5px] h-[5px] bg-[#05080f]" aria-hidden="true" />
+        <div className="md:col-span-6 px-6 sm:px-8 md:px-10 py-9 md:py-12 border-b md:border-b-0 md:border-r border-dotted border-white/25">
+          <div className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-white mb-5 flex items-center gap-2">
+            <span className="w-[5px] h-[5px] bg-white" aria-hidden="true" />
             DEPARTMENT VISION
           </div>
           <ScrollTextReveal
             variant="inline"
-            tone="light"
+            tone="dark"
             text="“To develop professionals in Artificial Intelligence & Data Science Engineering who are socially responsible to meet the needs of society and industries.”"
-            textClassName="font-sans font-normal text-[#05080f] tracking-[-0.025em] leading-[1.2] text-[clamp(22px,2.3vw,32px)]"
+            textClassName="font-sans font-normal text-white tracking-[-0.025em] leading-[1.2] text-[clamp(22px,2.3vw,32px)]"
           />
         </div>
 
         <div className="md:col-span-6 px-6 sm:px-8 md:px-10 py-9 md:py-12">
-          <div className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#05080f] mb-5 flex items-center gap-2">
-            <span className="w-[5px] h-[5px] bg-[#05080f]" aria-hidden="true" />
+          <div className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-white mb-5 flex items-center gap-2">
+            <span className="w-[5px] h-[5px] bg-white" aria-hidden="true" />
             DEPARTMENT MISSION
           </div>
-          <ul className="space-y-4 text-[15px] md:text-[16px] text-[#05080f] leading-[1.6]">
+          <ul className="space-y-4 text-[15px] md:text-[16px] text-white leading-[1.6]">
             <li className="flex items-start gap-3">
-              <span className="font-mono text-[11px] text-[#05080f] font-bold mt-1 shrink-0">
+              <span className="font-mono text-[11px] text-white/95 font-bold mt-1 shrink-0">
                 01
               </span>
               <ScrollTextReveal
                 variant="inline"
-                tone="light"
+                tone="dark"
                 className="flex-1 min-w-0"
                 text="To offer a strong base knowledge through theory, hands-on lab experience, and the use of the latest technology."
-                textClassName="text-[15px] md:text-[16px] text-[#05080f] leading-[1.6] font-normal"
+                textClassName="text-[15px] md:text-[16px] text-white leading-[1.6] font-normal"
               />
             </li>
             <li className="flex items-start gap-3">
-              <span className="font-mono text-[11px] text-[#05080f] font-bold mt-1 shrink-0">
+              <span className="font-mono text-[11px] text-white/95 font-bold mt-1 shrink-0">
                 02
               </span>
               <ScrollTextReveal
                 variant="inline"
-                tone="light"
+                tone="dark"
                 className="flex-1 min-w-0"
                 text="To offer a platform for engaging with professionals from the industry."
-                textClassName="text-[15px] md:text-[16px] text-[#05080f] leading-[1.6] font-normal"
+                textClassName="text-[15px] md:text-[16px] text-white leading-[1.6] font-normal"
               />
             </li>
             <li className="flex items-start gap-3">
-              <span className="font-mono text-[11px] text-[#05080f] font-bold mt-1 shrink-0">
+              <span className="font-mono text-[11px] text-white/95 font-bold mt-1 shrink-0">
                 03
               </span>
               <ScrollTextReveal
                 variant="inline"
-                tone="light"
+                tone="dark"
                 className="flex-1 min-w-0"
                 text="To inculcate social awareness through co-curricular and extracurricular activities."
-                textClassName="text-[15px] md:text-[16px] text-[#05080f] leading-[1.6] font-normal"
+                textClassName="text-[15px] md:text-[16px] text-white leading-[1.6] font-normal"
               />
             </li>
           </ul>
@@ -275,11 +275,11 @@ export default function AboutOverviewPage() {
 
       {/* 5. Core Technical Domains (Left Rail + 4-Column Unboxed Blueprint Grid) */}
       <section
-        data-theme="light"
-        className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-dotted border-[#0a1426]/20 py-9 md:py-12 text-[#05080f]"
+        data-theme="dark"
+        className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-dotted border-white/25 py-9 md:py-12"
       >
         <CopyReveal as="div" className="lg:col-span-3 px-6 sm:px-8 pb-6 lg:pb-0">
-          <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-[#05080f]">
+          <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
             Core Domains
           </h2>
         </CopyReveal>
@@ -292,22 +292,22 @@ export default function AboutOverviewPage() {
                 as="div"
                 delay={idx * 0.05}
                 key={dom.title}
-                className="relative pt-4 border-t border-dotted border-[#0a1426]/25 flex flex-col gap-2.5"
+                className="relative pt-4 border-t border-dotted border-white/30 flex flex-col gap-2.5"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute top-[-3px] left-0 w-[6px] h-[6px] bg-[#05080f]"
+                  className="absolute top-[-3px] left-0 w-[6px] h-[6px] bg-white"
                 />
-                <div className="flex items-center justify-between text-[#05080f]">
+                <div className="flex items-center justify-between text-white/95">
                   <span className="font-mono text-[11px] font-bold tracking-[1.4px]">
                     {dom.index}
                   </span>
                   <Icon className="w-4 h-4" aria-hidden="true" />
                 </div>
-                <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-[#05080f]">
+                <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white">
                   {dom.title}
                 </h3>
-                <p className="text-[15px] text-[#05080f] leading-[1.55]">
+                <p className="text-[15px] text-white/90 leading-[1.55]">
                   {dom.desc}
                 </p>
               </CopyReveal>
