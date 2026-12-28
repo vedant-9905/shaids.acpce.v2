@@ -297,16 +297,16 @@ function OrbitCardInlineMedia({ item }: { item: OrbitCardItem }) {
           <div className="group relative w-full aspect-[4/3] overflow-hidden bg-[#0e1a2e]">
             <Image
               src="/images/hod.png"
-              alt="HoD Mrs. Shilpali Bansu"
+              alt="HoD Prof. Shilpali P. Bansu"
               fill
               sizes="170px"
-              className="object-cover object-[50%_20%] grayscale contrast-110 brightness-95 group-hover:grayscale-0 group-hover:scale-[1.03] transition-[filter,transform] duration-500"
+              className="object-cover object-[50%_38%] grayscale contrast-110 brightness-95 group-hover:grayscale-0 group-hover:scale-[1.03] transition-[filter,transform] duration-500"
               draggable={false}
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050a14]/70 via-transparent to-transparent" />
           </div>
           <span className="font-mono text-[9.5px] uppercase tracking-[1.2px] text-white/75 leading-tight">
-            Mrs. S. Bansu
+            Prof. S. P. Bansu
           </span>
         </div>
       </div>
@@ -640,7 +640,7 @@ export default function FeatureNarrativeSection() {
         eyebrow: "LEADERSHIP",
         title: "Built by Proven Academic Pioneers",
         description:
-          "Led by institutional visionary Principal Dr. Sawata R. Deore (BE, ME, PhD Tech.) and HoD Mrs. Shilpali Bansu, combining rigorous academics with active student mentorship.",
+          "Led by institutional visionary Principal Dr. Sawata R. Deore (BE, ME, PhD Tech.) and HoD Prof. Shilpali P. Bansu, combining rigorous academics with active student mentorship.",
         link: "/about/messages",
         metaLeft: "PRINCIPAL",
         metaRight: "HOD · AI & DS",
