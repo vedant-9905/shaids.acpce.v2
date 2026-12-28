@@ -135,6 +135,7 @@ export default function EventsPage() {
                 <TextReveal
                   text="Events & Fests"
                   as="h1"
+                  highlightColor="rgba(14, 118, 255, 0.16)"
                   className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-[#0a1426] text-[clamp(2.25rem,6.2vw,4.5rem)]"
                 />
                 <p className="mt-4 text-[17px] md:text-[20px] text-[#35465e] max-w-3xl leading-[1.45]">

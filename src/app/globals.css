@@ -564,11 +564,47 @@
   animation: shaids-spectrum-flow 5.5s linear infinite;
 }
 
+/* Highlighter Sweep Animation (shadcn.io HighlightText style) */
+@keyframes highlight-text-sweep {
+  from {
+    background-size: 0% 88%;
+  }
+  to {
+    background-size: 100% 88%;
+  }
+}
+
+.highlight-text-band {
+  display: inline;
+  padding: 0.02em 0.12em;
+  margin: 0 -0.06em;
+  border-radius: 0.1em;
+  background-image: linear-gradient(
+    var(--highlight-color, rgba(14, 118, 255, 0.28)),
+    var(--highlight-color, rgba(14, 118, 255, 0.28))
+  );
+  background-repeat: no-repeat;
+  background-position: left 62%;
+  background-size: 0% 88%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.highlight-text-band.is-visible {
+  animation: highlight-text-sweep 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--highlight-delay, 0.12s)
+    both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gradient-column-track-up,
   .gradient-column-track-down,
   .shaids-spectrum-text {
     animation: none !important;
+  }
+
+  .highlight-text-band {
+    animation: none !important;
+    background-size: 100% 88% !important;
   }
 }
 
