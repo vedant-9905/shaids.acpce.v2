@@ -284,7 +284,7 @@ export default function AboutMessagesPage() {
             {/* Column 3: Larger Monochrome Portrait floating over full-clarity flowing columns */}
             <div className="md:col-span-3 px-6 sm:px-8 md:px-7 pt-4 pb-12 md:py-14 flex flex-col items-start md:items-end justify-start">
               <div
-                className="relative w-full max-w-[290px] aspect-square overflow-hidden shrink-0 shadow-[0_24px_60px_rgba(2,12,34,0.62)]"
+                className="group relative w-full max-w-[290px] aspect-square overflow-hidden shrink-0 shadow-[0_24px_60px_rgba(2,12,34,0.62)]"
                 style={{
                   background:
                     "linear-gradient(180deg, #dcebff 0%, #7cb2ef 46%, #0d449b 100%)",
@@ -305,7 +305,7 @@ export default function AboutMessagesPage() {
                   alt={item.name}
                   fill
                   sizes="(max-width: 768px) 290px, 290px"
-                  className="relative z-10 object-cover grayscale contrast-105 brightness-105"
+                  className="relative z-10 object-cover grayscale contrast-105 brightness-105 group-hover:grayscale-0 group-hover:scale-[1.03] transition-[filter,transform] duration-500"
                   style={{ objectPosition: item.objectPosition || "50% 20%" }}
                 />
 

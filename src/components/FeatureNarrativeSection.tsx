@@ -279,32 +279,32 @@ function OrbitCardInlineMedia({ item }: { item: OrbitCardItem }) {
     return (
       <div className="relative z-10 grid grid-cols-2 gap-2.5 mt-4 mb-1">
         <div className="flex flex-col gap-1.5">
-          <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#0e1a2e]">
+          <div className="group relative w-full aspect-[4/3] overflow-hidden bg-[#0e1a2e]">
             <Image
               src="/images/principal.png"
               alt="Principal Dr. Sawata R. Deore"
               fill
               sizes="170px"
-              className="object-cover object-[58%_22%] grayscale contrast-110 brightness-95"
+              className="object-cover object-[58%_22%] grayscale contrast-110 brightness-95 group-hover:grayscale-0 group-hover:scale-[1.03] transition-[filter,transform] duration-500"
               draggable={false}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050a14]/70 via-transparent to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050a14]/70 via-transparent to-transparent" />
           </div>
           <span className="font-mono text-[9.5px] uppercase tracking-[1.2px] text-white/75 leading-tight">
             Dr. S. R. Deore
           </span>
         </div>
         <div className="flex flex-col gap-1.5">
-          <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#0e1a2e]">
+          <div className="group relative w-full aspect-[4/3] overflow-hidden bg-[#0e1a2e]">
             <Image
               src="/images/hod.png"
               alt="HoD Mrs. Shilpali Bansu"
               fill
               sizes="170px"
-              className="object-cover object-[50%_20%] grayscale contrast-110 brightness-95"
+              className="object-cover object-[50%_20%] grayscale contrast-110 brightness-95 group-hover:grayscale-0 group-hover:scale-[1.03] transition-[filter,transform] duration-500"
               draggable={false}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050a14]/70 via-transparent to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050a14]/70 via-transparent to-transparent" />
           </div>
           <span className="font-mono text-[9.5px] uppercase tracking-[1.2px] text-white/75 leading-tight">
             Mrs. S. Bansu

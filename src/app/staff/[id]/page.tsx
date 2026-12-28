@@ -78,7 +78,7 @@ export default function StaffMemberDetailPage({ params }: { params: Promise<{ id
         <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 border-b border-dotted border-white/[0.16]">
           <div className="lg:col-span-3 max-w-xs lg:max-w-none w-full">
             <div
-              className="relative w-full aspect-square overflow-hidden"
+              className="group relative w-full aspect-square overflow-hidden"
               style={{ backgroundColor: "#f6f8fb" }}
             >
               <div
@@ -95,7 +95,7 @@ export default function StaffMemberDetailPage({ params }: { params: Promise<{ id
                 alt={member.name}
                 fill
                 sizes="(max-width: 1024px) 100vw, 24vw"
-                className="relative z-10 object-cover grayscale contrast-105 brightness-105 hover:grayscale-0 transition-[filter] duration-500"
+                className="relative z-10 object-cover grayscale contrast-105 brightness-105 group-hover:grayscale-0 group-hover:scale-[1.03] transition-[filter,transform] duration-500"
                 style={{ objectPosition: getStaffObjectPosition(imgSrc) }}
                 priority
                 unoptimized={imgSrc.startsWith("data:")}
