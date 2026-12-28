@@ -202,62 +202,62 @@ export default function AboutOverviewPage() {
 
       {/* 3. Vision & Mission Blueprint Grid */}
       <section
-        data-theme="dark"
-        className="w-full grid grid-cols-1 md:grid-cols-12"
+        data-theme="light"
+        className="w-full grid grid-cols-1 md:grid-cols-12 text-[#05080f]"
       >
-        <div className="md:col-span-6 px-6 sm:px-8 md:px-10 py-9 md:py-12 border-b md:border-b-0 md:border-r border-dotted border-white/25">
-          <div className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-white/95 mb-5 flex items-center gap-2">
-            <span className="w-[5px] h-[5px] bg-white" aria-hidden="true" />
+        <div className="md:col-span-6 px-6 sm:px-8 md:px-10 py-9 md:py-12 border-b md:border-b-0 md:border-r border-dotted border-[#0a1426]/20">
+          <div className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#05080f] mb-5 flex items-center gap-2">
+            <span className="w-[5px] h-[5px] bg-[#05080f]" aria-hidden="true" />
             DEPARTMENT VISION
           </div>
           <ScrollTextReveal
             variant="inline"
-            tone="dark"
+            tone="light"
             text="“To develop professionals in Artificial Intelligence & Data Science Engineering who are socially responsible to meet the needs of society and industries.”"
-            textClassName="font-sans font-normal text-white tracking-[-0.025em] leading-[1.2] text-[clamp(22px,2.3vw,32px)]"
+            textClassName="font-sans font-normal text-[#05080f] tracking-[-0.025em] leading-[1.2] text-[clamp(22px,2.3vw,32px)]"
           />
         </div>
 
         <div className="md:col-span-6 px-6 sm:px-8 md:px-10 py-9 md:py-12">
-          <div className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-white/95 mb-5 flex items-center gap-2">
-            <span className="w-[5px] h-[5px] bg-white" aria-hidden="true" />
+          <div className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#05080f] mb-5 flex items-center gap-2">
+            <span className="w-[5px] h-[5px] bg-[#05080f]" aria-hidden="true" />
             DEPARTMENT MISSION
           </div>
-          <ul className="space-y-4 text-[15px] md:text-[16px] text-white/92 leading-[1.6]">
+          <ul className="space-y-4 text-[15px] md:text-[16px] text-[#05080f] leading-[1.6]">
             <li className="flex items-start gap-3">
-              <span className="font-mono text-[11px] text-white/95 font-bold mt-1 shrink-0">
+              <span className="font-mono text-[11px] text-[#05080f] font-bold mt-1 shrink-0">
                 01
               </span>
               <ScrollTextReveal
                 variant="inline"
-                tone="dark"
+                tone="light"
                 className="flex-1 min-w-0"
                 text="To offer a strong base knowledge through theory, hands-on lab experience, and the use of the latest technology."
-                textClassName="text-[15px] md:text-[16px] text-white leading-[1.6] font-normal"
+                textClassName="text-[15px] md:text-[16px] text-[#05080f] leading-[1.6] font-normal"
               />
             </li>
             <li className="flex items-start gap-3">
-              <span className="font-mono text-[11px] text-white/95 font-bold mt-1 shrink-0">
+              <span className="font-mono text-[11px] text-[#05080f] font-bold mt-1 shrink-0">
                 02
               </span>
               <ScrollTextReveal
                 variant="inline"
-                tone="dark"
+                tone="light"
                 className="flex-1 min-w-0"
                 text="To offer a platform for engaging with professionals from the industry."
-                textClassName="text-[15px] md:text-[16px] text-white leading-[1.6] font-normal"
+                textClassName="text-[15px] md:text-[16px] text-[#05080f] leading-[1.6] font-normal"
               />
             </li>
             <li className="flex items-start gap-3">
-              <span className="font-mono text-[11px] text-white/95 font-bold mt-1 shrink-0">
+              <span className="font-mono text-[11px] text-[#05080f] font-bold mt-1 shrink-0">
                 03
               </span>
               <ScrollTextReveal
                 variant="inline"
-                tone="dark"
+                tone="light"
                 className="flex-1 min-w-0"
                 text="To inculcate social awareness through co-curricular and extracurricular activities."
-                textClassName="text-[15px] md:text-[16px] text-white leading-[1.6] font-normal"
+                textClassName="text-[15px] md:text-[16px] text-[#05080f] leading-[1.6] font-normal"
               />
             </li>
           </ul>
