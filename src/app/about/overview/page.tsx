@@ -148,7 +148,7 @@ export default function AboutOverviewPage() {
           className="!pb-8 md:!pb-10"
         />
 
-        <div className="max-w-[920px] pb-8 md:pb-10 space-y-4 text-[16px] md:text-[18px] text-[#eaf0f6]/90 leading-[1.6]">
+        <div className="max-w-[920px] pb-8 md:pb-10 space-y-4 text-[16px] md:text-[18px] text-white/92 leading-[1.6]">
           <CopyReveal>
             The Department of Artificial Intelligence &amp; Data Science (AI&amp;DS) is committed to
             providing quality education in Artificial Intelligence, Machine Learning, Data Science,
@@ -167,22 +167,22 @@ export default function AboutOverviewPage() {
       {/* 2. Unboxed Blueprint Metrics Strip */}
       <section
         data-theme="dark"
-        className="w-full grid grid-cols-1 sm:grid-cols-3 border-t border-b border-dotted border-white/20"
+        className="w-full grid grid-cols-1 sm:grid-cols-3 border-t border-b border-dotted border-white/25"
       >
         {STATS.map((stat, idx) => (
           <div
             key={stat.label}
             className={`relative px-6 sm:px-8 py-8 md:py-10 flex flex-col justify-between gap-3 ${
               idx < STATS.length - 1
-                ? "border-b sm:border-b-0 sm:border-r border-dotted border-white/[0.14]"
+                ? "border-b sm:border-b-0 sm:border-r border-dotted border-white/25"
                 : ""
             }`}
           >
             <span
               aria-hidden="true"
-              className="absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+              className="absolute top-0 left-0 w-[6px] h-[6px] bg-white"
             />
-            <span className="font-mono text-[10.5px] uppercase tracking-[1.5px] text-[#8ec5ff]">
+            <span className="font-mono text-[10.5px] uppercase tracking-[1.5px] text-white/90">
               {stat.meta}
             </span>
             <div
@@ -191,7 +191,7 @@ export default function AboutOverviewPage() {
             >
               <AnimatedCounter value={stat.value} suffix={stat.suffix} />
             </div>
-            <div className="font-mono text-[11px] uppercase tracking-[1.3px] text-[#b9cde6]/75">
+            <div className="font-mono text-[11px] uppercase tracking-[1.3px] text-[#eaf0f6]/90">
               {stat.label}
             </div>
           </div>
@@ -203,9 +203,9 @@ export default function AboutOverviewPage() {
         data-theme="dark"
         className="w-full grid grid-cols-1 md:grid-cols-12"
       >
-        <div className="md:col-span-6 px-6 sm:px-8 md:px-10 py-9 md:py-12 border-b md:border-b-0 md:border-r border-dotted border-white/[0.14]">
-          <div className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#8ec5ff] mb-5 flex items-center gap-2">
-            <span className="w-[5px] h-[5px] bg-[#0e76ff]" aria-hidden="true" />
+        <div className="md:col-span-6 px-6 sm:px-8 md:px-10 py-9 md:py-12 border-b md:border-b-0 md:border-r border-dotted border-white/25">
+          <div className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-white/95 mb-5 flex items-center gap-2">
+            <span className="w-[5px] h-[5px] bg-white" aria-hidden="true" />
             DEPARTMENT VISION
           </div>
           <ScrollTextReveal
@@ -217,13 +217,13 @@ export default function AboutOverviewPage() {
         </div>
 
         <div className="md:col-span-6 px-6 sm:px-8 md:px-10 py-9 md:py-12">
-          <div className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#8ec5ff] mb-5 flex items-center gap-2">
-            <span className="w-[5px] h-[5px] bg-[#0e76ff]" aria-hidden="true" />
+          <div className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-white/95 mb-5 flex items-center gap-2">
+            <span className="w-[5px] h-[5px] bg-white" aria-hidden="true" />
             DEPARTMENT MISSION
           </div>
-          <ul className="space-y-4 text-[15px] md:text-[16px] text-[#d6e3f5] leading-[1.6]">
+          <ul className="space-y-4 text-[15px] md:text-[16px] text-white/92 leading-[1.6]">
             <li className="flex items-start gap-3">
-              <span className="font-mono text-[11px] text-[#0e76ff] font-bold mt-1 shrink-0">
+              <span className="font-mono text-[11px] text-white/95 font-bold mt-1 shrink-0">
                 01
               </span>
               <ScrollTextReveal
@@ -235,7 +235,7 @@ export default function AboutOverviewPage() {
               />
             </li>
             <li className="flex items-start gap-3">
-              <span className="font-mono text-[11px] text-[#0e76ff] font-bold mt-1 shrink-0">
+              <span className="font-mono text-[11px] text-white/95 font-bold mt-1 shrink-0">
                 02
               </span>
               <ScrollTextReveal
@@ -247,7 +247,7 @@ export default function AboutOverviewPage() {
               />
             </li>
             <li className="flex items-start gap-3">
-              <span className="font-mono text-[11px] text-[#0e76ff] font-bold mt-1 shrink-0">
+              <span className="font-mono text-[11px] text-white/95 font-bold mt-1 shrink-0">
                 03
               </span>
               <ScrollTextReveal
@@ -274,7 +274,7 @@ export default function AboutOverviewPage() {
       {/* 5. Core Technical Domains (Left Rail + 4-Column Unboxed Blueprint Grid) */}
       <section
         data-theme="dark"
-        className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-dotted border-white/[0.16] py-9 md:py-12"
+        className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-dotted border-white/25 py-9 md:py-12"
       >
         <div className="lg:col-span-3 px-6 sm:px-8 pb-6 lg:pb-0">
           <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
@@ -288,14 +288,14 @@ export default function AboutOverviewPage() {
             return (
               <div
                 key={dom.title}
-                className="relative pt-4 border-t border-dotted border-white/[0.18] flex flex-col gap-2.5"
+                className="relative pt-4 border-t border-dotted border-white/30 flex flex-col gap-2.5"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute top-[-3px] left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+                  className="absolute top-[-3px] left-0 w-[6px] h-[6px] bg-white"
                 />
-                <div className="flex items-center justify-between text-[#8ec5ff]">
-                  <span className="font-mono text-[10.5px] font-bold tracking-[1.4px]">
+                <div className="flex items-center justify-between text-white/95">
+                  <span className="font-mono text-[11px] font-bold tracking-[1.4px]">
                     {dom.index}
                   </span>
                   <Icon className="w-4 h-4" aria-hidden="true" />
@@ -303,7 +303,7 @@ export default function AboutOverviewPage() {
                 <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white">
                   {dom.title}
                 </h3>
-                <p className="text-[15px] text-[#dce7f5]/85 leading-[1.55]">
+                <p className="text-[15px] text-white/90 leading-[1.55]">
                   {dom.desc}
                 </p>
               </div>
@@ -315,27 +315,27 @@ export default function AboutOverviewPage() {
       {/* 6. PEOs & PSOs Blueprint Columns */}
       <section
         data-theme="dark"
-        className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-dotted border-white/[0.16]"
+        className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-dotted border-white/25"
       >
-        <div className="lg:col-span-6 px-6 sm:px-8 md:px-10 py-9 md:py-12 border-b lg:border-b-0 lg:border-r border-dotted border-white/[0.14] space-y-5">
+        <div className="lg:col-span-6 px-6 sm:px-8 md:px-10 py-9 md:py-12 border-b lg:border-b-0 lg:border-r border-dotted border-white/25 space-y-5">
           <div className="space-y-1.5">
             <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
               Program Educational Objectives (PEOs)
             </h2>
-            <p className="text-[15px] text-[#dce7f5]/85 leading-relaxed">
+            <p className="text-[15px] text-[#eaf0f6]/90 leading-relaxed">
               After successful completion of the program, the graduates will be able to:
             </p>
           </div>
-          <div className="divide-y divide-dotted divide-white/[0.14]">
+          <div className="divide-y divide-dotted divide-white/20">
             {PEOS.map((peo) => (
               <div key={peo.number} className="py-4 first:pt-2 space-y-1">
-                <span className="font-mono text-[11px] font-bold tracking-[1.4px] text-[#0e76ff]">
+                <span className="font-mono text-[11px] font-bold tracking-[1.4px] text-[#dcebff]">
                   {peo.number}
                 </span>
                 <h3 className="font-sans text-[18.5px] font-medium text-white">
                   {peo.title}
                 </h3>
-                <p className="text-[15px] text-[#dce7f5]/85 leading-[1.55]">
+                <p className="text-[15px] text-[#eaf0f6]/90 leading-[1.55]">
                   {peo.desc}
                 </p>
               </div>
@@ -347,16 +347,16 @@ export default function AboutOverviewPage() {
           <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
             Program Specific Outcomes (PSOs)
           </h2>
-          <div className="divide-y divide-dotted divide-white/[0.14]">
+          <div className="divide-y divide-dotted divide-white/20">
             {PSOS.map((pso) => (
               <div key={pso.number} className="py-4 first:pt-2 space-y-1">
-                <span className="font-mono text-[11px] font-bold tracking-[1.4px] text-[#0e76ff]">
+                <span className="font-mono text-[11px] font-bold tracking-[1.4px] text-[#dcebff]">
                   {pso.number}
                 </span>
                 <h3 className="font-sans text-[18.5px] font-medium text-white">
                   {pso.title}
                 </h3>
-                <p className="text-[15px] text-[#dce7f5]/85 leading-[1.55]">
+                <p className="text-[15px] text-[#eaf0f6]/90 leading-[1.55]">
                   {pso.desc}
                 </p>
               </div>
@@ -368,13 +368,13 @@ export default function AboutOverviewPage() {
       {/* 7. Program Outcomes (PO 1 – PO 11) */}
       <section
         data-theme="dark"
-        className="w-full px-6 sm:px-8 md:px-10 py-9 md:py-12 border-b border-dotted border-white/[0.16] space-y-7"
+        className="w-full px-6 sm:px-8 md:px-10 py-9 md:py-12 border-b border-dotted border-white/25 space-y-7"
       >
         <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
           <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
             Program Outcomes (POs)
           </h2>
-          <p className="font-mono text-[11px] uppercase tracking-[1.4px] text-[#8ec5ff]">
+          <p className="font-mono text-[11px] uppercase tracking-[1.4px] text-white/85">
             11 Graduate Attributes (PO 1 – PO 11)
           </p>
         </div>
@@ -383,21 +383,21 @@ export default function AboutOverviewPage() {
           {POS.map((po, idx) => (
             <div
               key={po.number}
-              className={`relative pt-4 border-t border-dotted border-white/[0.16] space-y-1 ${
+              className={`relative pt-4 border-t border-dotted border-white/25 space-y-1 ${
                 idx === POS.length - 1 ? "md:col-span-2" : ""
               }`}
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-[-3px] left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+                className="pointer-events-none absolute top-[-3px] left-0 w-[6px] h-[6px] bg-white"
               />
-              <span className="font-mono text-[11px] font-bold tracking-[1.4px] text-[#0e76ff]">
+              <span className="font-mono text-[11px] font-bold tracking-[1.4px] text-[#dcebff]">
                 {po.number}
               </span>
               <h3 className="font-sans text-[18.5px] font-medium text-white">
                 {po.title}
               </h3>
-              <p className="text-[15px] text-[#dce7f5]/85 leading-[1.55]">
+              <p className="text-[15px] text-[#eaf0f6]/90 leading-[1.55]">
                 {po.desc}
               </p>
             </div>

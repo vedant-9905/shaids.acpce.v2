@@ -32,8 +32,8 @@ export function AcademicYearSelector({
       <span
         className={`h-[34px] px-3.5 backdrop-blur-md font-mono text-[13px] font-medium tracking-[1.04px] uppercase hidden sm:inline-flex items-center gap-1.5 shrink-0 select-none ${
           isLight
-            ? "bg-[rgba(10,20,38,0.06)] text-[#0a1426]/65"
-            : "bg-[rgba(238,238,240,0.07)] text-white/65"
+            ? "bg-[rgba(10,20,38,0.08)] text-[#0a1426]/80"
+            : "bg-[rgba(238,238,240,0.07)] text-white/75"
         }`}
       >
         <Calendar className="w-3.5 h-3.5 text-[#0e76ff] shrink-0" aria-hidden="true" />
@@ -54,7 +54,7 @@ export function AcademicYearSelector({
                 isLight
                   ? active
                     ? "theme-light !text-[#0a1426] !bg-[rgba(10,20,38,0.16)]"
-                    : "theme-light !text-[#0a1426]/70"
+                    : "theme-light !text-[#0a1426]/85"
                   : active
                     ? "theme-dark !text-white !bg-[rgba(238,238,240,0.16)]"
                     : "theme-dark !text-white/75"

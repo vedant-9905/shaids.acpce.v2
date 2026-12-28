@@ -268,7 +268,7 @@ export default function EventsPage() {
                             {fest.title}
                           </h3>
                         </Link>
-                        <p className="font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/85 mt-1">
+                        <p className="font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/90 mt-1">
                           {fest.subtitle}
                         </p>
                         <p className="mt-2.5 text-[14px] text-[#eaf0f6]/90 leading-relaxed">
@@ -332,7 +332,7 @@ export default function EventsPage() {
 
               <div className="lg:col-span-9">
                 {upcomingEvents.length === 0 ? (
-                  <div className="py-16 border-t border-dotted border-white/25 font-mono text-xs text-[#eaf0f6]/85">
+                  <div className="py-16 border-t border-dotted border-white/25 font-mono text-xs text-[#eaf0f6]/90">
                     {filteredEvents.length === 0
                       ? `No events found in "${selectedCategory}" at this time.`
                       : `No upcoming events registered under "${selectedCategory}" for A.Y. ${effectiveYear}.`}
@@ -348,11 +348,11 @@ export default function EventsPage() {
                         >
                           <span
                             aria-hidden="true"
-                            className="pointer-events-none absolute top-[-3px] left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+                            className="pointer-events-none absolute top-[-3px] left-0 w-[6px] h-[6px] bg-white"
                           />
 
                           <div>
-                            <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/85">
+                            <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/90">
                               <span>{ev.type || "TECHNICAL"}</span>
                               <span className="tabular-nums">
                                 {formatDisplayDate(ev.date, ev.end_date)}
@@ -367,10 +367,10 @@ export default function EventsPage() {
                                 {ev.title}
                               </h3>
                             </Link>
-                            <p className="mt-2 text-[14px] text-[#eaf0f6]/85 leading-relaxed line-clamp-3">
+                            <p className="mt-2 text-[14px] text-[#eaf0f6]/90 leading-relaxed line-clamp-3">
                               {ev.description}
                             </p>
-                            <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#eaf0f6]/75 truncate">
+                            <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#eaf0f6]/85 truncate">
                               {ev.location}
                             </p>
                           </div>
@@ -428,7 +428,7 @@ export default function EventsPage() {
                       className="relative p-5 bg-white/[0.08] backdrop-blur-[8px] border-t border-dotted border-white/25 flex flex-col justify-between gap-5 group"
                     >
                       <div>
-                        <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/85">
+                        <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/90">
                           <span>COMPLETED</span>
                           <span className="tabular-nums">
                             {formatDisplayDate(ev.date, ev.end_date)}
@@ -442,10 +442,10 @@ export default function EventsPage() {
                             {ev.title}
                           </h3>
                         </Link>
-                        <p className="mt-2 text-[14px] text-[#eaf0f6]/85 leading-relaxed line-clamp-2">
+                        <p className="mt-2 text-[14px] text-[#eaf0f6]/90 leading-relaxed line-clamp-2">
                           {ev.description}
                         </p>
-                        <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#eaf0f6]/75 truncate">
+                        <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#eaf0f6]/85 truncate">
                           {ev.location}
                         </p>
                       </div>

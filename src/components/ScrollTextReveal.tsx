@@ -58,7 +58,7 @@ export default function ScrollTextReveal({
 
   const lineScaleX = useTransform(scrollYProgress, [0, 1], [0.06, 1]);
   const words = text.split(/\s+/).filter(Boolean);
-  const unreadOpacity = tone === "light" ? 0.34 : 0.32;
+  const unreadOpacity = tone === "light" ? 0.34 : 0.42;
 
   const renderedWords = prefersReducedMotion
     ? text

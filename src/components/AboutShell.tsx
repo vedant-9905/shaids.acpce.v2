@@ -14,7 +14,7 @@ const ABOUT_TABS = [
 ] as const;
 
 const DOME_STOPS =
-  "#000000 0%, #01040c 9%, #030a1a 16%, #051128 24%, #07193a 32%, #09214a 39%, #0b2a5d 46%, #0d3472 52%, #10408c 58%, #144ea4 64%, #1b5ec0 70%, #2b74d8 76%, #4a8ee4 82%, #76aaf0 87%, #a4c9f8 91.5%, #cde2fc 95.5%, #e8f1fd 98%, rgba(247, 247, 245, 0) 100%";
+  "#000000 0%, #01040c 9%, #030a1a 16%, #051128 24%, #07193a 33%, #09214a 41%, #0b2a5d 49%, #0e387a 57%, #124898 65%, #1759b5 73%, #2068cc 80%, #3b82e0 86%, #74aaf0 91.5%, #b5d5fb 95.5%, rgba(247, 247, 245, 0) 100%";
 
 export default function AboutShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -70,7 +70,7 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
           <div
             className="absolute inset-x-0 top-0"
             style={{
-              height: domeBounds ? `${domeBounds.topH + 92}px` : "50%",
+              height: domeBounds ? `${domeBounds.topH + 104}px` : "50%",
               backgroundImage: [
                 "radial-gradient(ellipse 79% 44% at 50% 0%, #000000 0%, rgba(1, 4, 12, 0.88) 24%, rgba(3, 10, 26, 0.62) 48%, rgba(6, 20, 48, 0.34) 70%, rgba(8, 28, 66, 0.12) 86%, transparent 100%)",
                 `radial-gradient(ellipse 96% 100% at 50% 0%, ${DOME_STOPS})`,
@@ -82,7 +82,7 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
           <div
             className="absolute inset-x-0 bottom-0"
             style={{
-              height: domeBounds ? `${domeBounds.bottomH + 92}px` : "50%",
+              height: domeBounds ? `${domeBounds.bottomH + 104}px` : "50%",
               backgroundImage: [
                 "radial-gradient(ellipse 79% 44% at 50% 100%, #000000 0%, rgba(1, 4, 12, 0.88) 24%, rgba(3, 10, 26, 0.62) 48%, rgba(6, 20, 48, 0.34) 70%, rgba(8, 28, 66, 0.12) 86%, transparent 100%)",
                 `radial-gradient(ellipse 96% 100% at 50% 100%, ${DOME_STOPS})`,
@@ -108,7 +108,7 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
             />
           </HeadingTag>
 
-          <CopyReveal delay={0.12} className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
+          <CopyReveal delay={0.12} className="mt-4 text-[17px] md:text-[20px] text-[#eaf0f6]/90 max-w-3xl leading-[1.45]">
             Empowering students through academic excellence, innovation, and industry leadership.
           </CopyReveal>
 
@@ -132,7 +132,7 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
                 >
                   <div
                     className={`content btn-secondary theme-dark ${
-                      active ? "!text-white !bg-[rgba(238,238,240,0.16)]" : "!text-white/75"
+                      active ? "!text-white !bg-[rgba(238,238,240,0.18)]" : "!text-white/88"
                     }`}
                   >
                     <div className="btn-content">

@@ -47,7 +47,7 @@ export default function FilterStrip({
                 isLight
                   ? active
                     ? "theme-light !text-[#0a1426] !bg-[rgba(10,20,38,0.16)]"
-                    : "theme-light !text-[#0a1426]/70"
+                    : "theme-light !text-[#0a1426]/85"
                   : active
                     ? "theme-dark !text-white !bg-[rgba(238,238,240,0.16)]"
                     : "theme-dark !text-white/75"
