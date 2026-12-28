@@ -123,25 +123,25 @@ export default function EventsPage() {
         backgroundImage: "linear-gradient(180deg, #f7f7f5 0%, #f3f3f3 28%, #eaf0f6 100%)",
       }}
     >
-      {/* Ultra-Smooth Blurred Half-Radial Dome (zero Mach bands / zero divides) -> Footer (#0a234e) */}
+      {/* Ultra-Smooth Blurred Half-Radial Dome Deepening to Obsidian Black */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div
           className="half-radial absolute -inset-x-[12%] top-[135px] md:top-[175px] -bottom-16 blur-[64px] md:blur-[84px]"
           style={{
             backgroundImage: [
-              // Cosine-eased lower navy deepening (no abrupt knees)
-              "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(10, 35, 78, 0) 40%, rgba(7, 30, 70, 0.08) 50%, rgba(7, 30, 70, 0.22) 60%, rgba(6, 24, 58, 0.42) 70%, rgba(6, 24, 58, 0.64) 80%, rgba(8, 29, 68, 0.84) 90%, #0a234e 100%)",
-              // 18-stop silky brand-blue half-radial dome (eliminates visible ring steps)
-              "radial-gradient(ellipse 106% 96% at 50% 96%, #051636 0%, #071e46 10%, #0a234e 18%, #09295c 26%, #0b3472 34%, #0e418e 42%, #1250a8 50%, #1062cf 57%, #0e76ff 63%, #2b86ff 69%, #4d99ff 74%, #73afff 79%, #99c5ff 84%, rgba(153, 197, 255, 0.72) 88%, rgba(153, 197, 255, 0.44) 92%, rgba(153, 197, 255, 0.20) 95%, rgba(153, 197, 255, 0.07) 98%, rgba(153, 197, 255, 0) 100%)",
+              // Cosine-eased lower darkening all the way to pure obsidian black (#000000)
+              "linear-gradient(180deg, rgba(0, 2, 8, 0) 0%, rgba(0, 2, 8, 0) 38%, rgba(3, 12, 32, 0.12) 48%, rgba(2, 9, 24, 0.28) 58%, rgba(1, 6, 18, 0.48) 68%, rgba(1, 4, 12, 0.70) 78%, rgba(0, 2, 8, 0.88) 88%, #000000 100%)",
+              // 18-stop silky brand-blue half-radial dome deepening into pure black core
+              "radial-gradient(ellipse 106% 96% at 50% 96%, #000000 0%, #01040a 8%, #020816 16%, #051636 24%, #071e46 32%, #0a2a5e 40%, #0d3a80 47%, #1250a8 54%, #1062cf 60%, #0e76ff 66%, #2b86ff 71%, #4d99ff 76%, #73afff 81%, #99c5ff 85%, rgba(153, 197, 255, 0.72) 89%, rgba(153, 197, 255, 0.44) 93%, rgba(153, 197, 255, 0.20) 96%, rgba(153, 197, 255, 0) 100%)",
             ].join(", "),
           }}
         />
-        {/* Crisp edge-to-edge bottom seam lock to Footer.tsx (#0a234e) */}
+        {/* Smooth bottom-edge lock down to pure black (#000000) */}
         <div
-          className="absolute inset-x-0 bottom-0 h-28"
+          className="absolute inset-x-0 bottom-0 h-32"
           style={{
             backgroundImage:
-              "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(10, 35, 78, 0.28) 38%, rgba(10, 35, 78, 0.72) 74%, #0a234e 100%)",
+              "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(1, 3, 9, 0.34) 38%, rgba(0, 1, 4, 0.76) 72%, #000000 100%)",
           }}
         />
       </div>
