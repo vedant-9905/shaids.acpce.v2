@@ -192,10 +192,10 @@ export default function AboutOverviewPage() {
         </div>
       </section>
 
-      {/* 4. 3D Emblem Centerpiece floating dead-center in the off-white band between both domes */}
+      {/* 4. 3D Emblem Centerpiece floating dead-center in the snug off-white band between both domes */}
       <section
         data-theme="light"
-        className="relative w-full flex items-center justify-center overflow-hidden py-14 md:py-20"
+        className="relative w-full flex items-center justify-center overflow-hidden py-2 md:py-4"
       >
         <ShaidsMedallion3D />
       </section>
@@ -299,8 +299,8 @@ export default function AboutOverviewPage() {
         </div>
       </section>
 
-      {/* 7. Closing Scroll-Scrubbed Statement flowing directly into Footer (#0a234e) */}
-      <div className="w-full px-6 sm:px-8 md:px-10 pt-10 pb-4">
+      {/* 7. Closing Scroll-Scrubbed Statement balanced so 3D medallion sits dead-center vertically */}
+      <div className="w-full px-6 sm:px-8 md:px-10 pt-10 pb-24 md:pb-32">
         <ScrollTextReveal
           tone="dark"
           text="SHAIDS is shaped by students and mentors building the AI & Data Science community at ACPCE. Our focus is curiosity, engineering rigor, ethics, and real-world impact."

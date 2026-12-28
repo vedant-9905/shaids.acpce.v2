@@ -29,22 +29,22 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
         >
           {/* Top downward-facing half-radial dome (exact mirror of bottom dome) */}
           <div
-            className="absolute inset-x-0 top-0 h-[42%]"
+            className="absolute inset-x-0 top-0 h-[45%]"
             style={{
               backgroundImage: [
-                "radial-gradient(ellipse 68% 42% at 50% 0%, #000000 0%, rgba(2, 8, 22, 0.82) 38%, rgba(7, 30, 70, 0.34) 70%, transparent 100%)",
-                "radial-gradient(ellipse 98% 96% at 50% 0%, #000000 0%, #020816 14%, #071e46 28%, #0a234e 40%, #0e387a 50%, #124698 59%, #1b59b5 67%, #0e76ff 74%, #4a96ff 81%, #8fc0ff 88%, #cfe4ff 94%, #f7f7f5 100%)",
+                "radial-gradient(ellipse 68% 42% at 50% 0%, #000000 0%, rgba(2, 8, 22, 0.84) 38%, rgba(7, 30, 70, 0.34) 70%, transparent 100%)",
+                "radial-gradient(ellipse 98% 96% at 50% 0%, #000000 0%, #01040a 18%, #040e24 34%, #071e46 48%, #0a234e 60%, #0d3270 70%, #104290 79%, #1656aa 86%, #3f7ac8 91%, #99c2f5 96%, #f7f7f5 100%)",
               ].join(", "),
             }}
           />
 
           {/* Bottom upward-facing half-radial dome (exact mirror of top dome) */}
           <div
-            className="absolute inset-x-0 bottom-0 h-[42%]"
+            className="absolute inset-x-0 bottom-0 h-[45%]"
             style={{
               backgroundImage: [
-                "radial-gradient(ellipse 68% 42% at 50% 100%, #000000 0%, rgba(2, 8, 22, 0.82) 38%, rgba(7, 30, 70, 0.34) 70%, transparent 100%)",
-                "radial-gradient(ellipse 98% 96% at 50% 100%, #000000 0%, #020816 14%, #071e46 28%, #0a234e 40%, #0e387a 50%, #124698 59%, #1b59b5 67%, #0e76ff 74%, #4a96ff 81%, #8fc0ff 88%, #cfe4ff 94%, #f7f7f5 100%)",
+                "radial-gradient(ellipse 68% 42% at 50% 100%, #000000 0%, rgba(2, 8, 22, 0.84) 38%, rgba(7, 30, 70, 0.34) 70%, transparent 100%)",
+                "radial-gradient(ellipse 98% 96% at 50% 100%, #000000 0%, #01040a 18%, #040e24 34%, #071e46 48%, #0a234e 60%, #0d3270 70%, #104290 79%, #1656aa 86%, #3f7ac8 91%, #99c2f5 96%, #f7f7f5 100%)",
               ].join(", "),
             }}
           />
