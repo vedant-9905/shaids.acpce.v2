@@ -97,7 +97,7 @@ export default function ScrollTextReveal({
         />
         <p
           className={`font-sans font-normal tracking-[-0.03em] leading-[1.14] text-white max-w-[920px] ${textClassName}`}
-          style={{ fontSize: "clamp(26px, 3.25vw, 44px)" }}
+          style={{ fontSize: "clamp(23px, 2.93vw, 40px)" }}
         >
           {renderedWords}
         </p>
@@ -123,7 +123,7 @@ export default function ScrollTextReveal({
         <div className="md:col-span-6 px-5 sm:px-7 md:px-10 pb-12 pt-2 md:py-14 md:border-r border-dotted border-[#0a1426]/[0.14]">
           <p
             className={`font-sans font-medium tracking-[-0.025em] leading-[1.2] text-[#05080f] ${textClassName}`}
-            style={{ fontSize: "clamp(22px, 2.45vw, 35px)" }}
+            style={{ fontSize: "clamp(20px, 2.2vw, 31.5px)" }}
           >
             {renderedWords}
           </p>
