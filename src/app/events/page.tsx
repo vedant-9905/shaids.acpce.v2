@@ -123,19 +123,19 @@ export default function EventsPage() {
       {/* Palette Off-White Top Fading into Full-Height Half-Radial Dome Starting Behind Flagship Fests -> Footer (#0a234e) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div
-          className="absolute inset-x-0 top-0 h-[360px]"
+          className="absolute inset-x-0 top-0 h-[320px]"
           style={{
-            background: "linear-gradient(180deg, #f7f7f5 0%, #f3f3f3 58%, #eaf0f6 100%)",
+            background: "linear-gradient(180deg, #f7f7f5 0%, #f3f3f3 60%, #eaf0f6 100%)",
           }}
         />
         <div
-          className="half-radial absolute inset-x-0 top-[280px] md:top-[320px] bottom-0"
+          className="half-radial absolute inset-x-0 top-[160px] md:top-[200px] bottom-0"
           style={{
             backgroundImage: [
-              // Lock full-width bottom seam (including left/right corners) cleanly into Footer.tsx (#0a234e)
-              "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(10, 35, 78, 0) 72%, #0a234e 100%)",
-              // Half-radial dome using exact repo palette tokens (#0a234e -> #071e46 -> #124698 -> #0e76ff -> #99c5ff -> #bdd1e3 -> #eaf0f6)
-              "radial-gradient(ellipse 96% 100% at 50% 100%, #0a234e 0%, #071e46 20%, #124698 42%, #0e76ff 60%, #99c5ff 74%, #bdd1e3 86%, rgba(234, 240, 246, 0.45) 94%, transparent 100%)",
+              // Smoothly deepen full-width lower zone & corners into exact Footer.tsx seam (#0a234e)
+              "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(10, 35, 78, 0) 56%, rgba(7, 30, 70, 0.35) 74%, rgba(7, 30, 70, 0.78) 88%, #0a234e 100%)",
+              // Silky brand-blue half-radial dome (no grey steel ring, shifted higher, deeper navy core)
+              "radial-gradient(ellipse 108% 100% at 50% 100%, #0a234e 0%, #071e46 18%, #0a2d6b 32%, #124698 46%, #0e76ff 60%, #4d99ff 72%, #99c5ff 82%, rgba(153, 197, 255, 0.42) 90%, rgba(153, 197, 255, 0.12) 96%, transparent 100%)",
             ].join(", "),
           }}
         />
