@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import PageAtmosphericBackdrop from "@/components/PageAtmosphericBackdrop";
+import CopyReveal from "@/components/CopyReveal";
 import TextReveal from "@/components/TextReveal";
 
 const ABOUT_TABS = [
@@ -107,9 +108,9 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
             />
           </HeadingTag>
 
-          <p className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
+          <CopyReveal delay={0.12} className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
             Empowering students through academic excellence, innovation, and industry leadership.
-          </p>
+          </CopyReveal>
 
           {/* Joined rolling frosted tab strip matching Header, AcademicYearSelector, and FilterStrip */}
           <nav

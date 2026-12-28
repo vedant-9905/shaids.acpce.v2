@@ -6,6 +6,7 @@ import { ArrowUpRight, Download, Plus, Search } from "lucide-react";
 import FilterStrip from "@/components/FilterStrip";
 import PageAtmosphericBackdrop from "@/components/PageAtmosphericBackdrop";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
+import CopyReveal from "@/components/CopyReveal";
 import TextReveal from "@/components/TextReveal";
 import { useContent } from "@/context/content-context";
 import { DEFAULT_RESOURCES } from "@/lib/fallback-content";
@@ -69,10 +70,10 @@ export default function ResourcesPage() {
             as="h1"
             className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-white text-[clamp(2.25rem,6.2vw,4.5rem)]"
           />
-          <p className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
+          <CopyReveal delay={0.12} className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
             Curated tools, lecture notes, lab manuals, and roadmaps to help you ace exams and
             accelerate your build journey in AI &amp; Data Science.
-          </p>
+          </CopyReveal>
 
           <div className="mt-8 flex flex-col xl:flex-row xl:items-center gap-3">
             <div className="relative w-full xl:max-w-xs shrink-0">

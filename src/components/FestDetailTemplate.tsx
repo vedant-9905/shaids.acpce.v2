@@ -8,6 +8,7 @@ import { ArrowLeft, Plus, X } from "lucide-react";
 import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/AcademicYearSelector";
 import PageAtmosphericBackdrop from "@/components/PageAtmosphericBackdrop";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
+import CopyReveal from "@/components/CopyReveal";
 import TextReveal from "@/components/TextReveal";
 import { useContent, type FestSubEvent } from "@/context/content-context";
 import { useCurrentAcademicYear } from "@/lib/use-academic-year";
@@ -118,9 +119,9 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
                 as="h1"
                 className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-white text-[clamp(2.25rem,6.2vw,4.5rem)]"
               />
-              <p className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
+              <CopyReveal delay={0.12} className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
                 {config.description}
-              </p>
+              </CopyReveal>
               <p className="mt-4 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#9aa9bc] tabular-nums">
                 {config.badge} · {config.location} · {config.participants}
               </p>

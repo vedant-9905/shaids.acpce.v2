@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/AcademicYearSelector";
 import SharpLinkPersonCard from "@/components/SharpLinkPersonCard";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
+import CopyReveal from "@/components/CopyReveal";
 import PageAtmosphericBackdrop from "@/components/PageAtmosphericBackdrop";
 import TextReveal from "@/components/TextReveal";
 import { useContent } from "@/context/content-context";
@@ -70,10 +71,10 @@ export default function TeamPage() {
                   textClassName="font-bold tracking-[-0.03em] text-white"
                 />
               </h1>
-              <p className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
+              <CopyReveal delay={0.12} className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
                 Working together to build a thriving ecosystem for the next generation of AI &amp;
                 Data Science innovators.
-              </p>
+              </CopyReveal>
             </div>
 
             <AcademicYearSelector

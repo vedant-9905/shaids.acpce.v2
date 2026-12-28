@@ -6,6 +6,7 @@ import {
   Globe,
 } from "lucide-react";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
+import CopyReveal from "@/components/CopyReveal";
 import AnimatedCounter from "@/components/AnimatedCounter";
 import ShaidsMedallion3D from "@/components/ShaidsMedallion3D";
 import { buildPageMetadata } from "@/lib/seo";
@@ -148,18 +149,18 @@ export default function AboutOverviewPage() {
         />
 
         <div className="max-w-[920px] pb-8 md:pb-10 space-y-4 text-[16px] md:text-[18px] text-[#eaf0f6]/90 leading-[1.6]">
-          <p>
-            The department is committed to providing quality education in Artificial Intelligence,
-            Machine Learning, Data Science, Deep Learning, Computer Vision, and emerging
-            technologies through an industry-oriented curriculum that combines strong theoretical
-            foundations with practical learning.
-          </p>
-          <p>
+          <CopyReveal>
+            The Department of Artificial Intelligence &amp; Data Science (AI&amp;DS) is committed to
+            providing quality education in Artificial Intelligence, Machine Learning, Data Science,
+            Deep Learning, Computer Vision, and emerging technologies through an industry-oriented
+            curriculum that combines strong theoretical foundations with practical learning.
+          </CopyReveal>
+          <CopyReveal delay={0.1}>
             Supported by modern laboratories and a team of qualified, dedicated faculty members, the
             department fosters innovation, research, technical excellence, and holistic student
             development. Students actively participate in projects, internships, workshops, seminars,
             hackathons, coding competitions, certification programs, and research activities.
-          </p>
+          </CopyReveal>
         </div>
       </section>
 

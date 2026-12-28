@@ -567,6 +567,20 @@
     both;
 }
 
+/* Calm Editorial Body Copy Reveal (opacity + subtle translateY, compositor-only) */
+.copy-reveal {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+}
+
+.copy-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gradient-column-track-up,
   .gradient-column-track-down {
@@ -576,6 +590,12 @@
   .highlight-text-band {
     animation: none !important;
     background-size: 100% 88% !important;
+  }
+
+  .copy-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Music, Sparkles, Trophy } from "lucide-react";
 import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/AcademicYearSelector";
 import FilterStrip from "@/components/FilterStrip";
+import CopyReveal from "@/components/CopyReveal";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
 import TextReveal from "@/components/TextReveal";
 import { isEventCompleted, useContent } from "@/context/content-context";
@@ -160,10 +161,10 @@ export default function EventsPage() {
                   highlightColor="rgba(14, 118, 255, 0.26)"
                   className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-[#0a1426] text-[clamp(2.25rem,6.2vw,4.5rem)]"
                 />
-                <p className="mt-4 text-[17px] md:text-[20px] text-[#35465e] max-w-3xl leading-[1.45]">
+                <CopyReveal delay={0.12} className="mt-4 text-[17px] md:text-[20px] text-[#35465e] max-w-3xl leading-[1.45]">
                   Workshops, hackathons, industrial visits, and annual flagship festivals across AI
                   &amp; Data Science at ACPCE.
-                </p>
+                </CopyReveal>
               </div>
 
               <AcademicYearSelector
