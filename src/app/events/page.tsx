@@ -23,6 +23,7 @@ const CATEGORIES = [
   { id: "All", label: "ALL EVENTS" },
   { id: "Technical Event", label: "TECHNICAL" },
   { id: "Non-Technical Event", label: "NON-TECHNICAL" },
+  { id: "Cultural", label: "CULTURAL" },
   { id: "Industrial Visit", label: "INDUSTRIAL VISITS" },
 ] as const;
 
@@ -31,6 +32,7 @@ const FLAGSHIP_FESTS = [
     index: "01",
     title: "VECTORS 2026",
     subtitle: "TECHNICAL FEST",
+    category: "Technical Event",
     desc: "AI Hackathons, CodeSprint, Project Expo & Tech Papers.",
     tone: "blue-grid" as const,
     icon: Sparkles,
@@ -40,6 +42,7 @@ const FLAGSHIP_FESTS = [
     index: "02",
     title: "KURUKSHETRA 2026",
     subtitle: "SPORTS FEST",
+    category: "Non-Technical Event",
     desc: "Cricket, Football, Turf Leagues & Track Events.",
     tone: "light-grid" as const,
     icon: Trophy,
@@ -49,6 +52,7 @@ const FLAGSHIP_FESTS = [
     index: "03",
     title: "RHYTHMS 2026",
     subtitle: "CULTURAL FEST",
+    category: "Cultural",
     desc: "Dance, Battle of Bands, Fashion Parade & Nukkad Natak.",
     tone: "blue-grid" as const,
     icon: Music,
@@ -80,6 +84,14 @@ export default function EventsPage() {
     [events, effectiveYear]
   );
 
+  const filteredFests = useMemo(
+    () =>
+      selectedCategory === "All"
+        ? FLAGSHIP_FESTS
+        : FLAGSHIP_FESTS.filter((fest) => fest.category === selectedCategory),
+    [selectedCategory]
+  );
+
   const filteredEvents = useMemo(
     () =>
       yearFilteredEvents.filter((e) => {
@@ -87,14 +99,20 @@ export default function EventsPage() {
         if (selectedCategory === "Technical Event") {
           return (
             e.category === "Technical Event" ||
-            e.type === "Workshop" ||
-            e.type === "Seminar" ||
-            e.type === "Hackathon" ||
-            !e.category
+            (!e.category &&
+              (e.type === "Workshop" ||
+                e.type === "Seminar" ||
+                e.type === "Hackathon" ||
+                e.type === "Bootcamp" ||
+                e.type === "Guest Lecture" ||
+                !e.type))
           );
         }
         if (selectedCategory === "Non-Technical Event") {
-          return e.category === "Non-Technical Event" || e.type === "Cultural";
+          return e.category === "Non-Technical Event";
+        }
+        if (selectedCategory === "Cultural") {
+          return e.category === "Cultural" || e.type === "Cultural";
         }
         if (selectedCategory === "Industrial Visit") {
           return e.category === "Industrial Visit" || e.type === "Industrial Visit";
@@ -189,6 +207,7 @@ export default function EventsPage() {
           </header>
 
           {/* Flagship Fests: Left Rail + Unboxed Blueprint Tiles */}
+          {filteredFests.length > 0 && (
           <section
             data-theme="dark"
             className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 border-b border-dotted border-white/25 text-white"
@@ -197,10 +216,13 @@ export default function EventsPage() {
               <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
                 Flagship Fests
               </h2>
+              <p className="font-mono text-[13px] text-[#eaf0f6]/75 mt-1 tabular-nums">
+                {filteredFests.length}
+              </p>
             </CopyReveal>
 
             <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-x-5 gap-y-12">
-              {FLAGSHIP_FESTS.map((fest, idx) => {
+              {filteredFests.map((fest, idx) => {
                 const Icon = fest.icon;
                 const isBlue = fest.tone === "blue-grid";
                 return (
@@ -299,6 +321,7 @@ export default function EventsPage() {
               })}
             </div>
           </section>
+          )}
           </div>
 
           {/* Lower Dark-Blue Section Over Deepening Half-Radial Dome */}

@@ -154,13 +154,13 @@ export function buildSafeMailto(email?: string | null): string | undefined {
   return `mailto:${trimmed}`;
 }
 
-export const FIRST_COMMITTEE_START_YEAR = 2026;
+export const FIRST_COMMITTEE_START_YEAR = 2025;
 export const DEFAULT_ACADEMIC_YEAR = "2026-27";
 
 const ACADEMIC_YEAR_RE = /^(\d{4})[-–](\d{2}|\d{4})$/;
 
 /**
- * Formats a starting calendar year (e.g. 2026) as `"2026-27"`.
+ * Formats a starting calendar year (e.g. 2025) as `"2025-26"`.
  */
 export function formatAcademicYearLabel(startYear: number): string {
   const safeStart = Math.max(FIRST_COMMITTEE_START_YEAR, startYear);
@@ -169,7 +169,7 @@ export function formatAcademicYearLabel(startYear: number): string {
 }
 
 /**
- * Extracts the starting year (>= 2026) from strings like `"2026-27"` or `"2026–27"`.
+ * Extracts the starting year (>= 2025) from strings like `"2025-26"` or `"2025–2026"`.
  */
 export function parseAcademicYearStart(value?: string | null): number | null {
   if (!value) return null;
@@ -183,7 +183,7 @@ export function parseAcademicYearStart(value?: string | null): number | null {
 }
 
 /**
- * Normalizes any academic-year input to canonical `"YYYY-YY"` (>= 2026-27), returning fallback otherwise.
+ * Normalizes any academic-year input to canonical `"YYYY-YY"` (>= 2025-26), returning fallback otherwise.
  */
 export function normalizeAcademicYear(
   value?: string | null,
@@ -206,7 +206,7 @@ export function getCurrentAcademicYear(now: Date = new Date()): string {
 }
 
 /**
- * Builds pure ascending `"YYYY-YY"` options from 2026-27 through `currentYear + 1` plus populated DB years.
+ * Builds pure ascending `"YYYY-YY"` options from 2025-26 through `currentYear + 1` plus populated DB years.
  */
 export function buildCommitteeYears(
   currentYear: string = getCurrentAcademicYear(),

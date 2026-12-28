@@ -64,7 +64,7 @@ export default function AdminEventsTab() {
       has_registration: Boolean(modal.has_registration),
       is_past: Boolean(modal.is_past),
       gallery_images: modal.gallery_images || [],
-      academicYear: (modal.academicYear || "2026-27") as AcademicYear,
+      academicYear: (modal.academicYear || currentYear) as AcademicYear,
     });
     setModal(null);
   };
@@ -81,7 +81,7 @@ export default function AdminEventsTab() {
               type: "Workshop",
               has_registration: true,
               gallery_images: [],
-              academicYear: "2026-27",
+              academicYear: currentYear,
             })
           }
           className="px-4 py-2 bg-[#0e76ff] hover:bg-[#0062df] text-white font-mono text-xs font-bold flex items-center gap-2 cursor-pointer"
@@ -185,6 +185,7 @@ export default function AdminEventsTab() {
                 >
                   <option value="Technical Event">Technical Event</option>
                   <option value="Non-Technical Event">Non-Technical Event</option>
+                  <option value="Cultural">Cultural</option>
                   <option value="Industrial Visit">Industrial Visit</option>
                 </select>
               </div>
