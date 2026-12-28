@@ -57,10 +57,10 @@ export default function Footer() {
         />
         {/* Deep Abyssal Center Core for Soft Bottom-Center Submergence */}
         <div
-          className="absolute inset-x-0 bottom-0 h-[calc(74%+24px)]"
+          className="absolute inset-x-0 bottom-0 h-[78%]"
           style={{
             background:
-              "radial-gradient(ellipse calc(78% + 20px) calc(92% + 20px) at 50% 96%, rgba(1, 4, 12, 0.96) 0%, rgba(2, 7, 18, 0.68) 44%, rgba(2, 10, 26, 0.22) 74%, transparent 100%)",
+              "radial-gradient(ellipse 81% 96% at 50% 96%, rgba(1, 4, 12, 0.96) 0%, rgba(2, 7, 18, 0.68) 44%, rgba(2, 10, 26, 0.22) 74%, transparent 100%)",
           }}
         />
       </div>

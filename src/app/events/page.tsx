@@ -129,8 +129,8 @@ export default function EventsPage() {
           className="half-radial absolute -inset-x-[12%] top-[135px] md:top-[175px] -bottom-16 blur-[64px] md:blur-[84px]"
           style={{
             backgroundImage: [
-              // Centered abyssal black pool expanded by +50px radius on both axes
-              "radial-gradient(ellipse calc(46% + 50px) calc(42% + 50px) at 50% 100%, rgba(1, 4, 12, 0.94) 0%, rgba(2, 8, 22, 0.68) 44%, rgba(4, 16, 40, 0.28) 74%, transparent 100%)",
+              // Centered abyssal black pool (~+50px wider/taller; pure % so all browsers parse it)
+              "radial-gradient(ellipse 52% 48% at 50% 100%, rgba(1, 4, 12, 0.94) 0%, rgba(2, 8, 22, 0.68) 44%, rgba(4, 16, 40, 0.28) 74%, transparent 100%)",
               // Larger dark sapphire/cobalt core (0-74%) fading through exact .gradient-bg-light steel-blue tones (no bright whiteish #99c5ff flare)
               "radial-gradient(ellipse 106% 96% at 50% 96%, #051638 0%, #071e46 18%, #0a234e 32%, #092556 44%, #0e387a 56%, #124698 66%, #1b59b5 74%, #3d6387 82%, #769cc0 89%, rgba(189, 209, 227, 0.55) 94%, rgba(247, 247, 245, 0) 100%)",
             ].join(", "),
