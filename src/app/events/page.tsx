@@ -121,62 +121,25 @@ export default function EventsPage() {
       data-theme="light"
       className="relative w-full min-h-dvh flex flex-col overflow-x-clip bg-[#f8fafc] text-[#0a1426] pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
     >
-      {/* Silky Blurred Ambient Light Canvas (matches Footer.tsx orb rendering) */}
+      {/* Pure White Top + Iconic Half-Radial Dome Rising from Footer (#0a234e) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        {/* Crisp pure-white top radial dome behind Header & Events & Fests */}
         <div
-          className="absolute inset-x-0 top-0 h-[560px]"
+          className="absolute inset-x-0 top-0 h-[420px]"
           style={{
-            background:
-              "radial-gradient(ellipse 110% 100% at 50% 0%, #ffffff 0%, rgba(255, 255, 255, 0.72) 55%, transparent 100%)",
+            background: "linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)",
           }}
         />
-        {/* Soft cool sky-blue orb along upper-left edge */}
         <div
-          className="absolute -top-24 -left-40 w-[56vw] h-[540px] rounded-full blur-[120px] opacity-55"
-          style={{
-            background: "radial-gradient(circle, #bdd8fa 0%, #d8e8fc 55%, transparent 100%)",
-          }}
-        />
-        {/* Gentle pale-sky whisper orb along mid-right edge */}
-        <div
-          className="absolute top-[24%] -right-40 w-[50vw] h-[520px] rounded-full blur-[130px] opacity-40"
-          style={{
-            background: "radial-gradient(circle, #c4ddf9 0%, #dfecfc 55%, transparent 100%)",
-          }}
-        />
-
-        {/* Long, smooth cobalt radial horizon fading into Footer (#0a234e) */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-[340px] md:h-[420px]"
+          className="half-radial absolute inset-x-0 bottom-0 h-[380px] md:h-[460px]"
           style={{
             backgroundImage: [
-              "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(182, 210, 246, 0.14) 24%, rgba(128, 174, 236, 0.34) 44%, rgba(62, 118, 200, 0.58) 64%, rgba(22, 62, 134, 0.84) 82%, rgba(11, 38, 84, 0.96) 94%, #0a234e 100%)",
+              // Lock full-width bottom edge (including left/right corners) cleanly into Footer.tsx (#0a234e)
+              "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(10, 35, 78, 0) 76%, #0a234e 100%)",
+              // Half-radial dome (#0a234e core -> #0e76ff -> #38bdf8 sky rim -> transparent white)
+              "radial-gradient(ellipse 58% 96% at 50% 100%, #0a234e 0%, #0f4c9c 26%, #0e76ff 46%, #38bdf8 66%, rgba(186, 230, 253, 0.32) 82%, transparent 100%)",
             ].join(", "),
           }}
-        >
-          {/* Left curved sapphire aura mirroring Footer.tsx */}
-          <div
-            className="absolute -bottom-32 -left-24 w-[62vw] h-[280px] rounded-full blur-[110px] opacity-50"
-            style={{
-              background: "radial-gradient(circle, #2a6ad0 0%, #103d85 56%, transparent 100%)",
-            }}
-          />
-          {/* Right curved sapphire aura mirroring Footer.tsx */}
-          <div
-            className="absolute -bottom-32 -right-24 w-[62vw] h-[280px] rounded-full blur-[110px] opacity-50"
-            style={{
-              background: "radial-gradient(circle, #2563c4 0%, #0e3a82 56%, transparent 100%)",
-            }}
-          />
-          {/* Pixel-lock exact bottom edge to Footer.tsx (#0a234e) */}
-          <div
-            className="absolute inset-x-0 bottom-0 h-[72px]"
-            style={{
-              background: "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, #0a234e 100%)",
-            }}
-          />
-        </div>
+        />
       </div>
 
       <div className="relative z-10 flex-1 w-full max-w-[1440px] mx-auto">
@@ -512,8 +475,8 @@ export default function EventsPage() {
           </>
         )}
 
-        {/* Closing Scroll-Scrubbed Statement sitting cleanly above silky cobalt footer horizon */}
-        <div className="pt-8 pb-56 md:pb-72">
+        {/* Closing Scroll-Scrubbed Statement sitting cleanly above half-radial dome */}
+        <div className="pt-8 pb-60 md:pb-80">
           <ScrollTextReveal
             tone="light"
             text="From late-night hackathons and industry visits to competitive sports and cultural stages, every academic season brings the department together."
