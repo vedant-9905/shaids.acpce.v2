@@ -31,27 +31,27 @@ const LEADERSHIP_MESSAGES: LeadershipMessage[] = [
     photo: "/images/principal.png",
     objectPosition: "58% 22%",
     leadQuote:
-      "Our Main Aim is to Create, Nurture and Shape Technical Professionals with Skills to face the ever changing social, economical and technical landscape of our country.",
+      "Our main aim is to create, nurture and shape technical professionals with skills to face the ever changing social, economical and technical landscape of our country.",
     bodyQuote:
-      "We provide high-end undergraduate Education and Research Opportunities in new Frontiers of Engineering and Technology. We provide opportunities for Students to Interact with Experts from the Industry through Guest Lectures, Industrial Visits and Vocational Training (Internships). We have excellent Faculty, State-of-the-art infrastructure and Laboratories. Spacious campus, digital library and peaceful atmosphere ensures that learning becomes a wonderful Experience.",
+      "We provide high-end undergraduate education and research opportunities in new frontiers of Engineering and Technology. We provide opportunities to the students for interaction with the experts from the industry through Guest Lectures, Industrial Visits, Vocational Training (internship). We have excellent faculty, state-of-the-art infrastructure and laboratories. Spacious campus, digital library and peaceful atmosphere ensures that learning becomes a wonderful experience.",
   },
   {
     id: "hod",
-    name: "Mrs. Shilpali Bansu",
-    role: "HEAD OF DEPARTMENT & ASSISTANT PROFESSOR, AI & DS",
+    name: "Prof. Shilpali P. Bansu",
+    role: "HEAD OF DEPARTMENT & ASSISTANT PROFESSOR, AI & DS (BE, ME)",
     title: "Head of Department (HoD) Message",
     photo: "/images/hod.png",
     objectPosition: "50% 18%",
     leadQuote:
-      "Welcome to the Department of Artificial Intelligence and Data Science at A. C. Patil College of Engineering. Our department is dedicated to nurturing innovative thinkers, skilled data engineers, and ethical AI professionals.",
+      "Welcome to the Department of Artificial Intelligence and Data Science!! As the Head of this department, established in 2020-21, I am happy to welcome you. Our goal is to provide top-quality education and encourage innovative research in AI and data science.",
     bodyQuote:
-      "Through cutting-edge laboratory training, industry collaborations, research publications, and annual publications like our departmental magazine SIGMOID, we showcase the remarkable achievements and technical excellence of our students and faculty. I invite you to explore our vibrant department and join us in shaping a smarter, data-driven future.",
+      "We want to give our students the skills and knowledge they need to succeed in today's tech-driven world. AI and data science are changing many industries and parts of our lives. Our courses mix strong theoretical knowledge with practical applications, preparing our students to face real-world challenges and become future leaders. Our modern facilities and resources help students work on hands-on projects and cutting-edge research. Our faculty consists of experienced educators and researchers who love their fields and are dedicated to mentoring the next generation of AI and data science professionals. They have expertise in various areas like machine learning, big data, and natural language processing, ensuring our students get a well-rounded and current education. We are proud of our diverse and vibrant community, where students, faculty, and staff collaborate to create a supportive environment that promotes learning, innovation, and personal growth. Whether you are a prospective student, or current student, we invite you to explore the opportunities in our department. Thank you for your interest in the Department of Artificial Intelligence and Data Science. We look forward to your participation and contributions to the exciting world of AI and data science.",
   },
   {
     id: "president",
-    name: "Mihir Gosavi",
-    role: "PRESIDENT, SHAIDS STUDENT COMMITTEE",
-    title: "Student Committee President's Message",
+    name: "Jay Nagavkar",
+    role: "PRESIDENT, SHAIDS",
+    title: "SHAIDS President's Message",
     photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80",
     objectPosition: "50% 22%",
     leadQuote:
@@ -59,13 +59,23 @@ const LEADERSHIP_MESSAGES: LeadershipMessage[] = [
   },
   {
     id: "vice-president",
-    name: "Tanay Kotian",
-    role: "VICE-PRESIDENT, SHAIDS STUDENT COMMITTEE",
-    title: "Student Committee Vice President's Message",
+    name: "Atharva Mule",
+    role: "VICE PRESIDENT, SHAIDS",
+    title: "SHAIDS Vice President's Message",
     photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&q=80",
     objectPosition: "50% 20%",
     leadQuote:
       "As Vice President, my focus was on seamless event execution, workshop organization, and fostering student welfare across all batches in AI & DS.",
+  },
+  {
+    id: "technical-secretary",
+    name: "Vedant Mahamunkar",
+    role: "TECHNICAL SECRETARY, SHAIDS",
+    title: "SHAIDS Technical Secretary's Message",
+    photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80",
+    objectPosition: "50% 20%",
+    leadQuote:
+      "As Technical Secretary of SHAIDS, my goal has been to bridge classroom learning with real-world engineering—through hands-on technical workshops, coding initiatives, and building digital platforms that empower every student in the AI & DS department.",
   },
 ];
 
