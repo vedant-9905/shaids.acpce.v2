@@ -8,6 +8,7 @@ import { ArrowLeft, Plus, X } from "lucide-react";
 import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/AcademicYearSelector";
 import PageAtmosphericBackdrop from "@/components/PageAtmosphericBackdrop";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
+import TextReveal from "@/components/TextReveal";
 import { useContent, type FestSubEvent } from "@/context/content-context";
 import { useCurrentAcademicYear } from "@/lib/use-academic-year";
 import { useDialogBehavior } from "@/lib/use-dialog";
@@ -112,12 +113,11 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
 
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
             <div>
-              <h1
-                className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-white"
-                style={{ fontSize: "clamp(2.25rem, 6.2vw, 4.5rem)" }}
-              >
-                {config.title}
-              </h1>
+              <TextReveal
+                text={config.title}
+                as="h1"
+                className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-white text-[clamp(2.25rem,6.2vw,4.5rem)]"
+              />
               <p className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
                 {config.description}
               </p>

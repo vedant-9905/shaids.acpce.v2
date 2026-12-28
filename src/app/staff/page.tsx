@@ -3,6 +3,7 @@
 import SharpLinkPersonCard from "@/components/SharpLinkPersonCard";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
 import PageAtmosphericBackdrop from "@/components/PageAtmosphericBackdrop";
+import TextReveal from "@/components/TextReveal";
 import { useContent } from "@/context/content-context";
 import { DEFAULT_STAFF } from "@/lib/fallback-content";
 import { isSupabaseConfigured } from "@/lib/supabase";
@@ -29,12 +30,11 @@ export default function StaffPage() {
       <div className="relative z-10 w-full max-w-[1440px] mx-auto">
         {/* Top Editorial Heading Band */}
         <header className="pb-12 md:pb-16 border-b border-dotted border-white/[0.16]">
-          <h1
-            className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-white"
-            style={{ fontSize: "clamp(2.25rem, 6.2vw, 4.5rem)" }}
-          >
-            Faculty &amp; Staff
-          </h1>
+          <TextReveal
+            text="Faculty & Staff"
+            as="h1"
+            className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-white text-[clamp(2.25rem,6.2vw,4.5rem)]"
+          />
           <p className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
             The guiding forces and academic mentors who empower our students to innovate and excel
             in AI &amp; Data Science.

@@ -6,6 +6,7 @@ import { ArrowUpRight, Download, Plus, Search } from "lucide-react";
 import FilterStrip from "@/components/FilterStrip";
 import PageAtmosphericBackdrop from "@/components/PageAtmosphericBackdrop";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
+import TextReveal from "@/components/TextReveal";
 import { useContent } from "@/context/content-context";
 import { DEFAULT_RESOURCES } from "@/lib/fallback-content";
 import { isSupabaseConfigured } from "@/lib/supabase";
@@ -63,12 +64,11 @@ export default function ResourcesPage() {
       <div className="relative z-10 w-full max-w-[1440px] mx-auto">
         {/* Top Editorial Heading Band (Matches /staff exactly) */}
         <header className="pb-12 md:pb-16 border-b border-dotted border-white/[0.16]">
-          <h1
-            className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-white"
-            style={{ fontSize: "clamp(2.25rem, 6.2vw, 4.5rem)" }}
-          >
-            Student Resources
-          </h1>
+          <TextReveal
+            text="Student Resources"
+            as="h1"
+            className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-white text-[clamp(2.25rem,6.2vw,4.5rem)]"
+          />
           <p className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
             Curated tools, lecture notes, lab manuals, and roadmaps to help you ace exams and
             accelerate your build journey in AI &amp; Data Science.

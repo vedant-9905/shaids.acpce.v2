@@ -5,6 +5,7 @@ import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/Acade
 import SharpLinkPersonCard from "@/components/SharpLinkPersonCard";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
 import PageAtmosphericBackdrop from "@/components/PageAtmosphericBackdrop";
+import TextReveal from "@/components/TextReveal";
 import { useContent } from "@/context/content-context";
 import { DEFAULT_TEAM } from "@/lib/fallback-content";
 import { isSupabaseConfigured } from "@/lib/supabase";
@@ -60,9 +61,9 @@ export default function TeamPage() {
                 className="font-sans font-normal tracking-[-0.04em] leading-[1.02] text-white"
                 style={{ fontSize: "clamp(2.25rem, 6.2vw, 4.5rem)" }}
               >
-                Meet the minds behind{" "}
+                <TextReveal text="Meet the minds behind" as="span" />
                 <span className="shaids-spectrum-text font-bold tracking-[-0.03em]">
-                  SHAIDS
+                  <TextReveal text="SHAIDS" as="span" delay={0.18} />
                 </span>
               </h1>
               <p className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">

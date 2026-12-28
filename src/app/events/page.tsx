@@ -7,6 +7,7 @@ import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/Acade
 import FilterStrip from "@/components/FilterStrip";
 import PageAtmosphericBackdrop from "@/components/PageAtmosphericBackdrop";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
+import TextReveal from "@/components/TextReveal";
 import { isEventCompleted, useContent } from "@/context/content-context";
 import { useCurrentAcademicYear } from "@/lib/use-academic-year";
 import {
@@ -128,12 +129,11 @@ export default function EventsPage() {
         <header className="pb-12 md:pb-16 border-b border-dotted border-white/[0.16]">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-5">
             <div>
-              <h1
-                className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-white"
-                style={{ fontSize: "clamp(2.25rem, 6.2vw, 4.5rem)" }}
-              >
-                Events &amp; Fests
-              </h1>
+              <TextReveal
+                text="Events & Fests"
+                as="h1"
+                className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-white text-[clamp(2.25rem,6.2vw,4.5rem)]"
+              />
               <p className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
                 Workshops, hackathons, industrial visits, and annual flagship festivals across AI
                 &amp; Data Science at ACPCE.
@@ -181,12 +181,12 @@ export default function EventsPage() {
                     style={
                       isBlue
                         ? {
-                            background:
-                              "linear-gradient(180deg, #dcebff 0%, #7cb2ef 46%, #0d449b 100%)",
-                          }
+                          background:
+                            "linear-gradient(180deg, #dcebff 0%, #7cb2ef 46%, #0d449b 100%)",
+                        }
                         : {
-                            backgroundColor: "#f6f8fb",
-                          }
+                          backgroundColor: "#f6f8fb",
+                        }
                     }
                   >
                     <div
@@ -205,23 +205,20 @@ export default function EventsPage() {
                     />
                     <div className="relative z-10 flex items-center justify-between">
                       <span
-                        className={`font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] ${
-                          isBlue ? "text-[#082454]/80" : "text-[#0a1426]/65"
-                        }`}
+                        className={`font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] ${isBlue ? "text-[#082454]/80" : "text-[#0a1426]/65"
+                          }`}
                       >
                         {fest.index}
                       </span>
                       <Icon
-                        className={`w-5 h-5 ${
-                          isBlue ? "text-[#082454]/85" : "text-[#0a1426]/75"
-                        } group-hover:scale-105 transition-transform`}
+                        className={`w-5 h-5 ${isBlue ? "text-[#082454]/85" : "text-[#0a1426]/75"
+                          } group-hover:scale-105 transition-transform`}
                         aria-hidden="true"
                       />
                     </div>
                     <span
-                      className={`relative z-10 font-sans text-[28px] xl:text-[32px] font-normal tracking-[-0.04em] leading-none ${
-                        isBlue ? "text-white" : "text-[#0a1426]"
-                      }`}
+                      className={`relative z-10 font-sans text-[28px] xl:text-[32px] font-normal tracking-[-0.04em] leading-none ${isBlue ? "text-white" : "text-[#0a1426]"
+                        }`}
                     >
                       {fest.title.replace(" 2026", "")}
                     </span>
@@ -286,9 +283,8 @@ export default function EventsPage() {
           <>
             {/* Upcoming & Live: Unboxed Dotted Blueprint List */}
             <section
-              className={`py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 ${
-                pastEvents.length > 0 ? "border-b border-dotted border-white/[0.16]" : ""
-              }`}
+              className={`py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 ${pastEvents.length > 0 ? "border-b border-dotted border-white/[0.16]" : ""
+                }`}
             >
               <div className="lg:col-span-3">
                 <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">

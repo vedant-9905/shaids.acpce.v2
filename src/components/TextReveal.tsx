@@ -171,11 +171,19 @@ export default function TextReveal({
                   <motion.span
                     key={charIndex}
                     variants={CHAR_VARIANTS}
-                    className={`inline-block transform-gpu transition-colors duration-150 ${
-                      isScrambling ? "text-[#0e76ff] font-mono font-bold" : ""
-                    }`}
+                    className="relative inline-block transform-gpu"
                   >
-                    {activeGlyph ?? char}
+                    <span className={isScrambling ? "opacity-0" : undefined}>
+                      {char}
+                    </span>
+                    {isScrambling && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 flex items-center justify-center text-[#0e76ff] font-mono font-bold pointer-events-none select-none overflow-visible"
+                      >
+                        {activeGlyph}
+                      </span>
+                    )}
                   </motion.span>
                 );
               })}
