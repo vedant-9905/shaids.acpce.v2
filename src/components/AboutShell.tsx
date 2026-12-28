@@ -13,7 +13,7 @@ const ABOUT_TABS = [
 ] as const;
 
 const DOME_STOPS =
-  "#000000 0%, #01040c 10%, #030a1a 18%, #051128 26%, #07193a 34%, #09214a 41%, #0b2a5d 48%, #0d3472 54%, #10408c 60%, #144ea4 66%, #1b5ec0 71%, #256ed4 76%, #3c82e1 81%, #5c99e9 85%, #84b4f3 89%, #aed0fa 93%, #d6e7fd 96.5%, #f7f7f5 100%";
+  "#000000 0%, #01040c 10%, #030a1a 18%, #051128 26%, #07193a 35%, #09214a 43%, #0b2a5d 51%, #0d3472 58%, #10408c 65%, #144ea4 71%, #1b5ec0 77%, #256ed4 82.5%, #3c82e1 87.5%, #6aa4ec 92%, #b4d4fb 96%, #f7f7f5 100%";
 
 export default function AboutShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();

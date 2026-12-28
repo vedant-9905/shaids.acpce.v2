@@ -85,7 +85,7 @@ export default function ShaidsMedallion3D() {
     const rect = host.getBoundingClientRect();
     const initialW = Math.max(1, rect.width);
     const initialH = Math.max(1, rect.height);
-    const getCameraZ = (w: number) => (w < 560 ? 9.2 : w < 900 ? 8.2 : 7.4);
+    const getCameraZ = (w: number) => (w < 560 ? 6.8 : w < 900 ? 6.0 : 5.4);
 
     renderer.setSize(initialW, initialH, false);
     renderer.domElement.style.width = "100%";
@@ -95,7 +95,7 @@ export default function ShaidsMedallion3D() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(32, initialW / initialH, 0.1, 100);
-    camera.position.set(0, 0.05, getCameraZ(initialW));
+    camera.position.set(0, 0, getCameraZ(initialW));
 
     // Procedural studio environment for crisp chrome reflections (zero external asset requests)
     const pmrem = new THREE.PMREMGenerator(renderer);
@@ -149,7 +149,6 @@ export default function ShaidsMedallion3D() {
 
     // Master Medallion Assembly (sleek balanced coin proportions)
     const rootGroup = new THREE.Group();
-    rootGroup.position.y = 0.08;
     scene.add(rootGroup);
 
     const coinGroup = new THREE.Group();
@@ -512,7 +511,7 @@ export default function ShaidsMedallion3D() {
   }
 
   return (
-    <div className="relative w-full h-[380px] sm:h-[440px] md:h-[500px]">
+    <div className="relative w-full h-[300px] sm:h-[340px] md:h-[380px]">
       {/* Flanking Unboxed Editorial Telemetry Specs (Desktop) */}
       <div
         aria-hidden="true"

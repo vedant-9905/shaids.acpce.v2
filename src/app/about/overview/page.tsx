@@ -133,7 +133,7 @@ export default function AboutOverviewPage() {
         data-theme="dark"
         className="w-full grid grid-cols-1 md:grid-cols-12 border-b border-dotted border-white/[0.16]"
       >
-        <div className="md:col-span-6 px-6 sm:px-8 md:px-10 pt-12 pb-20 md:pt-14 md:pb-24 border-b md:border-b-0 md:border-r border-dotted border-white/[0.14]">
+        <div className="md:col-span-6 px-6 sm:px-8 md:px-10 py-12 md:py-16 border-b md:border-b-0 md:border-r border-dotted border-white/[0.14]">
           <div className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#8ec5ff] mb-5 flex items-center gap-2">
             <span className="w-[5px] h-[5px] bg-[#0e76ff]" aria-hidden="true" />
             DEPARTMENT VISION
@@ -146,7 +146,7 @@ export default function AboutOverviewPage() {
           />
         </div>
 
-        <div className="md:col-span-6 px-6 sm:px-8 md:px-10 pt-12 pb-20 md:pt-14 md:pb-24">
+        <div className="md:col-span-6 px-6 sm:px-8 md:px-10 py-12 md:py-16">
           <div className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#8ec5ff] mb-5 flex items-center gap-2">
             <span className="w-[5px] h-[5px] bg-[#0e76ff]" aria-hidden="true" />
             DEPARTMENT MISSION
@@ -196,7 +196,7 @@ export default function AboutOverviewPage() {
       <section
         data-theme="light"
         data-medallion-band
-        className="relative w-full flex items-center justify-center overflow-hidden py-4 md:py-6"
+        className="relative w-full flex items-center justify-center overflow-hidden py-2 md:py-3"
       >
         <ShaidsMedallion3D />
       </section>
@@ -204,7 +204,7 @@ export default function AboutOverviewPage() {
       {/* 5. Core Technical Domains (Left Rail + 4-Column Unboxed Blueprint Grid) */}
       <section
         data-theme="dark"
-        className="w-full grid grid-cols-1 lg:grid-cols-12 border-t border-b border-dotted border-white/[0.16] pt-20 pb-14 md:pt-24 md:pb-20"
+        className="w-full grid grid-cols-1 lg:grid-cols-12 border-t border-b border-dotted border-white/[0.16] py-12 md:py-16"
       >
         <div className="lg:col-span-3 px-6 sm:px-8 pb-8 lg:pb-0">
           <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
