@@ -84,22 +84,17 @@ const STATS = [
 export default function AboutOverviewPage() {
   return (
     <div className="flex flex-col">
-      {/* 1. Scroll-Scrubbed Reading Band over unified white canvas */}
-      <section data-theme="light" className="w-full overflow-hidden text-[#05080f]">
+      {/* 1. Scroll-Scrubbed Reading Band over top black-to-blue half-radial dome */}
+      <section data-theme="dark" className="w-full overflow-hidden text-white">
         <ScrollTextReveal
-          tone="light"
+          tone="dark"
           badge="DEPARTMENT OVERVIEW"
           showProgressRule
           text="The Department of Artificial Intelligence & Data Science was established in 2021 with an initial intake of 60 students and expanded to 120 students from A.Y. 2024–25. Committed to strong theoretical foundations paired with hands-on laboratory learning, our faculty, modern labs, and student community drive innovation across Machine Learning, Deep Learning, Computer Vision, and emerging AI technologies."
         />
-
-        {/* 2. Atmospheric 3D Emblem Centerpiece floating over white-to-blue canvas */}
-        <div className="relative w-full flex items-center justify-center overflow-hidden">
-          <ShaidsMedallion3D />
-        </div>
       </section>
 
-      {/* 3. Unboxed Blueprint Metrics Strip (Seamless Transition Into Royal Blue) */}
+      {/* 2. Unboxed Blueprint Metrics Strip */}
       <section
         data-theme="dark"
         className="w-full grid grid-cols-1 sm:grid-cols-3 border-t border-b border-dotted border-white/20"
@@ -197,10 +192,18 @@ export default function AboutOverviewPage() {
         </div>
       </section>
 
+      {/* 4. 3D Emblem Centerpiece floating dead-center in the off-white band between both domes */}
+      <section
+        data-theme="light"
+        className="relative w-full flex items-center justify-center overflow-hidden py-14 md:py-20"
+      >
+        <ShaidsMedallion3D />
+      </section>
+
       {/* 5. Core Technical Domains (Left Rail + 4-Column Unboxed Blueprint Grid) */}
       <section
         data-theme="dark"
-        className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-dotted border-white/[0.16] py-14 md:py-20"
+        className="w-full grid grid-cols-1 lg:grid-cols-12 border-t border-b border-dotted border-white/[0.16] py-14 md:py-20"
       >
         <div className="lg:col-span-3 px-6 sm:px-8 pb-8 lg:pb-0">
           <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">

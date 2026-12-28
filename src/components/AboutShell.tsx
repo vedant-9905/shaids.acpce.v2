@@ -29,7 +29,7 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
         >
           {/* Top downward-facing half-radial dome (exact mirror of bottom dome) */}
           <div
-            className="absolute inset-x-0 top-0 h-[40%]"
+            className="absolute inset-x-0 top-0 h-[42%]"
             style={{
               backgroundImage: [
                 "radial-gradient(ellipse 68% 42% at 50% 0%, #000000 0%, rgba(2, 8, 22, 0.82) 38%, rgba(7, 30, 70, 0.34) 70%, transparent 100%)",
@@ -40,7 +40,7 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
 
           {/* Bottom upward-facing half-radial dome (exact mirror of top dome) */}
           <div
-            className="absolute inset-x-0 bottom-0 h-[40%]"
+            className="absolute inset-x-0 bottom-0 h-[42%]"
             style={{
               backgroundImage: [
                 "radial-gradient(ellipse 68% 42% at 50% 100%, #000000 0%, rgba(2, 8, 22, 0.82) 38%, rgba(7, 30, 70, 0.34) 70%, transparent 100%)",
