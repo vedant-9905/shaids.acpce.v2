@@ -123,25 +123,17 @@ export default function EventsPage() {
         backgroundImage: "linear-gradient(180deg, #f7f7f5 0%, #f3f3f3 28%, #eaf0f6 100%)",
       }}
     >
-      {/* Ultra-Smooth Blurred Half-Radial Dome Deepening to Obsidian Black */}
+      {/* Ultra-Smooth Blurred Half-Radial Dome with Centered Dark Pool */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div
           className="half-radial absolute -inset-x-[12%] top-[135px] md:top-[175px] -bottom-16 blur-[64px] md:blur-[84px]"
           style={{
             backgroundImage: [
-              // Cosine-eased lower darkening all the way to pure obsidian black (#000000)
-              "linear-gradient(180deg, rgba(0, 2, 8, 0) 0%, rgba(0, 2, 8, 0) 38%, rgba(3, 12, 32, 0.12) 48%, rgba(2, 9, 24, 0.28) 58%, rgba(1, 6, 18, 0.48) 68%, rgba(1, 4, 12, 0.70) 78%, rgba(0, 2, 8, 0.88) 88%, #000000 100%)",
-              // 18-stop silky brand-blue half-radial dome deepening into pure black core
-              "radial-gradient(ellipse 106% 96% at 50% 96%, #000000 0%, #01040a 8%, #020816 16%, #051636 24%, #071e46 32%, #0a2a5e 40%, #0d3a80 47%, #1250a8 54%, #1062cf 60%, #0e76ff 66%, #2b86ff 71%, #4d99ff 76%, #73afff 81%, #99c5ff 85%, rgba(153, 197, 255, 0.72) 89%, rgba(153, 197, 255, 0.44) 93%, rgba(153, 197, 255, 0.20) 96%, rgba(153, 197, 255, 0) 100%)",
+              // Soft abyssal black pool focused in bottom-center only (wings stay rich blue)
+              "radial-gradient(ellipse 46% 42% at 50% 100%, rgba(1, 4, 12, 0.92) 0%, rgba(2, 8, 22, 0.62) 40%, rgba(4, 16, 40, 0.24) 70%, transparent 100%)",
+              // 14-stop silky brand-blue half-radial dome keeping royal cobalt alive across both sides
+              "radial-gradient(ellipse 106% 96% at 50% 96%, #071e46 0%, #0a234e 16%, #0d3a80 30%, #1250a8 44%, #1062cf 54%, #0e76ff 62%, #2b86ff 68%, #4d99ff 74%, #73afff 80%, #99c5ff 85%, rgba(153, 197, 255, 0.72) 89%, rgba(153, 197, 255, 0.44) 93%, rgba(153, 197, 255, 0.20) 96%, rgba(153, 197, 255, 0) 100%)",
             ].join(", "),
-          }}
-        />
-        {/* Smooth bottom-edge lock down to pure black (#000000) */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-32"
-          style={{
-            backgroundImage:
-              "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(1, 3, 9, 0.34) 38%, rgba(0, 1, 4, 0.76) 72%, #000000 100%)",
           }}
         />
       </div>
