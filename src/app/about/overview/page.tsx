@@ -13,7 +13,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Department Overview",
   description:
-    "Established in 2021 with an expanded 120 intake — vision, mission, technical domains, PEOs, and PSOs of AI & DS at ACPCE.",
+    "Established in 2021 with an expanded 120 intake — vision, mission, technical domains, PEOs, PSOs, and Program Outcomes (PO 1–PO 11) of AI & DS at ACPCE.",
   path: "/about/overview",
 });
 
@@ -21,15 +21,10 @@ const PEOS = [
   {
     number: "PEO 1",
     title: "Lifelong Learning & Technological Adaptation",
-    desc: "To engage in lifelong learning adapt with rapidly changing technologies in the field of Artificial Intelligence & Data Science.",
+    desc: "To engage in lifelong learning to adapt with rapidly changing technologies in the field of Artificial Intelligence & Data Science.",
   },
   {
     number: "PEO 2",
-    title: "Effective Teamwork & Ethical Responsibility",
-    desc: "To work effectively in team and exhibit ethical responsibilities.",
-  },
-  {
-    number: "PEO 3",
     title: "Multidisciplinary AI Systems Implementation",
     desc: "To enhance proficiency across multidisciplinary domains of engineering for the effective implementation of AI systems.",
   },
@@ -38,13 +33,71 @@ const PEOS = [
 const PSOS = [
   {
     number: "PSO 1",
-    title: "Programming Science & Data Insights",
-    desc: "Exhibit proficiency of programming science, and security while extracting insights from the principles of Artificial Intelligence and Data science.",
+    title: "Programming, Data Science & Security",
+    desc: "Exhibit proficiency in programming, data science, and security, while extracting insights from the principles of Artificial Intelligence and data science.",
   },
   {
     number: "PSO 2",
     title: "Engineering Practices & System Enhancement",
-    desc: "Apply professional engineering practices, development, implementation and enhancement in AI systems.",
+    desc: "Apply professional engineering practices and strategies for the design, development, implementation & enhancement in AI systems.",
+  },
+];
+
+const POS = [
+  {
+    number: "PO 1",
+    title: "Engineering Knowledge",
+    desc: "Apply knowledge of mathematics, natural science, computing, engineering fundamentals and an engineering specialization as specified in WK1 to WK4 respectively to develop the solution of complex engineering problems.",
+  },
+  {
+    number: "PO 2",
+    title: "Problem Analysis",
+    desc: "Identify, formulate, review research literature and analyze complex engineering problems reaching substantiated conclusions with consideration for sustainable development. (WK1 to WK4)",
+  },
+  {
+    number: "PO 3",
+    title: "Design/Development of Solutions",
+    desc: "Design creative solutions for complex engineering problems and design/develop systems/components/processes to meet identified needs with consideration for the public health and safety, whole-life cost, net zero carbon, culture, society and environment as required. (WK5)",
+  },
+  {
+    number: "PO 4",
+    title: "Conduct Investigations of Complex Problems",
+    desc: "Conduct investigations of complex engineering problems using research-based knowledge including design of experiments, modelling, analysis & interpretation of data to provide valid conclusions. (WK8)",
+  },
+  {
+    number: "PO 5",
+    title: "The Engineer Tool Usage",
+    desc: "Create, select and apply appropriate techniques, resources and modern engineering & IT tools, including prediction and modelling recognizing their limitations to solve complex engineering problems. (WK2 and WK6)",
+  },
+  {
+    number: "PO 6",
+    title: "The Engineer and The World",
+    desc: "Analyze and evaluate societal and environmental aspects while solving complex engineering problems for its impact on sustainability with reference to economy, health, safety, legal framework, culture and environment. (WK1, WK5, and WK7)",
+  },
+  {
+    number: "PO 7",
+    title: "Ethics",
+    desc: "Apply ethical principles and commit to professional ethics, human values, diversity and inclusion; adhere to national & international laws. (WK9)",
+  },
+  {
+    number: "PO 8",
+    title: "Individual and Collaborative Team Work",
+    desc: "Function effectively as an individual, and as a member or leader in diverse/multi-disciplinary teams.",
+  },
+  {
+    number: "PO 9",
+    title: "Communication",
+    desc: "Communicate effectively and inclusively within the engineering community and society at large, such as being able to comprehend and write effective reports and design documentation, make effective presentations considering cultural, language, and learning differences.",
+  },
+  {
+    number: "PO 10",
+    title: "Project Management and Finance",
+    desc: "Apply knowledge and understanding of engineering management principles and economic decision-making and apply these to one's own work, as a member and leader in a team, and to manage projects and in multidisciplinary environments.",
+  },
+  {
+    number: "PO 11",
+    title: "Life-Long Learning",
+    desc: "Recognize the need for, and have the preparation and ability for i) independent and life-long learning ii) adaptability to new and emerging technologies and iii) critical thinking in the broadest context of technological change. (WK8)",
   },
 ];
 
@@ -84,14 +137,30 @@ const STATS = [
 export default function AboutOverviewPage() {
   return (
     <div className="flex flex-col">
-      {/* 1. Scroll-Scrubbed Reading Band over top black-to-blue half-radial dome */}
+      {/* 1. About Department (All 3 Paragraphs) over top black-to-blue half-radial dome */}
       <section data-theme="dark" className="w-full overflow-hidden text-white">
         <ScrollTextReveal
           tone="dark"
-          badge="DEPARTMENT OVERVIEW"
+          badge="ABOUT DEPARTMENT"
           showProgressRule
-          text="The Department of Artificial Intelligence & Data Science was established in 2021 with an initial intake of 60 students and expanded to 120 students from A.Y. 2024–25. Committed to strong theoretical foundations paired with hands-on laboratory learning, our faculty, modern labs, and student community drive innovation across Machine Learning, Deep Learning, Computer Vision, and emerging AI technologies."
+          text="The Department of Artificial Intelligence & Data Science (AI&DS) was established in 2021 with an initial intake of 60 students. In recognition of the growing demand for AI professionals and the department's steady academic progress, the intake was expanded to 120 students from the Academic Year 2024–25."
+          className="!pb-8 md:!pb-10"
         />
+
+        <div className="max-w-[920px] pb-12 md:pb-16 space-y-5 text-[15.5px] md:text-[17px] text-[#eaf0f6]/88 leading-[1.65]">
+          <p>
+            The department is committed to providing quality education in Artificial Intelligence,
+            Machine Learning, Data Science, Deep Learning, Computer Vision, and emerging
+            technologies through an industry-oriented curriculum that combines strong theoretical
+            foundations with practical learning.
+          </p>
+          <p>
+            Supported by modern laboratories and a team of qualified, dedicated faculty members, the
+            department fosters innovation, research, technical excellence, and holistic student
+            development. Students actively participate in projects, internships, workshops, seminars,
+            hackathons, coding competitions, certification programs, and research activities.
+          </p>
+        </div>
       </section>
 
       {/* 2. Unboxed Blueprint Metrics Strip */}
@@ -128,7 +197,7 @@ export default function AboutOverviewPage() {
         ))}
       </section>
 
-      {/* 4. Vision & Mission Blueprint Grid */}
+      {/* 3. Vision & Mission Blueprint Grid */}
       <section
         data-theme="dark"
         className="w-full grid grid-cols-1 md:grid-cols-12 border-b border-dotted border-white/[0.16]"
@@ -192,7 +261,7 @@ export default function AboutOverviewPage() {
         </div>
       </section>
 
-      {/* 4. 3D Emblem Centerpiece pinned dead-center between the exact edges of both domes */}
+      {/* 4. 3D Emblem Centerpiece pinned dead-center between both mirrored half-radial domes */}
       <section
         data-theme="light"
         data-medallion-band
@@ -248,13 +317,13 @@ export default function AboutOverviewPage() {
         className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-dotted border-white/[0.16]"
       >
         <div className="lg:col-span-6 px-6 sm:px-8 md:px-10 py-14 md:py-16 border-b lg:border-b-0 lg:border-r border-dotted border-white/[0.14] space-y-6">
-          <div className="flex items-baseline justify-between gap-4">
+          <div className="space-y-2">
             <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
-              Program Educational Objectives
+              Program Educational Objectives (PEOs)
             </h2>
-            <span className="font-mono text-[11px] text-[#8ec5ff] shrink-0">
-              {PEOS.length} PEOs
-            </span>
+            <p className="text-[14px] text-[#b9cde6]/80 leading-relaxed">
+              After successful completion of the program, the graduates will be able to:
+            </p>
           </div>
           <div className="divide-y divide-dotted divide-white/[0.14]">
             {PEOS.map((peo) => (
@@ -265,7 +334,7 @@ export default function AboutOverviewPage() {
                 <h3 className="font-sans text-[17px] font-medium text-white">
                   {peo.title}
                 </h3>
-                <p className="text-[13.5px] text-[#9aa9bc] leading-[1.55]">
+                <p className="text-[13.5px] text-[#b9cde6]/80 leading-[1.55]">
                   {peo.desc}
                 </p>
               </div>
@@ -274,14 +343,9 @@ export default function AboutOverviewPage() {
         </div>
 
         <div className="lg:col-span-6 px-6 sm:px-8 md:px-10 py-14 md:py-16 space-y-6">
-          <div className="flex items-baseline justify-between gap-4">
-            <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
-              Program Specific Outcomes
-            </h2>
-            <span className="font-mono text-[11px] text-[#8ec5ff] shrink-0">
-              {PSOS.length} PSOs
-            </span>
-          </div>
+          <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
+            Program Specific Outcomes (PSOs)
+          </h2>
           <div className="divide-y divide-dotted divide-white/[0.14]">
             {PSOS.map((pso) => (
               <div key={pso.number} className="py-5 first:pt-2 space-y-1.5">
@@ -291,7 +355,7 @@ export default function AboutOverviewPage() {
                 <h3 className="font-sans text-[17px] font-medium text-white">
                   {pso.title}
                 </h3>
-                <p className="text-[13.5px] text-[#9aa9bc] leading-[1.55]">
+                <p className="text-[13.5px] text-[#b9cde6]/80 leading-[1.55]">
                   {pso.desc}
                 </p>
               </div>
@@ -300,8 +364,48 @@ export default function AboutOverviewPage() {
         </div>
       </section>
 
-      {/* 7. Closing Scroll-Scrubbed Statement balanced so 3D medallion sits dead-center vertically */}
-      <div className="w-full px-6 sm:px-8 md:px-10 pt-10 pb-28 md:pb-36">
+      {/* 7. Program Outcomes (PO 1 – PO 11) */}
+      <section
+        data-theme="dark"
+        className="w-full px-6 sm:px-8 md:px-10 py-14 md:py-16 border-b border-dotted border-white/[0.16] space-y-10"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+          <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
+            Program Outcomes (POs)
+          </h2>
+          <p className="font-mono text-[10.5px] uppercase tracking-[1.4px] text-[#8ec5ff]">
+            11 Graduate Attributes (PO 1 – PO 11)
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-8">
+          {POS.map((po, idx) => (
+            <div
+              key={po.number}
+              className={`relative pt-5 border-t border-dotted border-white/[0.16] space-y-1.5 ${
+                idx === POS.length - 1 ? "md:col-span-2" : ""
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-[-3px] left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+              />
+              <span className="font-mono text-[10.5px] font-bold tracking-[1.4px] text-[#0e76ff]">
+                {po.number}
+              </span>
+              <h3 className="font-sans text-[17px] font-medium text-white">
+                {po.title}
+              </h3>
+              <p className="text-[13.5px] text-[#b9cde6]/80 leading-[1.6]">
+                {po.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 8. Closing Scroll-Scrubbed Statement */}
+      <div className="w-full px-6 sm:px-8 md:px-10 pt-10 pb-20 md:pb-24">
         <ScrollTextReveal
           tone="dark"
           text="SHAIDS is shaped by students and mentors building the AI & Data Science community at ACPCE. Our focus is curiosity, engineering rigor, ethics, and real-world impact."
