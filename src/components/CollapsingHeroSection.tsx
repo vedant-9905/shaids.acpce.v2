@@ -194,7 +194,7 @@ export default function CollapsingHeroSection() {
           </div>
 
           {/* Bottom Institution Label + News Card */}
-          <CopyReveal as="div" delay={0.26} className="relative z-10 flex flex-col gap-4 w-full">
+          <div className="relative z-10 flex flex-col gap-4 w-full">
             <div className="w-full sm:max-w-sm bg-[#262629]/48 backdrop-blur-md">
               <Link href="/events" className="card-latest-press has-pin has-pin--light w-full group text-left">
                 <div className="header">
@@ -217,10 +217,12 @@ export default function CollapsingHeroSection() {
               </Link>
             </div>
 
-            <span className="font-mono text-[10.5px] font-bold tracking-[1.2px] text-white/85 uppercase">
-              DEPARTMENT OF AI &amp; DS • ACPCE NAVI MUMBAI
-            </span>
-          </CopyReveal>
+            <CopyReveal as="div" delay={0.26}>
+              <span className="font-mono text-[10.5px] font-bold tracking-[1.2px] text-white/85 uppercase">
+                DEPARTMENT OF AI &amp; DS • ACPCE NAVI MUMBAI
+              </span>
+            </CopyReveal>
+          </div>
         </section>
 
         {/* Native Mobile/Tablet Light Pioneering + Stats + Feature Cards */}
@@ -266,7 +268,6 @@ export default function CollapsingHeroSection() {
           </CopyReveal>
 
           {/* Mobile Stats & Carousel Card */}
-          <CopyReveal as="div" delay={0.08}>
           <div
             className="has-pin has-pin--top-left has-pin--bottom-right has-pin__light relative w-full p-5 sm:p-6 flex flex-col gap-5 text-white overflow-hidden"
             style={{
@@ -311,7 +312,6 @@ export default function CollapsingHeroSection() {
               </span>
             </Link>
           </div>
-          </CopyReveal>
 
           {/* Responsive Feature Cards 01, 02, 03 */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
@@ -331,10 +331,8 @@ export default function CollapsingHeroSection() {
                 title: "Excellence",
                 desc: "Participate in seminars, webinars, workshops, and competitions to hone your skills and showcase your talent.",
               },
-            ].map((card, idx) => (
-              <CopyReveal
-                as="div"
-                delay={idx * 0.06}
+            ].map((card) => (
+              <div
                 key={card.num}
                 className="p-5 bg-[#dce6f0]/75 backdrop-blur-md flex flex-col justify-between gap-6"
               >
@@ -350,7 +348,7 @@ export default function CollapsingHeroSection() {
                     {card.desc}
                   </p>
                 </div>
-              </CopyReveal>
+              </div>
             ))}
           </div>
         </section>
@@ -657,7 +655,6 @@ export default function CollapsingHeroSection() {
                 }}
                 className="w-full md:w-80 shrink-0 pointer-events-auto overflow-hidden bg-[#262629]/40 hover:bg-[#262629]/54 transition-colors duration-250 z-10"
               >
-                <CopyReveal as="div" delay={0.32}>
                 <Link
                   href="/events"
                   className="card-latest-press has-pin has-pin--light w-full group text-left"
@@ -692,7 +689,6 @@ export default function CollapsingHeroSection() {
                   </div>
                 </div>
                 </Link>
-                </CopyReveal>
               </motion.div>
             </div>
           </div>

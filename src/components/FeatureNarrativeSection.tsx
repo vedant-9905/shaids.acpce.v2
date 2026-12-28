@@ -1009,7 +1009,6 @@ export default function FeatureNarrativeSection() {
       </div>
 
       {/* Circular Orbit Wheel Stage */}
-      <CopyReveal as="div" delay={0.16} className="relative z-10 w-full">
       <div
         role="region"
         aria-roledescription="carousel"
@@ -1037,7 +1036,6 @@ export default function FeatureNarrativeSection() {
           />
         ))}
       </div>
-      </CopyReveal>
     </section>
   );
 }
