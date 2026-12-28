@@ -344,7 +344,6 @@ export default function ShaidsMedallion3D() {
     const miniEquatorGeo = new THREE.TorusGeometry(miniRadius + 0.018, 0.007, 10, 96);
 
     let disposed = false;
-    let baseSatY = 0.56;
     const satelliteTextures: THREE.CanvasTexture[] = [];
     const satelliteMaterials: THREE.MeshStandardMaterial[] = [];
 
@@ -444,38 +443,29 @@ export default function ShaidsMedallion3D() {
       return { mount, body };
     };
 
-    const acmCoin = buildSatelliteCoin("/images/acm-logo.png", 0.16, 0.24, 0.08);
-    const acpceCoin = buildSatelliteCoin("/images/acpce-logo.png", 0.15, -0.24, -0.06);
+    const acmCoin = buildSatelliteCoin("/images/acm-logo.png", 0.16, 0, 0);
+    const acpceCoin = buildSatelliteCoin("/images/acpce-logo.png", 0.15, 0, 0);
 
-    let satBobAmp = 0.24;
     const applySatelliteLayout = (w: number) => {
       if (w < 640) {
-        baseSatY = 0.56;
-        satBobAmp = 0.18;
-        acmCoin.mount.position.set(-1.52, baseSatY, 0.18);
+        acmCoin.mount.position.set(-1.52, 0.66, 0.18);
         acmCoin.mount.scale.setScalar(0.68);
-        acpceCoin.mount.position.set(1.52, -baseSatY, 0.18);
+        acpceCoin.mount.position.set(1.52, -0.66, 0.18);
         acpceCoin.mount.scale.setScalar(0.68);
       } else if (w < 1024) {
-        baseSatY = 0.5;
-        satBobAmp = 0.22;
-        acmCoin.mount.position.set(-1.82, baseSatY, 0.2);
+        acmCoin.mount.position.set(-1.82, 0.58, 0.2);
         acmCoin.mount.scale.setScalar(0.82);
-        acpceCoin.mount.position.set(1.82, -baseSatY, 0.2);
+        acpceCoin.mount.position.set(1.82, -0.58, 0.2);
         acpceCoin.mount.scale.setScalar(0.82);
       } else if (w < 1380) {
-        baseSatY = 0.44;
-        satBobAmp = 0.24;
-        acmCoin.mount.position.set(-1.98, baseSatY, 0.22);
+        acmCoin.mount.position.set(-1.98, 0.54, 0.22);
         acmCoin.mount.scale.setScalar(0.92);
-        acpceCoin.mount.position.set(1.98, -baseSatY, 0.22);
+        acpceCoin.mount.position.set(1.98, -0.54, 0.22);
         acpceCoin.mount.scale.setScalar(0.92);
       } else {
-        baseSatY = 0.44;
-        satBobAmp = 0.24;
-        acmCoin.mount.position.set(-2.3, baseSatY, 0.22);
+        acmCoin.mount.position.set(-2.3, 0.54, 0.22);
         acmCoin.mount.scale.setScalar(1.0);
-        acpceCoin.mount.position.set(2.3, -baseSatY, 0.22);
+        acpceCoin.mount.position.set(2.3, -0.54, 0.22);
         acpceCoin.mount.scale.setScalar(1.0);
       }
     };
@@ -500,47 +490,47 @@ export default function ShaidsMedallion3D() {
     const axisZ = new THREE.Vector3(0, 0, 1);
     const deltaQ = new THREE.Quaternion();
     const identityQ = new THREE.Quaternion();
-    const restQ = new THREE.Quaternion();
+    const errorQ = new THREE.Quaternion();
+    const invQ = new THREE.Quaternion();
+    const springAxis = new THREE.Vector3();
+    const spinAxis = new THREE.Vector3();
 
     type CoinController = {
       mount: THREE.Group;
       body: THREE.Group;
       baseHitRadius: number;
-      velX: number;
-      velY: number;
-      velZ: number;
-      idleTime: number;
+      angVel: THREE.Vector3;
+      stiffness: number;
+      damping: number;
       isDragging: boolean;
     };
 
+    // Underdamped angular spring (ζ ≈ 0.55) → playful elastic rebound back to upright home
     const shaidsCtrl: CoinController = {
       mount: rootGroup,
       body: coinGroup,
       baseHitRadius: discRadius + 0.08,
-      velX: 0,
-      velY: 0.004,
-      velZ: 0,
-      idleTime: 0,
+      angVel: new THREE.Vector3(),
+      stiffness: 42,
+      damping: 7.2,
       isDragging: false,
     };
     const acmCtrl: CoinController = {
       mount: acmCoin.mount,
       body: acmCoin.body,
       baseHitRadius: miniRadius + 0.14,
-      velX: 0,
-      velY: -0.003,
-      velZ: 0,
-      idleTime: 0,
+      angVel: new THREE.Vector3(),
+      stiffness: 52,
+      damping: 8.0,
       isDragging: false,
     };
     const acpceCtrl: CoinController = {
       mount: acpceCoin.mount,
       body: acpceCoin.body,
       baseHitRadius: miniRadius + 0.14,
-      velX: 0,
-      velY: 0.003,
-      velZ: 0,
-      idleTime: 0,
+      angVel: new THREE.Vector3(),
+      stiffness: 52,
+      damping: 8.0,
       isDragging: false,
     };
     const allCoins: CoinController[] = [shaidsCtrl, acmCtrl, acpceCtrl];
@@ -577,9 +567,6 @@ export default function ShaidsMedallion3D() {
       target.quaternion.normalize();
     };
 
-    // Slight inviting initial 3/4 perspective tilt on the main medallion
-    applyQuaternionDelta(shaidsCtrl.body, -0.1, 0.22, 0.02);
-
     const pickCoinAtPointer = (clientX: number, clientY: number): CoinController => {
       const bounds = host.getBoundingClientRect();
       pointerNdc.x = ((clientX - bounds.left) / Math.max(1, bounds.width)) * 2 - 1;
@@ -601,10 +588,7 @@ export default function ShaidsMedallion3D() {
       const target = pickCoinAtPointer(e.clientX, e.clientY);
       activeCoin = target;
       target.isDragging = true;
-      target.velX = 0;
-      target.velY = 0;
-      target.velZ = 0;
-      target.idleTime = 0;
+      target.angVel.set(0, 0, 0);
       lastPointerX = e.clientX;
       lastPointerY = e.clientY;
       host.setPointerCapture?.(e.pointerId);
@@ -612,7 +596,6 @@ export default function ShaidsMedallion3D() {
 
     const handlePointerMove = (e: PointerEvent) => {
       if (!activeCoin) return;
-      activeCoin.idleTime = 0;
       const bounds = host.getBoundingClientRect();
       const dx = e.clientX - lastPointerX;
       const dy = e.clientY - lastPointerY;
@@ -632,16 +615,19 @@ export default function ShaidsMedallion3D() {
       const ry = (e.clientY - cy) / coinScreenRadius;
       const dist = Math.hypot(rx, ry);
 
-      const dYaw = dx * 0.0095;
-      const dPitch = dy * 0.0095;
+      const dYaw = dx * 0.01;
+      const dPitch = dy * 0.01;
       const dRoll =
-        dist > 0.42 ? -((rx * dy - ry * dx) / Math.max(1, dist)) * 0.007 : 0;
+        dist > 0.42 ? -((rx * dy - ry * dx) / Math.max(1, dist)) * 0.0075 : 0;
 
       applyQuaternionDelta(activeCoin.body, dPitch, dYaw, dRoll);
 
-      activeCoin.velX = Math.max(-0.18, Math.min(0.18, dPitch));
-      activeCoin.velY = Math.max(-0.18, Math.min(0.18, dYaw));
-      activeCoin.velZ = Math.max(-0.14, Math.min(0.14, dRoll));
+      // Seed elastic release angular velocity (rad/s) from drag flick
+      activeCoin.angVel.set(
+        Math.max(-10, Math.min(10, dPitch * 42)),
+        Math.max(-10, Math.min(10, dYaw * 42)),
+        Math.max(-8, Math.min(8, dRoll * 42))
+      );
     };
 
     const releaseActiveCoin = (pointerId?: number) => {
@@ -683,7 +669,6 @@ export default function ShaidsMedallion3D() {
 
     let rafId = 0;
     let lastTime = performance.now();
-    let elapsed = 0;
 
     const animate = (now: number) => {
       rafId = window.requestAnimationFrame(animate);
@@ -694,53 +679,39 @@ export default function ShaidsMedallion3D() {
 
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
-      elapsed += dt;
 
-      const damp = 1 - Math.exp(-dt * 1.45);
       for (const ctrl of allCoins) {
         if (!ctrl.isDragging) {
-          ctrl.idleTime += dt;
-          ctrl.velX += (0 - ctrl.velX) * damp;
-          ctrl.velY += (0 - ctrl.velY) * damp;
-          ctrl.velZ += (0 - ctrl.velZ) * damp;
-          applyQuaternionDelta(
-            ctrl.body,
-            ctrl.velX * dt * 60,
-            ctrl.velY * dt * 60,
-            ctrl.velZ * dt * 60
-          );
+          // Shortest-path quaternion error from current orientation back to upright identity
+          errorQ.copy(identityQ).multiply(invQ.copy(ctrl.body.quaternion).invert()).normalize();
+          if (errorQ.w < 0) {
+            errorQ.set(-errorQ.x, -errorQ.y, -errorQ.z, -errorQ.w);
+          }
 
-          // Gradually unwind each coin independently back to upright front-facing logo
-          if (ctrl.idleTime > 1.5) {
-            restQ.copy(identityQ);
-            const settleRamp = Math.min(1, (ctrl.idleTime - 1.5) / 2.2);
-            const settleAlpha = 1 - Math.exp(-dt * (1.05 * settleRamp));
-            if (ctrl.body.quaternion.dot(restQ) < 0) {
-              restQ.set(-restQ.x, -restQ.y, -restQ.z, -restQ.w);
+          const angle = 2 * Math.acos(Math.min(1, Math.max(-1, errorQ.w)));
+          if (angle > 0.0008 || ctrl.angVel.lengthSq() > 0.0002) {
+            if (angle > 0.0008) {
+              const sinHalf = Math.sqrt(Math.max(1e-8, 1 - errorQ.w * errorQ.w));
+              springAxis.set(errorQ.x / sinHalf, errorQ.y / sinHalf, errorQ.z / sinHalf);
+              ctrl.angVel.addScaledVector(springAxis, angle * ctrl.stiffness * dt);
             }
-            ctrl.body.quaternion.slerp(restQ, settleAlpha).normalize();
+            ctrl.angVel.multiplyScalar(Math.exp(-ctrl.damping * dt));
+
+            const speed = ctrl.angVel.length();
+            if (speed > 1e-4) {
+              spinAxis.copy(ctrl.angVel).divideScalar(speed);
+              deltaQ.setFromAxisAngle(spinAxis, speed * dt);
+              ctrl.body.quaternion.premultiply(deltaQ).normalize();
+            }
+          } else {
+            ctrl.body.quaternion.copy(identityQ);
+            ctrl.angVel.set(0, 0, 0);
           }
         }
       }
 
-      // Independent centered float & breathing tilt on the main SHAIDS medallion
-      const bob = Math.sin(elapsed * 1.3) * 0.075;
-      rootGroup.position.y = bob;
-      rootGroup.rotation.y = Math.sin(elapsed * 0.65) * 0.045;
-      rootGroup.rotation.x = Math.cos(elapsed * 0.55) * 0.025;
-
-      // Prominent continuous up-down floating on the two smaller coins (independent phase & speed)
-      acmCoin.mount.position.y = baseSatY + Math.sin(elapsed * 1.45) * satBobAmp;
-      acmCoin.mount.rotation.y = Math.sin(elapsed * 0.8 + 0.6) * 0.14;
-      acmCoin.mount.rotation.x = Math.cos(elapsed * 0.68 + 0.4) * 0.06;
-
-      acpceCoin.mount.position.y = -baseSatY + Math.sin(elapsed * 1.25 + Math.PI) * satBobAmp;
-      acpceCoin.mount.rotation.y = Math.sin(elapsed * 0.72 + 2.1) * 0.14;
-      acpceCoin.mount.rotation.x = Math.cos(elapsed * 0.6 + 1.8) * 0.06;
-
-      // Subtle glow intensity pulse with main medallion spin velocity
-      const spinMag = Math.hypot(shaidsCtrl.velX, shaidsCtrl.velY, shaidsCtrl.velZ);
-      glowMat.opacity = 0.58 + Math.min(0.3, spinMag * 2.4) + Math.sin(elapsed * 1.8) * 0.05;
+      // Subtle glow intensity pulse with main medallion spring velocity
+      glowMat.opacity = 0.58 + Math.min(0.28, shaidsCtrl.angVel.length() * 0.045);
 
       renderer.render(scene, camera);
     };
