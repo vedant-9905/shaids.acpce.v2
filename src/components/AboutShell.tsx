@@ -25,14 +25,34 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
       {isOverviewRoute ? (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0"
-          style={{
-            backgroundImage: [
-              // Distinct, silky full-height sweep: BLACK -> BLUE -> OFF-WHITE (#f7f7f5) -> BLUE -> BLACK
-              "linear-gradient(180deg, #000000 0%, #000000 5%, #040d1e 8%, #0a234e 10.5%, #124698 12.5%, #0e76ff 14%, #4a86d4 15.2%, #7cb2ef 16.5%, #dcebff 18%, #eaf0f6 19.5%, #f7f7f5 22%, #f7f7f5 34%, #eaf0f6 37%, #dcebff 39%, #7cb2ef 41.5%, #4a86d4 43%, #0e76ff 45%, #1b59b5 51%, #124698 58%, #0e387a 65%, #0a234e 72%, #061634 79%, #020816 86%, #000000 93%, #000000 100%)",
-            ].join(", "),
-          }}
-        />
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#f7f7f5]"
+        >
+          {/* Top downward-facing half-radial dome: BLACK (top-center) -> BLUE -> OFF-WHITE */}
+          <div
+            className="absolute inset-x-0 top-0 h-[21%]"
+            style={{
+              backgroundImage: [
+                // Keep top header corners dark for crisp white header nav contrast
+                "linear-gradient(180deg, #000000 0%, rgba(7, 30, 70, 0.72) 22%, rgba(18, 70, 152, 0.18) 54%, transparent 78%)",
+                // Downward-facing half-circle (black -> sapphire -> VECTORS card blue -> transparent off-white)
+                "radial-gradient(ellipse 92% 96% at 50% 0%, #000000 0%, #020816 18%, #071e46 34%, #0a234e 46%, #124698 58%, #1b59b5 67%, #0e76ff 75%, #4a86d4 82%, #7cb2ef 89%, #dcebff 95%, rgba(247, 247, 245, 0) 100%)",
+              ].join(", "),
+            }}
+          />
+
+          {/* Bottom upward-facing half-radial dome: OFF-WHITE -> BLUE -> BLACK (bottom-center) */}
+          <div
+            className="absolute inset-x-0 bottom-0 h-[66%]"
+            style={{
+              backgroundImage: [
+                // Soft bottom abyssal pool focused in center over deep navy wings
+                "radial-gradient(ellipse 68% 42% at 50% 100%, #000000 0%, rgba(2, 8, 22, 0.82) 38%, rgba(7, 30, 70, 0.34) 70%, transparent 100%)",
+                // Upward-facing half-circle (black -> sapphire -> VECTORS card blue -> transparent off-white)
+                "radial-gradient(ellipse 102% 96% at 50% 100%, #000000 0%, #020816 14%, #071e46 28%, #0a234e 40%, #0e387a 50%, #124698 60%, #1b59b5 68%, #0e76ff 75%, #4a86d4 82%, #7cb2ef 88%, #dcebff 94%, rgba(247, 247, 245, 0) 100%)",
+              ].join(", "),
+            }}
+          />
+        </div>
       ) : (
         <PageAtmosphericBackdrop />
       )}
