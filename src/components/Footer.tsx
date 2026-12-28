@@ -76,15 +76,15 @@ export default function Footer() {
             <div>
               <span className="block w-[5px] h-[5px] bg-white mb-5" aria-hidden="true" />
               <div className="font-sans text-[22px] md:text-[25px] font-medium tracking-[-0.025em] leading-[1.16] text-white mb-6">
-                ACPCE,
+                SHAIDS, ACPCE,
                 <br />
                 Navi Mumbai
               </div>
               <div className="font-mono text-[12px] font-normal tracking-[0.07em] uppercase text-white/70 space-y-2.5 leading-[1.5]">
                 <p>
-                  <strong className="font-semibold text-white">SHAIDS</strong>
-                  <br />
-                  Student&apos;s Hub of Artificial Intelligence &amp; Data Science
+                  <strong className="font-semibold text-white">
+                    Student&apos;s Hub of Artificial Intelligence &amp; Data Science
+                  </strong>
                 </p>
                 <p>
                   Department of{" "}
