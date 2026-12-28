@@ -78,7 +78,7 @@ function AdminDashboardInner() {
     projects.length + nptel.length + highlights.length + toppers.length + domainAwards.length;
 
   const tabs: Array<{ id: AdminTab; label: string }> = [
-    { id: "overview", label: "OVERVIEW & HOME GALLERY" },
+    { id: "overview", label: "OVERVIEW, NEWS & GALLERY" },
     { id: "events", label: `EVENTS (${events.length})` },
     { id: "fests", label: `FESTS & SUB-EVENTS (${festSubEvents.length})` },
     { id: "achievements", label: `ACHIEVEMENTS & PROJECTS (${achievementsCount})` },

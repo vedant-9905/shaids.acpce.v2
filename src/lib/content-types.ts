@@ -180,6 +180,91 @@ export interface DomainAwardItem {
   updated_by_name?: string;
 }
 
+export interface HeroNewsItem {
+  id: string;
+  eyebrow: string;
+  date: string;
+  title: string;
+  link: string;
+  active?: boolean;
+}
+
+export const DEFAULT_HERO_NEWS: HeroNewsItem[] = [
+  {
+    id: "vectors-2026",
+    eyebrow: "ANNUAL TECH FEST",
+    date: "AUG 10, 2026",
+    title: "VECTORS 2026: National AI Hackathon & Tech Fest Announced",
+    link: "/events/fests/vectors",
+    active: true,
+  },
+  {
+    id: "department-updates",
+    eyebrow: "DEPARTMENT UPDATES",
+    date: "LIVE NOW",
+    title: "Explore Upcoming Workshops, Seminars & Coding Battles at SHAIDS",
+    link: "/events",
+    active: true,
+  },
+];
+
+const LEGACY_DEFAULT_ANNOUNCEMENT = "VECTORS 2026 National AI Hackathon Announced!";
+
+export function serializeHeroNews(items: HeroNewsItem[]): string {
+  return JSON.stringify(items);
+}
+
+/**
+ * Parses `home_config.announcement_text` into structured hero news items.
+ * Supports JSON arrays (`HeroNewsItem[]`) and gracefully falls back for legacy plain strings.
+ */
+export function parseHeroNews(raw?: string | null): HeroNewsItem[] {
+  const trimmed = (raw || "").trim();
+  if (!trimmed) return DEFAULT_HERO_NEWS;
+
+  if (trimmed.startsWith("[")) {
+    try {
+      const parsed: unknown = JSON.parse(trimmed);
+      if (!Array.isArray(parsed)) return DEFAULT_HERO_NEWS;
+
+      const items: HeroNewsItem[] = [];
+      for (let i = 0; i < parsed.length; i++) {
+        const entry = parsed[i];
+        if (!entry || typeof entry !== "object") continue;
+        const rec = entry as Record<string, unknown>;
+        const title = asString(rec.title).trim();
+        if (!title) continue;
+        items.push({
+          id: asString(rec.id).trim() || `news-${i}`,
+          eyebrow: asString(rec.eyebrow).trim() || "UPDATE",
+          date: asString(rec.date).trim(),
+          title,
+          link: asString(rec.link).trim() || "/events",
+          active: rec.active !== false,
+        });
+      }
+      return items;
+    } catch {
+      return DEFAULT_HERO_NEWS;
+    }
+  }
+
+  if (trimmed === LEGACY_DEFAULT_ANNOUNCEMENT) {
+    return DEFAULT_HERO_NEWS;
+  }
+
+  return [
+    {
+      id: "legacy-announcement",
+      eyebrow: "ANNOUNCEMENT",
+      date: "LATEST",
+      title: trimmed,
+      link: "/events",
+      active: true,
+    },
+  ];
+}
+
 export interface HomeConfig {
   hero_headline: string;
   hero_subtitle: string;
@@ -211,7 +296,7 @@ export const DEFAULT_HOME_CONFIG: HomeConfig = {
   hero_headline: "Innovating Intelligence",
   hero_subtitle:
     "The official student community of Department of Artificial Intelligence & Data Science at ACPCE. We are the bridge between academic theory and the cutting-edge reality of AI & Data Science.",
-  announcement_text: "VECTORS 2026 National AI Hackathon Announced!",
+  announcement_text: serializeHeroNews(DEFAULT_HERO_NEWS),
   about_text:
     "SHAIDS (Student Hub for Artificial Intelligence & Data Science) is dedicated to fostering innovation, technical growth, and collaborative learning across all batches.",
   stat_members: "480+",

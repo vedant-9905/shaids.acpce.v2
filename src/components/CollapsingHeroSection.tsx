@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import RandomSplitText from "./RandomSplitText";
 import HeroImageCarousel from "./HeroImageCarousel";
+import HeroNewsCard from "./HeroNewsCard";
 import GeodesicVectorBackground from "./GeodesicVectorBackground";
 import CopyReveal from "./CopyReveal";
 
@@ -195,27 +196,7 @@ export default function CollapsingHeroSection() {
 
           {/* Bottom Institution Label + News Card */}
           <div className="relative z-10 flex flex-col gap-4 w-full">
-            <div className="w-full sm:max-w-sm bg-[#262629]/48 backdrop-blur-md">
-              <Link href="/events" className="card-latest-press has-pin has-pin--light w-full group text-left">
-                <div className="header">
-                  <div className="eyebrow flex items-center gap-1.5 text-[11px] tracking-wider text-white">
-                    <span>ANNUAL TECH FEST</span>
-                  </div>
-                  <div className="date text-[11px] tracking-wider text-[#f3f3f3]/70">AUG 10, 2026</div>
-                </div>
-                <div className="body mt-3">
-                  <div className="summary text-[14.5px] font-medium text-white leading-snug">
-                    VECTORS 2026: National AI Hackathon &amp; Tech Fest Announced
-                  </div>
-                  <div className="icon theme-dark btn-secondary w-[38px] h-[38px] shrink-0 flex items-center justify-center bg-white/15 text-white group-hover:bg-[#0e76ff] transition-colors">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                      <polyline points="12 5 19 12 12 19" />
-                    </svg>
-                  </div>
-                </div>
-              </Link>
-            </div>
+            <HeroNewsCard className="w-full sm:max-w-[396px]" />
 
             <CopyReveal as="div" delay={0.26}>
               <span className="font-mono text-[10.5px] font-bold tracking-[1.2px] text-white/85 uppercase">
@@ -650,45 +631,10 @@ export default function CollapsingHeroSection() {
                   y: heroTextY,
                   visibility: heroTextVisibility,
                   display: heroTextDisplay,
-                  backdropFilter: "blur(4px)",
-                  WebkitBackdropFilter: "blur(4px)",
                 }}
-                className="w-full md:w-80 shrink-0 pointer-events-auto overflow-hidden bg-[#262629]/40 hover:bg-[#262629]/54 transition-colors duration-250 z-10"
+                className="w-full md:w-[376px] lg:w-[396px] shrink-0 pointer-events-auto z-10"
               >
-                <Link
-                  href="/events"
-                  className="card-latest-press has-pin has-pin--light w-full group text-left"
-                >
-                <div className="header">
-                  <div className="eyebrow flex items-center gap-1.5 text-[12px] tracking-wider text-white">
-                    <span>ANNUAL TECH FEST</span>
-                  </div>
-                  <div className="date text-[12px] tracking-wider text-[#f3f3f3]/60">AUG 10, 2026</div>
-                </div>
-                <div className="body mt-4">
-                  <div className="summary text-[15px] font-medium text-white leading-snug">
-                    VECTORS 2026: National AI Hackathon & Tech Fest Announced
-                  </div>
-                  <div className="ui-button primary allow-parent-hover has-icon cta shrink-0">
-                    <div className="icon theme-dark btn-secondary group-hover:bg-[#0e76ff] transition-colors">
-                      <div className="btn-icon-roll">
-                        <span>
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <line x1="5" y1="12" x2="19" y2="12" />
-                            <polyline points="12 5 19 12 12 19" />
-                          </svg>
-                        </span>
-                        <span>
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <line x1="5" y1="12" x2="19" y2="12" />
-                            <polyline points="12 5 19 12 12 19" />
-                          </svg>
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                </Link>
+                <HeroNewsCard className="w-full" />
               </motion.div>
             </div>
           </div>

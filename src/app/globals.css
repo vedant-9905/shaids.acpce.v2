@@ -581,6 +581,23 @@
   transform: none;
 }
 
+/* Hero News Card Faint Progress Fill */
+@keyframes hero-news-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-news-progress {
+  animation-name: hero-news-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gradient-column-track-up,
   .gradient-column-track-down {
@@ -596,6 +613,10 @@
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+
+  .hero-news-progress {
+    animation: none !important;
   }
 }
 

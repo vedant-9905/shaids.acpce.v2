@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { useContent, type HomeConfig } from "@/context/content-context";
 import { validateOptionalUrl } from "@/lib/utils";
 import { CropImageField } from "./AdminMediaFields";
+import AdminHeroNewsManager from "./AdminHeroNewsManager";
 
 export default function AdminOverviewTab() {
   const { events, team, staff, resources, homeConfig, updateHomeConfig } = useContent();
@@ -35,7 +36,10 @@ export default function AdminOverviewTab() {
       return;
     }
 
-    await updateHomeConfig(localHomeConfig);
+    await updateHomeConfig({
+      ...localHomeConfig,
+      announcement_text: homeConfig.announcement_text,
+    });
     setFormState(null);
   };
 
@@ -60,6 +64,9 @@ export default function AdminOverviewTab() {
           <div className="text-3xl font-bold font-sans text-white">{resources.length}</div>
         </div>
       </div>
+
+      {/* Hero News & Live Updates Manager */}
+      <AdminHeroNewsManager />
 
       {/* Home Page Photo & Config Manager */}
       <form
@@ -111,24 +118,13 @@ export default function AdminOverviewTab() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-mono text-xs pt-6 border-t border-[#262626]">
-          <div>
+          <div className="md:col-span-2">
             <label className="block text-[#a3a3a3] mb-2">HERO HEADLINE</label>
             <input
               type="text"
               value={localHomeConfig.hero_headline || ""}
               onChange={(e) =>
                 setLocalHomeConfig({ ...localHomeConfig, hero_headline: e.target.value })
-              }
-              className="w-full bg-[#080d1a] border border-[#262626] text-white px-4 py-2.5"
-            />
-          </div>
-          <div>
-            <label className="block text-[#a3a3a3] mb-2">ANNOUNCEMENT BANNER TEXT</label>
-            <input
-              type="text"
-              value={localHomeConfig.announcement_text || ""}
-              onChange={(e) =>
-                setLocalHomeConfig({ ...localHomeConfig, announcement_text: e.target.value })
               }
               className="w-full bg-[#080d1a] border border-[#262626] text-white px-4 py-2.5"
             />
