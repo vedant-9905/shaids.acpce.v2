@@ -131,8 +131,8 @@ export default function EventsPage() {
             backgroundImage: [
               // Centered abyssal black pool (~+50px wider/taller; pure % so all browsers parse it)
               "radial-gradient(ellipse 52% 48% at 50% 100%, rgba(1, 4, 12, 0.94) 0%, rgba(2, 8, 22, 0.68) 44%, rgba(4, 16, 40, 0.28) 74%, transparent 100%)",
-              // Balanced sapphire/cobalt core fading monotonically into repo steel-ice tones (no dark dip, no neon flare)
-              "radial-gradient(ellipse 106% 96% at 50% 96%, #071e46 0%, #0a234e 14%, #0e387a 26%, #124698 38%, #1b59b5 50%, #1e62ca 60%, #0e76ff 69%, #4a86d4 77%, #769cc0 85%, #bdd1e3 91%, rgba(234, 240, 246, 0.45) 96%, rgba(247, 247, 245, 0) 100%)",
+              // Pure crisp sapphire -> VECTORS card blues (#7cb2ef -> #dcebff) -> transparent (zero grey #769cc0 / #bdd1e3)
+              "radial-gradient(ellipse 106% 96% at 50% 96%, #071e46 0%, #0a234e 14%, #0e387a 26%, #124698 38%, #1b59b5 50%, #1e62ca 60%, #0e76ff 69%, #4a86d4 77%, #7cb2ef 85%, #dcebff 92%, rgba(220, 235, 255, 0.38) 97%, rgba(247, 247, 245, 0) 100%)",
             ].join(", "),
           }}
         />
