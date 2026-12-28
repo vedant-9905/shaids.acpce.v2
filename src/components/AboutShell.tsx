@@ -33,7 +33,7 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
             style={{
               backgroundImage: [
                 "radial-gradient(ellipse 68% 42% at 50% 0%, #000000 0%, rgba(2, 8, 22, 0.82) 38%, rgba(7, 30, 70, 0.34) 70%, transparent 100%)",
-                "radial-gradient(ellipse 98% 96% at 50% 0%, #000000 0%, #020816 14%, #071e46 28%, #0a234e 40%, #0e387a 50%, #124698 60%, #1b59b5 68%, #0e76ff 75%, #4a86d4 82%, #7cb2ef 88%, #dcebff 94%, rgba(247, 247, 245, 0) 100%)",
+                "radial-gradient(ellipse 98% 96% at 50% 0%, #000000 0%, #020816 14%, #071e46 28%, #0a234e 40%, #0e387a 50%, #124698 59%, #1b59b5 67%, #0e76ff 74%, #4a96ff 81%, #8fc0ff 88%, #cfe4ff 94%, #f7f7f5 100%)",
               ].join(", "),
             }}
           />
@@ -44,7 +44,7 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
             style={{
               backgroundImage: [
                 "radial-gradient(ellipse 68% 42% at 50% 100%, #000000 0%, rgba(2, 8, 22, 0.82) 38%, rgba(7, 30, 70, 0.34) 70%, transparent 100%)",
-                "radial-gradient(ellipse 98% 96% at 50% 100%, #000000 0%, #020816 14%, #071e46 28%, #0a234e 40%, #0e387a 50%, #124698 60%, #1b59b5 68%, #0e76ff 75%, #4a86d4 82%, #7cb2ef 88%, #dcebff 94%, rgba(247, 247, 245, 0) 100%)",
+                "radial-gradient(ellipse 98% 96% at 50% 100%, #000000 0%, #020816 14%, #071e46 28%, #0a234e 40%, #0e387a 50%, #124698 59%, #1b59b5 67%, #0e76ff 74%, #4a96ff 81%, #8fc0ff 88%, #cfe4ff 94%, #f7f7f5 100%)",
               ].join(", "),
             }}
           />
