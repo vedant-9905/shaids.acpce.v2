@@ -107,7 +107,7 @@ const DOMAINS = [
     index: "01",
     title: "Machine Learning & Neural Networks",
     icon: Brain,
-    desc: "Supervised, unsupervised, and reinforcement learning algorithms, neural network architectures, and automated MLOps pipelines.",
+    desc: "Supervised, unsupervised, reinforcement learning algorithms, neural network design, and automated MLOps pipelines.",
   },
   {
     index: "02",
@@ -117,15 +117,15 @@ const DOMAINS = [
   },
   {
     index: "03",
-    title: "Natural Language Processing",
-    icon: Cpu,
-    desc: "Transformer architectures, large language models (LLMs), semantic analysis, text generation, and conversational AI agents.",
+    title: "Big Data & Cloud Infrastructure",
+    icon: Database,
+    desc: "Distributed computing architectures, high-performance data engineering, and enterprise cloud data pipelines.",
   },
   {
     index: "04",
-    title: "Big Data & Analytics",
-    icon: Database,
-    desc: "Distributed computing architectures, high-performance data engineering, scalable analytics, and enterprise cloud data pipelines.",
+    title: "Natural Language Processing & GenAI",
+    icon: Cpu,
+    desc: "Transformer architectures, large language models (LLMs), semantic analysis, and conversational AI agents.",
   },
 ];
 
