@@ -667,8 +667,10 @@ export default function ShaidsMedallion3D() {
     });
     resizeObserver.observe(host);
 
+    const swayRad = (5 * Math.PI) / 180;
     let rafId = 0;
     let lastTime = performance.now();
+    let elapsed = 0;
 
     const animate = (now: number) => {
       rafId = window.requestAnimationFrame(animate);
@@ -679,6 +681,7 @@ export default function ShaidsMedallion3D() {
 
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
+      elapsed += dt;
 
       for (const ctrl of allCoins) {
         if (!ctrl.isDragging) {
@@ -709,6 +712,11 @@ export default function ShaidsMedallion3D() {
           }
         }
       }
+
+      // Gentle ±5° Y-axis sway on each coin mount so rims catch light as 3D (no bobbing)
+      rootGroup.rotation.y = Math.sin(elapsed * 0.85) * swayRad;
+      acmCoin.mount.rotation.y = Math.sin(elapsed * 1.0 + 1.8) * swayRad;
+      acpceCoin.mount.rotation.y = Math.sin(elapsed * 0.92 + 3.6) * swayRad;
 
       // Subtle glow intensity pulse with main medallion spring velocity
       glowMat.opacity = 0.58 + Math.min(0.28, shaidsCtrl.angVel.length() * 0.045);
