@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import PageAtmosphericBackdrop from "@/components/PageAtmosphericBackdrop";
@@ -11,14 +12,51 @@ const ABOUT_TABS = [
   { label: "ACHIEVEMENTS & TOPPERS", href: "/about/achievements" },
 ] as const;
 
+const DOME_STOPS =
+  "#000000 0%, #01040c 10%, #030a1a 18%, #051128 26%, #07193a 34%, #09214a 41%, #0b2a5d 48%, #0d3472 54%, #10408c 60%, #144ea4 66%, #1b5ec0 71%, #256ed4 76%, #3c82e1 81%, #5c99e9 85%, #84b4f3 89%, #aed0fa 93%, #d6e7fd 96.5%, #f7f7f5 100%";
+
 export default function AboutShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAchievementsRoute = pathname.startsWith("/about/achievements");
   const isOverviewRoute = pathname.startsWith("/about/overview") || pathname === "/about";
   const HeadingTag = isAchievementsRoute ? "p" : "h1";
 
+  const shellRef = useRef<HTMLDivElement>(null);
+  const [domeBounds, setDomeBounds] = useState<{ topH: number; bottomH: number } | null>(null);
+
+  useEffect(() => {
+    if (!isOverviewRoute) return;
+    const shell = shellRef.current;
+    if (!shell) return;
+
+    const measure = () => {
+      const band = shell.querySelector("[data-medallion-band]");
+      if (!band) return;
+      const shellRect = shell.getBoundingClientRect();
+      const bandRect = band.getBoundingClientRect();
+      const topH = Math.max(0, Math.round(bandRect.top - shellRect.top));
+      const bottomH = Math.max(0, Math.round(shellRect.bottom - bandRect.bottom));
+      setDomeBounds((prev) =>
+        prev && prev.topH === topH && prev.bottomH === bottomH ? prev : { topH, bottomH }
+      );
+    };
+
+    const rafId = window.requestAnimationFrame(measure);
+    const observer =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    observer?.observe(shell);
+    window.addEventListener("resize", measure, { passive: true });
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      observer?.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [isOverviewRoute]);
+
   return (
     <div
+      ref={shellRef}
       className="relative w-full min-h-dvh overflow-x-clip bg-[#000000] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
       data-theme="dark"
     >
@@ -27,24 +65,26 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#f7f7f5]"
         >
-          {/* Top downward-facing half-radial dome (exact mirror of bottom dome, ultra-gradual fade to #f7f7f5) */}
+          {/* Top downward-facing half-radial dome pinned to exact top edge of 3D medallion band */}
           <div
-            className="absolute inset-x-0 top-0 h-[46%]"
+            className="absolute inset-x-0 top-0"
             style={{
+              height: domeBounds ? `${domeBounds.topH}px` : "46%",
               backgroundImage: [
                 "radial-gradient(ellipse 79% 46% at 50% 0%, #000000 0%, rgba(1, 4, 12, 0.88) 24%, rgba(3, 10, 26, 0.62) 48%, rgba(6, 20, 48, 0.34) 70%, rgba(8, 28, 66, 0.12) 86%, transparent 100%)",
-                "radial-gradient(ellipse 94% 96% at 50% 0%, #000000 0%, #01040c 10%, #030a1a 18%, #051128 26%, #07193a 34%, #09214a 41%, #0b2a5d 48%, #0d3472 54%, #10408c 60%, #144ea4 66%, #1b5ec0 71%, #256ed4 76%, #3c82e1 81%, #5c99e9 85%, #84b4f3 89%, #aed0fa 93%, #d6e7fd 96.5%, #f7f7f5 100%)",
+                `radial-gradient(ellipse 94% 96% at 50% 0%, ${DOME_STOPS})`,
               ].join(", "),
             }}
           />
 
-          {/* Bottom upward-facing half-radial dome (exact mirror of top dome, ultra-gradual fade from #f7f7f5) */}
+          {/* Bottom upward-facing half-radial dome pinned to exact bottom edge of 3D medallion band */}
           <div
-            className="absolute inset-x-0 bottom-0 h-[46%]"
+            className="absolute inset-x-0 bottom-0"
             style={{
+              height: domeBounds ? `${domeBounds.bottomH}px` : "46%",
               backgroundImage: [
                 "radial-gradient(ellipse 79% 46% at 50% 100%, #000000 0%, rgba(1, 4, 12, 0.88) 24%, rgba(3, 10, 26, 0.62) 48%, rgba(6, 20, 48, 0.34) 70%, rgba(8, 28, 66, 0.12) 86%, transparent 100%)",
-                "radial-gradient(ellipse 94% 96% at 50% 100%, #000000 0%, #01040c 10%, #030a1a 18%, #051128 26%, #07193a 34%, #09214a 41%, #0b2a5d 48%, #0d3472 54%, #10408c 60%, #144ea4 66%, #1b5ec0 71%, #256ed4 76%, #3c82e1 81%, #5c99e9 85%, #84b4f3 89%, #aed0fa 93%, #d6e7fd 96.5%, #f7f7f5 100%)",
+                `radial-gradient(ellipse 94% 96% at 50% 100%, ${DOME_STOPS})`,
               ].join(", "),
             }}
           />
