@@ -186,12 +186,15 @@ export default function EventsPage() {
           </header>
 
           {/* Flagship Fests: Left Rail + Unboxed Blueprint Tiles */}
-          <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 border-b border-dotted border-[#0a1426]/[0.16]">
+          <section
+            data-theme="dark"
+            className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 border-b border-dotted border-white/25 text-white"
+          >
             <div className="lg:col-span-3">
-              <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-[#0a1426]">
+              <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
                 Flagship Fests
               </h2>
-              <p className="font-mono text-[13px] text-[#1e3554] mt-1 tabular-nums">
+              <p className="font-mono text-[13px] text-[#eaf0f6]/85 mt-1 tabular-nums">
                 {FLAGSHIP_FESTS.length}
               </p>
             </div>
@@ -263,14 +266,14 @@ export default function EventsPage() {
                           href={fest.href}
                           className="block focus-visible:outline-none focus-visible:underline"
                         >
-                          <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-[#0a1426] group-hover:text-[#0e76ff] transition-colors">
+                          <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white group-hover:text-[#dcebff] transition-colors">
                             {fest.title}
                           </h3>
                         </Link>
-                        <p className="font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#1e3554] mt-1">
+                        <p className="font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/85 mt-1">
                           {fest.subtitle}
                         </p>
-                        <p className="mt-2.5 text-[14px] text-[#152842] leading-relaxed">
+                        <p className="mt-2.5 text-[14px] text-[#eaf0f6]/90 leading-relaxed">
                           {fest.desc}
                         </p>
                       </div>
