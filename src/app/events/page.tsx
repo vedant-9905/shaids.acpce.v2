@@ -118,25 +118,30 @@ export default function EventsPage() {
 
   return (
     <div
-      className="relative w-full min-h-dvh flex flex-col overflow-x-clip bg-[#eaf0f6] pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
+      className="relative w-full min-h-dvh flex flex-col overflow-x-clip bg-[#f7f7f5] pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
+      style={{
+        backgroundImage: "linear-gradient(180deg, #f7f7f5 0%, #f3f3f3 28%, #eaf0f6 100%)",
+      }}
     >
-      {/* Palette Off-White Top Fading into Full-Height Half-Radial Dome Starting Behind Flagship Fests -> Footer (#0a234e) */}
+      {/* Ultra-Smooth Blurred Half-Radial Dome (zero Mach bands / zero divides) -> Footer (#0a234e) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div
-          className="absolute inset-x-0 top-0 h-[320px]"
-          style={{
-            background: "linear-gradient(180deg, #f7f7f5 0%, #f3f3f3 60%, #eaf0f6 100%)",
-          }}
-        />
-        <div
-          className="half-radial absolute inset-x-0 top-[135px] md:top-[175px] bottom-0"
+          className="half-radial absolute -inset-x-[12%] top-[135px] md:top-[175px] -bottom-16 blur-[64px] md:blur-[84px]"
           style={{
             backgroundImage: [
-              // Smoothly deepen full-width lower zone & corners into exact Footer.tsx seam (#0a234e)
-              "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(10, 35, 78, 0) 50%, rgba(4, 18, 46, 0.46) 68%, rgba(5, 22, 54, 0.86) 84%, #0a234e 100%)",
-              // Silky brand-blue half-radial dome (no grey steel ring, shifted higher, deeper navy core)
-              "radial-gradient(ellipse 108% 100% at 50% 100%, #051636 0%, #0a234e 14%, #071e46 26%, #0a2d6b 38%, #124698 50%, #0e76ff 62%, #4d99ff 74%, #99c5ff 84%, rgba(153, 197, 255, 0.42) 91%, rgba(153, 197, 255, 0.12) 96%, transparent 100%)",
+              // Cosine-eased lower navy deepening (no abrupt knees)
+              "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(10, 35, 78, 0) 40%, rgba(7, 30, 70, 0.08) 50%, rgba(7, 30, 70, 0.22) 60%, rgba(6, 24, 58, 0.42) 70%, rgba(6, 24, 58, 0.64) 80%, rgba(8, 29, 68, 0.84) 90%, #0a234e 100%)",
+              // 18-stop silky brand-blue half-radial dome (eliminates visible ring steps)
+              "radial-gradient(ellipse 106% 96% at 50% 96%, #051636 0%, #071e46 10%, #0a234e 18%, #09295c 26%, #0b3472 34%, #0e418e 42%, #1250a8 50%, #1062cf 57%, #0e76ff 63%, #2b86ff 69%, #4d99ff 74%, #73afff 79%, #99c5ff 84%, rgba(153, 197, 255, 0.72) 88%, rgba(153, 197, 255, 0.44) 92%, rgba(153, 197, 255, 0.20) 95%, rgba(153, 197, 255, 0.07) 98%, rgba(153, 197, 255, 0) 100%)",
             ].join(", "),
+          }}
+        />
+        {/* Crisp edge-to-edge bottom seam lock to Footer.tsx (#0a234e) */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-28"
+          style={{
+            backgroundImage:
+              "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(10, 35, 78, 0.28) 38%, rgba(10, 35, 78, 0.72) 74%, #0a234e 100%)",
           }}
         />
       </div>
