@@ -40,7 +40,7 @@ const LEADERSHIP_MESSAGES: LeadershipMessage[] = [
     role: "HEAD OF DEPARTMENT & ASSISTANT PROFESSOR, AI & DS (BE, ME)",
     title: "Head of Department (HoD) Message",
     photo: "/images/hod.png",
-    objectPosition: "50% 34%",
+    objectPosition: "50% 82%",
     leadQuote:
       "Welcome to the Department of Artificial Intelligence and Data Science!! As the Head of this department, established in 2020-21, I am happy to welcome you. Our goal is to provide top-quality education and encourage innovative research in AI and data science.",
     bodyQuote:
