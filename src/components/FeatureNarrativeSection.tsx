@@ -743,7 +743,7 @@ export default function FeatureNarrativeSection() {
 
   const stepMotion = useMotionValue(0);
   const smoothStep = useSpring(stepMotion, {
-    stiffness: 92,
+    stiffness: 108,
     damping: 20,
     mass: 0.72,
   });
@@ -771,7 +771,7 @@ export default function FeatureNarrativeSection() {
     const timer = window.setInterval(() => {
       if (document.visibilityState !== "visible") return;
       setActiveStep((prev) => prev + 1);
-    }, 5200);
+    }, 4500);
 
     return () => window.clearInterval(timer);
   }, [isPaused, prefersReducedMotion]);
