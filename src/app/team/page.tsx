@@ -61,9 +61,9 @@ export default function TeamPage() {
                 className="font-sans font-normal tracking-[-0.04em] leading-[1.02] text-white"
                 style={{ fontSize: "clamp(2.25rem, 6.2vw, 4.5rem)" }}
               >
-                <TextReveal text="Meet the minds behind" as="span" />
+                <TextReveal text="Meet the minds behind" as="span" inline />
                 <span className="shaids-spectrum-text font-bold tracking-[-0.03em]">
-                  <TextReveal text="SHAIDS" as="span" delay={0.18} />
+                  <TextReveal text="SHAIDS" as="span" scrambleColor="#93c5fd" inline />
                 </span>
               </h1>
               <p className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">

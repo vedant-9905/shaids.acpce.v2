@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import PageAtmosphericBackdrop from "@/components/PageAtmosphericBackdrop";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
+import TextReveal from "@/components/TextReveal";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -67,12 +68,11 @@ export default function PrivacyPolicyPage() {
             BACK TO HOME
           </Link>
 
-          <h1
-            className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-white"
-            style={{ fontSize: "clamp(2.25rem, 6.2vw, 4.5rem)" }}
-          >
-            Privacy Policy
-          </h1>
+          <TextReveal
+            text="Privacy Policy"
+            as="h1"
+            className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-white text-[clamp(2.25rem,6.2vw,4.5rem)]"
+          />
           <p className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
             How the SHAIDS portal handles public academic content, local caching, and data
             governance.

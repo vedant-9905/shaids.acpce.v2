@@ -32,7 +32,7 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
               <TextReveal
                 text="Artificial Intelligence & Data Science"
                 as="span"
-                delay={0.18}
+                scrambleColor="#93c5fd"
                 inline
               />
             </span>

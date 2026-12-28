@@ -1,51 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 
-const MATH_GLYPHS = [
-  "∑",
-  "∫",
-  "λ",
-  "√",
-  "π",
-  "∆",
-  "µ",
-  "θ",
-  "0",
-  "1",
-  "{",
-  "}",
-  "<",
-  ">",
-  "╱",
-  "≈",
-  "±",
-  "∇",
-  "∈",
-  "⊕",
-  "α",
-  "β",
-  "γ",
-  "∞",
-] as const;
-
-const CHAR_VARIANTS = {
-  hidden: {
-    opacity: 0,
-    y: 10,
-    scale: 1.04,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      duration: 0.32,
-      ease: [0.16, 1, 0.3, 1] as const,
-    },
-  },
-};
+interface ScrambleState {
+  startAt: number;
+  endAt: number;
+  nextSwap: number;
+  glyph: string;
+}
 
 interface TextRevealProps {
   text: string;
@@ -54,20 +17,35 @@ interface TextRevealProps {
   delay?: number;
   enableScramble?: boolean;
   inline?: boolean;
+  radius?: number;
+  duration?: number;
+  speed?: number;
+  scrambleChars?: string;
+  scrambleColor?: string;
+  clickBurst?: boolean;
 }
 
 export default function TextReveal({
   text,
   className = "",
   as: Component = "h2",
-  delay = 0,
   enableScramble = true,
   inline = false,
+  radius = 100,
+  duration = 1.2,
+  speed = 0.5,
+  scrambleChars = ".:",
+  scrambleColor = "",
+  clickBurst = true,
 }: TextRevealProps) {
-  const ref = useRef<HTMLHeadingElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-10% 0px" });
   const prefersReducedMotion = useReducedMotion();
-  const shouldScramble = enableScramble && !prefersReducedMotion;
+  const shouldScramble = enableScramble && !prefersReducedMotion && scrambleChars.length > 0;
+
+  const charRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const statesRef = useRef<Map<number, ScrambleState>>(new Map());
+  const rafIdRef = useRef<number>(0);
+
+  const [glyphOverrides, setGlyphOverrides] = useState<Record<number, string>>({});
 
   const wordData = useMemo(() => {
     const splitWords = text.split(" ");
@@ -77,88 +55,171 @@ export default function TextReveal({
     });
   }, [text]);
 
-  const chars = useMemo(() => text.split(""), [text]);
-  const [glyphOverrides, setGlyphOverrides] = useState<Record<number, string>>({});
+  const swapIntervalMs = useMemo(() => {
+    const clampedSpeed = Math.min(Math.max(speed, 0.05), 1);
+    return Math.max(24, Math.round(105 - clampedSpeed * 80));
+  }, [speed]);
 
-  // Single shared requestAnimationFrame ticker for all characters (replaces N timers)
-  useEffect(() => {
-    if (!isInView || !shouldScramble || chars.length === 0) {
-      return;
+  const pickGlyph = useCallback(
+    (previous?: string) => {
+      if (scrambleChars.length === 1) return scrambleChars[0];
+      let next = scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
+      if (next === previous) {
+        const altIndex =
+          (scrambleChars.indexOf(previous) + 1 + Math.floor(Math.random() * (scrambleChars.length - 1))) %
+          scrambleChars.length;
+        next = scrambleChars[altIndex];
+      }
+      return next;
+    },
+    [scrambleChars]
+  );
+
+  const stopLoop = useCallback(() => {
+    if (rafIdRef.current) {
+      window.cancelAnimationFrame(rafIdRef.current);
+      rafIdRef.current = 0;
     }
+  }, []);
 
-    const startTime = performance.now();
-    const baseDelayMs = delay * 1000;
-    const stepMs = 30;
-    let lastTick = 0;
-    let rafId = 0;
-
-    const charSchedules = chars.map((ch, index) => {
-      if (ch.trim() === "") return null;
-      const offsetMs = ((index * 41 + 17) % 21) * 16;
-      const maxSteps = 3 + (index % 4);
-      const startAt = baseDelayMs + offsetMs;
-      const endAt = startAt + maxSteps * stepMs;
-      return { index, startAt, endAt };
-    });
+  const runLoop = useCallback(() => {
+    if (rafIdRef.current) return;
 
     const tick = (now: number) => {
-      if (now - lastTick >= stepMs) {
-        lastTick = now;
-        const elapsed = now - startTime;
-        const nextOverrides: Record<number, string> = {};
-        let anyPending = false;
+      const states = statesRef.current;
+      let changed = false;
+      const nextOverrides: Record<number, string> = {};
 
-        for (const sched of charSchedules) {
-          if (!sched) continue;
-          if (elapsed < sched.startAt) {
-            anyPending = true;
-          } else if (elapsed < sched.endAt) {
-            anyPending = true;
-            const stepSeed = Math.floor((elapsed - sched.startAt) / stepMs);
-            const glyphIdx =
-              (sched.index * 7 + stepSeed * 13) % MATH_GLYPHS.length;
-            nextOverrides[sched.index] = MATH_GLYPHS[glyphIdx];
-          }
+      for (const [index, state] of states.entries()) {
+        if (now >= state.endAt) {
+          states.delete(index);
+          changed = true;
+          continue;
         }
 
-        setGlyphOverrides(nextOverrides);
-        if (!anyPending) return;
+        if (now < state.startAt) {
+          continue;
+        }
+
+        if (now >= state.nextSwap || !state.glyph) {
+          state.glyph = pickGlyph(state.glyph);
+          state.nextSwap = now + swapIntervalMs;
+          changed = true;
+        }
+
+        nextOverrides[index] = state.glyph;
       }
 
-      rafId = window.requestAnimationFrame(tick);
+      if (changed) {
+        setGlyphOverrides(nextOverrides);
+      }
+
+      if (states.size > 0) {
+        rafIdRef.current = window.requestAnimationFrame(tick);
+      } else {
+        rafIdRef.current = 0;
+      }
     };
 
-    rafId = window.requestAnimationFrame(tick);
+    rafIdRef.current = window.requestAnimationFrame(tick);
+  }, [pickGlyph, swapIntervalMs]);
+
+  useEffect(() => {
+    const states = statesRef.current;
     return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
+      stopLoop();
+      states.clear();
     };
-  }, [chars, delay, isInView, shouldScramble]);
+  }, [stopLoop]);
 
-  const containerVariants = useMemo(
-    () => ({
-      hidden: { opacity: 0 },
-      visible: {
-        opacity: 1,
-        transition: {
-          staggerChildren: prefersReducedMotion ? 0 : 0.01,
-          delayChildren: prefersReducedMotion ? 0 : delay,
-        },
-      },
-    }),
-    [delay, prefersReducedMotion]
+  const handlePointerMove = useCallback(
+    (event: React.PointerEvent<HTMLElement>) => {
+      if (!shouldScramble || event.pointerType === "touch") return;
+
+      const now = performance.now();
+      const states = statesRef.current;
+      let triggered = false;
+
+      charRefs.current.forEach((el, index) => {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dist = Math.hypot(event.clientX - cx, event.clientY - cy);
+
+        if (dist <= radius) {
+          const proximity = 1 - dist / radius;
+          const charDurationMs = Math.max(160, duration * 1000 * proximity);
+          const existing = states.get(index);
+          if (existing) {
+            existing.startAt = Math.min(existing.startAt, now);
+            existing.endAt = Math.max(existing.endAt, now + charDurationMs);
+          } else {
+            states.set(index, {
+              startAt: now,
+              endAt: now + charDurationMs,
+              nextSwap: now,
+              glyph: "",
+            });
+          }
+          triggered = true;
+        }
+      });
+
+      if (triggered) {
+        runLoop();
+      }
+    },
+    [duration, radius, runLoop, shouldScramble]
+  );
+
+  const handleClick = useCallback(
+    (event: React.MouseEvent<HTMLElement>) => {
+      if (!shouldScramble || !clickBurst) return;
+
+      const now = performance.now();
+      const states = statesRef.current;
+      let triggered = false;
+
+      charRefs.current.forEach((el, index) => {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dist = Math.hypot(event.clientX - cx, event.clientY - cy);
+        const startAt = now + dist * 1.4;
+        const endAt = startAt + Math.max(240, duration * 550);
+        const existing = states.get(index);
+
+        if (existing) {
+          existing.startAt = Math.min(existing.startAt, startAt);
+          existing.endAt = Math.max(existing.endAt, endAt);
+        } else {
+          states.set(index, {
+            startAt,
+            endAt,
+            nextSwap: startAt,
+            glyph: "",
+          });
+        }
+        triggered = true;
+      });
+
+      if (triggered) {
+        runLoop();
+      }
+    },
+    [clickBurst, duration, runLoop, shouldScramble]
   );
 
   return (
     <Component
-      ref={ref as unknown as React.Ref<HTMLHeadingElement>}
       className={`text-reveal ${className}`}
+      onPointerMove={shouldScramble ? handlePointerMove : undefined}
+      onClick={shouldScramble && clickBurst ? handleClick : undefined}
     >
-      <motion.span
-        variants={containerVariants}
-        initial={prefersReducedMotion ? "visible" : "hidden"}
-        animate={isInView || prefersReducedMotion ? "visible" : "hidden"}
-        className={inline ? "inline" : "inline-block"}
-      >
+      <span className="sr-only">{text}</span>
+      <span aria-hidden="true" className={inline ? "inline" : "inline-block"}>
         {wordData.map(({ word, startIndex }, wordIndex) => {
           const wordChars = word.split("");
 
@@ -170,29 +231,30 @@ export default function TextReveal({
                 const isScrambling = Boolean(activeGlyph);
 
                 return (
-                  <motion.span
+                  <span
                     key={charIndex}
-                    variants={CHAR_VARIANTS}
+                    ref={(el) => {
+                      charRefs.current[charIdx] = el;
+                    }}
                     className="relative inline-block"
                   >
-                    <span className={isScrambling ? "opacity-0" : undefined}>
-                      {char}
-                    </span>
+                    <span className={isScrambling ? "opacity-0" : undefined}>{char}</span>
                     {isScrambling && (
                       <span
                         aria-hidden="true"
-                        className="absolute inset-0 flex items-center justify-center text-[#0e76ff] font-mono font-bold pointer-events-none select-none overflow-visible"
+                        className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-visible"
+                        style={scrambleColor ? { color: scrambleColor } : undefined}
                       >
                         {activeGlyph}
                       </span>
                     )}
-                  </motion.span>
+                  </span>
                 );
               })}
             </span>
           );
         })}
-      </motion.span>
+      </span>
     </Component>
   );
 }
