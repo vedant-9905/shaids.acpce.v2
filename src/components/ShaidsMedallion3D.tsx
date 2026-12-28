@@ -447,27 +447,32 @@ export default function ShaidsMedallion3D() {
     const acmCoin = buildSatelliteCoin("/images/acm-logo.png", 0.16, 0.24, 0.08);
     const acpceCoin = buildSatelliteCoin("/images/acpce-logo.png", 0.15, -0.24, -0.06);
 
+    let satBobAmp = 0.24;
     const applySatelliteLayout = (w: number) => {
       if (w < 640) {
-        baseSatY = 0.72;
+        baseSatY = 0.56;
+        satBobAmp = 0.18;
         acmCoin.mount.position.set(-1.52, baseSatY, 0.18);
         acmCoin.mount.scale.setScalar(0.68);
         acpceCoin.mount.position.set(1.52, -baseSatY, 0.18);
         acpceCoin.mount.scale.setScalar(0.68);
       } else if (w < 1024) {
-        baseSatY = 0.62;
+        baseSatY = 0.5;
+        satBobAmp = 0.22;
         acmCoin.mount.position.set(-1.82, baseSatY, 0.2);
         acmCoin.mount.scale.setScalar(0.82);
         acpceCoin.mount.position.set(1.82, -baseSatY, 0.2);
         acpceCoin.mount.scale.setScalar(0.82);
       } else if (w < 1380) {
-        baseSatY = 0.56;
+        baseSatY = 0.44;
+        satBobAmp = 0.24;
         acmCoin.mount.position.set(-1.98, baseSatY, 0.22);
         acmCoin.mount.scale.setScalar(0.92);
         acpceCoin.mount.position.set(1.98, -baseSatY, 0.22);
         acpceCoin.mount.scale.setScalar(0.92);
       } else {
-        baseSatY = 0.56;
+        baseSatY = 0.44;
+        satBobAmp = 0.24;
         acmCoin.mount.position.set(-2.3, baseSatY, 0.22);
         acmCoin.mount.scale.setScalar(1.0);
         acpceCoin.mount.position.set(2.3, -baseSatY, 0.22);
@@ -497,13 +502,59 @@ export default function ShaidsMedallion3D() {
     const identityQ = new THREE.Quaternion();
     const restQ = new THREE.Quaternion();
 
-    let isDragging = false;
+    type CoinController = {
+      mount: THREE.Group;
+      body: THREE.Group;
+      baseHitRadius: number;
+      velX: number;
+      velY: number;
+      velZ: number;
+      idleTime: number;
+      isDragging: boolean;
+    };
+
+    const shaidsCtrl: CoinController = {
+      mount: rootGroup,
+      body: coinGroup,
+      baseHitRadius: discRadius + 0.08,
+      velX: 0,
+      velY: 0.004,
+      velZ: 0,
+      idleTime: 0,
+      isDragging: false,
+    };
+    const acmCtrl: CoinController = {
+      mount: acmCoin.mount,
+      body: acmCoin.body,
+      baseHitRadius: miniRadius + 0.14,
+      velX: 0,
+      velY: -0.003,
+      velZ: 0,
+      idleTime: 0,
+      isDragging: false,
+    };
+    const acpceCtrl: CoinController = {
+      mount: acpceCoin.mount,
+      body: acpceCoin.body,
+      baseHitRadius: miniRadius + 0.14,
+      velX: 0,
+      velY: 0.003,
+      velZ: 0,
+      idleTime: 0,
+      isDragging: false,
+    };
+    const allCoins: CoinController[] = [shaidsCtrl, acmCtrl, acpceCtrl];
+    const satelliteCoins: CoinController[] = [acmCtrl, acpceCtrl];
+
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+    const worldPos = new THREE.Vector3();
+    const hitSphere = new THREE.Sphere();
+    const hitPoint = new THREE.Vector3();
+
+    let activeCoin: CoinController | null = null;
     let lastPointerX = 0;
     let lastPointerY = 0;
-    let velX = 0;
-    let velY = 0.004;
-    let velZ = 0;
-    let idleTime = 0;
 
     const applyQuaternionDelta = (
       target: THREE.Group,
@@ -526,64 +577,89 @@ export default function ShaidsMedallion3D() {
       target.quaternion.normalize();
     };
 
-    const applyRotation = (rx: number, ry: number, rz: number) => {
-      applyQuaternionDelta(coinGroup, rx, ry, rz);
-      applyQuaternionDelta(acmCoin.body, rx * 0.65, ry * 0.72, rz * 0.5);
-      applyQuaternionDelta(acpceCoin.body, rx * 0.65, ry * 0.72, rz * 0.5);
+    // Slight inviting initial 3/4 perspective tilt on the main medallion
+    applyQuaternionDelta(shaidsCtrl.body, -0.1, 0.22, 0.02);
+
+    const pickCoinAtPointer = (clientX: number, clientY: number): CoinController => {
+      const bounds = host.getBoundingClientRect();
+      pointerNdc.x = ((clientX - bounds.left) / Math.max(1, bounds.width)) * 2 - 1;
+      pointerNdc.y = -(((clientY - bounds.top) / Math.max(1, bounds.height)) * 2 - 1);
+      raycaster.setFromCamera(pointerNdc, camera);
+
+      // Check satellite coins first since they sit in front at z > 0
+      for (const ctrl of satelliteCoins) {
+        ctrl.mount.getWorldPosition(worldPos);
+        hitSphere.set(worldPos, ctrl.baseHitRadius * ctrl.mount.scale.x);
+        if (raycaster.ray.intersectSphere(hitSphere, hitPoint)) {
+          return ctrl;
+        }
+      }
+      return shaidsCtrl;
     };
 
-    // Slight inviting initial 3/4 perspective tilt
-    applyRotation(-0.1, 0.22, 0.02);
-
     const handlePointerDown = (e: PointerEvent) => {
-      isDragging = true;
+      const target = pickCoinAtPointer(e.clientX, e.clientY);
+      activeCoin = target;
+      target.isDragging = true;
+      target.velX = 0;
+      target.velY = 0;
+      target.velZ = 0;
+      target.idleTime = 0;
       lastPointerX = e.clientX;
       lastPointerY = e.clientY;
-      velX = 0;
-      velY = 0;
-      velZ = 0;
-      idleTime = 0;
       host.setPointerCapture?.(e.pointerId);
     };
 
     const handlePointerMove = (e: PointerEvent) => {
-      if (!isDragging) return;
-      idleTime = 0;
+      if (!activeCoin) return;
+      activeCoin.idleTime = 0;
       const bounds = host.getBoundingClientRect();
       const dx = e.clientX - lastPointerX;
       const dy = e.clientY - lastPointerY;
       lastPointerX = e.clientX;
       lastPointerY = e.clientY;
 
-      // Normalized lever arm from stage center — dragging near the outer rim induces natural Z-axis roll
-      const cx = bounds.left + bounds.width / 2;
-      const cy = bounds.top + bounds.height / 2;
-      const minDim = Math.max(120, Math.min(bounds.width, bounds.height));
-      const rx = (e.clientX - cx) / (minDim * 0.5);
-      const ry = (e.clientY - cy) / (minDim * 0.5);
+      // Project the active coin's own world center so rim-drag induces Z-roll around THAT coin
+      activeCoin.mount.getWorldPosition(worldPos);
+      worldPos.project(camera);
+      const cx = bounds.left + (worldPos.x * 0.5 + 0.5) * bounds.width;
+      const cy = bounds.top + (-worldPos.y * 0.5 + 0.5) * bounds.height;
+      const coinScreenRadius = Math.max(
+        38,
+        (activeCoin === shaidsCtrl ? 0.5 : 0.22) * bounds.height
+      );
+      const rx = (e.clientX - cx) / coinScreenRadius;
+      const ry = (e.clientY - cy) / coinScreenRadius;
       const dist = Math.hypot(rx, ry);
 
-      const dYaw = dx * 0.0085;
-      const dPitch = dy * 0.0085;
+      const dYaw = dx * 0.0095;
+      const dPitch = dy * 0.0095;
       const dRoll =
-        dist > 0.42 ? -((rx * dy - ry * dx) / Math.max(1, dist)) * 0.0065 : 0;
+        dist > 0.42 ? -((rx * dy - ry * dx) / Math.max(1, dist)) * 0.007 : 0;
 
-      applyRotation(dPitch, dYaw, dRoll);
+      applyQuaternionDelta(activeCoin.body, dPitch, dYaw, dRoll);
 
-      velX = Math.max(-0.18, Math.min(0.18, dPitch));
-      velY = Math.max(-0.18, Math.min(0.18, dYaw));
-      velZ = Math.max(-0.14, Math.min(0.14, dRoll));
+      activeCoin.velX = Math.max(-0.18, Math.min(0.18, dPitch));
+      activeCoin.velY = Math.max(-0.18, Math.min(0.18, dYaw));
+      activeCoin.velZ = Math.max(-0.14, Math.min(0.14, dRoll));
     };
 
-    const handlePointerUp = (e: PointerEvent) => {
-      isDragging = false;
-      if (host.hasPointerCapture?.(e.pointerId)) {
-        host.releasePointerCapture(e.pointerId);
+    const releaseActiveCoin = (pointerId?: number) => {
+      if (activeCoin) {
+        activeCoin.isDragging = false;
+        activeCoin = null;
+      }
+      if (pointerId !== undefined && host.hasPointerCapture?.(pointerId)) {
+        host.releasePointerCapture(pointerId);
       }
     };
 
+    const handlePointerUp = (e: PointerEvent) => {
+      releaseActiveCoin(e.pointerId);
+    };
+
     const handlePointerLeave = () => {
-      isDragging = false;
+      releaseActiveCoin();
     };
 
     host.addEventListener("pointerdown", handlePointerDown);
@@ -620,52 +696,50 @@ export default function ShaidsMedallion3D() {
       lastTime = now;
       elapsed += dt;
 
-      if (!isDragging) {
-        idleTime += dt;
-        const damp = 1 - Math.exp(-dt * 1.45);
-        velX += (0 - velX) * damp;
-        velY += (0 - velY) * damp;
-        velZ += (0 - velZ) * damp;
-        applyRotation(velX * dt * 60, velY * dt * 60, velZ * dt * 60);
+      const damp = 1 - Math.exp(-dt * 1.45);
+      for (const ctrl of allCoins) {
+        if (!ctrl.isDragging) {
+          ctrl.idleTime += dt;
+          ctrl.velX += (0 - ctrl.velX) * damp;
+          ctrl.velY += (0 - ctrl.velY) * damp;
+          ctrl.velZ += (0 - ctrl.velZ) * damp;
+          applyQuaternionDelta(
+            ctrl.body,
+            ctrl.velX * dt * 60,
+            ctrl.velY * dt * 60,
+            ctrl.velZ * dt * 60
+          );
 
-        // Gradually unwind all axes (X pitch, Y yaw, Z roll) back to straight, upright front-facing logo
-        if (idleTime > 1.5) {
-          restQ.copy(identityQ);
-          const settleRamp = Math.min(1, (idleTime - 1.5) / 2.2);
-          const settleAlpha = 1 - Math.exp(-dt * (1.05 * settleRamp));
-          // Choose shortest quaternion hemisphere path so it never spins the long way around
-          if (coinGroup.quaternion.dot(restQ) < 0) {
-            restQ.set(-restQ.x, -restQ.y, -restQ.z, -restQ.w);
-          }
-          coinGroup.quaternion.slerp(restQ, settleAlpha).normalize();
-
-          for (const sat of [acmCoin.body, acpceCoin.body]) {
+          // Gradually unwind each coin independently back to upright front-facing logo
+          if (ctrl.idleTime > 1.5) {
             restQ.copy(identityQ);
-            if (sat.quaternion.dot(restQ) < 0) {
+            const settleRamp = Math.min(1, (ctrl.idleTime - 1.5) / 2.2);
+            const settleAlpha = 1 - Math.exp(-dt * (1.05 * settleRamp));
+            if (ctrl.body.quaternion.dot(restQ) < 0) {
               restQ.set(-restQ.x, -restQ.y, -restQ.z, -restQ.w);
             }
-            sat.quaternion.slerp(restQ, settleAlpha * 0.92).normalize();
+            ctrl.body.quaternion.slerp(restQ, settleAlpha).normalize();
           }
         }
       }
 
-      // Gentle centered float & whisper-soft alive breathing tilt
+      // Independent centered float & breathing tilt on the main SHAIDS medallion
       const bob = Math.sin(elapsed * 1.3) * 0.075;
       rootGroup.position.y = bob;
       rootGroup.rotation.y = Math.sin(elapsed * 0.65) * 0.045;
       rootGroup.rotation.x = Math.cos(elapsed * 0.55) * 0.025;
 
-      // Offset gentle floating & breathing on the flanking ACM / ACPCE coins
-      acmCoin.mount.position.y = baseSatY + Math.sin(elapsed * 1.55 + 0.9) * 0.065;
-      acmCoin.mount.rotation.y = Math.sin(elapsed * 0.8 + 0.6) * 0.12;
+      // Prominent continuous up-down floating on the two smaller coins (independent phase & speed)
+      acmCoin.mount.position.y = baseSatY + Math.sin(elapsed * 1.45) * satBobAmp;
+      acmCoin.mount.rotation.y = Math.sin(elapsed * 0.8 + 0.6) * 0.14;
       acmCoin.mount.rotation.x = Math.cos(elapsed * 0.68 + 0.4) * 0.06;
 
-      acpceCoin.mount.position.y = -baseSatY + Math.sin(elapsed * 1.45 + 2.7) * 0.065;
-      acpceCoin.mount.rotation.y = Math.sin(elapsed * 0.75 + 2.1) * 0.12;
-      acpceCoin.mount.rotation.x = Math.cos(elapsed * 0.62 + 1.8) * 0.06;
+      acpceCoin.mount.position.y = -baseSatY + Math.sin(elapsed * 1.25 + Math.PI) * satBobAmp;
+      acpceCoin.mount.rotation.y = Math.sin(elapsed * 0.72 + 2.1) * 0.14;
+      acpceCoin.mount.rotation.x = Math.cos(elapsed * 0.6 + 1.8) * 0.06;
 
-      // Subtle glow intensity pulse with spin velocity
-      const spinMag = Math.hypot(velX, velY, velZ);
+      // Subtle glow intensity pulse with main medallion spin velocity
+      const spinMag = Math.hypot(shaidsCtrl.velX, shaidsCtrl.velY, shaidsCtrl.velZ);
       glowMat.opacity = 0.58 + Math.min(0.3, spinMag * 2.4) + Math.sin(elapsed * 1.8) * 0.05;
 
       renderer.render(scene, camera);
