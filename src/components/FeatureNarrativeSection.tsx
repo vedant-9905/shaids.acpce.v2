@@ -300,7 +300,7 @@ function OrbitCardInlineMedia({ item }: { item: OrbitCardItem }) {
               alt="HoD Prof. Shilpali P. Bansu"
               fill
               sizes="170px"
-              className="object-cover object-[50%_88%] grayscale contrast-110 brightness-95 group-hover:grayscale-0 group-hover:scale-[1.03] transition-[filter,transform] duration-500"
+              className="object-cover object-[50%_58%] grayscale contrast-110 brightness-95 group-hover:grayscale-0 group-hover:scale-[1.03] transition-[filter,transform] duration-500"
               draggable={false}
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050a14]/70 via-transparent to-transparent" />
@@ -579,7 +579,7 @@ function OrbitWheelCard({
           {isInlineArtwork && <OrbitCardInlineMedia item={item} />}
 
           <p
-            className={`text-[13px] sm:text-[13.5px] leading-[1.48] font-normal tracking-tight mt-3.5 ${isInlineArtwork ? "line-clamp-3" : ""
+            className={`text-[13px] sm:text-[13.5px] leading-[1.48] font-normal tracking-tight mt-3.5 ${isInlineArtwork ? "line-clamp-4" : ""
               } ${palette.body}`}
           >
             {item.description}
