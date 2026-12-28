@@ -14,6 +14,7 @@ const ABOUT_TABS = [
 export default function AboutShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAchievementsRoute = pathname.startsWith("/about/achievements");
+  const isOverviewRoute = pathname === "/about/overview" || pathname === "/about";
   const HeadingTag = isAchievementsRoute ? "p" : "h1";
 
   return (
@@ -21,7 +22,23 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
       className="relative w-full min-h-dvh overflow-x-clip bg-[#000000] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
       data-theme="dark"
     >
-      <PageAtmosphericBackdrop />
+      {isOverviewRoute ? (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+          <div
+            className="absolute -inset-x-[12%] -top-16 -bottom-44 blur-[56px] md:blur-[72px]"
+            style={{
+              backgroundImage: [
+                // Bottom-center abyssal black pool over deep navy wings
+                "radial-gradient(ellipse 68% 24% at 50% 100%, rgba(0, 2, 8, 0.96) 0%, rgba(2, 8, 22, 0.72) 44%, rgba(4, 16, 40, 0.28) 74%, transparent 100%)",
+                // Smooth full-page sweep: BLACK -> BLUE -> WHITE (#f7f7f5/#eaf0f6) -> BLUE -> BLACK (zero grey stops)
+                "linear-gradient(180deg, #000000 0%, #05142e 5%, #0a234e 9%, #124698 11.5%, #0e76ff 13.5%, #7cb2ef 15%, #dcebff 16.5%, #eaf0f6 18.5%, #f7f7f5 22%, #f7f7f5 31%, #eaf0f6 34%, #dcebff 36.5%, #7cb2ef 38.5%, #0e76ff 41%, #1b59b5 47%, #124698 54%, #0e387a 63%, #0a234e 73%, #071e46 83%, #020816 92%, #000000 100%)",
+              ].join(", "),
+            }}
+          />
+        </div>
+      ) : (
+        <PageAtmosphericBackdrop />
+      )}
 
       <div className="relative z-10 w-full max-w-[1440px] mx-auto">
         {/* Standardized /staff Top Editorial Heading Band */}
