@@ -280,17 +280,30 @@ export default function CollapsingHeroSection() {
 
             <Link
               href="/about"
-              className="w-full flex items-center gap-[2px] group text-white min-h-[44px]"
+              className="ui-button primary allow-parent-hover has-icon w-full min-h-[44px]"
             >
-              <span className="flex-1 h-11 bg-[#617283]/85 group-hover:bg-[#617283] transition-colors flex items-center justify-center px-4 font-mono text-[11.5px] tracking-[0.9px] font-semibold uppercase">
-                MORE IN ABOUT
-              </span>
-              <span className="w-11 h-11 bg-[#617283]/95 group-hover:bg-[#0e76ff] transition-colors flex items-center justify-center shrink-0">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </span>
+              <div className="content btn-primary theme-dark !h-[44px] flex-1 justify-center">
+                <div className="btn-content">
+                  <span>MORE IN ABOUT</span>
+                  <span>MORE IN ABOUT</span>
+                </div>
+              </div>
+              <div className="icon btn-accent !h-[44px] !w-[44px] shrink-0">
+                <div className="btn-icon-roll">
+                  <span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </span>
+                  <span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
             </Link>
           </div>
 
@@ -671,24 +684,32 @@ export default function CollapsingHeroSection() {
             {/* Middle Section: Morphing Image Carousel Placeholder (mounted only once collapsed card appears) */}
             {isCarouselMounted && <HeroImageCarousel />}
 
-            {/* Bottom Joined Dual-Cell CTA Bar Matching Reference 1:1 */}
+            {/* Bottom Joined Dual-Cell CTA Bar (Standard .ui-button primary + rolling text/icon) */}
             <Link
               href="/about"
-              className="w-full flex items-center gap-[2px] group text-white pointer-events-auto select-none mb-[7px]"
+              className="ui-button primary allow-parent-hover has-icon w-full pointer-events-auto select-none mb-[7px]"
             >
-              {/* Left Cell: Main Action Text */}
-              <div className="flex-1 h-[34px] bg-[#617283]/85 group-hover:bg-[#617283] transition-colors backdrop-blur-md flex items-center justify-center px-4">
-                <span className="text-[11.5px] font-mono tracking-[0.8px] font-semibold text-white uppercase">
-                  MORE IN ABOUT
-                </span>
+              <div className="content btn-primary theme-dark flex-1 justify-center">
+                <div className="btn-content">
+                  <span>MORE IN ABOUT</span>
+                  <span>MORE IN ABOUT</span>
+                </div>
               </div>
-
-              {/* Right Cell: Arrow Button Box */}
-              <div className="w-[34px] h-[34px] bg-[#617283]/90 group-hover:bg-[#0e76ff] transition-colors backdrop-blur-md flex items-center justify-center shrink-0">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className="text-white">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
+              <div className="icon btn-accent shrink-0">
+                <div className="btn-icon-roll">
+                  <span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </span>
+                  <span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                      <polyline points="12 5 19 12 12 19" />
+                    </svg>
+                  </span>
+                </div>
               </div>
             </Link>
           </motion.div>
