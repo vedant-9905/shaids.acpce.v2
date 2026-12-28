@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Plus } from "lucide-react";
+import { BLUE_GRID_GRADIENT, PortraitBackdrop } from "@/components/PortraitBackdrop";
 
 interface SharpLinkPersonCardProps {
   name: string;
@@ -30,34 +31,17 @@ export default function SharpLinkPersonCard({
 
   return (
     <article className="flex flex-col h-full group">
-      {/* Square Monochrome Portrait on Dotted Blueprint Grid */}
+      {/* 3:4 Monochrome Portrait on Dotted Blueprint Grid */}
       <Link
         href={href}
         aria-label={`View profile for ${name}`}
-        className="relative w-full aspect-square overflow-hidden block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+        className="relative w-full aspect-[3/4] overflow-hidden block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
         style={
           isBlue
-            ? {
-                background:
-                  "linear-gradient(180deg, #dcebff 0%, #7cb2ef 46%, #0d449b 100%)",
-              }
-            : {
-                backgroundColor: "#f6f8fb",
-              }
+            ? { background: BLUE_GRID_GRADIENT }
+            : { backgroundColor: "#f6f8fb" }
         }
       >
-        {/* Dotted Grid Layer Behind Portrait */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0"
-          style={{
-            backgroundImage: isBlue
-              ? "linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)"
-              : "linear-gradient(to right, rgba(10,20,38,0.11) 1px, transparent 1px), linear-gradient(to bottom, rgba(10,20,38,0.11) 1px, transparent 1px)",
-            backgroundSize: "20% 20%",
-          }}
-        />
-
         {/* Monochrome Portrait (transitions cleanly to color on hover) */}
         <Image
           src={imageSrc}
@@ -69,19 +53,7 @@ export default function SharpLinkPersonCard({
           style={{ objectPosition }}
         />
 
-        {/* Subtle blue edge tint for blue-grid harmony */}
-        {isBlue && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#083072]/35 via-transparent to-transparent"
-          />
-        )}
-
-        {/* Sharp #0e76ff Top-Left Precision Pin */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff] z-20"
-        />
+        <PortraitBackdrop tone={tone} />
       </Link>
 
       {/* Unboxed Identity & Joined READ BIO | + Control */}

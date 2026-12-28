@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Crop, FileText, Trash2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
+import { BLUE_GRID_GRADIENT, PortraitBackdrop } from "@/components/PortraitBackdrop";
 import { uploadBrochureFile, uploadMediaFile } from "@/lib/supabase";
 import { useDialogBehavior } from "@/lib/use-dialog";
 
@@ -53,7 +54,10 @@ export function CropImageField({
 
       {value && (
         <div
-          style={{ aspectRatio: String(aspectRatio) }}
+          style={{
+            aspectRatio: String(aspectRatio),
+            ...(aspectRatio < 1.5 ? { background: BLUE_GRID_GRADIENT } : {}),
+          }}
           className="relative w-40 border border-[#262626] bg-[#02040a] overflow-hidden"
         >
           <Image
@@ -61,9 +65,10 @@ export function CropImageField({
             alt={label}
             fill
             sizes="160px"
-            className="object-cover"
+            className={`relative z-10 object-cover ${aspectRatio < 1.5 ? "grayscale contrast-105 brightness-105" : ""}`}
             unoptimized={value.startsWith("data:")}
           />
+          {aspectRatio < 1.5 && <PortraitBackdrop tone="blue-grid" />}
         </div>
       )}
 

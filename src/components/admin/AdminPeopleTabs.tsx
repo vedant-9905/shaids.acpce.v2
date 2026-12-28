@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ChevronDown, ChevronUp, Edit3, GripVertical, Plus, Trash2 } from "lucide-react";
+import { ChevronDown, ChevronUp, Edit3, FileSpreadsheet, GripVertical, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import {
   useContent,
@@ -14,6 +14,7 @@ import { generateUUID } from "@/lib/supabase";
 import { useCurrentAcademicYear } from "@/lib/use-academic-year";
 import { buildCommitteeYears, normalizeAcademicYear, validateOptionalUrl } from "@/lib/utils";
 import { AdminModalShell, ConfirmDeleteDialog, CropImageField } from "./AdminMediaFields";
+import { BulkCommitteeImportModal } from "./BulkCommitteeImportModal";
 
 function moveItem<T>(list: T[], fromIndex: number, toIndex: number): T[] {
   if (fromIndex === toIndex || toIndex < 0 || toIndex >= list.length) return list;
@@ -35,6 +36,7 @@ export function AdminTeamTab() {
   );
   const [yearFilter, setYearFilter] = useState<string>("All");
   const [modal, setModal] = useState<TeamModalState | null>(null);
+  const [bulkOpen, setBulkOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<TeamMember | null>(null);
   const [dragMemberId, setDragMemberId] = useState<string | null>(null);
 
@@ -70,8 +72,8 @@ export function AdminTeamTab() {
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!modal?.name?.trim() || !modal.role?.trim()) {
-      toast.error("Name and Role are required!");
+    if (!modal?.name?.trim() || !modal.role?.trim() || !modal.academicYear?.trim()) {
+      toast.error("Name, Role, and Committee Year are required!");
       return;
     }
     if (
@@ -144,6 +146,13 @@ export function AdminTeamTab() {
               </button>
             ))}
           </div>
+          <button
+            type="button"
+            onClick={() => setBulkOpen(true)}
+            className="px-4 py-2 border border-[#0e76ff]/50 bg-[#080d1a] hover:bg-[#0e76ff]/20 text-white font-mono text-xs font-bold flex items-center gap-2 cursor-pointer"
+          >
+            <FileSpreadsheet className="w-4 h-4 text-[#0e76ff]" /> BULK CSV / SHEET
+          </button>
           <button
             type="button"
             onClick={() => openModal()}
@@ -286,7 +295,7 @@ export function AdminTeamTab() {
                 </select>
               </div>
               <div>
-                <label className="block text-[#a3a3a3] mb-1">ACADEMIC YEAR</label>
+                <label className="block text-[#a3a3a3] mb-1">COMMITTEE YEAR *</label>
                 <select
                   value={modal.academicYear || currentYear}
                   onChange={(e) =>
@@ -314,10 +323,10 @@ export function AdminTeamTab() {
             </div>
 
             <CropImageField
-              label="PORTRAIT PHOTO (1:1 SQUARE)"
+              label="PORTRAIT PHOTO (3:4 PORTRAIT)"
               value={modal.image_url || ""}
               onChange={(url) => setModal({ ...modal, image_url: url })}
-              aspectRatio={1}
+              aspectRatio={3 / 4}
             />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -398,6 +407,14 @@ export function AdminTeamTab() {
           if (deleteTarget) await deleteTeamMember(deleteTarget.id);
         }}
       />
+
+      {bulkOpen && (
+        <BulkCommitteeImportModal
+          defaultAcademicYear={currentYear}
+          onSaveMember={saveTeamMember}
+          onClose={() => setBulkOpen(false)}
+        />
+      )}
     </div>
   );
 }
@@ -603,10 +620,10 @@ export function AdminStaffTab() {
             </div>
 
             <CropImageField
-              label="PORTRAIT PHOTO (1:1 SQUARE)"
+              label="PORTRAIT PHOTO (3:4 PORTRAIT)"
               value={modal.image_url || ""}
               onChange={(url) => setModal({ ...modal, image_url: url })}
-              aspectRatio={1}
+              aspectRatio={3 / 4}
             />
 
             <div>

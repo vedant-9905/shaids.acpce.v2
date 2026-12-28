@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Mail } from "lucide-react";
 import PageAtmosphericBackdrop from "@/components/PageAtmosphericBackdrop";
+import { BLUE_GRID_GRADIENT, PortraitBackdrop } from "@/components/PortraitBackdrop";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
 import { DetailLoadingState, DetailNotFoundState } from "@/components/DetailStateCards";
 import { useContent } from "@/context/content-context";
@@ -78,18 +79,9 @@ export default function StaffMemberDetailPage({ params }: { params: Promise<{ id
         <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 border-b border-dotted border-white/[0.16]">
           <div className="lg:col-span-3 max-w-xs lg:max-w-none w-full">
             <div
-              className="group relative w-full aspect-square overflow-hidden"
-              style={{ backgroundColor: "#f6f8fb" }}
+              className="group relative w-full aspect-[3/4] overflow-hidden"
+              style={{ background: BLUE_GRID_GRADIENT }}
             >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-0"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(to right, rgba(10,20,38,0.11) 1px, transparent 1px), linear-gradient(to bottom, rgba(10,20,38,0.11) 1px, transparent 1px)",
-                  backgroundSize: "20% 20%",
-                }}
-              />
               <Image
                 src={imgSrc}
                 alt={member.name}
@@ -100,10 +92,7 @@ export default function StaffMemberDetailPage({ params }: { params: Promise<{ id
                 priority
                 unoptimized={imgSrc.startsWith("data:")}
               />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff] z-20"
-              />
+              <PortraitBackdrop tone="blue-grid" />
             </div>
           </div>
 

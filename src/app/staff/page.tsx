@@ -73,7 +73,7 @@ export default function StaffPage() {
                       role={m.designation}
                       imageSrc={imgSrc}
                       href={`/staff/${m.id}`}
-                      tone="light-grid"
+                      tone="blue-grid"
                       buttonLabel="READ BIO"
                       objectPosition={getStaffObjectPosition(imgSrc)}
                     />

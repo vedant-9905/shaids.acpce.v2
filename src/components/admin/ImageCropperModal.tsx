@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { RotateCw, Upload, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { RotateCw, Sparkles, Upload, X } from "lucide-react";
 import { toast } from "sonner";
+import { BLUE_GRID_GRADIENT, PortraitBackdrop } from "@/components/PortraitBackdrop";
 import { uploadMediaFile } from "@/lib/supabase";
 import { useDialogBehavior } from "@/lib/use-dialog";
 
@@ -45,6 +46,9 @@ function ImageCropperDialog({
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [dragging, setDragging] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [removeBg, setRemoveBg] = useState(false);
+  const [bgTolerance, setBgTolerance] = useState(32);
+  const [processedPreviewUrl, setProcessedPreviewUrl] = useState<string>("");
 
   const dragStartRef = useRef<{ x: number; y: number; startX: number; startY: number }>({
     x: 0,
@@ -56,6 +60,8 @@ function ImageCropperDialog({
   const modalRef = useRef<HTMLDivElement>(null);
 
   useDialogBehavior(true, onClose, modalRef);
+
+  const isPortrait = aspectRatio < 1.5;
 
   useEffect(() => {
     let active = true;
@@ -71,6 +77,78 @@ function ImageCropperDialog({
       active = false;
     };
   }, [file]);
+
+  // Auto-detect opaque portraits with a uniform studio backdrop (e.g. solid black/white)
+  useEffect(() => {
+    if (!previewUrl || !isPortrait) return;
+    let active = true;
+    const img = new window.Image();
+    img.onload = () => {
+      if (!active) return;
+      const sampleW = Math.min(120, img.naturalWidth || 120);
+      const sampleH = Math.min(120, img.naturalHeight || 120);
+      const c = document.createElement("canvas");
+      c.width = sampleW;
+      c.height = sampleH;
+      const ctx = c.getContext("2d");
+      if (!ctx) return;
+      ctx.drawImage(img, 0, 0, sampleW, sampleH);
+      const { data } = ctx.getImageData(0, 0, sampleW, sampleH);
+
+      const tl = 0;
+      const tr = (sampleW - 1) * 4;
+      const hasAlpha = data[tl + 3] < 245 || data[tr + 3] < 245;
+      if (hasAlpha) {
+        setRemoveBg(false);
+        return;
+      }
+      const dist = Math.hypot(
+        data[tl] - data[tr],
+        data[tl + 1] - data[tr + 1],
+        data[tl + 2] - data[tr + 2]
+      );
+      setRemoveBg(dist < 22);
+    };
+    img.src = previewUrl;
+    return () => {
+      active = false;
+    };
+  }, [previewUrl, isPortrait]);
+
+  // Generate transparent cutout preview when removeBg is enabled
+  useEffect(() => {
+    if (!previewUrl || !isPortrait || !removeBg) {
+      return;
+    }
+    let active = true;
+    const img = new window.Image();
+    img.onload = () => {
+      if (!active) return;
+      const maxSide = 1200;
+      const scale = Math.min(1, maxSide / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+      const w = Math.max(1, Math.round((img.naturalWidth || 1) * scale));
+      const h = Math.max(1, Math.round((img.naturalHeight || 1) * scale));
+      const c = document.createElement("canvas");
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext("2d");
+      if (!ctx) return;
+      ctx.drawImage(img, 0, 0, w, h);
+      removeUniformEdgeBackground(ctx, w, h, bgTolerance);
+      if (active) {
+        setProcessedPreviewUrl(c.toDataURL("image/png"));
+      }
+    };
+    img.src = previewUrl;
+    return () => {
+      active = false;
+    };
+  }, [previewUrl, isPortrait, removeBg, bgTolerance]);
+
+  const activeImageUrl = useMemo(
+    () => (isPortrait && removeBg && processedPreviewUrl ? processedPreviewUrl : previewUrl),
+    [isPortrait, removeBg, processedPreviewUrl, previewUrl]
+  );
 
   const MAX_OUTPUT_DIMENSION = 1600;
   const outputWidth =
@@ -102,7 +180,7 @@ function ImageCropperDialog({
   };
 
   const handleCropAndUpload = async () => {
-    if (!previewUrl) return;
+    if (!activeImageUrl) return;
     setUploading(true);
 
     try {
@@ -110,7 +188,7 @@ function ImageCropperDialog({
       await new Promise<void>((resolve, reject) => {
         img.onload = () => resolve();
         img.onerror = () => reject(new Error("Failed to load image for cropping."));
-        img.src = previewUrl;
+        img.src = activeImageUrl;
       });
 
       const canvas = document.createElement("canvas");
@@ -119,8 +197,12 @@ function ImageCropperDialog({
       const ctx = canvas.getContext("2d");
       if (!ctx) throw new Error("Canvas context unavailable.");
 
-      ctx.fillStyle = "#000000";
-      ctx.fillRect(0, 0, outputWidth, outputHeight);
+      if (isPortrait) {
+        ctx.clearRect(0, 0, outputWidth, outputHeight);
+      } else {
+        ctx.fillStyle = "#000000";
+        ctx.fillRect(0, 0, outputWidth, outputHeight);
+      }
 
       const frameWidth = frameRef.current?.clientWidth || outputWidth;
       const scaleToCanvas = outputWidth / frameWidth;
@@ -142,20 +224,25 @@ function ImageCropperDialog({
       ctx.drawImage(img, -naturalSize.w / 2, -naturalSize.h / 2, naturalSize.w, naturalSize.h);
       ctx.restore();
 
-      const exportBlob = (mime: string, quality: number) =>
+      const exportBlob = (mime: string, quality?: number) =>
         new Promise<Blob | null>((resolve) => {
           canvas.toBlob((result) => resolve(result), mime, quality);
         });
 
-      let blob = await exportBlob("image/webp", 0.88);
+      let blob = await exportBlob("image/webp", 0.9);
       let outMime = "image/webp";
       if (!blob || blob.type !== "image/webp") {
-        blob = await exportBlob("image/jpeg", 0.9);
-        outMime = "image/jpeg";
+        if (isPortrait) {
+          blob = await exportBlob("image/png");
+          outMime = "image/png";
+        } else {
+          blob = await exportBlob("image/jpeg", 0.9);
+          outMime = "image/jpeg";
+        }
       }
       if (!blob) throw new Error("Could not export cropped image.");
 
-      const ext = outMime === "image/webp" ? "webp" : "jpg";
+      const ext = outMime === "image/webp" ? "webp" : outMime === "image/png" ? "png" : "jpg";
       const baseName = file.name.replace(/\.[^/.]+$/, "") || "image";
       const croppedFile = new File([blob], `${baseName}_cropped.${ext}`, { type: outMime });
       const uploadedUrl = await uploadMediaFile(croppedFile);
@@ -187,7 +274,7 @@ function ImageCropperDialog({
         <div className="flex items-center justify-between border-b border-[#262626] pb-3">
           <div>
             <div className="mono-small text-[#0e76ff] font-bold">
-              CROP IMAGE ({aspectRatio === 1 ? "1:1 PORTRAIT" : "16:9 BANNER"})
+              CROP IMAGE ({isPortrait ? "3:4 PORTRAIT" : "16:9 BANNER"})
             </div>
             <p className="text-[11px] font-mono text-[#a3a3a3]">
               Drag to position, zoom, or rotate 90&deg;. Exports {outputWidth}&times;{outputHeight}px
@@ -212,13 +299,16 @@ function ImageCropperDialog({
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
-            style={{ aspectRatio: String(aspectRatio) }}
+            style={{
+              aspectRatio: String(aspectRatio),
+              ...(isPortrait ? { background: BLUE_GRID_GRADIENT } : {}),
+            }}
             className="relative w-full max-w-[440px] bg-black border border-[#0e76ff]/50 overflow-hidden cursor-grab active:cursor-grabbing select-none touch-none"
           >
-            {previewUrl && (
+            {activeImageUrl && (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src={previewUrl}
+                src={activeImageUrl}
                 alt="Crop preview"
                 draggable={false}
                 onLoad={(e) =>
@@ -230,9 +320,12 @@ function ImageCropperDialog({
                 style={{
                   transform: `translate(-50%, -50%) translate(${offset.x}px, ${offset.y}px) rotate(${rotation}deg) scale(${zoom})`,
                 }}
-                className="absolute left-1/2 top-1/2 max-w-none max-h-none min-w-full min-h-full object-cover pointer-events-none"
+                className={`relative z-10 absolute left-1/2 top-1/2 max-w-none max-h-none min-w-full min-h-full object-cover pointer-events-none ${
+                  isPortrait ? "grayscale contrast-105 brightness-105" : ""
+                }`}
               />
             )}
+            {isPortrait && <PortraitBackdrop tone="blue-grid" />}
           </div>
         </div>
 
@@ -258,6 +351,35 @@ function ImageCropperDialog({
           </button>
         </div>
 
+        {isPortrait && (
+          <div className="flex flex-wrap items-center justify-between gap-3 border border-[#262626] bg-[#080d1a]/80 px-3 py-2.5 font-mono text-xs">
+            <label className="inline-flex items-center gap-2 text-white cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={removeBg}
+                onChange={(e) => setRemoveBg(e.target.checked)}
+                className="accent-[#0e76ff]"
+              />
+              <Sparkles className="w-3.5 h-3.5 text-[#0e76ff]" />
+              <span>REMOVE SOLID BACKGROUND</span>
+            </label>
+            {removeBg && (
+              <label className="flex items-center gap-2 text-[#a3a3a3] min-w-[180px]">
+                <span>EDGE ({bgTolerance})</span>
+                <input
+                  type="range"
+                  min={10}
+                  max={80}
+                  step={2}
+                  value={bgTolerance}
+                  onChange={(e) => setBgTolerance(Number(e.target.value))}
+                  className="flex-1 accent-[#0e76ff]"
+                />
+              </label>
+            )}
+          </div>
+        )}
+
         <div className="flex justify-end gap-3 pt-3 border-t border-[#262626] font-mono text-xs">
           <button
             type="button"
@@ -280,4 +402,73 @@ function ImageCropperDialog({
       </div>
     </div>
   );
+}
+
+/**
+ * Flood-fills from the outer edges of a portrait canvas to remove a uniform
+ * solid background (e.g. studio black or white) while preserving the subject.
+ */
+function removeUniformEdgeBackground(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  tolerance: number
+) {
+  const imgData = ctx.getImageData(0, 0, width, height);
+  const { data } = imgData;
+  const total = width * height;
+  const visited = new Uint8Array(total);
+
+  // Reference color from top-left and top-right corners averaged
+  const trIdx = (width - 1) * 4;
+  const refR = Math.round((data[0] + data[trIdx]) / 2);
+  const refG = Math.round((data[1] + data[trIdx + 1]) / 2);
+  const refB = Math.round((data[2] + data[trIdx + 2]) / 2);
+
+  const softLow = tolerance * 0.65;
+  const queue = new Int32Array(total);
+  let head = 0;
+  let tail = 0;
+
+  const enqueue = (idx: number) => {
+    if (visited[idx]) return;
+    visited[idx] = 1;
+    queue[tail++] = idx;
+  };
+
+  for (let x = 0; x < width; x++) {
+    enqueue(x);
+    enqueue((height - 1) * width + x);
+  }
+  for (let y = 1; y < height - 1; y++) {
+    enqueue(y * width);
+    enqueue(y * width + (width - 1));
+  }
+
+  while (head < tail) {
+    const idx = queue[head++];
+    const p = idx * 4;
+    const dr = data[p] - refR;
+    const dg = data[p + 1] - refG;
+    const db = data[p + 2] - refB;
+    const dist = Math.sqrt(dr * dr + dg * dg + db * db);
+
+    if (dist > tolerance) continue;
+
+    if (dist <= softLow) {
+      data[p + 3] = 0;
+    } else {
+      const ratio = (dist - softLow) / Math.max(1, tolerance - softLow);
+      data[p + 3] = Math.round(data[p + 3] * ratio);
+    }
+
+    const x = idx % width;
+    const y = (idx - x) / width;
+    if (x > 0) enqueue(idx - 1);
+    if (x < width - 1) enqueue(idx + 1);
+    if (y > 0) enqueue(idx - width);
+    if (y < height - 1) enqueue(idx + width);
+  }
+
+  ctx.putImageData(imgData, 0, 0);
 }

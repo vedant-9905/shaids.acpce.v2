@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { BLUE_GRID_GRADIENT, PortraitBackdrop } from "@/components/PortraitBackdrop";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -294,22 +295,9 @@ export default function AboutMessagesPage() {
             {/* Column 3: Larger Monochrome Portrait floating over full-clarity flowing columns */}
             <div className="md:col-span-3 px-6 sm:px-8 md:px-7 pt-4 pb-12 md:py-14 flex flex-col items-start md:items-end justify-start">
               <div
-                className="group relative w-full max-w-[290px] aspect-square overflow-hidden shrink-0 shadow-[0_24px_60px_rgba(2,12,34,0.62)]"
-                style={{
-                  background:
-                    "linear-gradient(180deg, #dcebff 0%, #7cb2ef 46%, #0d449b 100%)",
-                }}
+                className="group relative w-full max-w-[290px] aspect-[3/4] overflow-hidden shrink-0 shadow-[0_24px_60px_rgba(2,12,34,0.62)]"
+                style={{ background: BLUE_GRID_GRADIENT }}
               >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-0"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)",
-                    backgroundSize: "20% 20%",
-                  }}
-                />
-
                 <Image
                   src={item.photo}
                   alt={item.name}
@@ -319,15 +307,7 @@ export default function AboutMessagesPage() {
                   style={{ objectPosition: item.objectPosition || "50% 20%" }}
                 />
 
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#083072]/35 via-transparent to-transparent"
-                />
-
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff] z-20"
-                />
+                <PortraitBackdrop tone="blue-grid" />
               </div>
             </div>
           </div>
