@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import CopyReveal from "@/components/CopyReveal";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -267,7 +266,6 @@ export default function AboutMessagesPage() {
 
             {/* Column 2: Wider Frosted Sapphire Glass Reading Pane refracting live columns underneath */}
             <div className="md:col-span-7 px-6 sm:px-8 md:px-12 py-8 md:py-14 bg-[#020f26]/64 backdrop-blur-[20px] md:border-r border-dotted border-white/[0.2] flex flex-col justify-between gap-10 md:gap-14">
-            <CopyReveal as="div" delay={0.08}>
               <div>
                 <blockquote
                   className="font-sans font-normal text-white tracking-[-0.025em] leading-[1.22]"
@@ -283,7 +281,7 @@ export default function AboutMessagesPage() {
                 )}
               </div>
 
-              <footer className="mt-10 md:mt-14 pt-2">
+              <footer className="pt-2">
                 <div className="font-sans font-medium text-[19px] text-white tracking-[-0.02em] leading-snug">
                   {item.name}
                 </div>
@@ -291,7 +289,6 @@ export default function AboutMessagesPage() {
                   {item.role}
                 </div>
               </footer>
-            </CopyReveal>
             </div>
 
             {/* Column 3: Larger Monochrome Portrait floating over full-clarity flowing columns */}
