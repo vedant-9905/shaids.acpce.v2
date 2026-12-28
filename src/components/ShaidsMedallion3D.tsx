@@ -7,13 +7,11 @@ import * as THREE from "three";
 const LEFT_META = [
   { label: "FOUNDED", value: "EST. 2021" },
   { label: "DISCIPLINE", value: "B.E. AI & DATA SCIENCE" },
-  { label: "CAMPUS", value: "ACPCE · NAVI MUMBAI" },
 ] as const;
 
 const RIGHT_META = [
-  { label: "FOCUS", value: "ML · CV · NLP · BIG DATA" },
+  { label: "FOCUS", value: "ML · NN · DL · NLP · BIG DATA" },
   { label: "COHORT", value: "120 ANNUAL INTAKE" },
-  { label: "CONTROLS", value: "DRAG ANY AXIS · RIM TO ROLL" },
 ] as const;
 
 function createDiscGlowTexture(): THREE.CanvasTexture {
@@ -515,14 +513,14 @@ export default function ShaidsMedallion3D() {
       {/* Flanking Unboxed Editorial Telemetry Specs (Desktop) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden lg:flex flex-col justify-center gap-6 absolute inset-y-0 left-8 xl:left-12 z-10"
+        className="pointer-events-none hidden lg:flex flex-col justify-center gap-8 absolute inset-y-0 left-8 xl:left-12 z-10"
       >
         {LEFT_META.map((item) => (
-          <div key={item.label} className="space-y-1">
-            <div className="font-mono text-[9.5px] font-medium uppercase tracking-[1.4px] text-[#0a2a60]/60">
+          <div key={item.label} className="space-y-1.5">
+            <div className="font-mono text-[11.5px] font-medium uppercase tracking-[1.4px] text-[#0a2a60]/65">
               {item.label}
             </div>
-            <div className="font-mono text-[11.5px] font-semibold uppercase tracking-[1.2px] text-[#071e46]/85">
+            <div className="font-mono text-[15px] font-semibold uppercase tracking-[1.1px] text-[#071e46]/90">
               {item.value}
             </div>
           </div>
@@ -531,14 +529,14 @@ export default function ShaidsMedallion3D() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden lg:flex flex-col justify-center items-end text-right gap-6 absolute inset-y-0 right-8 xl:right-12 z-10"
+        className="pointer-events-none hidden lg:flex flex-col justify-center items-end text-right gap-8 absolute inset-y-0 right-8 xl:right-12 z-10"
       >
         {RIGHT_META.map((item) => (
-          <div key={item.label} className="space-y-1">
-            <div className="font-mono text-[9.5px] font-medium uppercase tracking-[1.4px] text-[#0a2a60]/60">
+          <div key={item.label} className="space-y-1.5">
+            <div className="font-mono text-[11.5px] font-medium uppercase tracking-[1.4px] text-[#0a2a60]/65">
               {item.label}
             </div>
-            <div className="font-mono text-[11.5px] font-semibold uppercase tracking-[1.2px] text-[#071e46]/85">
+            <div className="font-mono text-[15px] font-semibold uppercase tracking-[1.1px] text-[#071e46]/90">
               {item.value}
             </div>
           </div>
