@@ -129,13 +129,13 @@ export default function EventsPage() {
           }}
         />
         <div
-          className="half-radial absolute inset-x-0 top-[160px] md:top-[200px] bottom-0"
+          className="half-radial absolute inset-x-0 top-[135px] md:top-[175px] bottom-0"
           style={{
             backgroundImage: [
               // Smoothly deepen full-width lower zone & corners into exact Footer.tsx seam (#0a234e)
-              "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(10, 35, 78, 0) 56%, rgba(7, 30, 70, 0.35) 74%, rgba(7, 30, 70, 0.78) 88%, #0a234e 100%)",
+              "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(10, 35, 78, 0) 50%, rgba(4, 18, 46, 0.46) 68%, rgba(5, 22, 54, 0.86) 84%, #0a234e 100%)",
               // Silky brand-blue half-radial dome (no grey steel ring, shifted higher, deeper navy core)
-              "radial-gradient(ellipse 108% 100% at 50% 100%, #0a234e 0%, #071e46 18%, #0a2d6b 32%, #124698 46%, #0e76ff 60%, #4d99ff 72%, #99c5ff 82%, rgba(153, 197, 255, 0.42) 90%, rgba(153, 197, 255, 0.12) 96%, transparent 100%)",
+              "radial-gradient(ellipse 108% 100% at 50% 100%, #051636 0%, #0a234e 14%, #071e46 26%, #0a2d6b 38%, #124698 50%, #0e76ff 62%, #4d99ff 74%, #99c5ff 84%, rgba(153, 197, 255, 0.42) 91%, rgba(153, 197, 255, 0.12) 96%, transparent 100%)",
             ].join(", "),
           }}
         />
