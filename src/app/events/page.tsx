@@ -119,32 +119,65 @@ export default function EventsPage() {
   return (
     <div
       data-theme="light"
-      className="relative w-full min-h-dvh flex flex-col overflow-x-clip bg-[#eef3fb] text-[#0a1426] pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
-      style={{
-        backgroundImage: [
-          // Wide luminous pure-white radial dome behind Header & Events & Fests
-          "radial-gradient(ellipse 120% 620px at 50% -40px, #ffffff 0%, rgba(248, 251, 255, 0.90) 48%, rgba(226, 237, 250, 0.42) 78%, transparent 100%)",
-          // Soft off-center sky-blue radial depth blooms across the canvas
-          "radial-gradient(ellipse 68% 540px at 12% 30%, rgba(168, 200, 242, 0.42) 0%, transparent 72%)",
-          "radial-gradient(ellipse 72% 560px at 88% 52%, rgba(164, 198, 242, 0.38) 0%, transparent 74%)",
-          // Airy white-to-pale-sky base wash (no mid-page dark divide)
-          "linear-gradient(180deg, #ffffff 0%, #f2f6fc 38%, #e4edf8 76%, #e9eff8 100%)",
-        ].join(", "),
-      }}
+      className="relative w-full min-h-dvh flex flex-col overflow-x-clip bg-[#f8fafc] text-[#0a1426] pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
     >
-      {/* Curved Bottom Horizon Haze Flowing Seamlessly into Footer (#0a234e) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[240px] z-0"
-        style={{
-          backgroundImage: [
-            "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(58, 108, 184, 0.16) 44%, rgba(22, 68, 146, 0.62) 76%, #0a234e 100%)",
-            "radial-gradient(ellipse 105% 220px at 50% 108%, rgba(12, 54, 126, 0.78) 0%, rgba(54, 112, 200, 0.36) 48%, rgba(152, 192, 242, 0.12) 76%, transparent 100%)",
-            "radial-gradient(ellipse 46% 180px at 10% 12%, rgba(255, 252, 246, 0.85) 0%, transparent 75%)",
-            "radial-gradient(ellipse 46% 180px at 90% 12%, rgba(255, 252, 246, 0.80) 0%, transparent 75%)",
-          ].join(", "),
-        }}
-      />
+      {/* Silky Blurred Ambient Light Canvas (matches Footer.tsx orb rendering) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        {/* Crisp pure-white top radial dome behind Header & Events & Fests */}
+        <div
+          className="absolute inset-x-0 top-0 h-[560px]"
+          style={{
+            background:
+              "radial-gradient(ellipse 110% 100% at 50% 0%, #ffffff 0%, rgba(255, 255, 255, 0.72) 55%, transparent 100%)",
+          }}
+        />
+        {/* Soft cool sky-blue orb along upper-left edge */}
+        <div
+          className="absolute -top-24 -left-40 w-[56vw] h-[540px] rounded-full blur-[120px] opacity-55"
+          style={{
+            background: "radial-gradient(circle, #bdd8fa 0%, #d8e8fc 55%, transparent 100%)",
+          }}
+        />
+        {/* Gentle pale-sky whisper orb along mid-right edge */}
+        <div
+          className="absolute top-[24%] -right-40 w-[50vw] h-[520px] rounded-full blur-[130px] opacity-40"
+          style={{
+            background: "radial-gradient(circle, #c4ddf9 0%, #dfecfc 55%, transparent 100%)",
+          }}
+        />
+
+        {/* Long, smooth cobalt radial horizon fading into Footer (#0a234e) */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-[340px] md:h-[420px]"
+          style={{
+            backgroundImage: [
+              "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(182, 210, 246, 0.14) 24%, rgba(128, 174, 236, 0.34) 44%, rgba(62, 118, 200, 0.58) 64%, rgba(22, 62, 134, 0.84) 82%, rgba(11, 38, 84, 0.96) 94%, #0a234e 100%)",
+            ].join(", "),
+          }}
+        >
+          {/* Left curved sapphire aura mirroring Footer.tsx */}
+          <div
+            className="absolute -bottom-32 -left-24 w-[62vw] h-[280px] rounded-full blur-[110px] opacity-50"
+            style={{
+              background: "radial-gradient(circle, #2a6ad0 0%, #103d85 56%, transparent 100%)",
+            }}
+          />
+          {/* Right curved sapphire aura mirroring Footer.tsx */}
+          <div
+            className="absolute -bottom-32 -right-24 w-[62vw] h-[280px] rounded-full blur-[110px] opacity-50"
+            style={{
+              background: "radial-gradient(circle, #2563c4 0%, #0e3a82 56%, transparent 100%)",
+            }}
+          />
+          {/* Pixel-lock exact bottom edge to Footer.tsx (#0a234e) */}
+          <div
+            className="absolute inset-x-0 bottom-0 h-[72px]"
+            style={{
+              background: "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, #0a234e 100%)",
+            }}
+          />
+        </div>
+      </div>
 
       <div className="relative z-10 flex-1 w-full max-w-[1440px] mx-auto">
         {/* Subtle Vertical Dotted Architectural Rails */}
@@ -479,8 +512,8 @@ export default function EventsPage() {
           </>
         )}
 
-        {/* Closing Scroll-Scrubbed Statement sitting cleanly above curved cobalt footer glow */}
-        <div className="pt-8 pb-28 md:pb-40">
+        {/* Closing Scroll-Scrubbed Statement sitting cleanly above silky cobalt footer horizon */}
+        <div className="pt-8 pb-56 md:pb-72">
           <ScrollTextReveal
             tone="light"
             text="From late-night hackathons and industry visits to competitive sports and cultural stages, every academic season brings the department together."
