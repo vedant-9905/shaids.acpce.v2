@@ -286,9 +286,8 @@ export default function AboutMessagesPage() {
 
             {/* Column 3: Larger Monochrome Portrait floating over full-clarity flowing columns */}
             <div className="md:col-span-3 px-6 sm:px-8 md:px-7 pt-4 pb-12 md:py-14 flex flex-col items-start md:items-end justify-start">
-              <CopyReveal as="div" delay={0.14} className="w-full max-w-[290px]">
               <div
-                className="group relative w-full aspect-square overflow-hidden shrink-0 shadow-[0_24px_60px_rgba(2,12,34,0.62)]"
+                className="group relative w-full max-w-[290px] aspect-square overflow-hidden shrink-0 shadow-[0_24px_60px_rgba(2,12,34,0.62)]"
                 style={{
                   background:
                     "linear-gradient(180deg, #dcebff 0%, #7cb2ef 46%, #0d449b 100%)",
@@ -323,7 +322,6 @@ export default function AboutMessagesPage() {
                   className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff] z-20"
                 />
               </div>
-              </CopyReveal>
             </div>
           </div>
         </article>

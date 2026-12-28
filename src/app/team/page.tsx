@@ -113,14 +113,14 @@ export default function TeamPage() {
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-12">
-                {yearTeam.map((m, idx) => {
+                {yearTeam.map((m) => {
                   const imgSrc =
                     m.image_url ||
                     "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80";
 
                   return (
-                    <CopyReveal as="div" delay={(idx % 4) * 0.04} key={m.id} className="h-full">
                     <SharpLinkPersonCard
+                      key={m.id}
                       name={m.name}
                       role={m.role}
                       imageSrc={imgSrc}
@@ -128,7 +128,6 @@ export default function TeamPage() {
                       tone="blue-grid"
                       buttonLabel="READ BIO"
                     />
-                    </CopyReveal>
                   );
                 })}
               </div>

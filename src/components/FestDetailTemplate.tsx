@@ -168,8 +168,7 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
                 {subEvents.map((sub, idx) => {
                   const subPhotos = [sub.image, ...(sub.eventGallery || [])].filter(Boolean);
                   return (
-                    <CopyReveal as="div" delay={(idx % 3) * 0.05} key={sub.id} className="h-full">
-                    <article className="flex flex-col h-full group">
+                    <article key={sub.id} className="flex flex-col h-full group">
                       {sub.image ? (
                         <button
                           type="button"
@@ -199,7 +198,7 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
                         </div>
                       )}
 
-                      <div className="pt-4 flex flex-col flex-1 justify-between">
+                      <CopyReveal as="div" delay={(idx % 3) * 0.05} className="pt-4 flex flex-col flex-1 justify-between">
                         <div>
                           <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white group-hover:text-[#9ec5ff] transition-colors">
                             {sub.title}
@@ -234,9 +233,8 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
                             </span>
                           </button>
                         </div>
-                      </div>
+                      </CopyReveal>
                     </article>
-                    </CopyReveal>
                   );
                 })}
               </div>
