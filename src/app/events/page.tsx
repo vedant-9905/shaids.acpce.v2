@@ -117,17 +117,33 @@ export default function EventsPage() {
   }, [filteredEvents]);
 
   return (
-    <div className="relative w-full min-h-dvh flex flex-col overflow-x-clip">
-      {/* Light White-to-Ice Top Gradient Band */}
+    <div
+      className="relative w-full min-h-dvh flex flex-col overflow-x-clip bg-[#0a234e]"
+      style={{
+        backgroundImage: [
+          // Lock bottom seam pixel-for-pixel to Footer.tsx (#0a234e)
+          "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(10, 35, 78, 0) 78%, #0a234e 100%)",
+          // Wide curved white radial dome behind Header & Flagship Fests (no hard horizontal divide)
+          "radial-gradient(ellipse 140% 920px at 50% -100px, #ffffff 0%, #f5f9ff 40%, #dceafb 64%, rgba(132, 178, 236, 0.25) 82%, transparent 100%)",
+          // Soft off-center upper-right sky-blue radial bloom
+          "radial-gradient(ellipse 72% 520px at 86% 240px, rgba(145, 192, 248, 0.34) 0%, rgba(92, 152, 232, 0.14) 50%, transparent 82%)",
+          // Counter-balance glacial glow on upper-left
+          "radial-gradient(ellipse 68% 480px at 10% 380px, rgba(186, 217, 252, 0.42) 0%, rgba(130, 180, 242, 0.14) 52%, transparent 82%)",
+          // Subtle mid-left royal cobalt arc for continuous radial geometry
+          "radial-gradient(ellipse 75% 560px at 18% 72%, rgba(28, 92, 192, 0.34) 0%, rgba(10, 42, 98, 0.14) 54%, transparent 82%)",
+          // Lower-center cobalt glow rising seamlessly into the footer seam
+          "radial-gradient(ellipse 115% 560px at 50% 94%, rgba(22, 82, 174, 0.52) 0%, rgba(10, 42, 98, 0.24) 54%, transparent 84%)",
+          // Unified smooth full-page sweep from pure white to deep navy & #0a234e
+          "linear-gradient(180deg, #ffffff 0px, #f2f7fd 440px, #c4daf5 660px, #215192 860px, #092047 1060px, #0a234e 100%)",
+        ].join(", "),
+      }}
+    >
+      {/* Top Content Wrapper (transparent over unified page canvas) */}
       <div
         data-theme="light"
-        className="relative w-full text-[#0a1426] pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-8 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
-        style={{
-          backgroundImage:
-            "linear-gradient(180deg, #ffffff 0%, #f4f7fc 55%, #e2ecf9 88%, #d2e2f6 100%)",
-        }}
+        className="relative z-10 w-full text-[#0a1426] pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-10 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
       >
-        <div className="relative z-10 w-full max-w-[1440px] mx-auto">
+        <div className="w-full max-w-[1440px] mx-auto">
           {/* Top Editorial Heading Band */}
           <header className="pb-12 md:pb-16 border-b border-dotted border-[#0a1426]/[0.16]">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-5">
@@ -275,35 +291,12 @@ export default function EventsPage() {
         </div>
       </div>
 
-      {/* Seamless Light-to-Navy Atmospheric Transition Bridge */}
-      <div
-        aria-hidden="true"
-        data-theme="dark"
-        className="w-full h-24 md:h-32 pointer-events-none"
-        style={{
-          backgroundImage:
-            "linear-gradient(180deg, #d2e2f6 0%, #8fb3df 28%, #26599c 62%, #04132c 100%)",
-        }}
-      />
-
-      {/* Dark Atmospheric Lower Band Locked to Footer (#0a234e) */}
+      {/* Lower Content Wrapper (transparent over unified page canvas) */}
       <div
         data-theme="dark"
-        className="relative flex-1 w-full bg-[#04132c] text-white pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
+        className="relative z-10 flex-1 w-full text-white pt-10 md:pt-14 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
-          style={{
-            backgroundImage: [
-              "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(10, 35, 78, 0) 76%, #0a234e 100%)",
-              "radial-gradient(ellipse 90% 420px at 50% 94%, rgba(18, 70, 152, 0.42) 0%, rgba(8, 32, 78, 0.18) 54%, transparent 84%)",
-              "linear-gradient(180deg, #04132c 0%, #061b3e 45%, #071e46 82%, #0a234e 100%)",
-            ].join(", "),
-          }}
-        />
-
-        <div className="relative z-10 w-full max-w-[1440px] mx-auto">
+        <div className="w-full max-w-[1440px] mx-auto">
 
         {events.length > 0 && yearFilteredEvents.length === 0 ? (
           <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
