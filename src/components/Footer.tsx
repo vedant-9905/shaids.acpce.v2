@@ -82,6 +82,11 @@ export default function Footer() {
               </div>
               <div className="font-mono text-[12px] font-normal tracking-[0.07em] uppercase text-white/70 space-y-2.5 leading-[1.5]">
                 <p>
+                  <strong className="font-semibold text-white">SHAIDS</strong>
+                  <br />
+                  Student&apos;s Hub of Artificial Intelligence &amp; Data Science
+                </p>
+                <p>
                   Department of{" "}
                   <strong className="font-semibold text-white">
                     Artificial Intelligence &amp; Data Science
