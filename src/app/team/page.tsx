@@ -67,8 +67,7 @@ export default function TeamPage() {
                   as="span"
                   inline
                   delay={0.18}
-                  highlightColor="rgba(14, 118, 255, 0.22)"
-                  textClassName="shaids-spectrum-text font-bold tracking-[-0.03em]"
+                  textClassName="font-bold tracking-[-0.03em] text-white"
                 />
               </h1>
               <p className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">

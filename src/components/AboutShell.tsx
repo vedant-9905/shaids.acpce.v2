@@ -33,8 +33,7 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
               as="span"
               inline
               delay={0.18}
-              highlightColor="rgba(14, 118, 255, 0.22)"
-              textClassName="shaids-spectrum-text font-bold tracking-[-0.03em]"
+              textClassName="font-bold tracking-[-0.03em] text-white"
             />
           </HeadingTag>
 
