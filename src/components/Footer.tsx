@@ -160,12 +160,6 @@ export default function Footer() {
 
             <div className="mt-auto pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] font-medium tracking-[0.08em] uppercase text-white/78">
               <Link
-                href="/about/overview"
-                className="underline underline-offset-4 decoration-white/40 hover:text-white hover:decoration-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
-              >
-                Overview
-              </Link>
-              <Link
                 href="/privacy"
                 className="underline underline-offset-4 decoration-white/40 hover:text-white hover:decoration-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
               >
