@@ -194,9 +194,6 @@ export default function EventsPage() {
               <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
                 Flagship Fests
               </h2>
-              <p className="font-mono text-[13px] text-[#eaf0f6]/85 mt-1 tabular-nums">
-                {FLAGSHIP_FESTS.length}
-              </p>
             </div>
 
             <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-x-5 gap-y-12">
@@ -307,7 +304,6 @@ export default function EventsPage() {
               <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
                 Session Calendar
               </h2>
-              <p className="font-mono text-[13px] text-[#eaf0f6]/80 mt-1 tabular-nums">0</p>
             </div>
             <div className="lg:col-span-9">
               <FutureYearAnnouncement
@@ -331,9 +327,6 @@ export default function EventsPage() {
                 <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
                   Upcoming &amp; Live
                 </h2>
-                <p className="font-mono text-[13px] text-[#eaf0f6]/80 mt-1 tabular-nums">
-                  {upcomingEvents.length}
-                </p>
               </div>
 
               <div className="lg:col-span-9">
@@ -425,9 +418,6 @@ export default function EventsPage() {
                   <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
                     Past Highlights
                   </h2>
-                  <p className="font-mono text-[13px] text-[#eaf0f6]/80 mt-1 tabular-nums">
-                    {pastEvents.length}
-                  </p>
                 </div>
 
                 <div className="lg:col-span-9 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">

@@ -144,9 +144,6 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
             <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
               Events &amp; Lineup
             </h2>
-            <p className="font-mono text-[13px] text-[#8a98ab] mt-1 tabular-nums">
-              {subEvents.length}
-            </p>
           </div>
 
           <div className="lg:col-span-9">
@@ -247,9 +244,6 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
               <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
                 Photo Gallery
               </h2>
-              <p className="font-mono text-[13px] text-[#8a98ab] mt-1 tabular-nums">
-                {gallery.length}
-              </p>
             </div>
 
             <div className="lg:col-span-9 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">

@@ -47,9 +47,6 @@ export default function StaffPage() {
             <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
               Department Faculty
             </h2>
-            <p className="font-mono text-[13px] text-[#8a98ab] mt-1 tabular-nums">
-              {activeStaff.length}
-            </p>
           </div>
 
           <div className="lg:col-span-9">

@@ -98,9 +98,6 @@ export default function TermsOfUsePage() {
             <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
               Terms &amp; Clauses
             </h2>
-            <p className="font-mono text-[13px] text-[#8a98ab] mt-1 tabular-nums">
-              {sections.length}
-            </p>
           </div>
 
           <div className="lg:col-span-9 divide-y divide-dotted divide-white/[0.16]">
