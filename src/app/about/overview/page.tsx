@@ -133,7 +133,7 @@ export default function AboutOverviewPage() {
         data-theme="dark"
         className="w-full grid grid-cols-1 md:grid-cols-12 border-b border-dotted border-white/[0.16]"
       >
-        <div className="md:col-span-6 px-6 sm:px-8 md:px-10 py-12 md:py-16 border-b md:border-b-0 md:border-r border-dotted border-white/[0.14]">
+        <div className="md:col-span-6 px-6 sm:px-8 md:px-10 pt-12 pb-8 md:pt-14 md:pb-10 border-b md:border-b-0 md:border-r border-dotted border-white/[0.14]">
           <div className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#8ec5ff] mb-5 flex items-center gap-2">
             <span className="w-[5px] h-[5px] bg-[#0e76ff]" aria-hidden="true" />
             DEPARTMENT VISION
@@ -146,7 +146,7 @@ export default function AboutOverviewPage() {
           />
         </div>
 
-        <div className="md:col-span-6 px-6 sm:px-8 md:px-10 py-12 md:py-16">
+        <div className="md:col-span-6 px-6 sm:px-8 md:px-10 pt-12 pb-8 md:pt-14 md:pb-10">
           <div className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#8ec5ff] mb-5 flex items-center gap-2">
             <span className="w-[5px] h-[5px] bg-[#0e76ff]" aria-hidden="true" />
             DEPARTMENT MISSION
@@ -195,7 +195,7 @@ export default function AboutOverviewPage() {
       {/* 4. 3D Emblem Centerpiece floating dead-center in the snug off-white band between both domes */}
       <section
         data-theme="light"
-        className="relative w-full flex items-center justify-center overflow-hidden py-2 md:py-4"
+        className="relative w-full flex items-center justify-center overflow-hidden pt-2 pb-10 md:pt-0 md:pb-12"
       >
         <ShaidsMedallion3D />
       </section>
@@ -300,7 +300,7 @@ export default function AboutOverviewPage() {
       </section>
 
       {/* 7. Closing Scroll-Scrubbed Statement balanced so 3D medallion sits dead-center vertically */}
-      <div className="w-full px-6 sm:px-8 md:px-10 pt-10 pb-24 md:pb-32">
+      <div className="w-full px-6 sm:px-8 md:px-10 pt-10 pb-28 md:pb-36">
         <ScrollTextReveal
           tone="dark"
           text="SHAIDS is shaped by students and mentors building the AI & Data Science community at ACPCE. Our focus is curiosity, engineering rigor, ethics, and real-world impact."
