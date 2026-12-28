@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import CopyReveal from "@/components/CopyReveal";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -257,17 +258,19 @@ export default function AboutMessagesPage() {
             {/* Column 2: Wider Frosted Sapphire Glass Reading Pane refracting live columns underneath */}
             <div className="md:col-span-7 px-6 sm:px-8 md:px-12 py-8 md:py-14 bg-[#020f26]/64 backdrop-blur-[20px] md:border-r border-dotted border-white/[0.2] flex flex-col justify-between gap-10 md:gap-14">
               <div>
-                <blockquote
-                  className="font-sans font-normal text-white tracking-[-0.025em] leading-[1.22]"
-                  style={{ fontSize: "clamp(21px, 2.2vw, 31px)" }}
-                >
-                  {item.leadQuote}
-                </blockquote>
+                <CopyReveal as="div">
+                  <blockquote
+                    className="font-sans font-normal text-white tracking-[-0.025em] leading-[1.22]"
+                    style={{ fontSize: "clamp(21px, 2.2vw, 31px)" }}
+                  >
+                    {item.leadQuote}
+                  </blockquote>
+                </CopyReveal>
 
                 {item.bodyQuote && (
-                  <p className="mt-5 text-[15px] md:text-[16px] text-[#dce8f8]/88 leading-[1.65] font-normal">
+                  <CopyReveal delay={0.08} className="mt-5 text-[15px] md:text-[16px] text-[#dce8f8]/88 leading-[1.65] font-normal">
                     {item.bodyQuote}
-                  </p>
+                  </CopyReveal>
                 )}
               </div>
 

@@ -303,9 +303,9 @@ export default function AboutOverviewPage() {
                 <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white">
                   {dom.title}
                 </h3>
-                <p className="text-[15px] text-white/90 leading-[1.55]">
+                <CopyReveal className="text-[15px] text-white/90 leading-[1.55]">
                   {dom.desc}
-                </p>
+                </CopyReveal>
               </div>
             );
           })}
@@ -322,9 +322,9 @@ export default function AboutOverviewPage() {
             <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
               Program Educational Objectives (PEOs)
             </h2>
-            <p className="text-[15px] text-[#eaf0f6]/90 leading-relaxed">
+            <CopyReveal className="text-[15px] text-[#eaf0f6]/90 leading-relaxed">
               After successful completion of the program, the graduates will be able to:
-            </p>
+            </CopyReveal>
           </div>
           <div className="divide-y divide-dotted divide-white/20">
             {PEOS.map((peo) => (
@@ -335,9 +335,9 @@ export default function AboutOverviewPage() {
                 <h3 className="font-sans text-[18.5px] font-medium text-white">
                   {peo.title}
                 </h3>
-                <p className="text-[15px] text-[#eaf0f6]/90 leading-[1.55]">
+                <CopyReveal className="text-[15px] text-[#eaf0f6]/90 leading-[1.55]">
                   {peo.desc}
-                </p>
+                </CopyReveal>
               </div>
             ))}
           </div>
@@ -356,9 +356,9 @@ export default function AboutOverviewPage() {
                 <h3 className="font-sans text-[18.5px] font-medium text-white">
                   {pso.title}
                 </h3>
-                <p className="text-[15px] text-[#eaf0f6]/90 leading-[1.55]">
+                <CopyReveal className="text-[15px] text-[#eaf0f6]/90 leading-[1.55]">
                   {pso.desc}
-                </p>
+                </CopyReveal>
               </div>
             ))}
           </div>
@@ -397,9 +397,9 @@ export default function AboutOverviewPage() {
               <h3 className="font-sans text-[18.5px] font-medium text-white">
                 {po.title}
               </h3>
-              <p className="text-[15px] text-[#eaf0f6]/90 leading-[1.55]">
+              <CopyReveal className="text-[15px] text-[#eaf0f6]/90 leading-[1.55]">
                 {po.desc}
-              </p>
+              </CopyReveal>
             </div>
           ))}
         </div>

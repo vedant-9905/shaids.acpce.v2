@@ -149,9 +149,9 @@ export default function ResourcesPage() {
                             {res.title}
                           </h3>
                         </Link>
-                        <p className="mt-2 text-[14px] text-[#b9cde6]/75 leading-relaxed line-clamp-3">
+                        <CopyReveal className="mt-2 text-[14px] text-[#b9cde6]/75 leading-relaxed line-clamp-3">
                           {res.description}
-                        </p>
+                        </CopyReveal>
                       </div>
 
                       <div className="pt-1 mt-auto flex flex-wrap items-center gap-[2px]">

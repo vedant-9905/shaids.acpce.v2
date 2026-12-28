@@ -203,9 +203,9 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
                             {config.title} EVENT
                             {sub.organizer ? ` · ${sub.organizer}` : ""}
                           </p>
-                          <p className="mt-2.5 text-[14px] text-[#b9cde6]/75 leading-relaxed line-clamp-3">
+                          <CopyReveal className="mt-2.5 text-[14px] text-[#b9cde6]/75 leading-relaxed line-clamp-3">
                             {sub.desc || sub.detailedInfo}
-                          </p>
+                          </CopyReveal>
                           {(sub.winner || sub.runnerUp) && (
                             <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.1px] text-[#9aa9bc]">
                               {sub.winner ? `WINNER: ${sub.winner}` : ""}

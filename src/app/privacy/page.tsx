@@ -96,9 +96,9 @@ export default function PrivacyPolicyPage() {
                 <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white">
                   {section.title}
                 </h3>
-                <p className="text-[14px] text-[#b9cde6]/75 leading-[1.7] max-w-3xl">
+                <CopyReveal className="text-[14px] text-[#b9cde6]/75 leading-[1.7] max-w-3xl">
                   {section.body}
-                </p>
+                </CopyReveal>
               </div>
             ))}
           </div>

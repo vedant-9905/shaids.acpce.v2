@@ -271,9 +271,9 @@ export default function EventsPage() {
                         <p className="font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/90 mt-1">
                           {fest.subtitle}
                         </p>
-                        <p className="mt-2.5 text-[14px] text-[#eaf0f6]/90 leading-relaxed">
+                        <CopyReveal className="mt-2.5 text-[14px] text-[#eaf0f6]/90 leading-relaxed">
                           {fest.desc}
-                        </p>
+                        </CopyReveal>
                       </div>
 
                       <div className="pt-5 mt-auto">
@@ -367,9 +367,9 @@ export default function EventsPage() {
                                 {ev.title}
                               </h3>
                             </Link>
-                            <p className="mt-2 text-[14px] text-[#eaf0f6]/90 leading-relaxed line-clamp-3">
+                            <CopyReveal className="mt-2 text-[14px] text-[#eaf0f6]/90 leading-relaxed line-clamp-3">
                               {ev.description}
-                            </p>
+                            </CopyReveal>
                             <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#eaf0f6]/85 truncate">
                               {ev.location}
                             </p>
@@ -442,9 +442,9 @@ export default function EventsPage() {
                             {ev.title}
                           </h3>
                         </Link>
-                        <p className="mt-2 text-[14px] text-[#eaf0f6]/90 leading-relaxed line-clamp-2">
+                        <CopyReveal className="mt-2 text-[14px] text-[#eaf0f6]/90 leading-relaxed line-clamp-2">
                           {ev.description}
-                        </p>
+                        </CopyReveal>
                         <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#eaf0f6]/85 truncate">
                           {ev.location}
                         </p>

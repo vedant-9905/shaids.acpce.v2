@@ -12,6 +12,7 @@ import {
   Trophy,
 } from "lucide-react";
 import { useContent } from "@/context/content-context";
+import CopyReveal from "@/components/CopyReveal";
 
 const FEST_PORTALS = [
   {
@@ -85,10 +86,10 @@ export default function AchievementsHubClient() {
         >
           Excellence &amp; Achievements Hub
         </h1>
-        <p className="mt-4 text-[17px] md:text-[19px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
+        <CopyReveal delay={0.12} className="mt-4 text-[17px] md:text-[19px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
           Celebrating academic toppers, flagship college fests, national competition highlights, and
           student capstone innovation.
-        </p>
+        </CopyReveal>
       </div>
 
       {/* Section 1: Annual Flagship Fests */}
@@ -145,7 +146,7 @@ export default function AchievementsHubClient() {
                   <h2 className="text-xl font-bold font-sans text-white group-hover:text-[#0e76ff] transition-colors">
                     {portal.title}
                   </h2>
-                  <p className="text-xs text-[#a3a3a3] leading-relaxed">{portal.desc}</p>
+                  <CopyReveal className="text-xs text-[#a3a3a3] leading-relaxed">{portal.desc}</CopyReveal>
                 </div>
                 <div className="pt-3 border-t border-[#262626] flex items-center justify-between font-mono text-xs text-[#0e76ff] font-bold">
                   <span>EXPLORE PORTAL</span>
