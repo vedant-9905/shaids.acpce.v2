@@ -14,7 +14,7 @@ const ABOUT_TABS = [
 export default function AboutShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAchievementsRoute = pathname.startsWith("/about/achievements");
-  const isOverviewRoute = pathname === "/about/overview" || pathname === "/about";
+  const isOverviewRoute = pathname.startsWith("/about/overview") || pathname === "/about";
   const HeadingTag = isAchievementsRoute ? "p" : "h1";
 
   return (
@@ -23,19 +23,16 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
       data-theme="dark"
     >
       {isOverviewRoute ? (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          <div
-            className="absolute -inset-x-[12%] -top-16 -bottom-44 blur-[56px] md:blur-[72px]"
-            style={{
-              backgroundImage: [
-                // Bottom-center abyssal black pool over deep navy wings
-                "radial-gradient(ellipse 68% 24% at 50% 100%, rgba(0, 2, 8, 0.96) 0%, rgba(2, 8, 22, 0.72) 44%, rgba(4, 16, 40, 0.28) 74%, transparent 100%)",
-                // Smooth full-page sweep: BLACK -> BLUE -> WHITE (#f7f7f5/#eaf0f6) -> BLUE -> BLACK (zero grey stops)
-                "linear-gradient(180deg, #000000 0%, #05142e 5%, #0a234e 9%, #124698 11.5%, #0e76ff 13.5%, #7cb2ef 15%, #dcebff 16.5%, #eaf0f6 18.5%, #f7f7f5 22%, #f7f7f5 31%, #eaf0f6 34%, #dcebff 36.5%, #7cb2ef 38.5%, #0e76ff 41%, #1b59b5 47%, #124698 54%, #0e387a 63%, #0a234e 73%, #071e46 83%, #020816 92%, #000000 100%)",
-              ].join(", "),
-            }}
-          />
-        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            backgroundImage: [
+              // Distinct, silky full-height sweep: BLACK -> BLUE -> OFF-WHITE (#f7f7f5) -> BLUE -> BLACK
+              "linear-gradient(180deg, #000000 0%, #000000 5%, #040d1e 8%, #0a234e 10.5%, #124698 12.5%, #0e76ff 14%, #4a86d4 15.2%, #7cb2ef 16.5%, #dcebff 18%, #eaf0f6 19.5%, #f7f7f5 22%, #f7f7f5 34%, #eaf0f6 37%, #dcebff 39%, #7cb2ef 41.5%, #4a86d4 43%, #0e76ff 45%, #1b59b5 51%, #124698 58%, #0e387a 65%, #0a234e 72%, #061634 79%, #020816 86%, #000000 93%, #000000 100%)",
+            ].join(", "),
+          }}
+        />
       ) : (
         <PageAtmosphericBackdrop />
       )}
