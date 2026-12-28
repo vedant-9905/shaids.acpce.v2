@@ -175,7 +175,7 @@ export default function EventsPage() {
               />
             </div>
 
-            <div className="mt-8">
+            <CopyReveal as="div" delay={0.14} className="mt-8">
               <FilterStrip
                 options={CATEGORIES}
                 selectedId={selectedCategory}
@@ -183,7 +183,7 @@ export default function EventsPage() {
                 ariaLabel="Filter events by category"
                 theme="light"
               />
-            </div>
+            </CopyReveal>
           </header>
 
           {/* Flagship Fests: Left Rail + Unboxed Blueprint Tiles */}
@@ -191,18 +191,19 @@ export default function EventsPage() {
             data-theme="dark"
             className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 border-b border-dotted border-white/25 text-white"
           >
-            <div className="lg:col-span-3">
+            <CopyReveal as="div" className="lg:col-span-3">
               <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
                 Flagship Fests
               </h2>
-            </div>
+            </CopyReveal>
 
             <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-x-5 gap-y-12">
-              {FLAGSHIP_FESTS.map((fest) => {
+              {FLAGSHIP_FESTS.map((fest, idx) => {
                 const Icon = fest.icon;
                 const isBlue = fest.tone === "blue-grid";
                 return (
-                  <article key={fest.title} className="flex flex-col h-full group">
+                  <CopyReveal as="div" delay={idx * 0.06} key={fest.title} className="flex flex-col h-full">
+                  <article className="flex flex-col h-full group">
                     <Link
                       href={fest.href}
                       aria-label={`Explore ${fest.title}`}
@@ -271,9 +272,9 @@ export default function EventsPage() {
                         <p className="font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/90 mt-1">
                           {fest.subtitle}
                         </p>
-                        <CopyReveal className="mt-2.5 text-[14px] text-[#eaf0f6]/90 leading-relaxed">
+                        <p className="mt-2.5 text-[14px] text-[#eaf0f6]/90 leading-relaxed">
                           {fest.desc}
-                        </CopyReveal>
+                        </p>
                       </div>
 
                       <div className="pt-5 mt-auto">
@@ -291,6 +292,7 @@ export default function EventsPage() {
                       </div>
                     </div>
                   </article>
+                  </CopyReveal>
                 );
               })}
             </div>
@@ -339,12 +341,12 @@ export default function EventsPage() {
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
-                    {upcomingEvents.map((ev) => {
+                    {upcomingEvents.map((ev, idx) => {
                       const safeRegUrl = sanitizeSafeUrl(ev.registration_url);
                       return (
+                        <CopyReveal as="div" delay={(idx % 2) * 0.05} key={ev.id} className="h-full">
                         <article
-                          key={ev.id}
-                          className="relative p-5 bg-white/[0.08] backdrop-blur-[8px] border-t border-dotted border-white/25 flex flex-col justify-between gap-5 group"
+                          className="relative h-full p-5 bg-white/[0.08] backdrop-blur-[8px] border-t border-dotted border-white/25 flex flex-col justify-between gap-5 group"
                         >
                           <span
                             aria-hidden="true"
@@ -367,9 +369,9 @@ export default function EventsPage() {
                                 {ev.title}
                               </h3>
                             </Link>
-                            <CopyReveal className="mt-2 text-[14px] text-[#eaf0f6]/90 leading-relaxed line-clamp-3">
+                            <p className="mt-2 text-[14px] text-[#eaf0f6]/90 leading-relaxed line-clamp-3">
                               {ev.description}
-                            </CopyReveal>
+                            </p>
                             <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#eaf0f6]/85 truncate">
                               {ev.location}
                             </p>
@@ -405,6 +407,7 @@ export default function EventsPage() {
                               ) : null)}
                           </div>
                         </article>
+                        </CopyReveal>
                       );
                     })}
                   </div>
@@ -422,10 +425,10 @@ export default function EventsPage() {
                 </div>
 
                 <div className="lg:col-span-9 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
-                  {pastEvents.map((ev) => (
+                  {pastEvents.map((ev, idx) => (
+                    <CopyReveal as="div" delay={(idx % 2) * 0.05} key={ev.id} className="h-full">
                     <article
-                      key={ev.id}
-                      className="relative p-5 bg-white/[0.08] backdrop-blur-[8px] border-t border-dotted border-white/25 flex flex-col justify-between gap-5 group"
+                      className="relative h-full p-5 bg-white/[0.08] backdrop-blur-[8px] border-t border-dotted border-white/25 flex flex-col justify-between gap-5 group"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/90">
@@ -442,9 +445,9 @@ export default function EventsPage() {
                             {ev.title}
                           </h3>
                         </Link>
-                        <CopyReveal className="mt-2 text-[14px] text-[#eaf0f6]/90 leading-relaxed line-clamp-2">
+                        <p className="mt-2 text-[14px] text-[#eaf0f6]/90 leading-relaxed line-clamp-2">
                           {ev.description}
-                        </CopyReveal>
+                        </p>
                         <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#eaf0f6]/85 truncate">
                           {ev.location}
                         </p>
@@ -464,6 +467,7 @@ export default function EventsPage() {
                         </Link>
                       </div>
                     </article>
+                    </CopyReveal>
                   ))}
                 </div>
               </section>

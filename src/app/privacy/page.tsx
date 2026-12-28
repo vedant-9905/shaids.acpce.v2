@@ -84,22 +84,27 @@ export default function PrivacyPolicyPage() {
         </header>
 
         <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 border-b border-dotted border-white/[0.16]">
-          <div className="lg:col-span-3">
+          <CopyReveal as="div" className="lg:col-span-3">
             <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
               Policy Clauses
             </h2>
-          </div>
+          </CopyReveal>
 
           <div className="lg:col-span-9 divide-y divide-dotted divide-white/[0.16]">
-            {sections.map((section) => (
-              <div key={section.title} className="py-7 first:pt-0 last:pb-0 space-y-2">
+            {sections.map((section, idx) => (
+              <CopyReveal
+                as="div"
+                delay={Math.min(idx * 0.04, 0.2)}
+                key={section.title}
+                className="py-7 first:pt-0 last:pb-0 space-y-2"
+              >
                 <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white">
                   {section.title}
                 </h3>
-                <CopyReveal className="text-[14px] text-[#b9cde6]/75 leading-[1.7] max-w-3xl">
+                <p className="text-[14px] text-[#b9cde6]/75 leading-[1.7] max-w-3xl">
                   {section.body}
-                </CopyReveal>
-              </div>
+                </p>
+              </CopyReveal>
             ))}
           </div>
         </section>

@@ -112,6 +112,7 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
             Empowering students through academic excellence, innovation, and industry leadership.
           </CopyReveal>
 
+          <CopyReveal as="div" delay={0.14}>
           {/* Joined rolling frosted tab strip matching Header, AcademicYearSelector, and FilterStrip */}
           <nav
             aria-label="About sections"
@@ -160,6 +161,7 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
               );
             })}
           </nav>
+          </CopyReveal>
         </header>
 
         {children}

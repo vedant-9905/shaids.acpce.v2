@@ -121,14 +121,14 @@ export default function ResourcesPage() {
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
-                {filteredResources.map((res) => {
+                {filteredResources.map((res, idx) => {
                   const safeLink = sanitizeSafeUrl(res.link);
                   const isRelativeFile = Boolean(safeLink && safeLink.startsWith("/"));
 
                   return (
+                    <CopyReveal as="div" delay={(idx % 3) * 0.05} key={res.id} className="h-full">
                     <article
-                      key={res.id}
-                      className="relative pt-5 border-t border-dotted border-white/[0.16] flex flex-col justify-between gap-5 group"
+                      className="relative h-full pt-5 border-t border-dotted border-white/[0.16] flex flex-col justify-between gap-5 group"
                     >
                       <span
                         aria-hidden="true"
@@ -149,9 +149,9 @@ export default function ResourcesPage() {
                             {res.title}
                           </h3>
                         </Link>
-                        <CopyReveal className="mt-2 text-[14px] text-[#b9cde6]/75 leading-relaxed line-clamp-3">
+                        <p className="mt-2 text-[14px] text-[#b9cde6]/75 leading-relaxed line-clamp-3">
                           {res.description}
-                        </CopyReveal>
+                        </p>
                       </div>
 
                       <div className="pt-1 mt-auto flex flex-wrap items-center gap-[2px]">
@@ -190,6 +190,7 @@ export default function ResourcesPage() {
                         )}
                       </div>
                     </article>
+                    </CopyReveal>
                   );
                 })}
               </div>

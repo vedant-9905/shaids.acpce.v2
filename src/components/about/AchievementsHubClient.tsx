@@ -98,13 +98,13 @@ export default function AchievementsHubClient() {
           ANNUAL FLAGSHIP FESTS &amp; TECHNICAL ARENAS
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {FEST_PORTALS.map((fest) => {
+          {FEST_PORTALS.map((fest, idx) => {
             const Icon = fest.icon;
             return (
+              <CopyReveal as="div" delay={idx * 0.05} key={fest.href} className="h-full">
               <Link
-                key={fest.href}
                 href={fest.href}
-                className="card-frosted p-6 border border-white/10 has-pin has-pin--light group hover:border-[#0e76ff]/60 transition-colors flex flex-col justify-between gap-4"
+                className="card-frosted h-full p-6 border border-white/10 has-pin has-pin--light group hover:border-[#0e76ff]/60 transition-colors flex flex-col justify-between gap-4"
               >
                 <div className="flex items-center justify-between">
                   <span className="mono-small text-[10px] text-[#0e76ff] font-bold">
@@ -119,6 +119,7 @@ export default function AchievementsHubClient() {
                   <ArrowRight className="w-4 h-4 text-[#a3a3a3] group-hover:text-white transition-colors" />
                 </div>
               </Link>
+              </CopyReveal>
             );
           })}
         </div>
@@ -128,13 +129,13 @@ export default function AchievementsHubClient() {
       <section className="space-y-6">
         <div className="mono-small text-[#0e76ff] font-bold">DEPARTMENT ACHIEVEMENT PORTALS</div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {ACHIEVEMENT_PORTALS.map((portal) => {
+          {ACHIEVEMENT_PORTALS.map((portal, idx) => {
             const Icon = portal.icon;
             return (
+              <CopyReveal as="div" delay={idx * 0.05} key={portal.href} className="h-full">
               <Link
-                key={portal.href}
                 href={portal.href}
-                className="card-frosted p-6 border border-white/10 has-pin has-pin--light group hover:border-[#0e76ff]/60 transition-colors flex flex-col justify-between gap-4"
+                className="card-frosted h-full p-6 border border-white/10 has-pin has-pin--light group hover:border-[#0e76ff]/60 transition-colors flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
@@ -146,13 +147,14 @@ export default function AchievementsHubClient() {
                   <h2 className="text-xl font-bold font-sans text-white group-hover:text-[#0e76ff] transition-colors">
                     {portal.title}
                   </h2>
-                  <CopyReveal className="text-xs text-[#a3a3a3] leading-relaxed">{portal.desc}</CopyReveal>
+                  <p className="text-xs text-[#a3a3a3] leading-relaxed">{portal.desc}</p>
                 </div>
                 <div className="pt-3 border-t border-[#262626] flex items-center justify-between font-mono text-xs text-[#0e76ff] font-bold">
                   <span>EXPLORE PORTAL</span>
                   <ArrowRight className="w-4 h-4" />
                 </div>
               </Link>
+              </CopyReveal>
             );
           })}
         </div>

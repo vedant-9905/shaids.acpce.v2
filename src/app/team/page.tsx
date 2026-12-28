@@ -87,11 +87,11 @@ export default function TeamPage() {
 
         {/* Asymmetric Roster Grid: Left Title + Count | Right 4-Column Blue-Grid Portrait Cards */}
         <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
-          <div className="lg:col-span-3">
+          <CopyReveal as="div" className="lg:col-span-3">
             <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
               Student Committee
             </h2>
-          </div>
+          </CopyReveal>
 
           <div className="lg:col-span-9">
             {loading && !synced && activeTeam.length === 0 ? (
@@ -111,14 +111,14 @@ export default function TeamPage() {
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-12">
-                {yearTeam.map((m) => {
+                {yearTeam.map((m, idx) => {
                   const imgSrc =
                     m.image_url ||
                     "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80";
 
                   return (
+                    <CopyReveal as="div" delay={(idx % 4) * 0.04} key={m.id} className="h-full">
                     <SharpLinkPersonCard
-                      key={m.id}
                       name={m.name}
                       role={m.role}
                       imageSrc={imgSrc}
@@ -126,6 +126,7 @@ export default function TeamPage() {
                       tone="blue-grid"
                       buttonLabel="READ BIO"
                     />
+                    </CopyReveal>
                   );
                 })}
               </div>

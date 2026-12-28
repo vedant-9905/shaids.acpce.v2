@@ -257,24 +257,23 @@ export default function AboutMessagesPage() {
 
             {/* Column 2: Wider Frosted Sapphire Glass Reading Pane refracting live columns underneath */}
             <div className="md:col-span-7 px-6 sm:px-8 md:px-12 py-8 md:py-14 bg-[#020f26]/64 backdrop-blur-[20px] md:border-r border-dotted border-white/[0.2] flex flex-col justify-between gap-10 md:gap-14">
+            <CopyReveal as="div" delay={0.08}>
               <div>
-                <CopyReveal as="div">
-                  <blockquote
-                    className="font-sans font-normal text-white tracking-[-0.025em] leading-[1.22]"
-                    style={{ fontSize: "clamp(21px, 2.2vw, 31px)" }}
-                  >
-                    {item.leadQuote}
-                  </blockquote>
-                </CopyReveal>
+                <blockquote
+                  className="font-sans font-normal text-white tracking-[-0.025em] leading-[1.22]"
+                  style={{ fontSize: "clamp(21px, 2.2vw, 31px)" }}
+                >
+                  {item.leadQuote}
+                </blockquote>
 
                 {item.bodyQuote && (
-                  <CopyReveal delay={0.08} className="mt-5 text-[15px] md:text-[16px] text-[#dce8f8]/88 leading-[1.65] font-normal">
+                  <p className="mt-5 text-[15px] md:text-[16px] text-[#dce8f8]/88 leading-[1.65] font-normal">
                     {item.bodyQuote}
-                  </CopyReveal>
+                  </p>
                 )}
               </div>
 
-              <footer className="pt-2">
+              <footer className="mt-10 md:mt-14 pt-2">
                 <div className="font-sans font-medium text-[19px] text-white tracking-[-0.02em] leading-snug">
                   {item.name}
                 </div>
@@ -282,12 +281,14 @@ export default function AboutMessagesPage() {
                   {item.role}
                 </div>
               </footer>
+            </CopyReveal>
             </div>
 
             {/* Column 3: Larger Monochrome Portrait floating over full-clarity flowing columns */}
             <div className="md:col-span-3 px-6 sm:px-8 md:px-7 pt-4 pb-12 md:py-14 flex flex-col items-start md:items-end justify-start">
+              <CopyReveal as="div" delay={0.14} className="w-full max-w-[290px]">
               <div
-                className="group relative w-full max-w-[290px] aspect-square overflow-hidden shrink-0 shadow-[0_24px_60px_rgba(2,12,34,0.62)]"
+                className="group relative w-full aspect-square overflow-hidden shrink-0 shadow-[0_24px_60px_rgba(2,12,34,0.62)]"
                 style={{
                   background:
                     "linear-gradient(180deg, #dcebff 0%, #7cb2ef 46%, #0d449b 100%)",
@@ -322,6 +323,7 @@ export default function AboutMessagesPage() {
                   className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff] z-20"
                 />
               </div>
+              </CopyReveal>
             </div>
           </div>
         </article>

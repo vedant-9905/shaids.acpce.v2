@@ -161,10 +161,11 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
               />
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-12">
-                {subEvents.map((sub) => {
+                {subEvents.map((sub, idx) => {
                   const subPhotos = [sub.image, ...(sub.eventGallery || [])].filter(Boolean);
                   return (
-                    <article key={sub.id} className="flex flex-col h-full group">
+                    <CopyReveal as="div" delay={(idx % 3) * 0.05} key={sub.id} className="h-full">
+                    <article className="flex flex-col h-full group">
                       {sub.image ? (
                         <button
                           type="button"
@@ -203,9 +204,9 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
                             {config.title} EVENT
                             {sub.organizer ? ` · ${sub.organizer}` : ""}
                           </p>
-                          <CopyReveal className="mt-2.5 text-[14px] text-[#b9cde6]/75 leading-relaxed line-clamp-3">
+                          <p className="mt-2.5 text-[14px] text-[#b9cde6]/75 leading-relaxed line-clamp-3">
                             {sub.desc || sub.detailedInfo}
-                          </CopyReveal>
+                          </p>
                           {(sub.winner || sub.runnerUp) && (
                             <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.1px] text-[#9aa9bc]">
                               {sub.winner ? `WINNER: ${sub.winner}` : ""}
@@ -231,6 +232,7 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
                         </div>
                       </div>
                     </article>
+                    </CopyReveal>
                   );
                 })}
               </div>

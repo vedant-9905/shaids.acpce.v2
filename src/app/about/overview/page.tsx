@@ -182,6 +182,7 @@ export default function AboutOverviewPage() {
               aria-hidden="true"
               className="absolute top-0 left-0 w-[6px] h-[6px] bg-white"
             />
+            <CopyReveal as="div" delay={idx * 0.05} className="flex flex-col justify-between gap-3 h-full">
             <span className="font-mono text-[10.5px] uppercase tracking-[1.5px] text-white/90">
               {stat.meta}
             </span>
@@ -194,6 +195,7 @@ export default function AboutOverviewPage() {
             <div className="font-mono text-[11px] uppercase tracking-[1.3px] text-[#eaf0f6]/90">
               {stat.label}
             </div>
+            </CopyReveal>
           </div>
         ))}
       </section>
@@ -276,17 +278,19 @@ export default function AboutOverviewPage() {
         data-theme="dark"
         className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-dotted border-white/25 py-9 md:py-12"
       >
-        <div className="lg:col-span-3 px-6 sm:px-8 pb-6 lg:pb-0">
+        <CopyReveal as="div" className="lg:col-span-3 px-6 sm:px-8 pb-6 lg:pb-0">
           <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
             Core Domains
           </h2>
-        </div>
+        </CopyReveal>
 
         <div className="lg:col-span-9 px-6 sm:px-8 lg:px-0 lg:pr-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
-          {DOMAINS.map((dom) => {
+          {DOMAINS.map((dom, idx) => {
             const Icon = dom.icon;
             return (
-              <div
+              <CopyReveal
+                as="div"
+                delay={idx * 0.05}
                 key={dom.title}
                 className="relative pt-4 border-t border-dotted border-white/30 flex flex-col gap-2.5"
               >
@@ -303,10 +307,10 @@ export default function AboutOverviewPage() {
                 <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white">
                   {dom.title}
                 </h3>
-                <CopyReveal className="text-[15px] text-white/90 leading-[1.55]">
+                <p className="text-[15px] text-white/90 leading-[1.55]">
                   {dom.desc}
-                </CopyReveal>
-              </div>
+                </p>
+              </CopyReveal>
             );
           })}
         </div>
@@ -318,48 +322,50 @@ export default function AboutOverviewPage() {
         className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-dotted border-white/25"
       >
         <div className="lg:col-span-6 px-6 sm:px-8 md:px-10 py-9 md:py-12 border-b lg:border-b-0 lg:border-r border-dotted border-white/25 space-y-5">
-          <div className="space-y-1.5">
+          <CopyReveal as="div" className="space-y-1.5">
             <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
               Program Educational Objectives (PEOs)
             </h2>
-            <CopyReveal className="text-[15px] text-[#eaf0f6]/90 leading-relaxed">
+            <p className="text-[15px] text-[#eaf0f6]/90 leading-relaxed">
               After successful completion of the program, the graduates will be able to:
-            </CopyReveal>
-          </div>
+            </p>
+          </CopyReveal>
           <div className="divide-y divide-dotted divide-white/20">
-            {PEOS.map((peo) => (
-              <div key={peo.number} className="py-4 first:pt-2 space-y-1">
+            {PEOS.map((peo, idx) => (
+              <CopyReveal as="div" delay={idx * 0.05} key={peo.number} className="py-4 first:pt-2 space-y-1">
                 <span className="font-mono text-[11px] font-bold tracking-[1.4px] text-[#dcebff]">
                   {peo.number}
                 </span>
                 <h3 className="font-sans text-[18.5px] font-medium text-white">
                   {peo.title}
                 </h3>
-                <CopyReveal className="text-[15px] text-[#eaf0f6]/90 leading-[1.55]">
+                <p className="text-[15px] text-[#eaf0f6]/90 leading-[1.55]">
                   {peo.desc}
-                </CopyReveal>
-              </div>
+                </p>
+              </CopyReveal>
             ))}
           </div>
         </div>
 
         <div className="lg:col-span-6 px-6 sm:px-8 md:px-10 py-9 md:py-12 space-y-5">
-          <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
-            Program Specific Outcomes (PSOs)
-          </h2>
+          <CopyReveal as="div">
+            <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
+              Program Specific Outcomes (PSOs)
+            </h2>
+          </CopyReveal>
           <div className="divide-y divide-dotted divide-white/20">
-            {PSOS.map((pso) => (
-              <div key={pso.number} className="py-4 first:pt-2 space-y-1">
+            {PSOS.map((pso, idx) => (
+              <CopyReveal as="div" delay={idx * 0.05} key={pso.number} className="py-4 first:pt-2 space-y-1">
                 <span className="font-mono text-[11px] font-bold tracking-[1.4px] text-[#dcebff]">
                   {pso.number}
                 </span>
                 <h3 className="font-sans text-[18.5px] font-medium text-white">
                   {pso.title}
                 </h3>
-                <CopyReveal className="text-[15px] text-[#eaf0f6]/90 leading-[1.55]">
+                <p className="text-[15px] text-[#eaf0f6]/90 leading-[1.55]">
                   {pso.desc}
-                </CopyReveal>
-              </div>
+                </p>
+              </CopyReveal>
             ))}
           </div>
         </div>
@@ -370,18 +376,20 @@ export default function AboutOverviewPage() {
         data-theme="dark"
         className="w-full px-6 sm:px-8 md:px-10 py-9 md:py-12 border-b border-dotted border-white/25 space-y-7"
       >
-        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+        <CopyReveal as="div" className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
           <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
             Program Outcomes (POs)
           </h2>
           <p className="font-mono text-[11px] uppercase tracking-[1.4px] text-white/85">
             11 Graduate Attributes (PO 1 – PO 11)
           </p>
-        </div>
+        </CopyReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
           {POS.map((po, idx) => (
-            <div
+            <CopyReveal
+              as="div"
+              delay={(idx % 2) * 0.05}
               key={po.number}
               className={`relative pt-4 border-t border-dotted border-white/25 space-y-1 ${
                 idx === POS.length - 1 ? "md:col-span-2" : ""
@@ -397,10 +405,10 @@ export default function AboutOverviewPage() {
               <h3 className="font-sans text-[18.5px] font-medium text-white">
                 {po.title}
               </h3>
-              <CopyReveal className="text-[15px] text-[#eaf0f6]/90 leading-[1.55]">
+              <p className="text-[15px] text-[#eaf0f6]/90 leading-[1.55]">
                 {po.desc}
-              </CopyReveal>
-            </div>
+              </p>
+            </CopyReveal>
           ))}
         </div>
       </section>
