@@ -104,13 +104,15 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
       <div className="relative z-10 w-full max-w-[1440px] mx-auto">
         {/* Top Editorial Heading Band (Matches /staff exactly) */}
         <header className="pb-12 md:pb-16 border-b border-dotted border-white/[0.16]">
-          <Link
-            href="/events"
-            className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#8a98ab] hover:text-white transition-colors mb-6 focus-visible:outline-none focus-visible:underline"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-            BACK TO EVENTS &amp; FESTS
-          </Link>
+          <CopyReveal as="div">
+            <Link
+              href="/events"
+              className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#8a98ab] hover:text-white transition-colors mb-6 focus-visible:outline-none focus-visible:underline"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+              BACK TO EVENTS &amp; FESTS
+            </Link>
+          </CopyReveal>
 
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
             <div>
@@ -122,16 +124,18 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
               <CopyReveal delay={0.12} className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
                 {config.description}
               </CopyReveal>
-              <p className="mt-4 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#9aa9bc] tabular-nums">
+              <CopyReveal delay={0.16} className="mt-4 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#9aa9bc] tabular-nums">
                 {config.badge} · {config.location} · {config.participants}
-              </p>
+              </CopyReveal>
             </div>
 
-            <AcademicYearSelector
-              years={years}
-              selectedYear={effectiveYear}
-              onSelect={setManualYear}
-            />
+            <CopyReveal as="div" delay={0.18}>
+              <AcademicYearSelector
+                years={years}
+                selectedYear={effectiveYear}
+                onSelect={setManualYear}
+              />
+            </CopyReveal>
           </div>
         </header>
 
@@ -141,11 +145,11 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
             gallery.length > 0 ? "border-b border-dotted border-white/[0.16]" : ""
           }`}
         >
-          <div className="lg:col-span-3">
+          <CopyReveal as="div" className="lg:col-span-3">
             <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
               Events &amp; Lineup
             </h2>
-          </div>
+          </CopyReveal>
 
           <div className="lg:col-span-9">
             {allFestSubEvents.length === 0 ? (
@@ -243,11 +247,11 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
         {/* Fest Gallery Asymmetric Section */}
         {gallery.length > 0 && (
           <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
-            <div className="lg:col-span-3">
+            <CopyReveal as="div" className="lg:col-span-3">
               <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
                 Photo Gallery
               </h2>
-            </div>
+            </CopyReveal>
 
             <div className="lg:col-span-9 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
               {gallery.map((url, idx) => (

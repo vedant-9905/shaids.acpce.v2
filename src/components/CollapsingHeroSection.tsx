@@ -7,6 +7,7 @@ import Image from "next/image";
 import RandomSplitText from "./RandomSplitText";
 import HeroImageCarousel from "./HeroImageCarousel";
 import GeodesicVectorBackground from "./GeodesicVectorBackground";
+import CopyReveal from "./CopyReveal";
 
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
@@ -149,13 +150,13 @@ export default function CollapsingHeroSection() {
               </span>
             </h1>
 
-            <p className="text-[15px] sm:text-[16.5px] font-normal text-[#f3f3f3]/92 leading-[1.5] font-sans mt-5 max-w-[560px] tracking-tight">
+            <CopyReveal delay={0.12} className="text-[15px] sm:text-[16.5px] font-normal text-[#f3f3f3]/92 leading-[1.5] font-sans mt-5 max-w-[560px] tracking-tight">
               The <strong className="font-semibold text-white">Student&apos;s Hub of AI &amp; DS</strong> is the official student community of{" "}
               <strong className="font-semibold text-white">Department of Artificial Intelligence &amp; Data Science at ACPCE</strong>. We are the bridge between academic theory and the cutting-edge reality of{" "}
               <strong className="font-semibold text-white">AI &amp; DS</strong>.
-            </p>
+            </CopyReveal>
 
-            <div className="flex flex-wrap sm:flex-col items-stretch sm:items-start gap-2 mt-6 w-full sm:w-max">
+            <CopyReveal as="div" delay={0.2} className="flex flex-wrap sm:flex-col items-stretch sm:items-start gap-2 mt-6 w-full sm:w-max">
               <Link href="/events" className="ui-button primary allow-parent-hover has-icon flex-1 sm:flex-none min-h-[44px]">
                 <div className="content btn-primary theme-dark !h-[44px] flex-1 sm:flex-none justify-center">
                   <div className="btn-content">
@@ -189,11 +190,11 @@ export default function CollapsingHeroSection() {
                   </div>
                 </div>
               </Link>
-            </div>
+            </CopyReveal>
           </div>
 
           {/* Bottom Institution Label + News Card */}
-          <div className="relative z-10 flex flex-col gap-4 w-full">
+          <CopyReveal as="div" delay={0.26} className="relative z-10 flex flex-col gap-4 w-full">
             <div className="w-full sm:max-w-sm bg-[#262629]/48 backdrop-blur-md">
               <Link href="/events" className="card-latest-press has-pin has-pin--light w-full group text-left">
                 <div className="header">
@@ -219,7 +220,7 @@ export default function CollapsingHeroSection() {
             <span className="font-mono text-[10.5px] font-bold tracking-[1.2px] text-white/85 uppercase">
               DEPARTMENT OF AI &amp; DS • ACPCE NAVI MUMBAI
             </span>
-          </div>
+          </CopyReveal>
         </section>
 
         {/* Native Mobile/Tablet Light Pioneering + Stats + Feature Cards */}
@@ -231,7 +232,7 @@ export default function CollapsingHeroSection() {
               "linear-gradient(180deg, #cadbe9 0%, #dbe6f2 24%, #eaf1f7 60%, #eaf1f7 100%)",
           }}
         >
-          <div className="flex flex-col gap-4 max-w-[680px]">
+          <CopyReveal as="div" className="flex flex-col gap-4 max-w-[680px]">
             <div className="w-[6px] h-[6px] bg-[#0e76ff]" />
             <div>
               <h2
@@ -262,9 +263,10 @@ export default function CollapsingHeroSection() {
             <p className="text-[14.5px] sm:text-[15px] text-[#1c1c1c] leading-[1.55] font-sans tracking-tight">
               Built by students, powered by late-night code sessions, department hackathons, and pure curiosity. SHAIDS is the official student body of the AI &amp; Data Science Department at ACPCE — driving hands-on workshops, peer mentorship, coding competitions, and collaborative projects where enthusiasts build and level up together.
             </p>
-          </div>
+          </CopyReveal>
 
           {/* Mobile Stats & Carousel Card */}
+          <CopyReveal as="div" delay={0.08}>
           <div
             className="has-pin has-pin--top-left has-pin--bottom-right has-pin__light relative w-full p-5 sm:p-6 flex flex-col gap-5 text-white overflow-hidden"
             style={{
@@ -309,6 +311,7 @@ export default function CollapsingHeroSection() {
               </span>
             </Link>
           </div>
+          </CopyReveal>
 
           {/* Responsive Feature Cards 01, 02, 03 */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
@@ -328,8 +331,10 @@ export default function CollapsingHeroSection() {
                 title: "Excellence",
                 desc: "Participate in seminars, webinars, workshops, and competitions to hone your skills and showcase your talent.",
               },
-            ].map((card) => (
-              <div
+            ].map((card, idx) => (
+              <CopyReveal
+                as="div"
+                delay={idx * 0.06}
                 key={card.num}
                 className="p-5 bg-[#dce6f0]/75 backdrop-blur-md flex flex-col justify-between gap-6"
               >
@@ -345,7 +350,7 @@ export default function CollapsingHeroSection() {
                     {card.desc}
                   </p>
                 </div>
-              </div>
+              </CopyReveal>
             ))}
           </div>
         </section>
@@ -580,16 +585,16 @@ export default function CollapsingHeroSection() {
               </h1>
 
               {/* SHAIDS Info Statement */}
-              <p className="text-[16.5px] md:text-[17px] font-normal text-[#f3f3f3]/90 leading-[1.45] font-sans mt-6 mb-2 max-w-[960px] pointer-events-auto tracking-tight">
+              <CopyReveal delay={0.14} className="text-[16.5px] md:text-[17px] font-normal text-[#f3f3f3]/90 leading-[1.45] font-sans mt-6 mb-2 max-w-[960px] pointer-events-auto tracking-tight">
                 The <strong className="font-semibold text-white">Student&apos;s Hub of AI &amp; DS</strong> is the official student community of{" "}
                 <br className="hidden md:inline" />
                 <strong className="font-semibold text-white">Department of Artificial Intelligence &amp; Data Science at ACPCE</strong>. We are the bridge between{" "}
                 <br className="hidden md:inline" />
                 academic theory and the cutting-edge reality of <strong className="font-semibold text-white">AI &amp; DS</strong>.
-              </p>
+              </CopyReveal>
 
               {/* Stacked Action Buttons matching reference structure */}
-              <div className="ctas flex flex-col items-start gap-1 mt-5 w-max pointer-events-auto">
+              <CopyReveal as="div" delay={0.22} className="ctas flex flex-col items-start gap-1 mt-5 w-max pointer-events-auto">
                 {/* Primary CTA */}
                 <Link href="/events" className="ui-button primary allow-parent-hover has-icon">
                   <div className="content btn-primary theme-dark">
@@ -625,7 +630,7 @@ export default function CollapsingHeroSection() {
                     </div>
                   </div>
                 </Link>
-              </div>
+              </CopyReveal>
             </motion.div>
 
             {/* Bottom Section: Institution Badge | Department News */}
@@ -634,9 +639,11 @@ export default function CollapsingHeroSection() {
                 style={{ opacity: heroTextOpacity, y: heroTextY, visibility: heroTextVisibility, display: heroTextDisplay }}
                 className="mono-small flex items-center gap-3 text-[#94a3b8] z-10"
               >
-                <span className="text-[12px] font-medium tracking-wider text-[#f3f3f3]/90 font-mono font-bold">
-                  DEPARTMENT OF AI & DS • ACPCE NAVI MUMBAI
-                </span>
+                <CopyReveal as="div" delay={0.28}>
+                  <span className="text-[12px] font-medium tracking-wider text-[#f3f3f3]/90 font-mono font-bold">
+                    DEPARTMENT OF AI & DS • ACPCE NAVI MUMBAI
+                  </span>
+                </CopyReveal>
               </motion.div>
 
               <motion.div
@@ -650,6 +657,7 @@ export default function CollapsingHeroSection() {
                 }}
                 className="w-full md:w-80 shrink-0 pointer-events-auto overflow-hidden bg-[#262629]/40 hover:bg-[#262629]/54 transition-colors duration-250 z-10"
               >
+                <CopyReveal as="div" delay={0.32}>
                 <Link
                   href="/events"
                   className="card-latest-press has-pin has-pin--light w-full group text-left"
@@ -684,6 +692,7 @@ export default function CollapsingHeroSection() {
                   </div>
                 </div>
                 </Link>
+                </CopyReveal>
               </motion.div>
             </div>
           </div>

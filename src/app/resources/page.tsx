@@ -75,7 +75,7 @@ export default function ResourcesPage() {
             accelerate your build journey in AI &amp; Data Science.
           </CopyReveal>
 
-          <div className="mt-8 flex flex-col xl:flex-row xl:items-center gap-3">
+          <CopyReveal as="div" delay={0.14} className="mt-8 flex flex-col xl:flex-row xl:items-center gap-3">
             <div className="relative w-full xl:max-w-xs shrink-0">
               <Search
                 className="w-3.5 h-3.5 text-[#9aa9bc] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -97,16 +97,16 @@ export default function ResourcesPage() {
               onSelect={setSelectedCategory}
               ariaLabel="Filter resources by category"
             />
-          </div>
+          </CopyReveal>
         </header>
 
         {/* Asymmetric Unboxed Knowledge Base Grid (Matches /staff) */}
         <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
-          <div className="lg:col-span-3">
+          <CopyReveal as="div" className="lg:col-span-3">
             <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
               Knowledge Base
             </h2>
-          </div>
+          </CopyReveal>
 
           <div className="lg:col-span-9">
             {loading && !synced && activeResources.length === 0 ? (

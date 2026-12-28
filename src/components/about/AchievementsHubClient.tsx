@@ -79,24 +79,24 @@ export default function AchievementsHubClient() {
   return (
     <div className="pt-12 md:pt-16 pb-16 space-y-16">
       {/* Standardized Heading */}
-      <div className="pb-10 md:pb-12 border-b border-dotted border-white/[0.16]">
+      <CopyReveal as="div" className="pb-10 md:pb-12 border-b border-dotted border-white/[0.16]">
         <h1
           className="font-sans font-normal tracking-[-0.04em] leading-[1.02] text-white"
           style={{ fontSize: "clamp(2rem, 4.8vw, 3.5rem)" }}
         >
           Excellence &amp; Achievements Hub
         </h1>
-        <CopyReveal delay={0.12} className="mt-4 text-[17px] md:text-[19px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
+        <p className="mt-4 text-[17px] md:text-[19px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
           Celebrating academic toppers, flagship college fests, national competition highlights, and
           student capstone innovation.
-        </CopyReveal>
-      </div>
+        </p>
+      </CopyReveal>
 
       {/* Section 1: Annual Flagship Fests */}
       <section className="space-y-6">
-        <div className="mono-small text-[#0e76ff] font-bold">
+        <CopyReveal as="div" className="mono-small text-[#0e76ff] font-bold">
           ANNUAL FLAGSHIP FESTS &amp; TECHNICAL ARENAS
-        </div>
+        </CopyReveal>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {FEST_PORTALS.map((fest, idx) => {
             const Icon = fest.icon;
@@ -127,7 +127,7 @@ export default function AchievementsHubClient() {
 
       {/* Section 2: Achievement Portals */}
       <section className="space-y-6">
-        <div className="mono-small text-[#0e76ff] font-bold">DEPARTMENT ACHIEVEMENT PORTALS</div>
+        <CopyReveal as="div" className="mono-small text-[#0e76ff] font-bold">DEPARTMENT ACHIEVEMENT PORTALS</CopyReveal>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {ACHIEVEMENT_PORTALS.map((portal, idx) => {
             const Icon = portal.icon;
@@ -162,7 +162,7 @@ export default function AchievementsHubClient() {
 
       {/* Section 3: Academic Toppers */}
       <section className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <CopyReveal as="div" className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="mono-small text-[#0e76ff] font-bold mb-2 flex items-center gap-2">
               <GraduationCap className="w-4 h-4 text-[#0e76ff]" />
@@ -183,15 +183,17 @@ export default function AchievementsHubClient() {
               <option value="Odd">Odd Semester (Sem III, V, VII)</option>
             </select>
           </label>
-        </div>
+        </CopyReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {BATCHES.map((batch) => {
+          {BATCHES.map((batch, idx) => {
             const batchRows = semToppers.filter((t) => t.yearBatch === batch.key);
             const semSubtitle = selectedSem === "Even" ? batch.evenSem : batch.oddSem;
 
             return (
-              <div
+              <CopyReveal
+                as="div"
+                delay={idx * 0.05}
                 key={batch.key}
                 className="card-frosted p-6 border border-white/10 has-pin has-pin--light space-y-4"
               >
@@ -220,7 +222,7 @@ export default function AchievementsHubClient() {
                     ))}
                   </div>
                 )}
-              </div>
+              </CopyReveal>
             );
           })}
         </div>

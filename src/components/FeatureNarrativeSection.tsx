@@ -22,6 +22,7 @@ import {
 import type { MotionValue } from "framer-motion";
 import { useContent } from "@/context/content-context";
 import { DEFAULT_HOME_CONFIG } from "@/lib/content-types";
+import CopyReveal from "@/components/CopyReveal";
 
 interface OrbitCardItem {
   id: string;
@@ -917,7 +918,7 @@ export default function FeatureNarrativeSection() {
         data-theme="light"
         className="relative z-20 w-full pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7 pt-14 md:pt-20 pb-8 md:pb-10 flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6"
       >
-        <div className="max-w-[640px]">
+        <CopyReveal as="div" className="max-w-[640px]">
           <h2
             className="font-sans text-[#05080f] leading-none"
             style={{
@@ -929,10 +930,10 @@ export default function FeatureNarrativeSection() {
           >
             Explore SHAIDS
           </h2>
-        </div>
+        </CopyReveal>
 
         {/* Crisp SharpLink Joined Control Bar (baseline-locked to heading & flush to right margin) */}
-        <div className="flex items-center gap-[2px] shrink-0 md:mb-[8px]">
+        <CopyReveal as="div" delay={0.1} className="flex items-center gap-[2px] shrink-0 md:mb-[8px]">
           <div className="h-[34px] px-3 bg-[#0a1426]/[0.08] backdrop-blur-md flex items-center gap-2 text-[#05080f]">
             <span className="font-mono text-[11px] font-bold tracking-[1.4px] tabular-nums">
               {activeItem.index} / 0{CARD_COUNT}
@@ -1026,10 +1027,11 @@ export default function FeatureNarrativeSection() {
               </span>
             </span>
           </button>
-        </div>
+        </CopyReveal>
       </div>
 
       {/* Circular Orbit Wheel Stage */}
+      <CopyReveal as="div" delay={0.16} className="relative z-10 w-full">
       <div
         role="region"
         aria-roledescription="carousel"
@@ -1057,6 +1059,7 @@ export default function FeatureNarrativeSection() {
           />
         ))}
       </div>
+      </CopyReveal>
     </section>
   );
 }

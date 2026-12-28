@@ -77,11 +77,13 @@ export default function TeamPage() {
               </CopyReveal>
             </div>
 
-            <AcademicYearSelector
-              years={years}
-              selectedYear={effectiveYear}
-              onSelect={setManualYear}
-            />
+            <CopyReveal as="div" delay={0.12}>
+              <AcademicYearSelector
+                years={years}
+                selectedYear={effectiveYear}
+                onSelect={setManualYear}
+              />
+            </CopyReveal>
           </div>
         </header>
 
