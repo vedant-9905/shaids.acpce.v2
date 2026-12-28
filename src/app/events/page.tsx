@@ -123,16 +123,16 @@ export default function EventsPage() {
         backgroundImage: "linear-gradient(180deg, #f7f7f5 0%, #f3f3f3 28%, #eaf0f6 100%)",
       }}
     >
-      {/* Ultra-Smooth Blurred Half-Radial Dome with Centered Dark Pool */}
+      {/* Deep Royal-Blue Half-Radial Dome with Tightly Centered Abyssal Core */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div
-          className="half-radial absolute -inset-x-[12%] top-[135px] md:top-[175px] -bottom-16 blur-[64px] md:blur-[84px]"
+          className="half-radial absolute -inset-x-[12%] top-[135px] md:top-[175px] -bottom-16 blur-[56px] md:blur-[72px]"
           style={{
             backgroundImage: [
-              // Soft abyssal black pool focused in bottom-center only (wings stay rich blue)
-              "radial-gradient(ellipse 46% 42% at 50% 100%, rgba(1, 4, 12, 0.92) 0%, rgba(2, 8, 22, 0.62) 40%, rgba(4, 16, 40, 0.24) 70%, transparent 100%)",
-              // 14-stop silky brand-blue half-radial dome keeping royal cobalt alive across both sides
-              "radial-gradient(ellipse 106% 96% at 50% 96%, #071e46 0%, #0a234e 16%, #0d3a80 30%, #1250a8 44%, #1062cf 54%, #0e76ff 62%, #2b86ff 68%, #4d99ff 74%, #73afff 80%, #99c5ff 85%, rgba(153, 197, 255, 0.72) 89%, rgba(153, 197, 255, 0.44) 93%, rgba(153, 197, 255, 0.20) 96%, rgba(153, 197, 255, 0) 100%)",
+              // Tight bottom-center black pool ONLY (left/right wings remain rich royal blue)
+              "radial-gradient(ellipse 24% 38% at 50% 100%, rgba(1, 4, 12, 0.96) 0%, rgba(2, 7, 20, 0.72) 38%, rgba(5, 18, 46, 0.28) 68%, transparent 100%)",
+              // Richer, deeper royal-blue half-radial dome (no pale washed-out blue behind Flagship Fests)
+              "radial-gradient(ellipse 106% 96% at 50% 96%, #071e46 0%, #092658 14%, #0c3372 28%, #0f4292 42%, #1250a8 54%, #0e62cc 64%, #0e76ff 72%, #297be6 80%, rgba(41, 123, 230, 0.56) 87%, rgba(114, 166, 236, 0.22) 93%, rgba(234, 240, 246, 0) 100%)",
             ].join(", "),
           }}
         />
@@ -150,218 +150,291 @@ export default function EventsPage() {
         <div className="relative z-10">
           {/* Light Upper Section: Editorial Heading + Flagship Fests */}
           <div data-theme="light" className="text-[#0a1426]">
-          {/* Top Editorial Heading Band */}
-          <header className="pb-12 md:pb-16 border-b border-dotted border-[#0a1426]/[0.16]">
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-5">
-              <div>
-                <TextReveal
-                  text="Events & Fests"
-                  as="h1"
-                  highlightColor="rgba(14, 118, 255, 0.26)"
-                  className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-[#0a1426] text-[clamp(2.25rem,6.2vw,4.5rem)]"
+            {/* Top Editorial Heading Band */}
+            <header className="pb-12 md:pb-16 border-b border-dotted border-[#0a1426]/[0.16]">
+              <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-5">
+                <div>
+                  <TextReveal
+                    text="Events & Fests"
+                    as="h1"
+                    highlightColor="rgba(14, 118, 255, 0.26)"
+                    className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-[#0a1426] text-[clamp(2.25rem,6.2vw,4.5rem)]"
+                  />
+                  <p className="mt-4 text-[17px] md:text-[20px] text-[#35465e] max-w-3xl leading-[1.45]">
+                    Workshops, hackathons, industrial visits, and annual flagship festivals across AI
+                    &amp; Data Science at ACPCE.
+                  </p>
+                </div>
+
+                <AcademicYearSelector
+                  years={years}
+                  selectedYear={effectiveYear}
+                  onSelect={setManualYear}
+                  theme="light"
                 />
-                <p className="mt-4 text-[17px] md:text-[20px] text-[#35465e] max-w-3xl leading-[1.45]">
-                  Workshops, hackathons, industrial visits, and annual flagship festivals across AI
-                  &amp; Data Science at ACPCE.
+              </div>
+
+              <div className="mt-8">
+                <FilterStrip
+                  options={CATEGORIES}
+                  selectedId={selectedCategory}
+                  onSelect={setSelectedCategory}
+                  ariaLabel="Filter events by category"
+                  theme="light"
+                />
+              </div>
+            </header>
+
+            {/* Flagship Fests: Left Rail + Unboxed Blueprint Tiles */}
+            <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 border-b border-dotted border-white/25 text-white">
+              <div className="lg:col-span-3">
+                <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
+                  Flagship Fests
+                </h2>
+                <p className="font-mono text-[13px] text-[#eaf0f6]/80 mt-1 tabular-nums">
+                  {FLAGSHIP_FESTS.length}
                 </p>
               </div>
 
-              <AcademicYearSelector
-                years={years}
-                selectedYear={effectiveYear}
-                onSelect={setManualYear}
-                theme="light"
-              />
-            </div>
-
-            <div className="mt-8">
-              <FilterStrip
-                options={CATEGORIES}
-                selectedId={selectedCategory}
-                onSelect={setSelectedCategory}
-                ariaLabel="Filter events by category"
-                theme="light"
-              />
-            </div>
-          </header>
-
-          {/* Flagship Fests: Left Rail + Unboxed Blueprint Tiles */}
-          <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 border-b border-dotted border-[#0a1426]/[0.16]">
-            <div className="lg:col-span-3">
-              <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-[#0a1426]">
-                Flagship Fests
-              </h2>
-              <p className="font-mono text-[13px] text-[#1e3554] mt-1 tabular-nums">
-                {FLAGSHIP_FESTS.length}
-              </p>
-            </div>
-
-            <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-x-5 gap-y-12">
-              {FLAGSHIP_FESTS.map((fest) => {
-                const Icon = fest.icon;
-                const isBlue = fest.tone === "blue-grid";
-                return (
-                  <article key={fest.title} className="flex flex-col h-full group">
-                    <Link
-                      href={fest.href}
-                      aria-label={`Explore ${fest.title}`}
-                      className={`relative w-full aspect-[16/10] overflow-hidden flex flex-col justify-between p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] ${
-                        isBlue ? "" : "ring-1 ring-[#0a1426]/[0.08]"
-                      }`}
-                      style={
-                        isBlue
-                          ? {
+              <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-x-5 gap-y-12">
+                {FLAGSHIP_FESTS.map((fest) => {
+                  const Icon = fest.icon;
+                  const isBlue = fest.tone === "blue-grid";
+                  return (
+                    <article key={fest.title} className="flex flex-col h-full group">
+                      <Link
+                        href={fest.href}
+                        aria-label={`Explore ${fest.title}`}
+                        className={`relative w-full aspect-[16/10] overflow-hidden flex flex-col justify-between p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] ${isBlue ? "" : "ring-1 ring-[#0a1426]/[0.08]"
+                          }`}
+                        style={
+                          isBlue
+                            ? {
                               background:
                                 "linear-gradient(180deg, #dcebff 0%, #7cb2ef 46%, #0d449b 100%)",
                             }
-                          : {
+                            : {
                               backgroundColor: "#f6f8fb",
                             }
-                      }
-                    >
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 z-0"
-                        style={{
-                          backgroundImage: isBlue
-                            ? "linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)"
-                            : "linear-gradient(to right, rgba(10,20,38,0.11) 1px, transparent 1px), linear-gradient(to bottom, rgba(10,20,38,0.11) 1px, transparent 1px)",
-                          backgroundSize: "20% 20%",
-                        }}
-                      />
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff] z-20"
-                      />
-                      <div className="relative z-10 flex items-center justify-between">
-                        <span
-                          className={`font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] ${
-                            isBlue ? "text-[#082454]/80" : "text-[#0a1426]/65"
-                          }`}
-                        >
-                          {fest.index}
-                        </span>
-                        <Icon
-                          className={`w-5 h-5 ${
-                            isBlue ? "text-[#082454]/85" : "text-[#0a1426]/75"
-                          } group-hover:scale-105 transition-transform`}
-                          aria-hidden="true"
-                        />
-                      </div>
-                      <span
-                        className={`relative z-10 font-sans text-[28px] xl:text-[32px] font-normal tracking-[-0.04em] leading-none ${
-                          isBlue ? "text-white" : "text-[#0a1426]"
-                        }`}
+                        }
                       >
-                        {fest.title.replace(" 2026", "")}
-                      </span>
-                    </Link>
-
-                    <div className="pt-4 flex flex-col flex-1 justify-between">
-                      <div>
-                        <Link
-                          href={fest.href}
-                          className="block focus-visible:outline-none focus-visible:underline"
-                        >
-                          <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-[#0a1426] group-hover:text-[#0e76ff] transition-colors">
-                            {fest.title}
-                          </h3>
-                        </Link>
-                        <p className="font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#1e3554] mt-1">
-                          {fest.subtitle}
-                        </p>
-                        <p className="mt-2.5 text-[14px] text-[#152842] leading-relaxed">
-                          {fest.desc}
-                        </p>
-                      </div>
-
-                      <div className="pt-5 mt-auto">
-                        <Link
-                          href={fest.href}
-                          className="inline-flex items-center gap-[2px] min-h-[34px] group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
-                        >
-                          <span className="h-[34px] px-4 bg-[#0a1426] group-hover/btn:bg-[#17253e] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
-                            EXPLORE
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 z-0"
+                          style={{
+                            backgroundImage: isBlue
+                              ? "linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)"
+                              : "linear-gradient(to right, rgba(10,20,38,0.11) 1px, transparent 1px), linear-gradient(to bottom, rgba(10,20,38,0.11) 1px, transparent 1px)",
+                            backgroundSize: "20% 20%",
+                          }}
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff] z-20"
+                        />
+                        <div className="relative z-10 flex items-center justify-between">
+                          <span
+                            className={`font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] ${isBlue ? "text-[#082454]/80" : "text-[#0a1426]/65"
+                              }`}
+                          >
+                            {fest.index}
                           </span>
-                          <span className="w-[34px] h-[34px] bg-[#0a1426] group-hover/btn:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
-                            <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                          </span>
-                        </Link>
+                          <Icon
+                            className={`w-5 h-5 ${isBlue ? "text-[#082454]/85" : "text-[#0a1426]/75"
+                              } group-hover:scale-105 transition-transform`}
+                            aria-hidden="true"
+                          />
+                        </div>
+                        <span
+                          className={`relative z-10 font-sans text-[28px] xl:text-[32px] font-normal tracking-[-0.04em] leading-none ${isBlue ? "text-white" : "text-[#0a1426]"
+                            }`}
+                        >
+                          {fest.title.replace(" 2026", "")}
+                        </span>
+                      </Link>
+
+                      <div className="pt-4 flex flex-col flex-1 justify-between">
+                        <div>
+                          <Link
+                            href={fest.href}
+                            className="block focus-visible:outline-none focus-visible:underline"
+                          >
+                            <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white group-hover:text-[#99c5ff] transition-colors">
+                              {fest.title}
+                            </h3>
+                          </Link>
+                          <p className="font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/80 mt-1">
+                            {fest.subtitle}
+                          </p>
+                          <p className="mt-2.5 text-[14px] text-[#eaf0f6]/85 leading-relaxed">
+                            {fest.desc}
+                          </p>
+                        </div>
+
+                        <div className="pt-5 mt-auto">
+                          <Link
+                            href={fest.href}
+                            className="inline-flex items-center gap-[2px] min-h-[34px] group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                          >
+                            <span className="h-[34px] px-4 bg-[#0a1426] group-hover/btn:bg-[#17253e] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
+                              EXPLORE
+                            </span>
+                            <span className="w-[34px] h-[34px] bg-[#0a1426] group-hover/btn:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
+                              <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                            </span>
+                          </Link>
+                        </div>
                       </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </section>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
           </div>
 
           {/* Lower Dark-Blue Section Over Deepening Half-Radial Dome */}
           <div data-theme="dark" className="text-white">
-        {events.length > 0 && yearFilteredEvents.length === 0 ? (
-          <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
-            <div className="lg:col-span-3">
-              <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
-                Session Calendar
-              </h2>
-              <p className="font-mono text-[13px] text-[#eaf0f6]/80 mt-1 tabular-nums">0</p>
-            </div>
-            <div className="lg:col-span-9">
-              <FutureYearAnnouncement
-                selectedYear={effectiveYear}
-                latestPopulatedYear={latestPopulatedYear}
-                itemLabel="events"
-                onJumpToLatest={setManualYear}
-                theme="dark"
-              />
-            </div>
-          </section>
-        ) : (
-          <>
-            {/* Upcoming & Live: Unboxed Dotted Blueprint List */}
-            <section
-              className={`py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 ${
-                pastEvents.length > 0 ? "border-b border-dotted border-white/25" : ""
-              }`}
-            >
-              <div className="lg:col-span-3">
-                <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
-                  Upcoming &amp; Live
-                </h2>
-                <p className="font-mono text-[13px] text-[#eaf0f6]/80 mt-1 tabular-nums">
-                  {upcomingEvents.length}
-                </p>
-              </div>
-
-              <div className="lg:col-span-9">
-                {upcomingEvents.length === 0 ? (
-                  <div className="py-16 border-t border-dotted border-white/25 font-mono text-xs text-[#eaf0f6]/85">
-                    {filteredEvents.length === 0
-                      ? `No events found in "${selectedCategory}" at this time.`
-                      : `No upcoming events registered under "${selectedCategory}" for A.Y. ${effectiveYear}.`}
+            {events.length > 0 && yearFilteredEvents.length === 0 ? (
+              <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
+                <div className="lg:col-span-3">
+                  <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
+                    Session Calendar
+                  </h2>
+                  <p className="font-mono text-[13px] text-[#eaf0f6]/80 mt-1 tabular-nums">0</p>
+                </div>
+                <div className="lg:col-span-9">
+                  <FutureYearAnnouncement
+                    selectedYear={effectiveYear}
+                    latestPopulatedYear={latestPopulatedYear}
+                    itemLabel="events"
+                    onJumpToLatest={setManualYear}
+                    theme="dark"
+                  />
+                </div>
+              </section>
+            ) : (
+              <>
+                {/* Upcoming & Live: Unboxed Dotted Blueprint List */}
+                <section
+                  className={`py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 ${pastEvents.length > 0 ? "border-b border-dotted border-white/25" : ""
+                    }`}
+                >
+                  <div className="lg:col-span-3">
+                    <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
+                      Upcoming &amp; Live
+                    </h2>
+                    <p className="font-mono text-[13px] text-[#eaf0f6]/80 mt-1 tabular-nums">
+                      {upcomingEvents.length}
+                    </p>
                   </div>
-                ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
-                    {upcomingEvents.map((ev) => {
-                      const safeRegUrl = sanitizeSafeUrl(ev.registration_url);
-                      return (
+
+                  <div className="lg:col-span-9">
+                    {upcomingEvents.length === 0 ? (
+                      <div className="py-16 border-t border-dotted border-white/25 font-mono text-xs text-[#eaf0f6]/85">
+                        {filteredEvents.length === 0
+                          ? `No events found in "${selectedCategory}" at this time.`
+                          : `No upcoming events registered under "${selectedCategory}" for A.Y. ${effectiveYear}.`}
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
+                        {upcomingEvents.map((ev) => {
+                          const safeRegUrl = sanitizeSafeUrl(ev.registration_url);
+                          return (
+                            <article
+                              key={ev.id}
+                              className="relative p-5 bg-white/[0.08] backdrop-blur-[8px] border-t border-dotted border-white/25 flex flex-col justify-between gap-5 group"
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="pointer-events-none absolute top-[-3px] left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+                              />
+
+                              <div>
+                                <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/85">
+                                  <span>{ev.type || "TECHNICAL"}</span>
+                                  <span className="tabular-nums">
+                                    {formatDisplayDate(ev.date, ev.end_date)}
+                                  </span>
+                                </div>
+
+                                <Link
+                                  href={`/events/${ev.id}`}
+                                  className="block mt-2.5 focus-visible:outline-none focus-visible:underline"
+                                >
+                                  <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white group-hover:text-[#99c5ff] transition-colors">
+                                    {ev.title}
+                                  </h3>
+                                </Link>
+                                <p className="mt-2 text-[14px] text-[#eaf0f6]/85 leading-relaxed line-clamp-3">
+                                  {ev.description}
+                                </p>
+                                <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#eaf0f6]/75 truncate">
+                                  {ev.location}
+                                </p>
+                              </div>
+
+                              <div className="pt-1 mt-auto flex flex-wrap items-center gap-[2px]">
+                                <Link
+                                  href={`/events/${ev.id}`}
+                                  className="inline-flex items-center gap-[2px] min-h-[34px] group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                                >
+                                  <span className="h-[34px] px-4 bg-[#0a1426] group-hover/btn:bg-[#17253e] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
+                                    DETAILS
+                                  </span>
+                                  <span className="w-[34px] h-[34px] bg-[#0a1426] group-hover/btn:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
+                                    <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                                  </span>
+                                </Link>
+                                {ev.has_registration &&
+                                  (safeRegUrl ? (
+                                    <a
+                                      href={safeRegUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="inline-flex items-center gap-[2px] min-h-[34px] group/reg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                                    >
+                                      <span className="h-[34px] px-4 bg-[#0a1426] group-hover/reg:bg-[#17253e] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
+                                        REGISTER
+                                      </span>
+                                      <span className="w-[34px] h-[34px] bg-[#0a1426] group-hover/reg:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
+                                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                      </span>
+                                    </a>
+                                  ) : null)}
+                              </div>
+                            </article>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                </section>
+
+                {/* Past Highlights */}
+                {pastEvents.length > 0 && (
+                  <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
+                    <div className="lg:col-span-3">
+                      <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
+                        Past Highlights
+                      </h2>
+                      <p className="font-mono text-[13px] text-[#eaf0f6]/80 mt-1 tabular-nums">
+                        {pastEvents.length}
+                      </p>
+                    </div>
+
+                    <div className="lg:col-span-9 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
+                      {pastEvents.map((ev) => (
                         <article
                           key={ev.id}
                           className="relative p-5 bg-white/[0.08] backdrop-blur-[8px] border-t border-dotted border-white/25 flex flex-col justify-between gap-5 group"
                         >
-                          <span
-                            aria-hidden="true"
-                            className="pointer-events-none absolute top-[-3px] left-0 w-[6px] h-[6px] bg-[#0e76ff]"
-                          />
-
                           <div>
                             <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/85">
-                              <span>{ev.type || "TECHNICAL"}</span>
+                              <span>COMPLETED</span>
                               <span className="tabular-nums">
                                 {formatDisplayDate(ev.date, ev.end_date)}
                               </span>
                             </div>
-
                             <Link
                               href={`/events/${ev.id}`}
                               className="block mt-2.5 focus-visible:outline-none focus-visible:underline"
@@ -370,7 +443,7 @@ export default function EventsPage() {
                                 {ev.title}
                               </h3>
                             </Link>
-                            <p className="mt-2 text-[14px] text-[#eaf0f6]/85 leading-relaxed line-clamp-3">
+                            <p className="mt-2 text-[14px] text-[#eaf0f6]/85 leading-relaxed line-clamp-2">
                               {ev.description}
                             </p>
                             <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#eaf0f6]/75 truncate">
@@ -378,112 +451,34 @@ export default function EventsPage() {
                             </p>
                           </div>
 
-                          <div className="pt-1 mt-auto flex flex-wrap items-center gap-[2px]">
+                          <div className="pt-1 mt-auto">
                             <Link
                               href={`/events/${ev.id}`}
                               className="inline-flex items-center gap-[2px] min-h-[34px] group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                             >
                               <span className="h-[34px] px-4 bg-[#0a1426] group-hover/btn:bg-[#17253e] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
-                                DETAILS
+                                READ RECAP
                               </span>
                               <span className="w-[34px] h-[34px] bg-[#0a1426] group-hover/btn:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
                                 <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                               </span>
                             </Link>
-                            {ev.has_registration &&
-                              (safeRegUrl ? (
-                                <a
-                                  href={safeRegUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-[2px] min-h-[34px] group/reg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                                >
-                                  <span className="h-[34px] px-4 bg-[#0a1426] group-hover/reg:bg-[#17253e] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
-                                    REGISTER
-                                  </span>
-                                  <span className="w-[34px] h-[34px] bg-[#0a1426] group-hover/reg:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
-                                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                                  </span>
-                                </a>
-                              ) : null)}
                           </div>
                         </article>
-                      );
-                    })}
-                  </div>
+                      ))}
+                    </div>
+                  </section>
                 )}
-              </div>
-            </section>
-
-            {/* Past Highlights */}
-            {pastEvents.length > 0 && (
-              <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
-                <div className="lg:col-span-3">
-                  <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
-                    Past Highlights
-                  </h2>
-                  <p className="font-mono text-[13px] text-[#eaf0f6]/80 mt-1 tabular-nums">
-                    {pastEvents.length}
-                  </p>
-                </div>
-
-                <div className="lg:col-span-9 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
-                  {pastEvents.map((ev) => (
-                    <article
-                      key={ev.id}
-                      className="relative p-5 bg-white/[0.08] backdrop-blur-[8px] border-t border-dotted border-white/25 flex flex-col justify-between gap-5 group"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/85">
-                          <span>COMPLETED</span>
-                          <span className="tabular-nums">
-                            {formatDisplayDate(ev.date, ev.end_date)}
-                          </span>
-                        </div>
-                        <Link
-                          href={`/events/${ev.id}`}
-                          className="block mt-2.5 focus-visible:outline-none focus-visible:underline"
-                        >
-                          <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white group-hover:text-[#99c5ff] transition-colors">
-                            {ev.title}
-                          </h3>
-                        </Link>
-                        <p className="mt-2 text-[14px] text-[#eaf0f6]/85 leading-relaxed line-clamp-2">
-                          {ev.description}
-                        </p>
-                        <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#eaf0f6]/75 truncate">
-                          {ev.location}
-                        </p>
-                      </div>
-
-                      <div className="pt-1 mt-auto">
-                        <Link
-                          href={`/events/${ev.id}`}
-                          className="inline-flex items-center gap-[2px] min-h-[34px] group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                        >
-                          <span className="h-[34px] px-4 bg-[#0a1426] group-hover/btn:bg-[#17253e] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
-                            READ RECAP
-                          </span>
-                          <span className="w-[34px] h-[34px] bg-[#0a1426] group-hover/btn:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
-                            <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                          </span>
-                        </Link>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </section>
+              </>
             )}
-          </>
-        )}
 
-        {/* Closing Scroll-Scrubbed Statement flowing directly into Footer (#0a234e) */}
-        <div className="pt-8 pb-12 md:pb-16">
-          <ScrollTextReveal
-            tone="dark"
-            text="From late-night hackathons and industry visits to competitive sports and cultural stages, every academic season brings the department together."
-          />
-        </div>
+            {/* Closing Scroll-Scrubbed Statement flowing directly into Footer (#0a234e) */}
+            <div className="pt-8 pb-12 md:pb-16">
+              <ScrollTextReveal
+                tone="dark"
+                text="From late-night hackathons and industry visits to competitive sports and cultural stages, every academic season brings the department together."
+              />
+            </div>
           </div>
         </div>
       </div>
