@@ -26,11 +26,17 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
       <div className="relative z-10 w-full max-w-[1440px] mx-auto">
         {/* Standardized /staff Top Editorial Heading Band */}
         <header className="pb-12 md:pb-16 border-b border-dotted border-white/[0.16]">
-          <TextReveal
-            text="Department of Artificial Intelligence & Data Science"
-            as={HeadingTag}
-            className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-white text-[clamp(2.25rem,6.2vw,4.5rem)]"
-          />
+          <HeadingTag className="font-sans font-normal tracking-[-0.04em] leading-[1.02] text-white text-[clamp(2.25rem,6.2vw,4.5rem)]">
+            <TextReveal text="Department of" as="span" inline />
+            <span className="shaids-spectrum-text font-bold tracking-[-0.03em]">
+              <TextReveal
+                text="Artificial Intelligence & Data Science"
+                as="span"
+                delay={0.18}
+                inline
+              />
+            </span>
+          </HeadingTag>
 
           <p className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
             Empowering students through academic excellence, innovation, and industry leadership.

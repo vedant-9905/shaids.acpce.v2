@@ -53,6 +53,7 @@ interface TextRevealProps {
   as?: "h1" | "h2" | "h3" | "h4" | "p" | "div" | "span";
   delay?: number;
   enableScramble?: boolean;
+  inline?: boolean;
 }
 
 export default function TextReveal({
@@ -61,6 +62,7 @@ export default function TextReveal({
   as: Component = "h2",
   delay = 0,
   enableScramble = true,
+  inline = false,
 }: TextRevealProps) {
   const ref = useRef<HTMLHeadingElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-10% 0px" });
@@ -155,7 +157,7 @@ export default function TextReveal({
         variants={containerVariants}
         initial={prefersReducedMotion ? "visible" : "hidden"}
         animate={isInView || prefersReducedMotion ? "visible" : "hidden"}
-        className="inline-block"
+        className={inline ? "inline" : "inline-block"}
       >
         {wordData.map(({ word, startIndex }, wordIndex) => {
           const wordChars = word.split("");
@@ -171,7 +173,7 @@ export default function TextReveal({
                   <motion.span
                     key={charIndex}
                     variants={CHAR_VARIANTS}
-                    className="relative inline-block transform-gpu"
+                    className="relative inline-block"
                   >
                     <span className={isScrambling ? "opacity-0" : undefined}>
                       {char}
