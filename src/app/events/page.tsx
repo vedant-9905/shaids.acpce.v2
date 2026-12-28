@@ -118,32 +118,44 @@ export default function EventsPage() {
 
   return (
     <div
-      className="relative w-full min-h-dvh flex flex-col overflow-x-clip bg-[#0a234e]"
+      data-theme="light"
+      className="relative w-full min-h-dvh flex flex-col overflow-x-clip bg-[#eef3fb] text-[#0a1426] pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
       style={{
         backgroundImage: [
-          // Lock bottom seam pixel-for-pixel to Footer.tsx (#0a234e)
-          "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(10, 35, 78, 0) 78%, #0a234e 100%)",
-          // Wide curved white radial dome behind Header & Flagship Fests (no hard horizontal divide)
-          "radial-gradient(ellipse 140% 920px at 50% -100px, #ffffff 0%, #f5f9ff 40%, #dceafb 64%, rgba(132, 178, 236, 0.25) 82%, transparent 100%)",
-          // Soft off-center upper-right sky-blue radial bloom
-          "radial-gradient(ellipse 72% 520px at 86% 240px, rgba(145, 192, 248, 0.34) 0%, rgba(92, 152, 232, 0.14) 50%, transparent 82%)",
-          // Counter-balance glacial glow on upper-left
-          "radial-gradient(ellipse 68% 480px at 10% 380px, rgba(186, 217, 252, 0.42) 0%, rgba(130, 180, 242, 0.14) 52%, transparent 82%)",
-          // Subtle mid-left royal cobalt arc for continuous radial geometry
-          "radial-gradient(ellipse 75% 560px at 18% 72%, rgba(28, 92, 192, 0.34) 0%, rgba(10, 42, 98, 0.14) 54%, transparent 82%)",
-          // Lower-center cobalt glow rising seamlessly into the footer seam
-          "radial-gradient(ellipse 115% 560px at 50% 94%, rgba(22, 82, 174, 0.52) 0%, rgba(10, 42, 98, 0.24) 54%, transparent 84%)",
-          // Unified smooth full-page sweep from pure white to deep navy & #0a234e
-          "linear-gradient(180deg, #ffffff 0px, #f2f7fd 440px, #c4daf5 660px, #215192 860px, #092047 1060px, #0a234e 100%)",
+          // Wide luminous pure-white radial dome behind Header & Events & Fests
+          "radial-gradient(ellipse 120% 620px at 50% -40px, #ffffff 0%, rgba(248, 251, 255, 0.90) 48%, rgba(226, 237, 250, 0.42) 78%, transparent 100%)",
+          // Soft off-center sky-blue radial depth blooms across the canvas
+          "radial-gradient(ellipse 68% 540px at 12% 30%, rgba(168, 200, 242, 0.42) 0%, transparent 72%)",
+          "radial-gradient(ellipse 72% 560px at 88% 52%, rgba(164, 198, 242, 0.38) 0%, transparent 74%)",
+          // Airy white-to-pale-sky base wash (no mid-page dark divide)
+          "linear-gradient(180deg, #ffffff 0%, #f2f6fc 38%, #e4edf8 76%, #e9eff8 100%)",
         ].join(", "),
       }}
     >
-      {/* Top Content Wrapper (transparent over unified page canvas) */}
+      {/* Curved Bottom Horizon Haze Flowing Seamlessly into Footer (#0a234e) */}
       <div
-        data-theme="light"
-        className="relative z-10 w-full text-[#0a1426] pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-10 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
-      >
-        <div className="w-full max-w-[1440px] mx-auto">
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[240px] z-0"
+        style={{
+          backgroundImage: [
+            "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(58, 108, 184, 0.16) 44%, rgba(22, 68, 146, 0.62) 76%, #0a234e 100%)",
+            "radial-gradient(ellipse 105% 220px at 50% 108%, rgba(12, 54, 126, 0.78) 0%, rgba(54, 112, 200, 0.36) 48%, rgba(152, 192, 242, 0.12) 76%, transparent 100%)",
+            "radial-gradient(ellipse 46% 180px at 10% 12%, rgba(255, 252, 246, 0.85) 0%, transparent 75%)",
+            "radial-gradient(ellipse 46% 180px at 90% 12%, rgba(255, 252, 246, 0.80) 0%, transparent 75%)",
+          ].join(", "),
+        }}
+      />
+
+      <div className="relative z-10 flex-1 w-full max-w-[1440px] mx-auto">
+        {/* Subtle Vertical Dotted Architectural Rails */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 inset-x-0 hidden lg:grid grid-cols-12 gap-x-8 z-0"
+        >
+          <div className="col-start-4 col-span-6 border-l border-r border-dotted border-[#0a1426]/[0.08]" />
+        </div>
+
+        <div className="relative z-10">
           {/* Top Editorial Heading Band */}
           <header className="pb-12 md:pb-16 border-b border-dotted border-[#0a1426]/[0.16]">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-5">
@@ -180,7 +192,7 @@ export default function EventsPage() {
           </header>
 
           {/* Flagship Fests: Left Rail + Unboxed Blueprint Tiles */}
-          <section className="py-12 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
+          <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 border-b border-dotted border-[#0a1426]/[0.16]">
             <div className="lg:col-span-3">
               <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-[#0a1426]">
                 Flagship Fests
@@ -288,23 +300,13 @@ export default function EventsPage() {
               })}
             </div>
           </section>
-        </div>
-      </div>
-
-      {/* Lower Content Wrapper (transparent over unified page canvas) */}
-      <div
-        data-theme="dark"
-        className="relative z-10 flex-1 w-full text-white pt-10 md:pt-14 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
-      >
-        <div className="w-full max-w-[1440px] mx-auto">
-
         {events.length > 0 && yearFilteredEvents.length === 0 ? (
           <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
             <div className="lg:col-span-3">
-              <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
+              <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-[#0a1426]">
                 Session Calendar
               </h2>
-              <p className="font-mono text-[13px] text-[#8a98ab] mt-1 tabular-nums">0</p>
+              <p className="font-mono text-[13px] text-[#4a5d75] mt-1 tabular-nums">0</p>
             </div>
             <div className="lg:col-span-9">
               <FutureYearAnnouncement
@@ -312,6 +314,7 @@ export default function EventsPage() {
                 latestPopulatedYear={latestPopulatedYear}
                 itemLabel="events"
                 onJumpToLatest={setManualYear}
+                theme="light"
               />
             </div>
           </section>
@@ -319,21 +322,22 @@ export default function EventsPage() {
           <>
             {/* Upcoming & Live: Unboxed Dotted Blueprint List */}
             <section
-              className={`py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 ${pastEvents.length > 0 ? "border-b border-dotted border-white/[0.16]" : ""
-                }`}
+              className={`py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 ${
+                pastEvents.length > 0 ? "border-b border-dotted border-[#0a1426]/[0.16]" : ""
+              }`}
             >
               <div className="lg:col-span-3">
-                <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
+                <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-[#0a1426]">
                   Upcoming &amp; Live
                 </h2>
-                <p className="font-mono text-[13px] text-[#8a98ab] mt-1 tabular-nums">
+                <p className="font-mono text-[13px] text-[#4a5d75] mt-1 tabular-nums">
                   {upcomingEvents.length}
                 </p>
               </div>
 
               <div className="lg:col-span-9">
                 {upcomingEvents.length === 0 ? (
-                  <div className="py-16 border-t border-dotted border-white/[0.14] font-mono text-xs text-[#94a3b8]">
+                  <div className="py-16 border-t border-dotted border-[#0a1426]/[0.16] font-mono text-xs text-[#4a5d75]">
                     {filteredEvents.length === 0
                       ? `No events found in "${selectedCategory}" at this time.`
                       : `No upcoming events registered under "${selectedCategory}" for A.Y. ${effectiveYear}.`}
@@ -345,7 +349,7 @@ export default function EventsPage() {
                       return (
                         <article
                           key={ev.id}
-                          className="relative pt-5 border-t border-dotted border-white/[0.16] flex flex-col justify-between gap-5 group"
+                          className="relative p-5 bg-white/45 backdrop-blur-[6px] border-t border-dotted border-[#0a1426]/[0.16] flex flex-col justify-between gap-5 group"
                         >
                           <span
                             aria-hidden="true"
@@ -353,7 +357,7 @@ export default function EventsPage() {
                           />
 
                           <div>
-                            <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#9aa9bc]">
+                            <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#4a5d75]">
                               <span>{ev.type || "TECHNICAL"}</span>
                               <span className="tabular-nums">
                                 {formatDisplayDate(ev.date, ev.end_date)}
@@ -364,14 +368,14 @@ export default function EventsPage() {
                               href={`/events/${ev.id}`}
                               className="block mt-2.5 focus-visible:outline-none focus-visible:underline"
                             >
-                              <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white group-hover:text-[#9ec5ff] transition-colors">
+                              <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-[#0a1426] group-hover:text-[#0e76ff] transition-colors">
                                 {ev.title}
                               </h3>
                             </Link>
-                            <p className="mt-2 text-[14px] text-[#b9cde6]/75 leading-relaxed line-clamp-3">
+                            <p className="mt-2 text-[14px] text-[#2c3f58] leading-relaxed line-clamp-3">
                               {ev.description}
                             </p>
-                            <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#8a98ab] truncate">
+                            <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#4a5d75] truncate">
                               {ev.location}
                             </p>
                           </div>
@@ -381,10 +385,10 @@ export default function EventsPage() {
                               href={`/events/${ev.id}`}
                               className="inline-flex items-center gap-[2px] min-h-[34px] group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
                             >
-                              <span className="h-[34px] px-4 bg-[#1a2029] group-hover/btn:bg-[#27303f] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
+                              <span className="h-[34px] px-4 bg-[#0a1426] group-hover/btn:bg-[#17253e] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
                                 DETAILS
                               </span>
-                              <span className="w-[34px] h-[34px] bg-[#1a2029] group-hover/btn:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
+                              <span className="w-[34px] h-[34px] bg-[#0a1426] group-hover/btn:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
                                 <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                               </span>
                             </Link>
@@ -396,10 +400,10 @@ export default function EventsPage() {
                                   rel="noopener noreferrer"
                                   className="inline-flex items-center gap-[2px] min-h-[34px] group/reg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
                                 >
-                                  <span className="h-[34px] px-4 bg-[#1a2029] group-hover/reg:bg-[#27303f] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
+                                  <span className="h-[34px] px-4 bg-[#0a1426] group-hover/reg:bg-[#17253e] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
                                     REGISTER
                                   </span>
-                                  <span className="w-[34px] h-[34px] bg-[#1a2029] group-hover/reg:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
+                                  <span className="w-[34px] h-[34px] bg-[#0a1426] group-hover/reg:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
                                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                                   </span>
                                 </a>
@@ -417,10 +421,10 @@ export default function EventsPage() {
             {pastEvents.length > 0 && (
               <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
                 <div className="lg:col-span-3">
-                  <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
+                  <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-[#0a1426]">
                     Past Highlights
                   </h2>
-                  <p className="font-mono text-[13px] text-[#8a98ab] mt-1 tabular-nums">
+                  <p className="font-mono text-[13px] text-[#4a5d75] mt-1 tabular-nums">
                     {pastEvents.length}
                   </p>
                 </div>
@@ -429,10 +433,10 @@ export default function EventsPage() {
                   {pastEvents.map((ev) => (
                     <article
                       key={ev.id}
-                      className="relative pt-5 border-t border-dotted border-white/[0.14] flex flex-col justify-between gap-5 group"
+                      className="relative p-5 bg-white/45 backdrop-blur-[6px] border-t border-dotted border-[#0a1426]/[0.16] flex flex-col justify-between gap-5 group"
                     >
                       <div>
-                        <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#8a98ab]">
+                        <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#4a5d75]">
                           <span>COMPLETED</span>
                           <span className="tabular-nums">
                             {formatDisplayDate(ev.date, ev.end_date)}
@@ -442,14 +446,14 @@ export default function EventsPage() {
                           href={`/events/${ev.id}`}
                           className="block mt-2.5 focus-visible:outline-none focus-visible:underline"
                         >
-                          <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white group-hover:text-[#9ec5ff] transition-colors">
+                          <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-[#0a1426] group-hover:text-[#0e76ff] transition-colors">
                             {ev.title}
                           </h3>
                         </Link>
-                        <p className="mt-2 text-[14px] text-[#b9cde6]/70 leading-relaxed line-clamp-2">
+                        <p className="mt-2 text-[14px] text-[#2c3f58] leading-relaxed line-clamp-2">
                           {ev.description}
                         </p>
-                        <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#8a98ab] truncate">
+                        <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#4a5d75] truncate">
                           {ev.location}
                         </p>
                       </div>
@@ -459,10 +463,10 @@ export default function EventsPage() {
                           href={`/events/${ev.id}`}
                           className="inline-flex items-center gap-[2px] min-h-[34px] group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
                         >
-                          <span className="h-[34px] px-4 bg-[#1a2029] group-hover/btn:bg-[#27303f] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
+                          <span className="h-[34px] px-4 bg-[#0a1426] group-hover/btn:bg-[#17253e] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
                             READ RECAP
                           </span>
-                          <span className="w-[34px] h-[34px] bg-[#1a2029] group-hover/btn:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
+                          <span className="w-[34px] h-[34px] bg-[#0a1426] group-hover/btn:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
                             <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                           </span>
                         </Link>
@@ -475,10 +479,10 @@ export default function EventsPage() {
           </>
         )}
 
-        {/* Closing Scroll-Scrubbed Statement flowing directly into Footer (#0a234e) */}
-        <div className="pt-8 pb-4">
+        {/* Closing Scroll-Scrubbed Statement sitting cleanly above curved cobalt footer glow */}
+        <div className="pt-8 pb-28 md:pb-40">
           <ScrollTextReveal
-            tone="dark"
+            tone="light"
             text="From late-night hackathons and industry visits to competitive sports and cultural stages, every academic season brings the department together."
           />
         </div>

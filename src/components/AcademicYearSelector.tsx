@@ -96,22 +96,37 @@ export function FutureYearAnnouncement({
   latestPopulatedYear,
   itemLabel = "records",
   onJumpToLatest,
+  theme = "dark",
 }: {
   selectedYear: string;
   latestPopulatedYear: string;
   itemLabel?: string;
   onJumpToLatest: (year: string) => void;
+  theme?: "dark" | "light";
 }) {
+  const isLight = theme === "light";
   return (
-    <div className="relative pt-8 pb-12 border-t border-dotted border-white/[0.16] space-y-4">
+    <div
+      className={`relative pt-8 pb-12 border-t border-dotted space-y-4 ${
+        isLight ? "border-[#0a1426]/[0.16]" : "border-white/[0.16]"
+      }`}
+    >
       <span
         aria-hidden="true"
         className="pointer-events-none absolute top-[-3px] left-0 w-[6px] h-[6px] bg-[#0e76ff]"
       />
-      <p className="font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#9aa9bc]">
+      <p
+        className={`font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] ${
+          isLight ? "text-[#4a5d75]" : "text-[#9aa9bc]"
+        }`}
+      >
         Academic Session {selectedYear}
       </p>
-      <p className="text-[14px] font-sans text-[#b9cde6]/75 max-w-xl leading-relaxed">
+      <p
+        className={`text-[14px] font-sans max-w-xl leading-relaxed ${
+          isLight ? "text-[#2c3f58]" : "text-[#b9cde6]/75"
+        }`}
+      >
         No {itemLabel} have been published for {selectedYear} yet. Incoming cohorts are added as
         the new academic session transitions.
       </p>
@@ -121,7 +136,11 @@ export function FutureYearAnnouncement({
           onClick={() => onJumpToLatest(latestPopulatedYear)}
           className="inline-flex items-center gap-[2px] min-h-[34px] group/btn cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
         >
-          <span className="h-[34px] px-4 bg-[#1a2029] group-hover/btn:bg-[#0e76ff] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
+          <span
+            className={`h-[34px] px-4 group-hover/btn:bg-[#0e76ff] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white ${
+              isLight ? "bg-[#0a1426]" : "bg-[#1a2029]"
+            }`}
+          >
             View {latestPopulatedYear} Archive
           </span>
         </button>
