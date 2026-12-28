@@ -609,8 +609,19 @@ function OrbitWheelCard({
   );
 }
 
+const FEST_LINKS = [
+  "/events/fests/vectors",
+  "/events/fests/kurukshetra",
+  "/events/fests/rhythms",
+] as const;
+
+function pickRandomFestLink(): (typeof FEST_LINKS)[number] {
+  return FEST_LINKS[Math.floor(Math.random() * FEST_LINKS.length)];
+}
+
 export default function FeatureNarrativeSection() {
   const { homeConfig } = useContent();
+  const [festLink, setFestLink] = useState<(typeof FEST_LINKS)[number]>(FEST_LINKS[0]);
   const prefersReducedMotion = useReducedMotion();
   const tier = useSyncExternalStore(
     subscribeResize,
@@ -667,7 +678,7 @@ export default function FeatureNarrativeSection() {
         title: "Vectors, Kurukshetra & Rhythms",
         description:
           "Our annual technical, sports, and cultural flagship festivals uniting coders, athletes, speakers, and performers across campus and beyond.",
-        link: "/events/fests/vectors",
+        link: festLink,
         metaLeft: "ANNUAL EDITION",
         artwork: "fests-poster",
         variant: "poster",
@@ -724,7 +735,7 @@ export default function FeatureNarrativeSection() {
         variant: "obsidian",
       },
     ],
-    [homeConfig]
+    [homeConfig, festLink]
   );
 
   const [activeStep, setActiveStep] = useState(0);
@@ -743,6 +754,10 @@ export default function FeatureNarrativeSection() {
 
   useEffect(() => {
     window.dispatchEvent(new CustomEvent("shaids-theme-change"));
+    const rafId = window.requestAnimationFrame(() => {
+      setFestLink(pickRandomFestLink());
+    });
+    return () => window.cancelAnimationFrame(rafId);
   }, []);
 
   useEffect(() => {
@@ -764,23 +779,35 @@ export default function FeatureNarrativeSection() {
   const activeIndex = ((activeStep % CARD_COUNT) + CARD_COUNT) % CARD_COUNT;
   const activeItem = items[activeIndex];
 
-  const stepBy = useCallback((delta: number) => {
-    setActiveStep((prev) => prev + delta);
-  }, []);
+  const stepBy = useCallback(
+    (delta: number) => {
+      if (activeIndex === 3) {
+        setFestLink(pickRandomFestLink());
+      }
+      setActiveStep((prev) => prev + delta);
+    },
+    [activeIndex]
+  );
 
-  const handleCardClick = useCallback((targetIndex: number, isCardActive: boolean): boolean => {
-    if (performance.now() - lastDragAtRef.current < 240) {
-      return false;
-    }
-    if (!isCardActive) {
-      setActiveStep((prev) => {
-        const delta = wrapWheelOffset(targetIndex, prev);
-        return prev + delta;
-      });
-      return false;
-    }
-    return true;
-  }, []);
+  const handleCardClick = useCallback(
+    (targetIndex: number, isCardActive: boolean): boolean => {
+      if (performance.now() - lastDragAtRef.current < 240) {
+        return false;
+      }
+      if (!isCardActive) {
+        if (activeIndex === 3) {
+          setFestLink(pickRandomFestLink());
+        }
+        setActiveStep((prev) => {
+          const delta = wrapWheelOffset(targetIndex, prev);
+          return prev + delta;
+        });
+        return false;
+      }
+      return true;
+    },
+    [activeIndex]
+  );
 
   const handlePointerDown = useCallback((e: PointerEvent<HTMLDivElement>) => {
     dragStartXRef.current = e.clientX;
