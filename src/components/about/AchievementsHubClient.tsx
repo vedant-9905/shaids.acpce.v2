@@ -92,40 +92,7 @@ export default function AchievementsHubClient() {
         </p>
       </CopyReveal>
 
-      {/* Section 1: Annual Flagship Fests */}
-      <section className="space-y-6">
-        <CopyReveal as="div" className="mono-small text-[#0e76ff] font-bold">
-          ANNUAL FLAGSHIP FESTS &amp; TECHNICAL ARENAS
-        </CopyReveal>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {FEST_PORTALS.map((fest, idx) => {
-            const Icon = fest.icon;
-            return (
-              <CopyReveal as="div" delay={idx * 0.05} key={fest.href} className="h-full">
-              <Link
-                href={fest.href}
-                className="card-frosted h-full p-6 border border-white/10 has-pin has-pin--light group hover:border-[#0e76ff]/60 transition-colors flex flex-col justify-between gap-4"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="mono-small text-[10px] text-[#0e76ff] font-bold">
-                    {fest.subtitle.toUpperCase()}
-                  </span>
-                  <Icon className="w-5 h-5 text-[#0e76ff]" />
-                </div>
-                <div className="flex items-center justify-between">
-                  <h2 className="text-xl font-bold font-sans text-white group-hover:text-[#0e76ff] transition-colors">
-                    {fest.title}
-                  </h2>
-                  <ArrowRight className="w-4 h-4 text-[#a3a3a3] group-hover:text-white transition-colors" />
-                </div>
-              </Link>
-              </CopyReveal>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Section 2: Achievement Portals */}
+      {/* Section 1: Achievement Portals */}
       <section className="space-y-6">
         <CopyReveal as="div" className="mono-small text-[#0e76ff] font-bold">DEPARTMENT ACHIEVEMENT PORTALS</CopyReveal>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -253,6 +220,38 @@ export default function AchievementsHubClient() {
           </div>
         </section>
       )}
+      {/* Section 4: Annual Flagship Fests */}
+      <section className="space-y-6">
+        <CopyReveal as="div" className="mono-small text-[#0e76ff] font-bold">
+          ANNUAL FLAGSHIP FESTS &amp; TECHNICAL ARENAS
+        </CopyReveal>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {FEST_PORTALS.map((fest, idx) => {
+            const Icon = fest.icon;
+            return (
+              <CopyReveal as="div" delay={idx * 0.05} key={fest.href} className="h-full">
+              <Link
+                href={fest.href}
+                className="card-frosted h-full p-6 border border-white/10 has-pin has-pin--light group hover:border-[#0e76ff]/60 transition-colors flex flex-col justify-between gap-4"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="mono-small text-[10px] text-[#0e76ff] font-bold">
+                    {fest.subtitle.toUpperCase()}
+                  </span>
+                  <Icon className="w-5 h-5 text-[#0e76ff]" />
+                </div>
+                <div className="flex items-center justify-between">
+                  <h2 className="text-xl font-bold font-sans text-white group-hover:text-[#0e76ff] transition-colors">
+                    {fest.title}
+                  </h2>
+                  <ArrowRight className="w-4 h-4 text-[#a3a3a3] group-hover:text-white transition-colors" />
+                </div>
+              </Link>
+              </CopyReveal>
+            );
+          })}
+        </div>
+      </section>
     </div>
   );
 }
