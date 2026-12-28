@@ -37,12 +37,11 @@ export default function TextReveal({
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true);
-          observer.disconnect();
+        for (const entry of entries) {
+          setVisible(entry.isIntersecting);
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     );
 
     observer.observe(node);
