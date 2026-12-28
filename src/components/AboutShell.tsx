@@ -27,28 +27,24 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#f7f7f5]"
         >
-          {/* Top downward-facing half-radial dome: BLACK (top-center) -> BLUE -> OFF-WHITE */}
+          {/* Top downward-facing half-radial dome (exact mirror of bottom dome) */}
           <div
-            className="absolute inset-x-0 top-0 h-[21%]"
+            className="absolute inset-x-0 top-0 h-[40%]"
             style={{
               backgroundImage: [
-                // Keep top header corners dark for crisp white header nav contrast
-                "linear-gradient(180deg, #000000 0%, rgba(7, 30, 70, 0.72) 22%, rgba(18, 70, 152, 0.18) 54%, transparent 78%)",
-                // Downward-facing half-circle (black -> sapphire -> VECTORS card blue -> transparent off-white)
-                "radial-gradient(ellipse 92% 96% at 50% 0%, #000000 0%, #020816 18%, #071e46 34%, #0a234e 46%, #124698 58%, #1b59b5 67%, #0e76ff 75%, #4a86d4 82%, #7cb2ef 89%, #dcebff 95%, rgba(247, 247, 245, 0) 100%)",
+                "radial-gradient(ellipse 68% 42% at 50% 0%, #000000 0%, rgba(2, 8, 22, 0.82) 38%, rgba(7, 30, 70, 0.34) 70%, transparent 100%)",
+                "radial-gradient(ellipse 98% 96% at 50% 0%, #000000 0%, #020816 14%, #071e46 28%, #0a234e 40%, #0e387a 50%, #124698 60%, #1b59b5 68%, #0e76ff 75%, #4a86d4 82%, #7cb2ef 88%, #dcebff 94%, rgba(247, 247, 245, 0) 100%)",
               ].join(", "),
             }}
           />
 
-          {/* Bottom upward-facing half-radial dome: OFF-WHITE -> BLUE -> BLACK (bottom-center) */}
+          {/* Bottom upward-facing half-radial dome (exact mirror of top dome) */}
           <div
-            className="absolute inset-x-0 bottom-0 h-[66%]"
+            className="absolute inset-x-0 bottom-0 h-[40%]"
             style={{
               backgroundImage: [
-                // Soft bottom abyssal pool focused in center over deep navy wings
                 "radial-gradient(ellipse 68% 42% at 50% 100%, #000000 0%, rgba(2, 8, 22, 0.82) 38%, rgba(7, 30, 70, 0.34) 70%, transparent 100%)",
-                // Upward-facing half-circle (black -> sapphire -> VECTORS card blue -> transparent off-white)
-                "radial-gradient(ellipse 102% 96% at 50% 100%, #000000 0%, #020816 14%, #071e46 28%, #0a234e 40%, #0e387a 50%, #124698 60%, #1b59b5 68%, #0e76ff 75%, #4a86d4 82%, #7cb2ef 88%, #dcebff 94%, rgba(247, 247, 245, 0) 100%)",
+                "radial-gradient(ellipse 98% 96% at 50% 100%, #000000 0%, #020816 14%, #071e46 28%, #0a234e 40%, #0e387a 50%, #124698 60%, #1b59b5 68%, #0e76ff 75%, #4a86d4 82%, #7cb2ef 88%, #dcebff 94%, rgba(247, 247, 245, 0) 100%)",
               ].join(", "),
             }}
           />
