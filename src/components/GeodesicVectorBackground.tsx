@@ -278,6 +278,7 @@ const FLOATING_LOGOS = [
     duration: 13.8,
     delay: 0.4,
     glow: "drop-shadow-[0_0_10px_rgba(0,0,0,0.45)]",
+    badgeClass: "",
   },
   {
     id: "acpce-logo",
@@ -291,6 +292,21 @@ const FLOATING_LOGOS = [
     duration: 11.2,
     delay: 0.25,
     glow: "drop-shadow-[0_0_8px_rgba(0,0,0,0.4)]",
+    badgeClass: "",
+  },
+  {
+    id: "acm-logo",
+    src: "/images/acm-logo.png",
+    alt: "ACM Logo",
+    size: 100,
+    style: "bottom-[35px] right-[455px]",
+    opacity: 1.0,
+    floatY: [0, -7, 6, -4, 0],
+    floatX: [0, 8, -6, 5, 0],
+    duration: 10.6,
+    delay: 0.55,
+    glow: "drop-shadow-[0_0_8px_rgba(0,0,0,0.35)]",
+    badgeClass: "rounded-full bg-white p-[13px]",
   },
 ];
 
@@ -396,7 +412,7 @@ export default memo(function GeodesicVectorBackground() {
           }
         >
           <div
-            className={`relative flex items-center justify-center ${logo.glow}`}
+            className={`relative flex items-center justify-center ${logo.glow} ${logo.badgeClass}`}
             style={{ width: logo.size, height: logo.size }}
           >
             <Image
