@@ -200,7 +200,7 @@ export default function AboutOverviewPage() {
       {/* 3. Vision & Mission Blueprint Grid */}
       <section
         data-theme="dark"
-        className="w-full grid grid-cols-1 md:grid-cols-12 border-b border-dotted border-white/[0.16]"
+        className="w-full grid grid-cols-1 md:grid-cols-12"
       >
         <div className="md:col-span-6 px-6 sm:px-8 md:px-10 py-12 md:py-16 border-b md:border-b-0 md:border-r border-dotted border-white/[0.14]">
           <div className="font-mono text-[11px] font-bold uppercase tracking-[1.6px] text-[#8ec5ff] mb-5 flex items-center gap-2">
@@ -273,7 +273,7 @@ export default function AboutOverviewPage() {
       {/* 5. Core Technical Domains (Left Rail + 4-Column Unboxed Blueprint Grid) */}
       <section
         data-theme="dark"
-        className="w-full grid grid-cols-1 lg:grid-cols-12 border-t border-b border-dotted border-white/[0.16] py-12 md:py-16"
+        className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-dotted border-white/[0.16] py-12 md:py-16"
       >
         <div className="lg:col-span-3 px-6 sm:px-8 pb-8 lg:pb-0">
           <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
