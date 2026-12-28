@@ -13,7 +13,7 @@ const ABOUT_TABS = [
 ] as const;
 
 const DOME_STOPS =
-  "#000000 0%, #01040c 10%, #030a1a 18%, #051128 26%, #07193a 35%, #09214a 43%, #0b2a5d 51%, #0d3472 58%, #10408c 65%, #144ea4 71%, #1b5ec0 77%, #256ed4 82.5%, #3c82e1 87.5%, #6aa4ec 92%, #b4d4fb 96%, #f7f7f5 100%";
+  "#000000 0%, #01040c 9%, #030a1a 16%, #051128 24%, #07193a 32%, #09214a 39%, #0b2a5d 46%, #0d3472 52%, #10408c 58%, #144ea4 64%, #1b5ec0 70%, #2b74d8 76%, #4a8ee4 82%, #76aaf0 87%, #a4c9f8 91.5%, #cde2fc 95.5%, #e8f1fd 98%, rgba(247, 247, 245, 0) 100%";
 
 export default function AboutShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -65,26 +65,26 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#f7f7f5]"
         >
-          {/* Top downward-facing half-radial dome pinned to exact top edge of 3D medallion band */}
+          {/* Top downward-facing half-radial dome softly overlapping into medallion band */}
           <div
             className="absolute inset-x-0 top-0"
             style={{
-              height: domeBounds ? `${domeBounds.topH}px` : "46%",
+              height: domeBounds ? `${domeBounds.topH + 92}px` : "50%",
               backgroundImage: [
-                "radial-gradient(ellipse 79% 46% at 50% 0%, #000000 0%, rgba(1, 4, 12, 0.88) 24%, rgba(3, 10, 26, 0.62) 48%, rgba(6, 20, 48, 0.34) 70%, rgba(8, 28, 66, 0.12) 86%, transparent 100%)",
-                `radial-gradient(ellipse 94% 96% at 50% 0%, ${DOME_STOPS})`,
+                "radial-gradient(ellipse 79% 44% at 50% 0%, #000000 0%, rgba(1, 4, 12, 0.88) 24%, rgba(3, 10, 26, 0.62) 48%, rgba(6, 20, 48, 0.34) 70%, rgba(8, 28, 66, 0.12) 86%, transparent 100%)",
+                `radial-gradient(ellipse 96% 100% at 50% 0%, ${DOME_STOPS})`,
               ].join(", "),
             }}
           />
 
-          {/* Bottom upward-facing half-radial dome pinned to exact bottom edge of 3D medallion band */}
+          {/* Bottom upward-facing half-radial dome softly overlapping into medallion band */}
           <div
             className="absolute inset-x-0 bottom-0"
             style={{
-              height: domeBounds ? `${domeBounds.bottomH}px` : "46%",
+              height: domeBounds ? `${domeBounds.bottomH + 92}px` : "50%",
               backgroundImage: [
-                "radial-gradient(ellipse 79% 46% at 50% 100%, #000000 0%, rgba(1, 4, 12, 0.88) 24%, rgba(3, 10, 26, 0.62) 48%, rgba(6, 20, 48, 0.34) 70%, rgba(8, 28, 66, 0.12) 86%, transparent 100%)",
-                `radial-gradient(ellipse 94% 96% at 50% 100%, ${DOME_STOPS})`,
+                "radial-gradient(ellipse 79% 44% at 50% 100%, #000000 0%, rgba(1, 4, 12, 0.88) 24%, rgba(3, 10, 26, 0.62) 48%, rgba(6, 20, 48, 0.34) 70%, rgba(8, 28, 66, 0.12) 86%, transparent 100%)",
+                `radial-gradient(ellipse 96% 100% at 50% 100%, ${DOME_STOPS})`,
               ].join(", "),
             }}
           />
