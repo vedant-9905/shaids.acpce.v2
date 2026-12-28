@@ -120,13 +120,13 @@ export default function EventsPage() {
     <div
       className="relative w-full min-h-dvh flex flex-col overflow-x-clip bg-[#f7f7f5] pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
       style={{
-        backgroundImage: "linear-gradient(180deg, #f7f7f5 0%, #f3f3f3 28%, #eaf0f6 100%)",
+        backgroundImage: "linear-gradient(180deg, #f7f7f5 0%, #f3f3f3 22%, #eaf0f6 44%, #0a234e 88%, #0a234e 100%)",
       }}
     >
       {/* Ultra-Smooth Blurred Half-Radial Dome Using Exact Repo Footer & Light-Gradient Palette */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div
-          className="half-radial absolute -inset-x-[12%] top-[135px] md:top-[175px] -bottom-16 blur-[64px] md:blur-[84px]"
+          className="half-radial absolute -inset-x-[12%] top-[135px] md:top-[175px] -bottom-44 blur-[64px] md:blur-[84px]"
           style={{
             backgroundImage: [
               // Wider, taller centered dark pool sweeping cleanly behind Upcoming & Live
