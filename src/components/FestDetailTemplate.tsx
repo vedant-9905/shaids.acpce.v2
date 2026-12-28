@@ -45,8 +45,42 @@ const CLOSING_LINE_BY_FEST = {
     "Rhythms fills the campus with music, choreography, theatre, and the creative pulse of the department.",
 } as const;
 
+const FEST_THEMES = {
+  vectors: {
+    pin: "#0e76ff",
+    highlight: "rgba(14, 118, 255, 0.28)",
+    glow: "radial-gradient(ellipse 85% 48% at 50% 0%, rgba(14, 118, 255, 0.22) 0%, transparent 72%)",
+    headingHover: "group-hover:text-[#9ec5ff]",
+    btnHover: "group-hover/btn:bg-[#0e76ff]",
+    iconHover: "hover:bg-[#0e76ff]",
+    ring: "focus-visible:ring-[#0e76ff]",
+    metaAccent: "text-[#60a5fa]",
+  },
+  kurukshetra: {
+    pin: "#f59e0b",
+    highlight: "rgba(245, 158, 11, 0.28)",
+    glow: "radial-gradient(ellipse 85% 48% at 50% 0%, rgba(245, 158, 11, 0.2) 0%, transparent 72%)",
+    headingHover: "group-hover:text-[#fde68a]",
+    btnHover: "group-hover/btn:bg-[#d97706]",
+    iconHover: "hover:bg-[#d97706]",
+    ring: "focus-visible:ring-[#f59e0b]",
+    metaAccent: "text-[#fbbf24]",
+  },
+  rhythms: {
+    pin: "#e11d48",
+    highlight: "rgba(225, 29, 72, 0.28)",
+    glow: "radial-gradient(ellipse 85% 48% at 50% 0%, rgba(225, 29, 72, 0.22) 0%, transparent 72%)",
+    headingHover: "group-hover:text-[#fecdd3]",
+    btnHover: "group-hover/btn:bg-[#e11d48]",
+    iconHover: "hover:bg-[#e11d48]",
+    ring: "focus-visible:ring-[#e11d48]",
+    metaAccent: "text-[#fb7185]",
+  },
+} as const;
+
 export default function FestDetailTemplate({ config }: { config: FestDetailConfig }) {
   const { festSubEvents, festGalleries } = useContent();
+  const theme = FEST_THEMES[config.festId];
   const currentYear = useCurrentAcademicYear();
   const [manualYear, setManualYear] = useState<string | null>(null);
   const [selectedSubEvent, setSelectedSubEvent] = useState<FestSubEvent | null>(null);
@@ -100,6 +134,11 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
       data-theme="dark"
     >
       <PageAtmosphericBackdrop />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[560px] z-[1]"
+        style={{ background: theme.glow }}
+      />
 
       <div className="relative z-10 w-full max-w-[1440px] mx-auto">
         {/* Top Editorial Heading Band (Matches /staff exactly) */}
@@ -119,13 +158,14 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
               <TextReveal
                 text={config.title}
                 as="h1"
+                highlightColor={theme.highlight}
                 className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-white text-[clamp(2.25rem,6.2vw,4.5rem)]"
               />
               <CopyReveal delay={0.12} className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
                 {config.description}
               </CopyReveal>
               <CopyReveal delay={0.16} className="mt-4 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#9aa9bc] tabular-nums">
-                {config.badge} · {config.location} · {config.participants}
+                <span className={theme.metaAccent}>{config.badge}</span> · {config.location} · {config.participants}
               </CopyReveal>
             </div>
 
@@ -173,7 +213,7 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
                         <button
                           type="button"
                           onClick={() => openLightbox(subPhotos, 0, sub.title)}
-                          className="relative w-full aspect-[16/10] bg-[#080d1a] overflow-hidden block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                          className={`relative w-full aspect-[16/10] bg-[#080d1a] overflow-hidden block cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${theme.ring}`}
                           aria-label={`Open gallery for ${sub.title}`}
                         >
                           <Image
@@ -186,21 +226,23 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
                           />
                           <span
                             aria-hidden="true"
-                            className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff] z-20"
+                            className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] z-20"
+                            style={{ backgroundColor: theme.pin }}
                           />
                         </button>
                       ) : (
                         <div className="relative w-full border-t border-dotted border-white/[0.16] pt-4">
                           <span
                             aria-hidden="true"
-                            className="pointer-events-none absolute top-[-3px] left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+                            className="pointer-events-none absolute top-[-3px] left-0 w-[6px] h-[6px]"
+                            style={{ backgroundColor: theme.pin }}
                           />
                         </div>
                       )}
 
                       <CopyReveal as="div" delay={(idx % 3) * 0.05} className="pt-4 flex flex-col flex-1 justify-between">
                         <div>
-                          <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white group-hover:text-[#9ec5ff] transition-colors">
+                          <h3 className={`font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white ${theme.headingHover} transition-colors`}>
                             {sub.title}
                           </h3>
                           <p className="font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#9aa9bc] mt-1">
@@ -223,12 +265,12 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
                           <button
                             type="button"
                             onClick={() => setSelectedSubEvent(sub)}
-                            className="inline-flex items-center gap-[2px] min-h-[34px] group/btn cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                            className={`inline-flex items-center gap-[2px] min-h-[34px] group/btn cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${theme.ring}`}
                           >
                             <span className="h-[34px] px-4 bg-[#1a2029] group-hover/btn:bg-[#27303f] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
                               READ INFO
                             </span>
-                            <span className="w-[34px] h-[34px] bg-[#1a2029] group-hover/btn:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
+                            <span className={`w-[34px] h-[34px] bg-[#1a2029] ${theme.btnHover} transition-colors flex items-center justify-center text-white shrink-0`}>
                               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                             </span>
                           </button>
@@ -257,7 +299,7 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
                   key={`${url}-${idx}`}
                   type="button"
                   onClick={() => openLightbox(gallery, idx, `${config.title} Gallery`)}
-                  className="relative overflow-hidden aspect-video bg-[#080d1a] cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                  className={`relative overflow-hidden aspect-video bg-[#080d1a] cursor-pointer group focus-visible:outline-none focus-visible:ring-2 ${theme.ring}`}
                   aria-label={`View ${config.title} photo ${idx + 1}`}
                 >
                   <Image
@@ -270,7 +312,8 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
                   />
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff] z-10"
+                    className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] z-10"
+                    style={{ backgroundColor: theme.pin }}
                   />
                 </button>
               ))}
@@ -302,7 +345,8 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+              className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px]"
+              style={{ backgroundColor: theme.pin }}
             />
 
             <div className="flex items-start justify-between gap-4 border-b border-dotted border-white/[0.16] pb-4">
@@ -322,7 +366,7 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
               <button
                 type="button"
                 onClick={() => setSelectedSubEvent(null)}
-                className="w-[34px] h-[34px] bg-[#1a2029] hover:bg-[#0e76ff] text-white transition-colors flex items-center justify-center cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                className={`w-[34px] h-[34px] bg-[#1a2029] ${theme.iconHover} text-white transition-colors flex items-center justify-center cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 ${theme.ring}`}
                 aria-label="Close sub-event details"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
@@ -361,7 +405,7 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
                       onClick={() =>
                         openLightbox(selectedSubEvent.eventGallery, idx, selectedSubEvent.title)
                       }
-                      className="relative aspect-video overflow-hidden bg-[#080d1a] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                      className={`relative aspect-video overflow-hidden bg-[#080d1a] cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${theme.ring}`}
                       aria-label={`View snapshot ${idx + 1} for ${selectedSubEvent.title}`}
                     >
                       <Image

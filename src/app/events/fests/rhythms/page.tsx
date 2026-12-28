@@ -24,8 +24,8 @@ export default function RhythmsFestPage() {
         emptySubEventsMessage:
           "No cultural performances currently registered for RHYTHMS 2026.",
         galleryHeading: "RHYTHMS CULTURAL GALLERY",
-        accentTextClass: "text-purple-400",
-        accentBadgeClass: "bg-purple-500/20 text-purple-400 border-purple-500/30",
+        accentTextClass: "text-rose-400",
+        accentBadgeClass: "bg-rose-500/20 text-rose-400 border-rose-500/30",
       }}
     />
   );

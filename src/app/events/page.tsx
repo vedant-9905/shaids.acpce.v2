@@ -34,7 +34,12 @@ const FLAGSHIP_FESTS = [
     subtitle: "TECHNICAL FEST",
     category: "Technical Event",
     desc: "AI Hackathons, CodeSprint, Project Expo & Tech Papers.",
-    tone: "blue-grid" as const,
+    gradient: "linear-gradient(180deg, #dcebff 0%, #7cb2ef 46%, #0d449b 100%)",
+    pinColor: "#0e76ff",
+    metaClass: "text-[#082454]/85",
+    titleHoverClass: "group-hover:text-[#dcebff]",
+    btnHoverClass: "group-hover/btn:bg-[#0e76ff]",
+    ringClass: "focus-visible:ring-[#0e76ff]",
     icon: Sparkles,
     href: "/events/fests/vectors",
   },
@@ -44,7 +49,12 @@ const FLAGSHIP_FESTS = [
     subtitle: "SPORTS FEST",
     category: "Non-Technical Event",
     desc: "Cricket, Football, Turf Leagues & Track Events.",
-    tone: "light-grid" as const,
+    gradient: "linear-gradient(180deg, #fef3c7 0%, #f5b942 46%, #92400e 100%)",
+    pinColor: "#f59e0b",
+    metaClass: "text-[#451a03]/85",
+    titleHoverClass: "group-hover:text-[#fde68a]",
+    btnHoverClass: "group-hover/btn:bg-[#d97706]",
+    ringClass: "focus-visible:ring-[#f59e0b]",
     icon: Trophy,
     href: "/events/fests/kurukshetra",
   },
@@ -54,7 +64,12 @@ const FLAGSHIP_FESTS = [
     subtitle: "CULTURAL FEST",
     category: "Cultural",
     desc: "Dance, Battle of Bands, Fashion Parade & Nukkad Natak.",
-    tone: "blue-grid" as const,
+    gradient: "linear-gradient(180deg, #ffe4e6 0%, #fb7185 46%, #881337 100%)",
+    pinColor: "#e11d48",
+    metaClass: "text-[#4c0519]/85",
+    titleHoverClass: "group-hover:text-[#fecdd3]",
+    btnHoverClass: "group-hover/btn:bg-[#e11d48]",
+    ringClass: "focus-visible:ring-[#e11d48]",
     icon: Music,
     href: "/events/fests/rhythms",
   },
@@ -216,69 +231,46 @@ export default function EventsPage() {
               <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
                 Flagship Fests
               </h2>
-              <p className="font-mono text-[13px] text-[#eaf0f6]/75 mt-1 tabular-nums">
-                {filteredFests.length}
-              </p>
             </CopyReveal>
 
             <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-x-5 gap-y-12">
               {filteredFests.map((fest, idx) => {
                 const Icon = fest.icon;
-                const isBlue = fest.tone === "blue-grid";
                 return (
                   <CopyReveal as="div" delay={idx * 0.06} key={fest.title} className="flex flex-col h-full">
                   <article className="flex flex-col h-full group">
                     <Link
                       href={fest.href}
                       aria-label={`Explore ${fest.title}`}
-                      className={`relative w-full aspect-[16/10] overflow-hidden flex flex-col justify-between p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] ${
-                        isBlue ? "" : "ring-1 ring-[#0a1426]/[0.08]"
-                      }`}
-                      style={
-                        isBlue
-                          ? {
-                              background:
-                                "linear-gradient(180deg, #dcebff 0%, #7cb2ef 46%, #0d449b 100%)",
-                            }
-                          : {
-                              backgroundColor: "#f6f8fb",
-                            }
-                      }
+                      className={`relative w-full aspect-[16/10] overflow-hidden flex flex-col justify-between p-5 focus-visible:outline-none focus-visible:ring-2 ${fest.ringClass}`}
+                      style={{ background: fest.gradient }}
                     >
                       <div
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 z-0"
                         style={{
-                          backgroundImage: isBlue
-                            ? "linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)"
-                            : "linear-gradient(to right, rgba(10,20,38,0.11) 1px, transparent 1px), linear-gradient(to bottom, rgba(10,20,38,0.11) 1px, transparent 1px)",
+                          backgroundImage:
+                            "linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)",
                           backgroundSize: "20% 20%",
                         }}
                       />
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff] z-20"
+                        className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] z-20"
+                        style={{ backgroundColor: fest.pinColor }}
                       />
                       <div className="relative z-10 flex items-center justify-between">
                         <span
-                          className={`font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] ${
-                            isBlue ? "text-[#082454]/80" : "text-[#0a1426]/65"
-                          }`}
+                          className={`font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] ${fest.metaClass}`}
                         >
                           {fest.index}
                         </span>
                         <Icon
-                          className={`w-5 h-5 ${
-                            isBlue ? "text-[#082454]/85" : "text-[#0a1426]/75"
-                          } group-hover:scale-105 transition-transform`}
+                          className={`w-5 h-5 ${fest.metaClass} group-hover:scale-105 transition-transform`}
                           aria-hidden="true"
                         />
                       </div>
-                      <span
-                        className={`relative z-10 font-sans text-[28px] xl:text-[32px] font-normal tracking-[-0.04em] leading-none ${
-                          isBlue ? "text-white" : "text-[#0a1426]"
-                        }`}
-                      >
+                      <span className="relative z-10 font-sans text-[28px] xl:text-[32px] font-normal tracking-[-0.04em] leading-none text-white">
                         {fest.title.replace(" 2026", "")}
                       </span>
                     </Link>
@@ -289,7 +281,7 @@ export default function EventsPage() {
                           href={fest.href}
                           className="block focus-visible:outline-none focus-visible:underline"
                         >
-                          <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white group-hover:text-[#dcebff] transition-colors">
+                          <h3 className={`font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white ${fest.titleHoverClass} transition-colors`}>
                             {fest.title}
                           </h3>
                         </Link>
@@ -304,12 +296,12 @@ export default function EventsPage() {
                       <div className="pt-5 mt-auto">
                         <Link
                           href={fest.href}
-                          className="inline-flex items-center gap-[2px] min-h-[34px] group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                          className={`inline-flex items-center gap-[2px] min-h-[34px] group/btn focus-visible:outline-none focus-visible:ring-2 ${fest.ringClass}`}
                         >
                           <span className="h-[34px] px-4 bg-[#0a1426] group-hover/btn:bg-[#17253e] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
                             EXPLORE
                           </span>
-                          <span className="w-[34px] h-[34px] bg-[#0a1426] group-hover/btn:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
+                          <span className={`w-[34px] h-[34px] bg-[#0a1426] ${fest.btnHoverClass} transition-colors flex items-center justify-center text-white shrink-0`}>
                             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                           </span>
                         </Link>

@@ -24,8 +24,8 @@ export default function KurukshetraFestPage() {
         emptySubEventsMessage:
           "No sports tournaments currently registered for KURUKSHETRA 2026.",
         galleryHeading: "KURUKSHETRA SPORTS GALLERY",
-        accentTextClass: "text-emerald-400",
-        accentBadgeClass: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        accentTextClass: "text-amber-400",
+        accentBadgeClass: "bg-amber-500/20 text-amber-400 border-amber-500/30",
       }}
     />
   );
