@@ -93,6 +93,59 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
             }}
           />
         </div>
+      ) : isAchievementsRoute ? (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#01050f]"
+        >
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(180deg, #000000 0px, #020919 200px, #061838 42%, #0a2a5e 74%, #0a234e 100%)",
+            }}
+          />
+          <div
+            className="absolute top-[160px] -left-32 w-[62vw] max-w-[920px] h-[620px] rounded-full blur-[130px] opacity-80"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(24, 96, 206, 0.5) 0%, rgba(12, 48, 114, 0.25) 48%, transparent 78%)",
+            }}
+          />
+          <div
+            className="absolute top-[42%] -right-28 w-[60vw] max-w-[880px] h-[640px] rounded-full blur-[135px] opacity-75"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(28, 108, 224, 0.44) 0%, rgba(14, 56, 128, 0.2) 50%, transparent 78%)",
+            }}
+          />
+          <div
+            className="absolute bottom-[6%] left-[18%] w-[64vw] max-w-[960px] h-[480px] rounded-full blur-[135px] opacity-65"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(20, 82, 178, 0.36) 0%, rgba(10, 35, 78, 0.14) 54%, transparent 80%)",
+            }}
+          />
+          <div
+            className="absolute inset-0 opacity-[0.055]"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, rgba(255,255,255,0.65) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.65) 1px, transparent 1px)",
+              backgroundSize: "64px 64px",
+              maskImage:
+                "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.85) 22%, rgba(0,0,0,0.6) 72%, rgba(0,0,0,0) 100%)",
+              WebkitMaskImage:
+                "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.85) 22%, rgba(0,0,0,0.6) 72%, rgba(0,0,0,0) 100%)",
+            }}
+          />
+          <div
+            className="absolute inset-x-0 bottom-0 h-56"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(10, 35, 78, 0.7) 58%, #0a234e 100%)",
+            }}
+          />
+        </div>
       ) : (
         <PageAtmosphericBackdrop />
       )}

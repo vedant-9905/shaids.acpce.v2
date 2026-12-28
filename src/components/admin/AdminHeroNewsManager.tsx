@@ -126,40 +126,74 @@ export default function AdminHeroNewsManager() {
   const previewIsExternal = Boolean(previewItem && /^https?:\/\//i.test(previewItem.link));
 
   return (
-    <section className="card-frosted p-6 md:p-8 border border-white/10 space-y-6">
-      <div className="flex flex-wrap justify-between items-start gap-4 border-b border-[#262626] pb-4">
+    <section className="relative bg-white/[0.04] backdrop-blur-[14px] border-t border-dotted border-white/[0.22] p-6 md:p-8 space-y-6">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+      />
+      <div className="flex flex-wrap justify-between items-start gap-4 border-b border-dotted border-white/[0.16] pb-5">
         <div>
-          <div className="flex items-center gap-2.5">
-            <h2 className="text-2xl font-bold font-sans text-white">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h2 className="font-sans text-2xl md:text-[26px] font-normal tracking-[-0.025em] text-white">
               Hero News &amp; Live Updates Box
             </h2>
             {hasChanges && (
-              <span className="px-2 py-0.5 bg-amber-500/15 border border-amber-500/40 text-amber-300 font-mono text-[10px] font-bold uppercase tracking-wider">
+              <span className="px-2 py-0.5 bg-amber-500/15 border-l-2 border-amber-400 text-amber-300 font-mono text-[10px] font-bold uppercase tracking-wider">
                 Unsaved Changes
               </span>
             )}
           </div>
-          <p className="text-xs font-mono text-[#a3a3a3] mt-1">
+          <p className="text-[12px] font-mono text-[#9aa9bc] mt-1">
             Add multiple department updates for the homepage hero carousel with auto-progress sweep
             and prev/next controls ({activeItems.length} visible of {items.length}).
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={addItem}
-            className="px-4 py-2.5 border border-[#262626] bg-[#080d1a] text-white font-mono text-xs font-bold flex items-center gap-2 hover:border-[#0e76ff] cursor-pointer transition-colors"
+            className="ui-button secondary allow-parent-hover has-icon shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
           >
-            <Plus className="w-4 h-4" /> ADD UPDATE
+            <span className="content btn-secondary theme-dark !backdrop-blur-none">
+              <span className="btn-content">
+                <span>ADD UPDATE</span>
+                <span>ADD UPDATE</span>
+              </span>
+            </span>
+            <span className="icon btn-secondary theme-dark !backdrop-blur-none shrink-0">
+              <span className="btn-icon-roll">
+                <span>
+                  <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+                <span>
+                  <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+              </span>
+            </span>
           </button>
           <button
             type="button"
             disabled={saving}
             onClick={() => void handleSave()}
-            className="px-5 py-2.5 bg-[#0e76ff] text-white font-mono text-xs font-bold flex items-center gap-2 hover:bg-[#0062df] disabled:opacity-60 cursor-pointer transition-colors"
+            className="ui-button primary allow-parent-hover has-icon shrink-0 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
           >
-            <Save className="w-4 h-4" /> {saving ? "SAVING..." : "SAVE HERO UPDATES"}
+            <span className="content btn-primary theme-dark">
+              <span className="btn-content">
+                <span>{saving ? "SAVING..." : "SAVE HERO UPDATES"}</span>
+                <span>{saving ? "SAVING..." : "SAVE HERO UPDATES"}</span>
+              </span>
+            </span>
+            <span className="icon btn-accent shrink-0">
+              <span className="btn-icon-roll">
+                <span>
+                  <Save className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+                <span>
+                  <Save className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+              </span>
+            </span>
           </button>
         </div>
       </div>

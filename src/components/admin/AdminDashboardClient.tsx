@@ -91,44 +91,72 @@ function AdminDashboardInner() {
 
   return (
     <>
-      {/* Header & Navigation Tabs */}
-      <div className="mb-8 border-b border-[#262626] pb-8">
-        <div className="mono-small text-[#0e76ff] font-bold mb-3 flex items-center gap-2">
-          <span className="w-2 h-2 bg-[#0e76ff] animate-ping" />
+      {/* Editorial Header & Joined Rolling Navigation Tabs */}
+      <div className="pb-10 md:pb-12 border-b border-dotted border-white/[0.16]">
+        <div className="font-mono text-[10.5px] font-medium uppercase tracking-[1.4px] text-[#60a5fa] mb-4 flex items-center gap-2">
+          <span className="w-[5px] h-[5px] bg-[#0e76ff]" aria-hidden="true" />
           SHAIDS SYSTEM CONTROL CENTER
         </div>
         <TextReveal
           text="Institutional Admin Portal"
           as="h1"
-          className="text-4xl md:text-6xl font-bold tracking-tighter leading-none mb-4 font-sans"
+          className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-white text-[clamp(2.25rem,5.4vw,4rem)]"
         />
-        <p className="body-large text-[#a3a3a3] max-w-3xl font-medium leading-relaxed">
+        <p className="mt-4 text-[16px] md:text-[18px] text-[#b9cde6]/82 max-w-3xl leading-[1.5]">
           Manage events, flagship fests, achievements, student committee rosters, faculty
-          directory, and study resources with real-time Supabase synchronization.
+          directory, study resources, and homepage updates with live Supabase sync.
         </p>
 
-        <div className="flex flex-wrap gap-2 mt-8 pt-4 border-t border-white/10 font-mono text-xs">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id)}
-              className={`px-4 py-2 border transition-colors cursor-pointer ${
-                activeTab === tab.id
-                  ? "bg-[#0e76ff] border-[#0e76ff] text-white font-bold"
-                  : "bg-[#080d1a] border-[#262626] text-[#a3a3a3] hover:text-white"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
+        <nav
+          aria-label="Admin sections"
+          className="flex flex-wrap items-center gap-[2px] mt-8"
+        >
+          {tabs.map((tab) => {
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                aria-current={active ? "page" : undefined}
+                onClick={() => setActiveTab(tab.id)}
+                className="ui-button secondary allow-parent-hover shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+              >
+                <span
+                  className={`content btn-secondary theme-dark ${
+                    active ? "!text-white !bg-[rgba(238,238,240,0.18)]" : "!text-white/80"
+                  }`}
+                >
+                  <span className="btn-content">
+                    <span className="flex items-center justify-center gap-1.5">
+                      {active && (
+                        <span
+                          className="w-1.5 h-1.5 bg-[#0e76ff] rounded-[1px] inline-block shrink-0"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span>{tab.label}</span>
+                    </span>
+                    <span className="flex items-center justify-center gap-1.5">
+                      {active && (
+                        <span
+                          className="w-1.5 h-1.5 bg-[#0e76ff] rounded-[1px] inline-block shrink-0"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span>{tab.label}</span>
+                    </span>
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </nav>
       </div>
 
       {loading ? (
-        <div className="card-frosted p-12 border border-white/10 flex items-center justify-center font-mono text-xs text-[#a3a3a3]">
-          <div className="w-5 h-5 border-2 border-[#0e76ff] border-t-transparent rounded-full animate-spin mr-3" />
-          LOADING SHAIDS SYSTEM DATA...
+        <div className="relative py-16 border-t border-dotted border-white/[0.16] flex items-center justify-center font-mono text-[11px] uppercase tracking-[1.2px] text-[#9aa9bc]">
+          <div className="w-4 h-4 border-2 border-[#0e76ff] border-t-transparent rounded-full animate-spin mr-3" />
+          Loading SHAIDS System Data...
         </div>
       ) : (
         <>

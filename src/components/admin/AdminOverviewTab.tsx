@@ -45,24 +45,30 @@ export default function AdminOverviewTab() {
 
   return (
     <div className="space-y-12">
-      {/* 4 Live Counters */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-        <div className="card-frosted p-6 border border-white/10">
-          <div className="mono-small text-[#a3a3a3] mb-1">TOTAL EVENTS</div>
-          <div className="text-3xl font-bold font-sans text-white">{totalNonFestEvents}</div>
-        </div>
-        <div className="card-frosted p-6 border border-white/10">
-          <div className="mono-small text-[#a3a3a3] mb-1">STUDENT COMMITTEE</div>
-          <div className="text-3xl font-bold font-sans text-white">{team.length}</div>
-        </div>
-        <div className="card-frosted p-6 border border-white/10">
-          <div className="mono-small text-[#a3a3a3] mb-1">FACULTY &amp; STAFF</div>
-          <div className="text-3xl font-bold font-sans text-white">{staff.length}</div>
-        </div>
-        <div className="card-frosted p-6 border border-white/10">
-          <div className="mono-small text-[#a3a3a3] mb-1">LEARNING RESOURCES</div>
-          <div className="text-3xl font-bold font-sans text-white">{resources.length}</div>
-        </div>
+      {/* 4 Architectural Unboxed Live KPI Metrics */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+        {[
+          { label: "TOTAL EVENTS", value: totalNonFestEvents },
+          { label: "STUDENT COMMITTEE", value: team.length },
+          { label: "FACULTY & STAFF", value: staff.length },
+          { label: "LEARNING RESOURCES", value: resources.length },
+        ].map((metric) => (
+          <div
+            key={metric.label}
+            className="relative pt-5 border-t border-dotted border-white/[0.2]"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute top-[-3px] left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+            />
+            <div className="font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#8a98ab] mb-2">
+              {metric.label}
+            </div>
+            <div className="font-sans text-4xl md:text-5xl font-normal tracking-[-0.04em] text-white tabular-nums leading-none">
+              {metric.value}
+            </div>
+          </div>
+        ))}
       </div>
 
       {/* Hero News & Live Updates Manager */}
@@ -71,22 +77,42 @@ export default function AdminOverviewTab() {
       {/* Home Page Photo & Config Manager */}
       <form
         onSubmit={(e) => void handleSaveHomeConfig(e)}
-        className="card-frosted p-6 md:p-8 border border-white/10 space-y-8"
+        className="relative bg-white/[0.04] backdrop-blur-[14px] border-t border-dotted border-white/[0.22] p-6 md:p-8 space-y-8"
       >
-        <div className="flex flex-wrap justify-between items-center gap-4 border-b border-[#262626] pb-4">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+        />
+
+        <div className="flex flex-wrap justify-between items-start gap-4 border-b border-dotted border-white/[0.16] pb-5">
           <div>
-            <h2 className="text-2xl font-bold font-sans text-white">
+            <h2 className="font-sans text-2xl md:text-[26px] font-normal tracking-[-0.025em] text-white">
               Home Page Photo &amp; Gallery Manager
             </h2>
-            <p className="text-xs font-mono text-[#a3a3a3] mt-1">
+            <p className="text-[12px] font-mono text-[#9aa9bc] mt-1">
               Manage 16:9 showcase images and department metadata stored in home_config.
             </p>
           </div>
           <button
             type="submit"
-            className="px-5 py-2.5 bg-[#0e76ff] text-white font-mono text-xs font-bold flex items-center gap-2 hover:bg-[#0062df] cursor-pointer"
+            className="ui-button primary allow-parent-hover has-icon shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
           >
-            <Save className="w-4 h-4" /> SAVE HOME GALLERY
+            <span className="content btn-primary theme-dark">
+              <span className="btn-content">
+                <span>SAVE HOME GALLERY</span>
+                <span>SAVE HOME GALLERY</span>
+              </span>
+            </span>
+            <span className="icon btn-accent shrink-0">
+              <span className="btn-icon-roll">
+                <span>
+                  <Save className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+                <span>
+                  <Save className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+              </span>
+            </span>
           </button>
         </div>
 
@@ -117,27 +143,31 @@ export default function AdminOverviewTab() {
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-mono text-xs pt-6 border-t border-[#262626]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-mono text-[11px] pt-6 border-t border-dotted border-white/[0.16]">
           <div className="md:col-span-2">
-            <label className="block text-[#a3a3a3] mb-2">HERO HEADLINE</label>
+            <label className="block uppercase tracking-[1.2px] text-[#9aa9bc] mb-2">
+              HERO HEADLINE
+            </label>
             <input
               type="text"
               value={localHomeConfig.hero_headline || ""}
               onChange={(e) =>
                 setLocalHomeConfig({ ...localHomeConfig, hero_headline: e.target.value })
               }
-              className="w-full bg-[#080d1a] border border-[#262626] text-white px-4 py-2.5"
+              className="w-full bg-[#060f20]/85 border border-white/[0.14] text-white text-[13px] font-sans px-4 py-2.5 focus:outline-none focus:border-[#0e76ff] transition-colors"
             />
           </div>
           <div className="md:col-span-2">
-            <label className="block text-[#a3a3a3] mb-2">HERO SUBTITLE</label>
+            <label className="block uppercase tracking-[1.2px] text-[#9aa9bc] mb-2">
+              HERO SUBTITLE
+            </label>
             <input
               type="text"
               value={localHomeConfig.hero_subtitle || ""}
               onChange={(e) =>
                 setLocalHomeConfig({ ...localHomeConfig, hero_subtitle: e.target.value })
               }
-              className="w-full bg-[#080d1a] border border-[#262626] text-white px-4 py-2.5"
+              className="w-full bg-[#060f20]/85 border border-white/[0.14] text-white text-[13px] font-sans px-4 py-2.5 focus:outline-none focus:border-[#0e76ff] transition-colors"
             />
           </div>
         </div>

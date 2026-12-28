@@ -24,8 +24,8 @@ export default function VectorsFestPage() {
         emptySubEventsMessage:
           "No sub-events currently registered for VECTORS 2026. Manage events in the Admin Portal!",
         galleryHeading: "VECTORS FESTIVAL GALLERY",
-        accentTextClass: "text-[#0e76ff]",
-        accentBadgeClass: "bg-[#0e76ff]/20 text-[#0e76ff] border-[#0e76ff]/30",
+        accentTextClass: "text-emerald-400",
+        accentBadgeClass: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
       }}
     />
   );

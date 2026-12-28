@@ -241,7 +241,9 @@ export default function AboutMessagesPage() {
         />
       </div>
 
-      {LEADERSHIP_MESSAGES.map((item, idx) => (
+      {LEADERSHIP_MESSAGES.map((item, idx) => {
+        const isStudent = item.id !== "principal" && item.id !== "hod";
+        return (
         <article
           key={item.id}
           data-theme="dark"
@@ -255,10 +257,18 @@ export default function AboutMessagesPage() {
             />
           )}
 
-          {/* 3-Column Blueprint Grid: compact quote glyph (2) | wider frosted reading pane (7) | larger portrait (3) */}
-          <div className="grid grid-cols-1 md:grid-cols-12 min-h-[360px] md:min-h-[440px]">
+          {/* 3-Column Blueprint Grid: compact quote glyph (2) | wider frosted reading pane (7) | portrait (3) */}
+          <div
+            className={`grid grid-cols-1 md:grid-cols-12 ${
+              isStudent ? "md:min-h-[300px]" : "min-h-[360px] md:min-h-[440px]"
+            }`}
+          >
             {/* Column 1: Dotted Geometric Double-Quote Mark over full-clarity flowing columns */}
-            <div className="md:col-span-2 px-6 sm:px-6 pt-10 pb-2 md:py-14 md:border-r border-dotted border-white/[0.2] flex items-start justify-between md:justify-start">
+            <div
+              className={`md:col-span-2 px-6 sm:px-6 pt-10 pb-2 ${
+                isStudent ? "md:py-10" : "md:py-14"
+              } md:border-r border-dotted border-white/[0.2] flex items-start justify-between md:justify-start`}
+            >
               <DottedQuoteGlyph />
               <span className="md:hidden font-mono text-[10.5px] uppercase tracking-[1.4px] text-white/85 drop-shadow-[0_1px_6px_rgba(2,12,32,0.5)]">
                 0{idx + 1}
@@ -266,7 +276,11 @@ export default function AboutMessagesPage() {
             </div>
 
             {/* Column 2: Wider Frosted Sapphire Glass Reading Pane refracting live columns underneath */}
-            <div className="md:col-span-7 px-6 sm:px-8 md:px-12 py-8 md:py-14 bg-[#020f26]/64 backdrop-blur-[20px] md:border-r border-dotted border-white/[0.2] flex flex-col justify-between gap-10 md:gap-14">
+            <div
+              className={`md:col-span-7 px-6 sm:px-8 md:px-12 py-8 ${
+                isStudent ? "md:py-10 md:gap-8" : "md:py-14 md:gap-14"
+              } bg-[#020f26]/64 backdrop-blur-[20px] md:border-r border-dotted border-white/[0.2] flex flex-col justify-between gap-10`}
+            >
               <div>
                 <blockquote
                   className="font-sans font-normal text-white tracking-[-0.025em] leading-[1.22]"
@@ -292,17 +306,23 @@ export default function AboutMessagesPage() {
               </footer>
             </div>
 
-            {/* Column 3: Larger Monochrome Portrait floating over full-clarity flowing columns */}
-            <div className="md:col-span-3 px-6 sm:px-8 md:px-7 pt-4 pb-12 md:py-14 flex flex-col items-start md:items-end justify-start">
+            {/* Column 3: Monochrome Portrait (smaller for student leaders) */}
+            <div
+              className={`md:col-span-3 px-6 sm:px-8 md:px-7 pt-4 pb-10 ${
+                isStudent ? "md:py-10 md:justify-center" : "md:py-14 justify-start"
+              } flex flex-col items-start md:items-end`}
+            >
               <div
-                className="group relative w-full max-w-[290px] aspect-[3/4] overflow-hidden shrink-0 shadow-[0_24px_60px_rgba(2,12,34,0.62)]"
+                className={`group relative w-full ${
+                  isStudent ? "max-w-[168px] sm:max-w-[180px]" : "max-w-[290px]"
+                } aspect-[3/4] overflow-hidden shrink-0 shadow-[0_24px_60px_rgba(2,12,34,0.62)]`}
                 style={{ background: BLUE_GRID_GRADIENT }}
               >
                 <Image
                   src={item.photo}
                   alt={item.name}
                   fill
-                  sizes="(max-width: 768px) 290px, 290px"
+                  sizes={isStudent ? "180px" : "290px"}
                   className="relative z-10 object-cover grayscale contrast-105 brightness-105 group-hover:grayscale-0 group-hover:scale-[1.03] transition-[filter,transform] duration-500"
                   style={{ objectPosition: item.objectPosition || "50% 20%" }}
                 />
@@ -312,7 +332,8 @@ export default function AboutMessagesPage() {
             </div>
           </div>
         </article>
-      ))}
+        );
+      })}
     </div>
   );
 }

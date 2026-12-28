@@ -47,14 +47,14 @@ const CLOSING_LINE_BY_FEST = {
 
 const FEST_THEMES = {
   vectors: {
-    pin: "#0e76ff",
-    highlight: "rgba(14, 118, 255, 0.28)",
-    glow: "radial-gradient(ellipse 85% 48% at 50% 0%, rgba(14, 118, 255, 0.22) 0%, transparent 72%)",
-    headingHover: "group-hover:text-[#9ec5ff]",
-    btnHover: "group-hover/btn:bg-[#0e76ff]",
-    iconHover: "hover:bg-[#0e76ff]",
-    ring: "focus-visible:ring-[#0e76ff]",
-    metaAccent: "text-[#60a5fa]",
+    pin: "#10b981",
+    highlight: "rgba(16, 185, 129, 0.28)",
+    glow: "radial-gradient(ellipse 85% 48% at 50% 0%, rgba(16, 185, 129, 0.22) 0%, transparent 72%)",
+    headingHover: "group-hover:text-[#a7f3d0]",
+    btnHover: "group-hover/btn:bg-[#059669]",
+    iconHover: "hover:bg-[#059669]",
+    ring: "focus-visible:ring-[#10b981]",
+    metaAccent: "text-[#34d399]",
   },
   kurukshetra: {
     pin: "#f59e0b",
@@ -169,7 +169,7 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
               </CopyReveal>
             </div>
 
-            <CopyReveal as="div" delay={0.18}>
+            <CopyReveal as="div" delay={0.18} className="shrink-0 max-w-full">
               <AcademicYearSelector
                 years={years}
                 selectedYear={effectiveYear}

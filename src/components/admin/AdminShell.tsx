@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Clock, Database, ExternalLink, HardDrive, LogOut, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
+import PageAtmosphericBackdrop from "@/components/PageAtmosphericBackdrop";
 import { useContent } from "@/context/content-context";
 import { clearAuthStorage, isSupabaseConfigured, supabase } from "@/lib/supabase";
 
@@ -234,11 +235,14 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   if (authenticated !== true) {
     return (
       <div
-        className="w-full min-h-dvh bg-[#02040a] text-white flex items-center justify-center font-mono text-xs"
+        className="relative w-full min-h-dvh overflow-x-clip bg-[#000000] text-white flex items-center justify-center font-mono text-[11px] uppercase tracking-[1.2px] text-[#9aa9bc]"
         data-theme="dark"
       >
-        <div className="w-5 h-5 border-2 border-[#0e76ff] border-t-transparent rounded-full animate-spin mr-3" />
-        Verifying Admin Authorization...
+        <PageAtmosphericBackdrop />
+        <div className="relative z-10 flex items-center gap-3">
+          <div className="w-4 h-4 border-2 border-[#0e76ff] border-t-transparent rounded-full animate-spin" />
+          Verifying Admin Authorization...
+        </div>
       </div>
     );
   }
@@ -246,56 +250,86 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   return (
     <AdminAuthContext.Provider value={authState}>
       <div
-        className="w-full min-h-dvh bg-[#02040a] text-white pt-[max(6.5rem,calc(env(safe-area-inset-top)+5rem))] md:pt-28 pb-24 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-8"
+        className="relative w-full min-h-dvh overflow-x-clip bg-[#000000] text-white pt-[max(6.5rem,calc(env(safe-area-inset-top)+5rem))] md:pt-28 pb-24 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
         data-theme="dark"
       >
-        <div className="layout-block max-w-7xl mx-auto space-y-8">
-          {/* Admin Status Control Bar */}
-          <div className="card-frosted p-4 border border-white/10 flex flex-wrap items-center justify-between gap-4 font-mono text-xs">
-            <div className="flex flex-wrap items-center gap-3">
+        <PageAtmosphericBackdrop />
+
+        <div className="relative z-10 w-full max-w-[1440px] mx-auto space-y-10">
+          {/* Sleek Architectural Admin Control Bar */}
+          <div className="relative pb-5 border-b border-dotted border-white/[0.16] flex flex-wrap items-center justify-between gap-4 font-mono text-[10.5px] uppercase tracking-[1.2px]">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <span
-                className={`px-3 py-1 border inline-flex items-center gap-1.5 font-bold ${
-                  isSupabaseConfigured
-                    ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-400"
-                    : "bg-amber-500/15 border-amber-500/30 text-amber-300"
+                className={`inline-flex items-center gap-1.5 font-medium ${
+                  isSupabaseConfigured ? "text-emerald-400" : "text-amber-300"
                 }`}
               >
                 {isSupabaseConfigured ? (
                   <>
-                    <Database className="w-3.5 h-3.5" /> Connected to Supabase DB
+                    <Database className="w-3.5 h-3.5" aria-hidden="true" /> Supabase Live
                   </>
                 ) : (
                   <>
-                    <HardDrive className="w-3.5 h-3.5" /> Local Storage Mode
+                    <HardDrive className="w-3.5 h-3.5" aria-hidden="true" /> Local Storage Mode
                   </>
                 )}
               </span>
 
-              <span className="px-3 py-1 border border-[#0e76ff]/30 bg-[#0e76ff]/15 text-[#0e76ff] inline-flex items-center gap-1.5 font-bold">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                {authState.role.toUpperCase()} &bull; {authState.displayName}
+              <span className="inline-flex items-center gap-1.5 text-white/90 font-medium">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#0e76ff]" aria-hidden="true" />
+                {authState.role} · {authState.displayName}
               </span>
 
-              <span className="px-3 py-1 border border-[#262626] bg-[#080d1a] text-[#a3a3a3] inline-flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-[#0e76ff]" /> Auto logout: 3m inactivity
+              <span className="inline-flex items-center gap-1.5 text-[#8a98ab]">
+                <Clock className="w-3.5 h-3.5 text-[#0e76ff]" aria-hidden="true" /> 3m Auto-Logout
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-[2px]">
               <Link
                 href="/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3.5 py-1.5 border border-[#262626] bg-[#080d1a] text-white hover:border-[#0e76ff] inline-flex items-center gap-1.5 transition-colors"
+                className="ui-button secondary allow-parent-hover has-icon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
               >
-                View Live Site <ExternalLink className="w-3.5 h-3.5" />
+                <span className="content btn-secondary theme-dark">
+                  <span className="btn-content">
+                    <span>LIVE SITE</span>
+                    <span>LIVE SITE</span>
+                  </span>
+                </span>
+                <span className="icon btn-secondary theme-dark shrink-0">
+                  <span className="btn-icon-roll">
+                    <span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </span>
+                    <span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </span>
+                  </span>
+                </span>
               </Link>
               <button
                 type="button"
                 onClick={() => void performSignOut()}
-                className="px-3.5 py-1.5 border border-red-500/40 bg-red-500/10 text-red-400 hover:bg-red-500/20 inline-flex items-center gap-1.5 font-bold cursor-pointer transition-colors"
+                className="ui-button secondary allow-parent-hover has-icon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
               >
-                <LogOut className="w-3.5 h-3.5" /> Sign Out
+                <span className="content btn-secondary theme-dark !text-red-300 hover:!bg-red-500/20">
+                  <span className="btn-content">
+                    <span>SIGN OUT</span>
+                    <span>SIGN OUT</span>
+                  </span>
+                </span>
+                <span className="icon btn-secondary theme-dark !text-red-300 hover:!bg-red-500/25 shrink-0">
+                  <span className="btn-icon-roll">
+                    <span>
+                      <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                    </span>
+                    <span>
+                      <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                    </span>
+                  </span>
+                </span>
               </button>
             </div>
           </div>

@@ -1,8 +1,8 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Download, Plus, Search } from "lucide-react";
+import { ArrowUpRight, Download, Plus } from "lucide-react";
 import FilterStrip from "@/components/FilterStrip";
 import PageAtmosphericBackdrop from "@/components/PageAtmosphericBackdrop";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
@@ -26,10 +26,7 @@ const CATEGORIES = [
 
 export default function ResourcesPage() {
   const { resources, loading, synced } = useContent();
-  const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
-
-  const deferredQuery = useDeferredValue(searchQuery);
 
   const activeResources = useMemo(
     () =>
@@ -42,18 +39,10 @@ export default function ResourcesPage() {
   );
 
   const filteredResources = useMemo(() => {
-    const q = deferredQuery.trim().toLowerCase();
-    return activeResources.filter((res) => {
-      const matchesCategory = selectedCategory === "All" || res.category === selectedCategory;
-      if (!matchesCategory) return false;
-      if (!q) return true;
-      return (
-        res.title.toLowerCase().includes(q) ||
-        res.description.toLowerCase().includes(q) ||
-        (res.tags || []).some((t) => t.toLowerCase().includes(q))
-      );
-    });
-  }, [activeResources, selectedCategory, deferredQuery]);
+    return activeResources.filter(
+      (res) => selectedCategory === "All" || res.category === selectedCategory
+    );
+  }, [activeResources, selectedCategory]);
 
   return (
     <div
@@ -75,22 +64,7 @@ export default function ResourcesPage() {
             accelerate your build journey in AI &amp; Data Science.
           </CopyReveal>
 
-          <CopyReveal as="div" delay={0.14} className="mt-8 flex flex-col xl:flex-row xl:items-center gap-3">
-            <div className="relative w-full xl:max-w-xs shrink-0">
-              <Search
-                className="w-3.5 h-3.5 text-[#9aa9bc] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                aria-label="Search student resources"
-                placeholder="Search notes, manuals, topics..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full h-[34px] bg-[rgba(238,238,240,0.08)] backdrop-blur-md text-white placeholder:text-white/45 text-base sm:text-[12px] font-mono tracking-[0.5px] pl-9 pr-3 focus:outline-none focus:ring-1 focus:ring-[#0e76ff]"
-              />
-            </div>
-
+          <CopyReveal as="div" delay={0.14} className="mt-8">
             <FilterStrip
               options={CATEGORIES}
               selectedId={selectedCategory}

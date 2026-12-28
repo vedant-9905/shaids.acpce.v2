@@ -77,7 +77,7 @@ export default function TeamPage() {
               </CopyReveal>
             </div>
 
-            <CopyReveal as="div" delay={0.12}>
+            <CopyReveal as="div" delay={0.12} className="shrink-0 max-w-full">
               <AcademicYearSelector
                 years={years}
                 selectedYear={effectiveYear}

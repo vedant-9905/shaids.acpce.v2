@@ -27,7 +27,7 @@ export function AcademicYearSelector({
     <div
       role="group"
       aria-label={label}
-      className="flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-[2px] max-w-full"
+      className="flex flex-wrap items-center gap-[2px] max-w-full"
     >
       <span
         className={`h-[34px] px-3.5 backdrop-blur-md font-mono text-[13px] font-medium tracking-[1.04px] uppercase hidden sm:inline-flex items-center gap-1.5 shrink-0 select-none ${

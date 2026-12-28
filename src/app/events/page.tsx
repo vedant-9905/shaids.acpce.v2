@@ -34,12 +34,12 @@ const FLAGSHIP_FESTS = [
     subtitle: "TECHNICAL FEST",
     category: "Technical Event",
     desc: "AI Hackathons, CodeSprint, Project Expo & Tech Papers.",
-    gradient: "linear-gradient(180deg, #dcebff 0%, #7cb2ef 46%, #0d449b 100%)",
-    pinColor: "#0e76ff",
-    metaClass: "text-[#082454]/85",
-    titleHoverClass: "group-hover:text-[#dcebff]",
-    btnHoverClass: "group-hover/btn:bg-[#0e76ff]",
-    ringClass: "focus-visible:ring-[#0e76ff]",
+    gradient: "linear-gradient(180deg, #d1fae5 0%, #34d399 46%, #065f46 100%)",
+    pinColor: "#10b981",
+    accentBg: "#059669",
+    metaClass: "text-[#022c22]/85",
+    titleHoverClass: "group-hover:text-[#a7f3d0]",
+    ringClass: "focus-visible:ring-[#10b981]",
     icon: Sparkles,
     href: "/events/fests/vectors",
   },
@@ -51,9 +51,9 @@ const FLAGSHIP_FESTS = [
     desc: "Cricket, Football, Turf Leagues & Track Events.",
     gradient: "linear-gradient(180deg, #fef3c7 0%, #f5b942 46%, #92400e 100%)",
     pinColor: "#f59e0b",
+    accentBg: "#d97706",
     metaClass: "text-[#451a03]/85",
     titleHoverClass: "group-hover:text-[#fde68a]",
-    btnHoverClass: "group-hover/btn:bg-[#d97706]",
     ringClass: "focus-visible:ring-[#f59e0b]",
     icon: Trophy,
     href: "/events/fests/kurukshetra",
@@ -66,9 +66,9 @@ const FLAGSHIP_FESTS = [
     desc: "Dance, Battle of Bands, Fashion Parade & Nukkad Natak.",
     gradient: "linear-gradient(180deg, #ffe4e6 0%, #fb7185 46%, #881337 100%)",
     pinColor: "#e11d48",
+    accentBg: "#e11d48",
     metaClass: "text-[#4c0519]/85",
     titleHoverClass: "group-hover:text-[#fecdd3]",
-    btnHoverClass: "group-hover/btn:bg-[#e11d48]",
     ringClass: "focus-visible:ring-[#e11d48]",
     icon: Music,
     href: "/events/fests/rhythms",
@@ -200,7 +200,7 @@ export default function EventsPage() {
                 </CopyReveal>
               </div>
 
-              <CopyReveal as="div" delay={0.12}>
+              <CopyReveal as="div" delay={0.12} className="shrink-0 max-w-full">
                 <AcademicYearSelector
                   years={years}
                   selectedYear={effectiveYear}
@@ -296,14 +296,27 @@ export default function EventsPage() {
                       <div className="pt-5 mt-auto">
                         <Link
                           href={fest.href}
-                          className={`inline-flex items-center gap-[2px] min-h-[34px] group/btn focus-visible:outline-none focus-visible:ring-2 ${fest.ringClass}`}
+                          className={`ui-button primary allow-parent-hover has-icon focus-visible:outline-none focus-visible:ring-2 ${fest.ringClass}`}
                         >
-                          <span className="h-[34px] px-4 bg-[#0a1426] group-hover/btn:bg-[#17253e] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
-                            EXPLORE
-                          </span>
-                          <span className={`w-[34px] h-[34px] bg-[#0a1426] ${fest.btnHoverClass} transition-colors flex items-center justify-center text-white shrink-0`}>
-                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                          </span>
+                          <div className="content btn-primary theme-dark">
+                            <div className="btn-content">
+                              <span>EXPLORE</span>
+                              <span>EXPLORE</span>
+                            </div>
+                          </div>
+                          <div
+                            className="icon btn-accent shrink-0"
+                            style={{ backgroundColor: fest.accentBg }}
+                          >
+                            <div className="btn-icon-roll">
+                              <span>
+                                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                              </span>
+                              <span>
+                                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                              </span>
+                            </div>
+                          </div>
                         </Link>
                       </div>
                     </div>
@@ -394,17 +407,27 @@ export default function EventsPage() {
                             </p>
                           </div>
 
-                          <div className="pt-1 mt-auto flex flex-wrap items-center gap-[2px]">
+                          <div className="pt-1 mt-auto flex flex-wrap items-center gap-2">
                             <Link
                               href={`/events/${ev.id}`}
-                              className="inline-flex items-center gap-[2px] min-h-[34px] group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                              className="ui-button primary allow-parent-hover has-icon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                             >
-                              <span className="h-[34px] px-4 bg-[#0a1426] group-hover/btn:bg-[#17253e] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
-                                DETAILS
-                              </span>
-                              <span className="w-[34px] h-[34px] bg-[#0a1426] group-hover/btn:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
-                                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                              </span>
+                              <div className="content btn-primary theme-dark">
+                                <div className="btn-content">
+                                  <span>DETAILS</span>
+                                  <span>DETAILS</span>
+                                </div>
+                              </div>
+                              <div className="icon btn-accent shrink-0">
+                                <div className="btn-icon-roll">
+                                  <span>
+                                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                  </span>
+                                  <span>
+                                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                  </span>
+                                </div>
+                              </div>
                             </Link>
                             {ev.has_registration &&
                               (safeRegUrl ? (
@@ -412,14 +435,24 @@ export default function EventsPage() {
                                   href={safeRegUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-[2px] min-h-[34px] group/reg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                                  className="ui-button secondary allow-parent-hover has-icon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                                 >
-                                  <span className="h-[34px] px-4 bg-[#0a1426] group-hover/reg:bg-[#17253e] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
-                                    REGISTER
-                                  </span>
-                                  <span className="w-[34px] h-[34px] bg-[#0a1426] group-hover/reg:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
-                                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                                  </span>
+                                  <div className="content btn-secondary theme-dark !backdrop-blur-none">
+                                    <div className="btn-content">
+                                      <span>REGISTER</span>
+                                      <span>REGISTER</span>
+                                    </div>
+                                  </div>
+                                  <div className="icon btn-secondary theme-dark !backdrop-blur-none shrink-0">
+                                    <div className="btn-icon-roll">
+                                      <span>
+                                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                      </span>
+                                      <span>
+                                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                      </span>
+                                    </div>
+                                  </div>
                                 </a>
                               ) : null)}
                           </div>
@@ -473,14 +506,24 @@ export default function EventsPage() {
                       <div className="pt-1 mt-auto">
                         <Link
                           href={`/events/${ev.id}`}
-                          className="inline-flex items-center gap-[2px] min-h-[34px] group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                          className="ui-button primary allow-parent-hover has-icon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                         >
-                          <span className="h-[34px] px-4 bg-[#0a1426] group-hover/btn:bg-[#17253e] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
-                            READ RECAP
-                          </span>
-                          <span className="w-[34px] h-[34px] bg-[#0a1426] group-hover/btn:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
-                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                          </span>
+                          <div className="content btn-primary theme-dark">
+                            <div className="btn-content">
+                              <span>READ RECAP</span>
+                              <span>READ RECAP</span>
+                            </div>
+                          </div>
+                          <div className="icon btn-accent shrink-0">
+                            <div className="btn-icon-roll">
+                              <span>
+                                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                              </span>
+                              <span>
+                                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                              </span>
+                            </div>
+                          </div>
                         </Link>
                       </div>
                     </article>
