@@ -625,17 +625,15 @@ export default function CollapsingHeroSection() {
                 </CopyReveal>
               </motion.div>
 
-              <motion.div
-                style={{
+              <HeroNewsCard
+                className="w-full md:w-[376px] lg:w-[396px] shrink-0 z-10"
+                surfaceMotionStyle={{
                   opacity: heroTextOpacity,
                   y: heroTextY,
                   visibility: heroTextVisibility,
                   display: heroTextDisplay,
                 }}
-                className="w-full md:w-[376px] lg:w-[396px] shrink-0 pointer-events-auto z-10"
-              >
-                <HeroNewsCard className="w-full" />
-              </motion.div>
+              />
             </div>
           </div>
 

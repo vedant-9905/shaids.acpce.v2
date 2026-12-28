@@ -6,8 +6,6 @@ import {
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
   Eye,
   EyeOff,
   Plus,
@@ -173,11 +171,8 @@ export default function AdminHeroNewsManager() {
             LIVE HERO PREVIEW (FIRST VISIBLE ITEM)
           </div>
           <div className="max-w-[396px]">
-            <div className="font-sans text-[13.5px] font-medium text-white/95 mb-1.5">
-              Updates
-            </div>
             <div className="flex items-stretch gap-[3px]">
-              <div className="relative flex-1 min-w-0 overflow-hidden bg-[#262629]/45 p-4 min-h-[110px] flex flex-col justify-between">
+              <div className="relative flex-1 min-w-0 overflow-hidden bg-[#262629]/40 p-4 min-h-[110px] flex flex-col justify-between">
                 <span
                   aria-hidden="true"
                   className="absolute top-0 left-0 w-[5px] h-[5px] bg-[#0e76ff] z-20"
@@ -213,11 +208,33 @@ export default function AdminHeroNewsManager() {
               </div>
               {activeItems.length > 1 && (
                 <div className="w-[38px] shrink-0 flex flex-col gap-[3px]">
-                  <div className="flex-1 bg-[#262629]/45 flex items-center justify-center text-white">
-                    <ChevronLeft className="w-4 h-4" />
+                  <div className="flex-1 bg-[#262629]/40 flex items-center justify-center text-white">
+                    <svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                      strokeLinecap="square"
+                      strokeLinejoin="miter"
+                      className="w-3.5 h-3.5"
+                      aria-hidden="true"
+                    >
+                      <path d="M11 3.5H8.25L3.75 8L8.25 12.5H11" />
+                    </svg>
                   </div>
-                  <div className="flex-1 bg-[#262629]/45 flex items-center justify-center text-white">
-                    <ChevronRight className="w-4 h-4" />
+                  <div className="flex-1 bg-[#262629]/40 flex items-center justify-center text-white">
+                    <svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.75"
+                      strokeLinecap="square"
+                      strokeLinejoin="miter"
+                      className="w-3.5 h-3.5"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 3.5H7.75L12.25 8L7.75 12.5H5" />
+                    </svg>
                   </div>
                 </div>
               )}

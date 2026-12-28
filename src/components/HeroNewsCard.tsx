@@ -2,19 +2,60 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion, type MotionStyle } from "framer-motion";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useContent } from "@/context/content-context";
 import { parseHeroNews } from "@/lib/content-types";
 import { cn, sanitizeSafeUrl } from "@/lib/utils";
 
 const AUTO_ADVANCE_MS = 5500;
 
-interface HeroNewsCardProps {
-  className?: string;
+const FROSTED_SURFACE_STYLE = {
+  backdropFilter: "blur(4px)",
+  WebkitBackdropFilter: "blur(4px)",
+} as const;
+
+function BracketChevronLeft({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="square"
+      strokeLinejoin="miter"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M11 3.5H8.25L3.75 8L8.25 12.5H11" />
+    </svg>
+  );
 }
 
-export default function HeroNewsCard({ className }: HeroNewsCardProps) {
+function BracketChevronRight({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="square"
+      strokeLinejoin="miter"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M5 3.5H7.75L12.25 8L7.75 12.5H5" />
+    </svg>
+  );
+}
+
+interface HeroNewsCardProps {
+  className?: string;
+  /** Applied directly to each frosted surface so parent transforms never cancel backdrop-filter blur. */
+  surfaceMotionStyle?: MotionStyle;
+}
+
+export default function HeroNewsCard({ className, surfaceMotionStyle }: HeroNewsCardProps) {
   const { homeConfig } = useContent();
   const prefersReducedMotion = useReducedMotion();
 
@@ -85,9 +126,14 @@ export default function HeroNewsCard({ className }: HeroNewsCardProps) {
   const linkClassName =
     "relative z-10 flex flex-col justify-between min-h-[112px] p-4 sm:p-[18px] w-full group text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0e76ff]";
 
+  const frostedStyle: MotionStyle = {
+    ...FROSTED_SURFACE_STYLE,
+    ...surfaceMotionStyle,
+  };
+
   return (
     <div
-      className={cn("pointer-events-auto select-none", className)}
+      className={cn("flex items-stretch gap-[3px] pointer-events-auto select-none", className)}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocus={(e) => {
@@ -104,85 +150,70 @@ export default function HeroNewsCard({ className }: HeroNewsCardProps) {
       aria-roledescription={hasMultiple ? "carousel" : undefined}
       aria-label="Department updates"
     >
-      <div className="font-sans text-[13.5px] font-medium tracking-[-0.01em] text-white/95 mb-1.5">
-        Updates
-      </div>
+      {/* Main Glass Update Card */}
+      <motion.div
+        style={frostedStyle}
+        className="relative flex-1 min-w-0 overflow-hidden bg-[#262629]/40 hover:bg-[#262629]/54 transition-colors duration-250"
+      >
+        {/* Corner Precision Blue Pin */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 w-[5px] h-[5px] bg-[#0e76ff] z-20"
+        />
 
-      <div className="flex items-stretch gap-[3px] w-full">
-        {/* Main Glass Update Card */}
-        <div
-          className="relative flex-1 min-w-0 overflow-hidden bg-[#262629]/42 hover:bg-[#262629]/56 transition-colors duration-250"
-          style={{
-            backdropFilter: "blur(6px)",
-            WebkitBackdropFilter: "blur(6px)",
-          }}
-        >
-          {/* Corner Precision Blue Pin */}
-          <span
+        {/* Subtle Full-Height Progress Sweep (Syncs Slide Advance Directly via AnimationEnd) */}
+        {hasMultiple && !prefersReducedMotion && (
+          <div
+            key={`progress-${activeItem.id}-${cycleKey}`}
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 w-[5px] h-[5px] bg-[#0e76ff] z-20"
+            className="pointer-events-none absolute inset-0 origin-left bg-white/[0.08] z-0 hero-news-progress"
+            style={{
+              animationDuration: `${AUTO_ADVANCE_MS}ms`,
+              animationPlayState: isPaused ? "paused" : "running",
+            }}
+            onAnimationEnd={() => goTo(safeIndex + 1)}
           />
-
-          {/* Subtle Full-Height Progress Sweep (Syncs Slide Advance Directly via AnimationEnd) */}
-          {hasMultiple && !prefersReducedMotion && (
-            <div
-              key={`progress-${activeItem.id}-${cycleKey}`}
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 origin-left bg-white/[0.08] z-0 hero-news-progress"
-              style={{
-                animationDuration: `${AUTO_ADVANCE_MS}ms`,
-                animationPlayState: isPaused ? "paused" : "running",
-              }}
-              onAnimationEnd={() => goTo(safeIndex + 1)}
-            />
-          )}
-
-          {isExternal ? (
-            <a
-              href={safeLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={linkClassName}
-            >
-              {cardInner}
-            </a>
-          ) : (
-            <Link href={safeLink} className={linkClassName}>
-              {cardInner}
-            </Link>
-          )}
-        </div>
-
-        {/* Vertical Previous / Next Split Rail */}
-        {hasMultiple && (
-          <div className="w-[38px] shrink-0 flex flex-col gap-[3px]">
-            <button
-              type="button"
-              onClick={() => goTo(safeIndex - 1)}
-              aria-label="Previous update"
-              className="flex-1 bg-[#262629]/42 hover:bg-[#262629]/62 active:bg-[#0e76ff]/80 transition-colors flex items-center justify-center text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
-              style={{
-                backdropFilter: "blur(6px)",
-                WebkitBackdropFilter: "blur(6px)",
-              }}
-            >
-              <ChevronLeft className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => goTo(safeIndex + 1)}
-              aria-label="Next update"
-              className="flex-1 bg-[#262629]/42 hover:bg-[#262629]/62 active:bg-[#0e76ff]/80 transition-colors flex items-center justify-center text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
-              style={{
-                backdropFilter: "blur(6px)",
-                WebkitBackdropFilter: "blur(6px)",
-              }}
-            >
-              <ChevronRight className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />
-            </button>
-          </div>
         )}
-      </div>
+
+        {isExternal ? (
+          <a
+            href={safeLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={linkClassName}
+          >
+            {cardInner}
+          </a>
+        ) : (
+          <Link href={safeLink} className={linkClassName}>
+            {cardInner}
+          </Link>
+        )}
+      </motion.div>
+
+      {/* Vertical Previous / Next Split Rail */}
+      {hasMultiple && (
+        <div className="w-[38px] shrink-0 flex flex-col gap-[3px]">
+          <motion.button
+            type="button"
+            onClick={() => goTo(safeIndex - 1)}
+            aria-label="Previous update"
+            style={frostedStyle}
+            className="flex-1 bg-[#262629]/40 hover:bg-[#262629]/56 active:bg-[#0e76ff]/80 transition-colors flex items-center justify-center text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+          >
+            <BracketChevronLeft className="w-3.5 h-3.5" />
+          </motion.button>
+          <motion.button
+            type="button"
+            onClick={() => goTo(safeIndex + 1)}
+            aria-label="Next update"
+            style={frostedStyle}
+            className="flex-1 bg-[#262629]/40 hover:bg-[#262629]/56 active:bg-[#0e76ff]/80 transition-colors flex items-center justify-center text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+          >
+            <BracketChevronRight className="w-3.5 h-3.5" />
+          </motion.button>
+        </div>
+      )}
     </div>
   );
 }
