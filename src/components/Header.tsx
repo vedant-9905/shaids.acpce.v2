@@ -31,15 +31,13 @@ export default function Header() {
     let ticking = false;
 
     const handleCheckTheme = () => {
-      // 0. Fast-path shortcut for top of hero section
-      if (window.scrollY < 30) {
-        setIsLightMode(false);
-        return;
-      }
-
-      // 1. Check if header is sitting directly over the dark hero card
+      // 1. Check if header is sitting directly over the dark hero card (home page)
       const cardEl = document.getElementById("hero-collapse-card");
       if (cardEl) {
+        if (window.scrollY < 30) {
+          setIsLightMode(false);
+          return;
+        }
         const rect = cardEl.getBoundingClientRect();
         // Header sits around y = 35px
         const isOverDarkCard = rect.top <= 45 && rect.bottom >= 35;

@@ -7,6 +7,7 @@ interface AcademicYearSelectorProps {
   selectedYear: string;
   onSelect: (year: string) => void;
   label?: string;
+  theme?: "dark" | "light";
 }
 
 /**
@@ -17,8 +18,10 @@ export function AcademicYearSelector({
   selectedYear,
   onSelect,
   label = "ACADEMIC YEAR",
+  theme = "dark",
 }: AcademicYearSelectorProps) {
   if (years.length === 0) return null;
+  const isLight = theme === "light";
 
   return (
     <div
@@ -26,7 +29,13 @@ export function AcademicYearSelector({
       aria-label={label}
       className="flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-[2px] max-w-full"
     >
-      <span className="h-[34px] px-3.5 bg-[rgba(238,238,240,0.07)] backdrop-blur-md text-white/65 font-mono text-[13px] font-medium tracking-[1.04px] uppercase hidden sm:inline-flex items-center gap-1.5 shrink-0 select-none">
+      <span
+        className={`h-[34px] px-3.5 backdrop-blur-md font-mono text-[13px] font-medium tracking-[1.04px] uppercase hidden sm:inline-flex items-center gap-1.5 shrink-0 select-none ${
+          isLight
+            ? "bg-[rgba(10,20,38,0.06)] text-[#0a1426]/65"
+            : "bg-[rgba(238,238,240,0.07)] text-white/65"
+        }`}
+      >
         <Calendar className="w-3.5 h-3.5 text-[#0e76ff] shrink-0" aria-hidden="true" />
         {label}
       </span>
@@ -41,8 +50,14 @@ export function AcademicYearSelector({
             className="ui-button secondary allow-parent-hover shrink-0"
           >
             <div
-              className={`content btn-secondary theme-dark ${
-                active ? "!text-white !bg-[rgba(238,238,240,0.16)]" : "!text-white/75"
+              className={`content btn-secondary ${
+                isLight
+                  ? active
+                    ? "theme-light !text-[#0a1426] !bg-[rgba(10,20,38,0.16)]"
+                    : "theme-light !text-[#0a1426]/70"
+                  : active
+                    ? "theme-dark !text-white !bg-[rgba(238,238,240,0.16)]"
+                    : "theme-dark !text-white/75"
               }`}
             >
               <div className="btn-content">

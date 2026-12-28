@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowUpRight, Music, Plus, Sparkles, Trophy } from "lucide-react";
 import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/AcademicYearSelector";
 import FilterStrip from "@/components/FilterStrip";
-import PageAtmosphericBackdrop from "@/components/PageAtmosphericBackdrop";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
 import TextReveal from "@/components/TextReveal";
 import { isEventCompleted, useContent } from "@/context/content-context";
@@ -118,149 +117,192 @@ export default function EventsPage() {
   }, [filteredEvents]);
 
   return (
-    <div
-      className="relative w-full min-h-dvh overflow-x-clip bg-[#000000] text-white pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
-      data-theme="dark"
-    >
-      <PageAtmosphericBackdrop />
+    <div className="relative w-full min-h-dvh flex flex-col overflow-x-clip">
+      {/* Light White-to-Ice Top Gradient Band */}
+      <div
+        data-theme="light"
+        className="relative w-full text-[#0a1426] pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-8 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
+        style={{
+          backgroundImage:
+            "linear-gradient(180deg, #ffffff 0%, #f4f7fc 55%, #e2ecf9 88%, #d2e2f6 100%)",
+        }}
+      >
+        <div className="relative z-10 w-full max-w-[1440px] mx-auto">
+          {/* Top Editorial Heading Band */}
+          <header className="pb-12 md:pb-16 border-b border-dotted border-[#0a1426]/[0.16]">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-5">
+              <div>
+                <TextReveal
+                  text="Events & Fests"
+                  as="h1"
+                  className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-[#0a1426] text-[clamp(2.25rem,6.2vw,4.5rem)]"
+                />
+                <p className="mt-4 text-[17px] md:text-[20px] text-[#35465e] max-w-3xl leading-[1.45]">
+                  Workshops, hackathons, industrial visits, and annual flagship festivals across AI
+                  &amp; Data Science at ACPCE.
+                </p>
+              </div>
 
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto">
-        {/* Top Editorial Heading Band (Matches /staff exactly) */}
-        <header className="pb-12 md:pb-16 border-b border-dotted border-white/[0.16]">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-5">
-            <div>
-              <TextReveal
-                text="Events & Fests"
-                as="h1"
-                className="font-sans font-normal tracking-[-0.04em] leading-[0.98] text-white text-[clamp(2.25rem,6.2vw,4.5rem)]"
+              <AcademicYearSelector
+                years={years}
+                selectedYear={effectiveYear}
+                onSelect={setManualYear}
+                theme="light"
               />
-              <p className="mt-4 text-[17px] md:text-[20px] text-[#b9cde6]/80 max-w-3xl leading-[1.45]">
-                Workshops, hackathons, industrial visits, and annual flagship festivals across AI
-                &amp; Data Science at ACPCE.
+            </div>
+
+            <div className="mt-8">
+              <FilterStrip
+                options={CATEGORIES}
+                selectedId={selectedCategory}
+                onSelect={setSelectedCategory}
+                ariaLabel="Filter events by category"
+                theme="light"
+              />
+            </div>
+          </header>
+
+          {/* Flagship Fests: Left Rail + Unboxed Blueprint Tiles */}
+          <section className="py-12 md:py-14 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
+            <div className="lg:col-span-3">
+              <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-[#0a1426]">
+                Flagship Fests
+              </h2>
+              <p className="font-mono text-[13px] text-[#4a5d75] mt-1 tabular-nums">
+                {FLAGSHIP_FESTS.length}
               </p>
             </div>
 
-            <AcademicYearSelector
-              years={years}
-              selectedYear={effectiveYear}
-              onSelect={setManualYear}
-            />
-          </div>
-
-          <div className="mt-8">
-            <FilterStrip
-              options={CATEGORIES}
-              selectedId={selectedCategory}
-              onSelect={setSelectedCategory}
-              ariaLabel="Filter events by category"
-            />
-          </div>
-        </header>
-
-        {/* Flagship Fests: Left Rail + Unboxed Blueprint Tiles (Matches SharpLinkPersonCard) */}
-        <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 border-b border-dotted border-white/[0.16]">
-          <div className="lg:col-span-3">
-            <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
-              Flagship Fests
-            </h2>
-            <p className="font-mono text-[13px] text-[#8a98ab] mt-1 tabular-nums">
-              {FLAGSHIP_FESTS.length}
-            </p>
-          </div>
-
-          <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-x-5 gap-y-12">
-            {FLAGSHIP_FESTS.map((fest) => {
-              const Icon = fest.icon;
-              const isBlue = fest.tone === "blue-grid";
-              return (
-                <article key={fest.title} className="flex flex-col h-full group">
-                  <Link
-                    href={fest.href}
-                    aria-label={`Explore ${fest.title}`}
-                    className="relative w-full aspect-[16/10] overflow-hidden flex flex-col justify-between p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
-                    style={
-                      isBlue
-                        ? {
-                          background:
-                            "linear-gradient(180deg, #dcebff 0%, #7cb2ef 46%, #0d449b 100%)",
-                        }
-                        : {
-                          backgroundColor: "#f6f8fb",
-                        }
-                    }
-                  >
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 z-0"
-                      style={{
-                        backgroundImage: isBlue
-                          ? "linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)"
-                          : "linear-gradient(to right, rgba(10,20,38,0.11) 1px, transparent 1px), linear-gradient(to bottom, rgba(10,20,38,0.11) 1px, transparent 1px)",
-                        backgroundSize: "20% 20%",
-                      }}
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff] z-20"
-                    />
-                    <div className="relative z-10 flex items-center justify-between">
-                      <span
-                        className={`font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] ${isBlue ? "text-[#082454]/80" : "text-[#0a1426]/65"
-                          }`}
-                      >
-                        {fest.index}
-                      </span>
-                      <Icon
-                        className={`w-5 h-5 ${isBlue ? "text-[#082454]/85" : "text-[#0a1426]/75"
-                          } group-hover:scale-105 transition-transform`}
-                        aria-hidden="true"
-                      />
-                    </div>
-                    <span
-                      className={`relative z-10 font-sans text-[28px] xl:text-[32px] font-normal tracking-[-0.04em] leading-none ${isBlue ? "text-white" : "text-[#0a1426]"
-                        }`}
+            <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-x-5 gap-y-12">
+              {FLAGSHIP_FESTS.map((fest) => {
+                const Icon = fest.icon;
+                const isBlue = fest.tone === "blue-grid";
+                return (
+                  <article key={fest.title} className="flex flex-col h-full group">
+                    <Link
+                      href={fest.href}
+                      aria-label={`Explore ${fest.title}`}
+                      className={`relative w-full aspect-[16/10] overflow-hidden flex flex-col justify-between p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] ${
+                        isBlue ? "" : "ring-1 ring-[#0a1426]/[0.08]"
+                      }`}
+                      style={
+                        isBlue
+                          ? {
+                              background:
+                                "linear-gradient(180deg, #dcebff 0%, #7cb2ef 46%, #0d449b 100%)",
+                            }
+                          : {
+                              backgroundColor: "#f6f8fb",
+                            }
+                      }
                     >
-                      {fest.title.replace(" 2026", "")}
-                    </span>
-                  </Link>
-
-                  <div className="pt-4 flex flex-col flex-1 justify-between">
-                    <div>
-                      <Link
-                        href={fest.href}
-                        className="block focus-visible:outline-none focus-visible:underline"
-                      >
-                        <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white group-hover:text-[#9ec5ff] transition-colors">
-                          {fest.title}
-                        </h3>
-                      </Link>
-                      <p className="font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#9aa9bc] mt-1">
-                        {fest.subtitle}
-                      </p>
-                      <p className="mt-2.5 text-[14px] text-[#b9cde6]/75 leading-relaxed">
-                        {fest.desc}
-                      </p>
-                    </div>
-
-                    <div className="pt-5 mt-auto">
-                      <Link
-                        href={fest.href}
-                        className="inline-flex items-center gap-[2px] min-h-[34px] group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
-                      >
-                        <span className="h-[34px] px-4 bg-[#1a2029] group-hover/btn:bg-[#27303f] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
-                          EXPLORE
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 z-0"
+                        style={{
+                          backgroundImage: isBlue
+                            ? "linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)"
+                            : "linear-gradient(to right, rgba(10,20,38,0.11) 1px, transparent 1px), linear-gradient(to bottom, rgba(10,20,38,0.11) 1px, transparent 1px)",
+                          backgroundSize: "20% 20%",
+                        }}
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff] z-20"
+                      />
+                      <div className="relative z-10 flex items-center justify-between">
+                        <span
+                          className={`font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] ${
+                            isBlue ? "text-[#082454]/80" : "text-[#0a1426]/65"
+                          }`}
+                        >
+                          {fest.index}
                         </span>
-                        <span className="w-[34px] h-[34px] bg-[#1a2029] group-hover/btn:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
-                          <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-                        </span>
-                      </Link>
+                        <Icon
+                          className={`w-5 h-5 ${
+                            isBlue ? "text-[#082454]/85" : "text-[#0a1426]/75"
+                          } group-hover:scale-105 transition-transform`}
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <span
+                        className={`relative z-10 font-sans text-[28px] xl:text-[32px] font-normal tracking-[-0.04em] leading-none ${
+                          isBlue ? "text-white" : "text-[#0a1426]"
+                        }`}
+                      >
+                        {fest.title.replace(" 2026", "")}
+                      </span>
+                    </Link>
+
+                    <div className="pt-4 flex flex-col flex-1 justify-between">
+                      <div>
+                        <Link
+                          href={fest.href}
+                          className="block focus-visible:outline-none focus-visible:underline"
+                        >
+                          <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-[#0a1426] group-hover:text-[#0e76ff] transition-colors">
+                            {fest.title}
+                          </h3>
+                        </Link>
+                        <p className="font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#4a5d75] mt-1">
+                          {fest.subtitle}
+                        </p>
+                        <p className="mt-2.5 text-[14px] text-[#2c3f58] leading-relaxed">
+                          {fest.desc}
+                        </p>
+                      </div>
+
+                      <div className="pt-5 mt-auto">
+                        <Link
+                          href={fest.href}
+                          className="inline-flex items-center gap-[2px] min-h-[34px] group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                        >
+                          <span className="h-[34px] px-4 bg-[#0a1426] group-hover/btn:bg-[#17253e] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
+                            EXPLORE
+                          </span>
+                          <span className="w-[34px] h-[34px] bg-[#0a1426] group-hover/btn:bg-[#0e76ff] transition-colors flex items-center justify-center text-white shrink-0">
+                            <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                          </span>
+                        </Link>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        </div>
+      </div>
+
+      {/* Seamless Light-to-Navy Atmospheric Transition Bridge */}
+      <div
+        aria-hidden="true"
+        data-theme="dark"
+        className="w-full h-24 md:h-32 pointer-events-none"
+        style={{
+          backgroundImage:
+            "linear-gradient(180deg, #d2e2f6 0%, #8fb3df 28%, #26599c 62%, #04132c 100%)",
+        }}
+      />
+
+      {/* Dark Atmospheric Lower Band Locked to Footer (#0a234e) */}
+      <div
+        data-theme="dark"
+        className="relative flex-1 w-full bg-[#04132c] text-white pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+          style={{
+            backgroundImage: [
+              "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(10, 35, 78, 0) 76%, #0a234e 100%)",
+              "radial-gradient(ellipse 90% 420px at 50% 94%, rgba(18, 70, 152, 0.42) 0%, rgba(8, 32, 78, 0.18) 54%, transparent 84%)",
+              "linear-gradient(180deg, #04132c 0%, #061b3e 45%, #071e46 82%, #0a234e 100%)",
+            ].join(", "),
+          }}
+        />
+
+        <div className="relative z-10 w-full max-w-[1440px] mx-auto">
 
         {events.length > 0 && yearFilteredEvents.length === 0 ? (
           <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
@@ -445,6 +487,7 @@ export default function EventsPage() {
             tone="dark"
             text="From late-night hackathons and industry visits to competitive sports and cultural stages, every academic season brings the department together."
           />
+        </div>
         </div>
       </div>
     </div>

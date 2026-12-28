@@ -10,18 +10,22 @@ interface FilterStripProps {
   selectedId: string;
   onSelect: (id: string) => void;
   ariaLabel: string;
+  theme?: "dark" | "light";
 }
 
 /**
  * Joined rolling frosted button strip matching `Header.tsx` and `AcademicYearSelector.tsx`
- * (`.ui-button > .btn-secondary.theme-dark`, 2px gap, `#0e76ff` active square pin).
+ * (`.ui-button > .btn-secondary`, 2px gap, `#0e76ff` active square pin).
  */
 export default function FilterStrip({
   options,
   selectedId,
   onSelect,
   ariaLabel,
+  theme = "dark",
 }: FilterStripProps) {
+  const isLight = theme === "light";
+
   return (
     <div
       role="group"
@@ -39,8 +43,14 @@ export default function FilterStrip({
             className="ui-button secondary allow-parent-hover shrink-0"
           >
             <div
-              className={`content btn-secondary theme-dark ${
-                active ? "!text-white !bg-[rgba(238,238,240,0.16)]" : "!text-white/75"
+              className={`content btn-secondary ${
+                isLight
+                  ? active
+                    ? "theme-light !text-[#0a1426] !bg-[rgba(10,20,38,0.16)]"
+                    : "theme-light !text-[#0a1426]/70"
+                  : active
+                    ? "theme-dark !text-white !bg-[rgba(238,238,240,0.16)]"
+                    : "theme-dark !text-white/75"
               }`}
             >
               <div className="btn-content">
