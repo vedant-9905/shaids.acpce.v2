@@ -118,25 +118,24 @@ export default function EventsPage() {
 
   return (
     <div
-      data-theme="light"
-      className="relative w-full min-h-dvh flex flex-col overflow-x-clip bg-[#f8fafc] text-[#0a1426] pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
+      className="relative w-full min-h-dvh flex flex-col overflow-x-clip bg-[#f8fafc] pt-[max(7rem,calc(env(safe-area-inset-top)+5.5rem))] md:pt-32 pb-0 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:px-7"
     >
-      {/* Pure White Top + Iconic Half-Radial Dome Rising from Footer (#0a234e) */}
+      {/* White Top Fading into Full-Height Half-Radial Dome Starting Behind Flagship Fests -> Footer (#0a234e) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div
-          className="absolute inset-x-0 top-0 h-[420px]"
+          className="absolute inset-x-0 top-0 h-[360px]"
           style={{
             background: "linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)",
           }}
         />
         <div
-          className="half-radial absolute inset-x-0 bottom-0 h-[380px] md:h-[460px]"
+          className="half-radial absolute inset-x-0 top-[280px] md:top-[320px] bottom-0"
           style={{
             backgroundImage: [
-              // Lock full-width bottom edge (including left/right corners) cleanly into Footer.tsx (#0a234e)
-              "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(10, 35, 78, 0) 76%, #0a234e 100%)",
-              // Half-radial dome (#0a234e core -> #0e76ff -> #38bdf8 sky rim -> transparent white)
-              "radial-gradient(ellipse 58% 96% at 50% 100%, #0a234e 0%, #0f4c9c 26%, #0e76ff 46%, #38bdf8 66%, rgba(186, 230, 253, 0.32) 82%, transparent 100%)",
+              // Lock full-width bottom seam (including left/right corners) cleanly into Footer.tsx (#0a234e)
+              "linear-gradient(180deg, rgba(10, 35, 78, 0) 0%, rgba(10, 35, 78, 0) 72%, #0a234e 100%)",
+              // Expansive half-radial dome starting softly behind Flagship Fests and darkening to #0a234e at bottom
+              "radial-gradient(ellipse 96% 100% at 50% 100%, #0a234e 0%, #0d3f86 24%, #0e76ff 48%, #38bdf8 66%, #9adcfd 80%, rgba(186, 230, 253, 0.36) 90%, transparent 100%)",
             ].join(", "),
           }}
         />
@@ -152,6 +151,8 @@ export default function EventsPage() {
         </div>
 
         <div className="relative z-10">
+          {/* Light Upper Section: Editorial Heading + Flagship Fests */}
+          <div data-theme="light" className="text-[#0a1426]">
           {/* Top Editorial Heading Band */}
           <header className="pb-12 md:pb-16 border-b border-dotted border-[#0a1426]/[0.16]">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-5">
@@ -193,7 +194,7 @@ export default function EventsPage() {
               <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-[#0a1426]">
                 Flagship Fests
               </h2>
-              <p className="font-mono text-[13px] text-[#4a5d75] mt-1 tabular-nums">
+              <p className="font-mono text-[13px] text-[#1e3554] mt-1 tabular-nums">
                 {FLAGSHIP_FESTS.length}
               </p>
             </div>
@@ -269,10 +270,10 @@ export default function EventsPage() {
                             {fest.title}
                           </h3>
                         </Link>
-                        <p className="font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#4a5d75] mt-1">
+                        <p className="font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#1e3554] mt-1">
                           {fest.subtitle}
                         </p>
-                        <p className="mt-2.5 text-[14px] text-[#2c3f58] leading-relaxed">
+                        <p className="mt-2.5 text-[14px] text-[#152842] leading-relaxed">
                           {fest.desc}
                         </p>
                       </div>
@@ -296,13 +297,17 @@ export default function EventsPage() {
               })}
             </div>
           </section>
+          </div>
+
+          {/* Lower Dark-Blue Section Over Deepening Half-Radial Dome */}
+          <div data-theme="dark" className="text-white">
         {events.length > 0 && yearFilteredEvents.length === 0 ? (
           <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
             <div className="lg:col-span-3">
-              <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-[#0a1426]">
+              <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
                 Session Calendar
               </h2>
-              <p className="font-mono text-[13px] text-[#4a5d75] mt-1 tabular-nums">0</p>
+              <p className="font-mono text-[13px] text-[#dbeafe]/80 mt-1 tabular-nums">0</p>
             </div>
             <div className="lg:col-span-9">
               <FutureYearAnnouncement
@@ -310,7 +315,7 @@ export default function EventsPage() {
                 latestPopulatedYear={latestPopulatedYear}
                 itemLabel="events"
                 onJumpToLatest={setManualYear}
-                theme="light"
+                theme="dark"
               />
             </div>
           </section>
@@ -319,21 +324,21 @@ export default function EventsPage() {
             {/* Upcoming & Live: Unboxed Dotted Blueprint List */}
             <section
               className={`py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 ${
-                pastEvents.length > 0 ? "border-b border-dotted border-[#0a1426]/[0.16]" : ""
+                pastEvents.length > 0 ? "border-b border-dotted border-white/25" : ""
               }`}
             >
               <div className="lg:col-span-3">
-                <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-[#0a1426]">
+                <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
                   Upcoming &amp; Live
                 </h2>
-                <p className="font-mono text-[13px] text-[#4a5d75] mt-1 tabular-nums">
+                <p className="font-mono text-[13px] text-[#dbeafe]/80 mt-1 tabular-nums">
                   {upcomingEvents.length}
                 </p>
               </div>
 
               <div className="lg:col-span-9">
                 {upcomingEvents.length === 0 ? (
-                  <div className="py-16 border-t border-dotted border-[#0a1426]/[0.16] font-mono text-xs text-[#4a5d75]">
+                  <div className="py-16 border-t border-dotted border-white/25 font-mono text-xs text-[#e0f2fe]/85">
                     {filteredEvents.length === 0
                       ? `No events found in "${selectedCategory}" at this time.`
                       : `No upcoming events registered under "${selectedCategory}" for A.Y. ${effectiveYear}.`}
@@ -345,7 +350,7 @@ export default function EventsPage() {
                       return (
                         <article
                           key={ev.id}
-                          className="relative p-5 bg-white/45 backdrop-blur-[6px] border-t border-dotted border-[#0a1426]/[0.16] flex flex-col justify-between gap-5 group"
+                          className="relative p-5 bg-white/[0.08] backdrop-blur-[8px] border-t border-dotted border-white/25 flex flex-col justify-between gap-5 group"
                         >
                           <span
                             aria-hidden="true"
@@ -353,7 +358,7 @@ export default function EventsPage() {
                           />
 
                           <div>
-                            <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#4a5d75]">
+                            <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#dbeafe]/85">
                               <span>{ev.type || "TECHNICAL"}</span>
                               <span className="tabular-nums">
                                 {formatDisplayDate(ev.date, ev.end_date)}
@@ -364,14 +369,14 @@ export default function EventsPage() {
                               href={`/events/${ev.id}`}
                               className="block mt-2.5 focus-visible:outline-none focus-visible:underline"
                             >
-                              <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-[#0a1426] group-hover:text-[#0e76ff] transition-colors">
+                              <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white group-hover:text-[#bae6fd] transition-colors">
                                 {ev.title}
                               </h3>
                             </Link>
-                            <p className="mt-2 text-[14px] text-[#2c3f58] leading-relaxed line-clamp-3">
+                            <p className="mt-2 text-[14px] text-[#e0f2fe]/85 leading-relaxed line-clamp-3">
                               {ev.description}
                             </p>
-                            <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#4a5d75] truncate">
+                            <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#dbeafe]/75 truncate">
                               {ev.location}
                             </p>
                           </div>
@@ -379,7 +384,7 @@ export default function EventsPage() {
                           <div className="pt-1 mt-auto flex flex-wrap items-center gap-[2px]">
                             <Link
                               href={`/events/${ev.id}`}
-                              className="inline-flex items-center gap-[2px] min-h-[34px] group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                              className="inline-flex items-center gap-[2px] min-h-[34px] group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                             >
                               <span className="h-[34px] px-4 bg-[#0a1426] group-hover/btn:bg-[#17253e] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
                                 DETAILS
@@ -394,7 +399,7 @@ export default function EventsPage() {
                                   href={safeRegUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-[2px] min-h-[34px] group/reg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                                  className="inline-flex items-center gap-[2px] min-h-[34px] group/reg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                                 >
                                   <span className="h-[34px] px-4 bg-[#0a1426] group-hover/reg:bg-[#17253e] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
                                     REGISTER
@@ -417,10 +422,10 @@ export default function EventsPage() {
             {pastEvents.length > 0 && (
               <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
                 <div className="lg:col-span-3">
-                  <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-[#0a1426]">
+                  <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
                     Past Highlights
                   </h2>
-                  <p className="font-mono text-[13px] text-[#4a5d75] mt-1 tabular-nums">
+                  <p className="font-mono text-[13px] text-[#dbeafe]/80 mt-1 tabular-nums">
                     {pastEvents.length}
                   </p>
                 </div>
@@ -429,10 +434,10 @@ export default function EventsPage() {
                   {pastEvents.map((ev) => (
                     <article
                       key={ev.id}
-                      className="relative p-5 bg-white/45 backdrop-blur-[6px] border-t border-dotted border-[#0a1426]/[0.16] flex flex-col justify-between gap-5 group"
+                      className="relative p-5 bg-white/[0.08] backdrop-blur-[8px] border-t border-dotted border-white/25 flex flex-col justify-between gap-5 group"
                     >
                       <div>
-                        <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#4a5d75]">
+                        <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#dbeafe]/85">
                           <span>COMPLETED</span>
                           <span className="tabular-nums">
                             {formatDisplayDate(ev.date, ev.end_date)}
@@ -442,14 +447,14 @@ export default function EventsPage() {
                           href={`/events/${ev.id}`}
                           className="block mt-2.5 focus-visible:outline-none focus-visible:underline"
                         >
-                          <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-[#0a1426] group-hover:text-[#0e76ff] transition-colors">
+                          <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white group-hover:text-[#bae6fd] transition-colors">
                             {ev.title}
                           </h3>
                         </Link>
-                        <p className="mt-2 text-[14px] text-[#2c3f58] leading-relaxed line-clamp-2">
+                        <p className="mt-2 text-[14px] text-[#e0f2fe]/85 leading-relaxed line-clamp-2">
                           {ev.description}
                         </p>
-                        <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#4a5d75] truncate">
+                        <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#dbeafe]/75 truncate">
                           {ev.location}
                         </p>
                       </div>
@@ -457,7 +462,7 @@ export default function EventsPage() {
                       <div className="pt-1 mt-auto">
                         <Link
                           href={`/events/${ev.id}`}
-                          className="inline-flex items-center gap-[2px] min-h-[34px] group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                          className="inline-flex items-center gap-[2px] min-h-[34px] group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                         >
                           <span className="h-[34px] px-4 bg-[#0a1426] group-hover/btn:bg-[#17253e] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white">
                             READ RECAP
@@ -475,13 +480,14 @@ export default function EventsPage() {
           </>
         )}
 
-        {/* Closing Scroll-Scrubbed Statement sitting cleanly above half-radial dome */}
-        <div className="pt-8 pb-60 md:pb-80">
+        {/* Closing Scroll-Scrubbed Statement flowing directly into Footer (#0a234e) */}
+        <div className="pt-8 pb-12 md:pb-16">
           <ScrollTextReveal
-            tone="light"
+            tone="dark"
             text="From late-night hackathons and industry visits to competitive sports and cultural stages, every academic season brings the department together."
           />
         </div>
+          </div>
         </div>
       </div>
     </div>
