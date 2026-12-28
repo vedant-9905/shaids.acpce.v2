@@ -728,6 +728,7 @@ export default function FeatureNarrativeSection() {
   );
 
   const [activeStep, setActiveStep] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   const stepMotion = useMotionValue(0);
   const smoothStep = useSpring(stepMotion, {
@@ -748,9 +749,9 @@ export default function FeatureNarrativeSection() {
     stepMotion.set(activeStep);
   }, [activeStep, stepMotion]);
 
-  // Auto-orbit continuously regardless of hover, focus, or drag
+  // Auto-orbit gently when not hovered/focused and motion is allowed
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (isPaused || prefersReducedMotion) return;
 
     const timer = window.setInterval(() => {
       if (document.visibilityState !== "visible") return;
@@ -758,7 +759,7 @@ export default function FeatureNarrativeSection() {
     }, 5200);
 
     return () => window.clearInterval(timer);
-  }, [prefersReducedMotion]);
+  }, [isPaused, prefersReducedMotion]);
 
   const activeIndex = ((activeStep % CARD_COUNT) + CARD_COUNT) % CARD_COUNT;
   const activeItem = items[activeIndex];
@@ -784,6 +785,7 @@ export default function FeatureNarrativeSection() {
   const handlePointerDown = useCallback((e: PointerEvent<HTMLDivElement>) => {
     dragStartXRef.current = e.clientX;
     dragStartYRef.current = e.clientY;
+    setIsPaused(true);
   }, []);
 
   const handlePointerUp = useCallback(
@@ -819,6 +821,10 @@ export default function FeatureNarrativeSection() {
       data-theme="dark"
       aria-label="Explore SHAIDS"
       className="relative w-full overflow-hidden bg-[#0a234e]"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
     >
       {/* Procedural 5-Column Vertical Gradient Loop Backdrop */}
       <div
