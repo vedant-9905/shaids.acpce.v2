@@ -275,11 +275,11 @@ export default function AboutOverviewPage() {
 
       {/* 5. Core Technical Domains (Left Rail + 4-Column Unboxed Blueprint Grid) */}
       <section
-        data-theme="dark"
-        className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-dotted border-white/25 py-9 md:py-12"
+        data-theme="light"
+        className="w-full grid grid-cols-1 lg:grid-cols-12 border-b border-dotted border-[#0a1426]/20 py-9 md:py-12 text-[#05080f]"
       >
         <CopyReveal as="div" className="lg:col-span-3 px-6 sm:px-8 pb-6 lg:pb-0">
-          <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-white">
+          <h2 className="font-sans text-2xl md:text-[28px] font-normal tracking-[-0.03em] text-[#05080f]">
             Core Domains
           </h2>
         </CopyReveal>
@@ -292,22 +292,22 @@ export default function AboutOverviewPage() {
                 as="div"
                 delay={idx * 0.05}
                 key={dom.title}
-                className="relative pt-4 border-t border-dotted border-white/30 flex flex-col gap-2.5"
+                className="relative pt-4 border-t border-dotted border-[#0a1426]/25 flex flex-col gap-2.5"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute top-[-3px] left-0 w-[6px] h-[6px] bg-white"
+                  className="absolute top-[-3px] left-0 w-[6px] h-[6px] bg-[#05080f]"
                 />
-                <div className="flex items-center justify-between text-white/95">
+                <div className="flex items-center justify-between text-[#05080f]">
                   <span className="font-mono text-[11px] font-bold tracking-[1.4px]">
                     {dom.index}
                   </span>
                   <Icon className="w-4 h-4" aria-hidden="true" />
                 </div>
-                <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white">
+                <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-[#05080f]">
                   {dom.title}
                 </h3>
-                <p className="text-[15px] text-white/90 leading-[1.55]">
+                <p className="text-[15px] text-[#05080f] leading-[1.55]">
                   {dom.desc}
                 </p>
               </CopyReveal>
