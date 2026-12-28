@@ -11,7 +11,6 @@ import {
 import type { CSSProperties, KeyboardEvent, PointerEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
 import {
   motion,
   useMotionValue,
@@ -30,8 +29,7 @@ interface OrbitCardItem {
   eyebrow: string;
   title: string;
   description: string;
-  link?: string;
-  ctaLabel?: string;
+  link: string;
   metaLeft: string;
   metaRight?: string;
   image?: string;
@@ -445,7 +443,7 @@ interface OrbitWheelCardProps {
   smoothStep: MotionValue<number>;
   metrics: WheelMetrics;
   isActive: boolean;
-  onSelect: (index: number) => void;
+  onCardClick: (index: number, isActive: boolean) => boolean;
 }
 
 function OrbitWheelCard({
@@ -454,7 +452,7 @@ function OrbitWheelCard({
   smoothStep,
   metrics,
   isActive,
-  onSelect,
+  onCardClick,
 }: OrbitWheelCardProps) {
   const palette = getCardSurfaceClasses(item.variant);
   const isInlineArtwork =
@@ -519,21 +517,20 @@ function OrbitWheelCard({
       }}
       className="absolute left-1/2 transform-gpu will-change-transform"
     >
-      <div
-        onClick={() => {
-          if (!isActive) onSelect(index);
-        }}
-        role={isActive ? undefined : "button"}
-        tabIndex={isActive ? undefined : 0}
-        onKeyDown={(e) => {
-          if (!isActive && (e.key === "Enter" || e.key === " ")) {
+      <Link
+        href={item.link}
+        draggable={false}
+        onClick={(e) => {
+          if (!onCardClick(index, isActive)) {
             e.preventDefault();
-            onSelect(index);
           }
         }}
-        aria-label={isActive ? undefined : `Focus ${item.index} ${item.title}`}
-        className={`relative w-full h-full flex flex-col justify-between text-left p-5 sm:p-6 overflow-hidden select-none transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a234e] ${isActive ? "cursor-default" : "cursor-pointer"
-          } ${palette.shell}`}
+        aria-label={
+          isActive
+            ? `${item.title} — Open ${item.eyebrow}`
+            : `Bring ${item.index} ${item.title} to front`
+        }
+        className={`relative w-full h-full flex flex-col justify-between text-left p-5 sm:p-6 overflow-hidden select-none cursor-pointer transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a234e] ${palette.shell}`}
       >
         {/* Corner Precision Pin */}
         <span
@@ -589,7 +586,7 @@ function OrbitWheelCard({
           </p>
         </div>
 
-        {/* Bottom Architectural Hairline — Routed Link or Pure Informational Metadata */}
+        {/* Bottom Architectural Hairline — Pure Informational Metadata */}
         <div
           className={`relative z-10 pt-3 mt-2 border-t border-dashed flex items-center justify-between gap-2 w-full ${palette.divider}`}
         >
@@ -599,24 +596,7 @@ function OrbitWheelCard({
             {item.metaLeft}
           </span>
 
-          {item.link ? (
-            <Link
-              href={item.link}
-              onClick={(e) => {
-                if (!isActive) {
-                  e.preventDefault();
-                  onSelect(index);
-                } else {
-                  e.stopPropagation();
-                }
-              }}
-              tabIndex={isActive ? 0 : -1}
-              className={`font-mono text-[10.5px] font-bold uppercase tracking-[1.4px] inline-flex items-center gap-1 transition-colors focus-visible:outline-none focus-visible:underline ${palette.cta}`}
-            >
-              {item.ctaLabel || "OPEN"}
-              <ArrowRight className="w-3 h-3" aria-hidden="true" />
-            </Link>
-          ) : (
+          {item.metaRight && (
             <span
               className={`font-mono text-[10px] font-semibold uppercase tracking-[1.4px] ${palette.meta}`}
             >
@@ -624,7 +604,7 @@ function OrbitWheelCard({
             </span>
           )}
         </div>
-      </div>
+      </Link>
     </motion.div>
   );
 }
@@ -650,7 +630,6 @@ export default function FeatureNarrativeSection() {
         description:
           "Established in 2021 with an expanded 120 intake, SHAIDS at ACPCE empowers tomorrow's engineers with specialized labs, university curriculum, and student-driven innovation.",
         link: "/about/overview",
-        ctaLabel: "OVERVIEW",
         metaLeft: "EST. 2021 · 120 INTAKE",
         artwork: "about-numeral",
         variant: "ice",
@@ -662,6 +641,7 @@ export default function FeatureNarrativeSection() {
         title: "Built by Proven Academic Pioneers",
         description:
           "Led by institutional visionary Principal Dr. Sawata R. Deore (BE, ME, PhD Tech.) and HoD Mrs. Shilpali Bansu, combining rigorous academics with active student mentorship.",
+        link: "/about/messages",
         metaLeft: "PRINCIPAL",
         metaRight: "HOD · AI & DS",
         artwork: "leadership-portraits",
@@ -675,7 +655,6 @@ export default function FeatureNarrativeSection() {
         description:
           "Stay updated with the latest news, events, and activities. From coding competitions to expert seminars, there's something for everyone.",
         link: "/events",
-        ctaLabel: "EXPLORE",
         metaLeft: "CALENDAR & ARCHIVE",
         image: homeConfig?.image_events || DEFAULT_HOME_CONFIG.image_events!,
         artwork: "photo-cobalt",
@@ -689,7 +668,6 @@ export default function FeatureNarrativeSection() {
         description:
           "Our annual technical, sports, and cultural flagship festivals uniting coders, athletes, speakers, and performers across campus and beyond.",
         link: "/events/fests/vectors",
-        ctaLabel: "VIEW FESTS",
         metaLeft: "ANNUAL EDITION",
         artwork: "fests-poster",
         variant: "poster",
@@ -702,7 +680,6 @@ export default function FeatureNarrativeSection() {
         description:
           "Get to know the passionate students driving SHAIDS forward. Our student committee works tirelessly to bring you the best opportunities.",
         link: "/team",
-        ctaLabel: "MEET TEAM",
         metaLeft: "CORE & LEADS",
         image: homeConfig?.image_team || DEFAULT_HOME_CONFIG.image_team!,
         artwork: "photo-navy",
@@ -716,7 +693,6 @@ export default function FeatureNarrativeSection() {
         description:
           "Explore Smart India Hackathon triumphs, university topper ranks, SWAYAM NPTEL elite certifications, and campus-built capstones like MAEG, SafeSight, and Timetable Forge.",
         link: "/about/achievements",
-        ctaLabel: "ACHIEVEMENTS",
         metaLeft: "SIH · NPTEL · TOPPERS",
         artwork: "achievements-mist",
         variant: "mist",
@@ -729,7 +705,6 @@ export default function FeatureNarrativeSection() {
         description:
           "Access a treasure trove of learning materials. Start your journey with our hand-picked roadmaps, notes, and tools for AI & Data Science.",
         link: "/resources",
-        ctaLabel: "BROWSE",
         metaLeft: "NOTES & ROADMAPS",
         image: homeConfig?.image_resources || DEFAULT_HOME_CONFIG.image_resources!,
         artwork: "photo-ice-blue",
@@ -743,7 +718,6 @@ export default function FeatureNarrativeSection() {
         description:
           "Guided by wisdom, fueled by passion. Meet the mentors and faculty advisors who support and steer our vision towards excellence.",
         link: "/staff",
-        ctaLabel: "MEET FACULTY",
         metaLeft: "AI & DS DEPT",
         image: homeConfig?.image_staff || DEFAULT_HOME_CONFIG.image_staff!,
         artwork: "photo-obsidian",
@@ -793,14 +767,18 @@ export default function FeatureNarrativeSection() {
     setActiveStep((prev) => prev + delta);
   }, []);
 
-  const selectCard = useCallback((targetIndex: number) => {
-    if (performance.now() - lastDragAtRef.current < 180) {
-      return;
+  const handleCardClick = useCallback((targetIndex: number, isCardActive: boolean): boolean => {
+    if (performance.now() - lastDragAtRef.current < 240) {
+      return false;
     }
-    setActiveStep((prev) => {
-      const delta = wrapWheelOffset(targetIndex, prev);
-      return prev + delta;
-    });
+    if (!isCardActive) {
+      setActiveStep((prev) => {
+        const delta = wrapWheelOffset(targetIndex, prev);
+        return prev + delta;
+      });
+      return false;
+    }
+    return true;
   }, []);
 
   const handlePointerDown = useCallback((e: PointerEvent<HTMLDivElement>) => {
@@ -1055,7 +1033,7 @@ export default function FeatureNarrativeSection() {
             smoothStep={smoothStep}
             metrics={metrics}
             isActive={idx === activeIndex}
-            onSelect={selectCard}
+            onCardClick={handleCardClick}
           />
         ))}
       </div>
