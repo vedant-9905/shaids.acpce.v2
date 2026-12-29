@@ -6,7 +6,7 @@ import { BLUE_GRID_GRADIENT, PortraitBackdrop } from "@/components/PortraitBackd
 interface SharpLinkPersonCardProps {
   name: string;
   role: string;
-  imageSrc: string;
+  imageSrc?: string;
   href: string;
   tone: "light-grid" | "blue-grid";
   buttonLabel?: string;
@@ -26,7 +26,8 @@ export default function SharpLinkPersonCard({
   buttonLabel = "READ BIO",
   objectPosition = "50% 20%",
 }: SharpLinkPersonCardProps) {
-  const isDataUrl = imageSrc.startsWith("data:");
+  const cleanSrc = imageSrc?.trim() || "";
+  const isDataUrl = cleanSrc.startsWith("data:");
   const isBlue = tone === "blue-grid";
 
   return (
@@ -43,15 +44,17 @@ export default function SharpLinkPersonCard({
         }
       >
         {/* Monochrome Portrait (transitions cleanly to color on hover) */}
-        <Image
-          src={imageSrc}
-          alt={name}
-          fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 22vw"
-          unoptimized={isDataUrl}
-          className="relative z-10 object-cover grayscale contrast-105 brightness-105 group-hover:grayscale-0 group-hover:scale-[1.03] transition-[filter,transform] duration-500"
-          style={{ objectPosition }}
-        />
+        {cleanSrc && (
+          <Image
+            src={cleanSrc}
+            alt={name}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 22vw"
+            unoptimized={isDataUrl}
+            className="relative z-10 object-cover grayscale contrast-105 brightness-105 group-hover:grayscale-0 group-hover:scale-[1.03] transition-[filter,transform] duration-500"
+            style={{ objectPosition }}
+          />
+        )}
 
         <PortraitBackdrop tone={tone} />
       </Link>

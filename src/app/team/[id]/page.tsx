@@ -41,9 +41,7 @@ export default function TeamMemberDetailPage({ params }: { params: Promise<{ id:
   const safeInstagram = sanitizeSafeUrl(member.instagram);
   const safeMail = buildSafeMailto(member.email);
   const hasLinks = Boolean(safeGithub || safeLinkedin || safeInstagram || safeMail);
-  const imgSrc =
-    member.image_url ||
-    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80";
+  const imgSrc = member.image_url || "";
 
   return (
     <div
@@ -79,16 +77,18 @@ export default function TeamMemberDetailPage({ params }: { params: Promise<{ id:
               className="group relative w-full aspect-[3/4] overflow-hidden"
               style={{ background: BLUE_GRID_GRADIENT }}
             >
-              <Image
-                src={imgSrc}
-                alt={member.name}
-                fill
-                sizes="(max-width: 1024px) 100vw, 24vw"
-                className="relative z-10 object-cover grayscale contrast-105 brightness-105 group-hover:grayscale-0 group-hover:scale-[1.03] transition-[filter,transform] duration-500"
-                style={{ objectPosition: "50% 20%" }}
-                priority
-                unoptimized={imgSrc.startsWith("data:")}
-              />
+              {imgSrc && (
+                <Image
+                  src={imgSrc}
+                  alt={member.name}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 24vw"
+                  className="relative z-10 object-cover grayscale contrast-105 brightness-105 group-hover:grayscale-0 group-hover:scale-[1.03] transition-[filter,transform] duration-500"
+                  style={{ objectPosition: "50% 20%" }}
+                  priority
+                  unoptimized={imgSrc.startsWith("data:")}
+                />
+              )}
               <PortraitBackdrop tone="blue-grid" />
             </div>
           </div>

@@ -114,9 +114,7 @@ export default function TeamPage() {
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-12">
                 {yearTeam.map((m) => {
-                  const imgSrc =
-                    m.image_url ||
-                    "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80";
+                  const imgSrc = m.image_url || "";
 
                   return (
                     <SharpLinkPersonCard
