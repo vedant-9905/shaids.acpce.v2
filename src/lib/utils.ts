@@ -210,10 +210,11 @@ export function getCurrentAcademicYear(now: Date = new Date()): string {
  */
 export function buildCommitteeYears(
   currentYear: string = getCurrentAcademicYear(),
-  extraYears: Array<string | undefined | null> = []
+  extraYears: Array<string | undefined | null> = [],
+  includeNextYear: boolean = true
 ): string[] {
   const currentStart = parseAcademicYearStart(currentYear) ?? FIRST_COMMITTEE_START_YEAR;
-  const maxDefaultStart = currentStart + 1;
+  const maxDefaultStart = includeNextYear ? currentStart + 1 : currentStart;
   const starts = new Set<number>();
 
   for (let yr = FIRST_COMMITTEE_START_YEAR; yr <= maxDefaultStart; yr++) {

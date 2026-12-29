@@ -29,7 +29,12 @@ export default function TeamPage() {
   );
 
   const years = useMemo(
-    () => buildCommitteeYears(currentYear, activeTeam.map((m) => m.academicYear)),
+    () =>
+      buildCommitteeYears(
+        currentYear,
+        activeTeam.map((m) => m.academicYear),
+        false
+      ),
     [currentYear, activeTeam]
   );
   const latestPopulatedYear = useMemo(
