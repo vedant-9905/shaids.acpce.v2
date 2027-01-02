@@ -343,10 +343,94 @@ export async function compressImageFile(file: File): Promise<File> {
     return fallbackCompressed;
 }
 
+let driveConfiguredCache: boolean | null = null;
+
+async function getAdminAccessToken(): Promise<string | null> {
+    if (!isSupabaseConfigured || !supabase) return null;
+    try {
+        const { data } = await supabase.auth.getSession();
+        return data.session?.access_token || null;
+    } catch {
+        return null;
+    }
+}
+
+async function isGoogleDriveUploadAvailable(): Promise<boolean> {
+    if (driveConfiguredCache !== null) return driveConfiguredCache;
+    if (typeof window === 'undefined') return false;
+    const token = await getAdminAccessToken();
+    if (!token) return false;
+    try {
+        const res = await fetch('/api/admin/drive/status', {
+            headers: { Authorization: `Bearer ${token}` },
+            cache: 'no-store',
+        });
+        if (!res.ok) return false;
+        const data = (await res.json()) as { configured?: boolean };
+        driveConfiguredCache = Boolean(data.configured);
+        return driveConfiguredCache;
+    } catch {
+        return false;
+    }
+}
+
+async function uploadToGoogleDrive(file: File, folderPath: string): Promise<string> {
+    const token = await getAdminAccessToken();
+    if (!token) {
+        throw new Error('Admin session expired. Please sign in again.');
+    }
+
+    const sessionRes = await fetch('/api/admin/drive/upload-session', {
+        method: 'POST',
+        headers: {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            fileName: file.name || `upload_${Date.now()}`,
+            mimeType: file.type,
+            size: file.size,
+            folderPath,
+        }),
+    });
+
+    const sessionJson = (await sessionRes.json().catch(() => ({}))) as {
+        uploadUrl?: string;
+        error?: string;
+    };
+    if (!sessionRes.ok || !sessionJson.uploadUrl) {
+        throw new Error(sessionJson.error || 'Could not initialize Google Drive upload.');
+    }
+
+    const uploadRes = await fetch(sessionJson.uploadUrl, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': file.type,
+        },
+        body: file,
+    });
+
+    if (!uploadRes.ok) {
+        throw new Error(`Direct Google Drive upload failed (${uploadRes.status}).`);
+    }
+
+    const created = (await uploadRes.json().catch(() => ({}))) as { id?: string };
+    if (!created.id) {
+        throw new Error('Google Drive did not return a file ID.');
+    }
+    return `/api/media/${created.id}`;
+}
+
 /**
- * Validates, compresses, and uploads a raster image to Supabase Storage (`shaids-assets/uploads/`).
+ * Validates, compresses, and uploads a raster image.
+ * Uploads directly to Google Drive (`/api/media/<id>`) when configured, otherwise
+ * falls back seamlessly to Supabase Storage (`shaids-assets/uploads/`).
  */
-export async function uploadMediaFile(file: File, bucket = 'shaids-assets'): Promise<string> {
+export async function uploadMediaFile(
+    file: File,
+    bucket = 'shaids-assets',
+    folderPath = '04-events/uploads'
+): Promise<string> {
     const initialCheck = validateUploadImageFile(file, MAX_WORKER_UPLOAD_BYTES);
     if (!initialCheck.valid) {
         throw new Error(initialCheck.error);
@@ -359,6 +443,10 @@ export async function uploadMediaFile(file: File, bucket = 'shaids-assets'): Pro
         throw new Error(
             check.valid ? 'HEIC conversion failed to produce a web-safe raster format.' : check.error
         );
+    }
+
+    if (await isGoogleDriveUploadAvailable()) {
+        return uploadToGoogleDrive(processedFile, folderPath);
     }
 
     if (isSupabaseConfigured && supabase) {
@@ -389,9 +477,14 @@ export async function uploadMediaFile(file: File, bucket = 'shaids-assets'): Pro
 }
 
 /**
- * Validates `%PDF-` magic bytes and uploads an event brochure PDF to `shaids-assets/brochures/`.
+ * Validates `%PDF-` magic bytes and uploads an event brochure PDF.
+ * Uses Google Drive (`/api/media/<id>`) when configured, otherwise Supabase Storage.
  */
-export async function uploadBrochureFile(file: File, bucket = 'shaids-assets'): Promise<string> {
+export async function uploadBrochureFile(
+    file: File,
+    bucket = 'shaids-assets',
+    folderPath = '04-events/brochures'
+): Promise<string> {
     if (!file || file.type !== 'application/pdf') {
         throw new Error('Only valid PDF files (application/pdf) are allowed.');
     }
@@ -410,6 +503,10 @@ export async function uploadBrochureFile(file: File, bucket = 'shaids-assets'): 
 
     if (!isPdfMagic) {
         throw new Error('Invalid PDF signature: file header does not start with %PDF-.');
+    }
+
+    if (await isGoogleDriveUploadAvailable()) {
+        return uploadToGoogleDrive(file, folderPath);
     }
 
     if (isSupabaseConfigured && supabase) {
@@ -439,13 +536,32 @@ export async function uploadBrochureFile(file: File, bucket = 'shaids-assets'): 
 }
 
 const STORAGE_PUBLIC_MARKER = '/storage/v1/object/public/shaids-assets/';
+const DRIVE_MEDIA_MARKER = '/api/media/';
 
 /**
- * Deletes a file from the 'shaids-assets' bucket if the URL belongs to it.
- * External URLs (e.g. Unsplash, data URLs) are ignored silently.
+ * Deletes a managed file from Google Drive (moves to Trash) or Supabase Storage.
+ * External URLs (e.g. Unsplash, data URLs, static /images/) are ignored silently.
  */
 export async function deleteMediaFile(url?: string | null, bucket = 'shaids-assets'): Promise<void> {
-    if (!url || !isSupabaseConfigured || !supabase) return;
+    if (!url) return;
+
+    if (url.startsWith(DRIVE_MEDIA_MARKER)) {
+        const fileId = url.slice(DRIVE_MEDIA_MARKER.length).split('?')[0]?.trim();
+        if (!fileId) return;
+        const token = await getAdminAccessToken();
+        if (!token) return;
+        try {
+            await fetch(`/api/admin/drive/file/${encodeURIComponent(fileId)}`, {
+                method: 'DELETE',
+                headers: { Authorization: `Bearer ${token}` },
+            });
+        } catch (err) {
+            console.warn('Google Drive Trash Warning:', err);
+        }
+        return;
+    }
+
+    if (!isSupabaseConfigured || !supabase) return;
     const markerIndex = url.indexOf(STORAGE_PUBLIC_MARKER);
     if (markerIndex === -1) return;
 

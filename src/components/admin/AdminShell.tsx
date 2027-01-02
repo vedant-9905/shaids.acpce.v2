@@ -143,7 +143,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             loggedOutRef.current = false;
             setAuthState({
               userId: "demo-local",
-              email: parsed.email || "demo@shaids-acpce.org",
+              email: parsed.email || "vedantmahamunkar@acpce.ac.in",
               displayName: parsed.email || "Local Demo",
               role: "admin",
             });

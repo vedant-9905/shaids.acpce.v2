@@ -4,10 +4,10 @@ import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Crop, FileText, Trash2, Upload, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Crop, FileText, FolderSync, Trash2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import { BLUE_GRID_GRADIENT, PortraitBackdrop } from "@/components/PortraitBackdrop";
-import { uploadBrochureFile, uploadMediaFile } from "@/lib/supabase";
+import { supabase, uploadBrochureFile, uploadMediaFile } from "@/lib/supabase";
 import { useDialogBehavior } from "@/lib/use-dialog";
 
 const ImageCropperModal = dynamic(() => import("./ImageCropperModal"), { ssr: false });
@@ -90,13 +90,18 @@ export function GalleryBatchField({
   images,
   onChange,
   buttonLabel = "BATCH UPLOAD PHOTOS",
+  folderPath = "04-events/uploads",
 }: {
   label: string;
   images: string[];
   onChange: (nextImages: string[]) => void;
   buttonLabel?: string;
+  folderPath?: string;
 }) {
   const [uploading, setUploading] = useState(false);
+  const [syncingDrive, setSyncingDrive] = useState(false);
+  const [showDriveSync, setShowDriveSync] = useState(false);
+  const [driveFolderInput, setDriveFolderInput] = useState("");
   const [dragIdx, setDragIdx] = useState<number | null>(null);
 
   const movePhoto = (from: number, to: number) => {
@@ -114,7 +119,7 @@ export function GalleryBatchField({
 
     try {
       for (const file of Array.from(files)) {
-        const url = await uploadMediaFile(file);
+        const url = await uploadMediaFile(file, "shaids-assets", folderPath);
         uploaded.push(url);
       }
       onChange([...images, ...uploaded]);
@@ -129,28 +134,106 @@ export function GalleryBatchField({
     }
   };
 
+  const handleDriveFolderSync = async () => {
+    const trimmed = driveFolderInput.trim();
+    if (!trimmed) {
+      toast.error("Paste a Google Drive folder URL or ID first.");
+      return;
+    }
+    setSyncingDrive(true);
+    try {
+      const session = supabase ? (await supabase.auth.getSession()).data.session : null;
+      const token = session?.access_token;
+      if (!token) throw new Error("Admin session expired. Please sign in again.");
+
+      const res = await fetch("/api/admin/drive/sync", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ folderUrlOrId: trimmed }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        images?: string[];
+        error?: string;
+      };
+      if (!res.ok || !Array.isArray(data.images)) {
+        throw new Error(data.error || "Could not sync Drive folder.");
+      }
+      const existing = new Set(images);
+      const added = data.images.filter((u) => !existing.has(u));
+      if (added.length === 0) {
+        toast.info(
+          data.images.length === 0
+            ? "No images found in that Drive folder."
+            : "All images from that Drive folder are already added."
+        );
+      } else {
+        onChange([...images, ...added]);
+        toast.success(`Synced ${added.length} new photo(s) from Google Drive!`);
+      }
+      setDriveFolderInput("");
+      setShowDriveSync(false);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Drive sync failed.");
+    } finally {
+      setSyncingDrive(false);
+    }
+  };
+
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <label className="text-[#a3a3a3]">{label}</label>
-        <label className="px-3 py-1.5 bg-[#0e76ff]/20 border border-[#0e76ff]/40 hover:bg-[#0e76ff] text-white cursor-pointer font-mono text-[11px] inline-flex items-center gap-1.5 transition-colors">
-          <Upload className="w-3.5 h-3.5" />
-          {uploading ? "UPLOADING..." : buttonLabel}
-          <input
-            type="file"
-            accept="image/*"
-            multiple
-            disabled={uploading}
-            className="hidden"
-            onChange={(e) => {
-              const selected = e.target.files;
-              void handleBatchUpload(selected).finally(() => {
-                e.target.value = "";
-              });
-            }}
-          />
-        </label>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowDriveSync((v) => !v)}
+            className="px-3 py-1.5 bg-white/[0.06] border border-white/[0.18] hover:border-[#0e76ff] text-white cursor-pointer font-mono text-[11px] inline-flex items-center gap-1.5 transition-colors"
+          >
+            <FolderSync className="w-3.5 h-3.5" />
+            SYNC DRIVE FOLDER
+          </button>
+          <label className="px-3 py-1.5 bg-[#0e76ff]/20 border border-[#0e76ff]/40 hover:bg-[#0e76ff] text-white cursor-pointer font-mono text-[11px] inline-flex items-center gap-1.5 transition-colors">
+            <Upload className="w-3.5 h-3.5" />
+            {uploading ? "UPLOADING..." : buttonLabel}
+            <input
+              type="file"
+              accept="image/*"
+              multiple
+              disabled={uploading}
+              className="hidden"
+              onChange={(e) => {
+                const selected = e.target.files;
+                void handleBatchUpload(selected).finally(() => {
+                  e.target.value = "";
+                });
+              }}
+            />
+          </label>
+        </div>
       </div>
+
+      {showDriveSync && (
+        <div className="flex flex-col sm:flex-row gap-2 p-3 border border-white/[0.14] bg-[#020612]/90">
+          <input
+            type="text"
+            value={driveFolderInput}
+            onChange={(e) => setDriveFolderInput(e.target.value)}
+            placeholder="Paste Google Drive folder URL or ID..."
+            className="flex-1 min-w-0 bg-black/50 border border-white/[0.14] text-white px-3 py-2 text-xs font-mono focus:outline-none focus:border-[#0e76ff]"
+          />
+          <button
+            type="button"
+            disabled={syncingDrive}
+            onClick={() => void handleDriveFolderSync()}
+            className="px-3.5 py-2 bg-[#0e76ff] hover:bg-[#0062df] disabled:opacity-50 text-white font-mono text-[11px] uppercase tracking-[1.1px] cursor-pointer shrink-0"
+          >
+            {syncingDrive ? "SYNCING..." : "IMPORT PHOTOS"}
+          </button>
+        </div>
+      )}
 
       {images.length > 0 && (
         <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">

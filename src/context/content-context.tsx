@@ -977,7 +977,7 @@ export function ContentProvider({
                 await Promise.allSettled([
                     supabase.from('audit_logs').insert({
                         actor_id: session.user.id,
-                        actor_email: session.user.email || 'admin@shaids-acpce.org',
+                        actor_email: session.user.email || 'vedantmahamunkar@acpce.ac.in',
                         actor_name: actorName,
                         action,
                         table_name: table,

@@ -132,7 +132,7 @@ const DOMAINS = [
 const STATS = [
   { value: 120, suffix: "", label: "Annual Student Intake", meta: "EXPANDED 2024–25" },
   { value: 480, suffix: "+", label: "Total Active Students", meta: "ALL COHORTS" },
-  { value: 24, suffix: "+", label: "Faculty & Lab Researchers", meta: "AI & DS DEPT" },
+  { value: 15, suffix: "+", label: "Faculty & Lab Researchers", meta: "AI & DS DEPT" },
 ];
 
 export default function AboutOverviewPage() {

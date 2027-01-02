@@ -45,7 +45,7 @@ function buildContentSecurityPolicy(): string {
     "worker-src 'self' blob:",
     "manifest-src 'self'",
     "media-src 'self' blob: https://*.supabase.co https://*.supabase.in",
-    `connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.supabase.in wss://*.supabase.in https://vitals.vercel-insights.com https://va.vercel-scripts.com https://challenges.cloudflare.com${isDev ? " ws: wss: http: https:" : ""}`,
+    `connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.supabase.in wss://*.supabase.in https://www.googleapis.com https://vitals.vercel-insights.com https://va.vercel-scripts.com https://challenges.cloudflare.com${isDev ? " ws: wss: http: https:" : ""}`,
     "frame-src 'self' https://challenges.cloudflare.com",
     "object-src 'none'",
     "base-uri 'self'",

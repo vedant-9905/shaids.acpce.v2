@@ -291,7 +291,7 @@ export default function CollapsingHeroSection() {
                   FACULTY &amp; RESEARCHERS
                 </span>
                 <span className="text-xl sm:text-2xl font-bold tracking-tight text-white font-sans">
-                  24+ STAFF
+                  15+ STAFF
                 </span>
               </div>
             </div>
@@ -699,7 +699,7 @@ export default function CollapsingHeroSection() {
                   FACULTY & RESEARCHERS
                 </span>
                 <span className="text-xl md:text-2xl font-bold tracking-tight text-white font-sans">
-                  24+ STAFF
+                  15+ STAFF
                 </span>
               </div>
             </div>
