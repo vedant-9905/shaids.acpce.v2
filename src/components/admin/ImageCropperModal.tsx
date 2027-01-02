@@ -125,7 +125,7 @@ function ImageCropperDialog({
     const img = new window.Image();
     img.onload = () => {
       if (!active) return;
-      const maxSide = 1200;
+      const maxSide = 1600;
       const scale = Math.min(1, maxSide / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
       const w = Math.max(1, Math.round((img.naturalWidth || 1) * scale));
       const h = Math.max(1, Math.round((img.naturalHeight || 1) * scale));
@@ -151,7 +151,7 @@ function ImageCropperDialog({
     [isPortrait, removeBg, processedPreviewUrl, previewUrl]
   );
 
-  const MAX_OUTPUT_DIMENSION = isPortrait ? 1200 : 1280;
+  const MAX_OUTPUT_DIMENSION = isPortrait ? 1600 : 2048;
   const outputWidth =
     aspectRatio >= 1 ? MAX_OUTPUT_DIMENSION : Math.round(MAX_OUTPUT_DIMENSION * aspectRatio);
   const outputHeight =
@@ -230,14 +230,14 @@ function ImageCropperDialog({
           canvas.toBlob((result) => resolve(result), mime, quality);
         });
 
-      let blob = await exportBlob("image/webp", isPortrait ? 0.8 : 0.78);
+      let blob = await exportBlob("image/webp", 0.92);
       let outMime = "image/webp";
       if (!blob || blob.type !== "image/webp") {
         if (isPortrait) {
           blob = await exportBlob("image/png");
           outMime = "image/png";
         } else {
-          blob = await exportBlob("image/jpeg", 0.8);
+          blob = await exportBlob("image/jpeg", 0.92);
           outMime = "image/jpeg";
         }
       }

@@ -72,8 +72,8 @@ const LEADERSHIP_MESSAGES: LeadershipMessage[] = [
     name: "Vedant Mahamunkar",
     role: "TECHNICAL SECRETARY, SHAIDS",
     title: "SHAIDS Technical Secretary's Message",
-    photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80",
-    objectPosition: "50% 20%",
+    photo: "/images/vedant-cutout.webp",
+    objectPosition: "50% 22%",
     leadQuote:
       "As Technical Secretary of SHAIDS, my goal has been to bridge classroom learning with real-world engineering—through hands-on technical workshops, coding initiatives, and building digital platforms that empower every student in the AI & DS department.",
   },

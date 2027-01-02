@@ -73,9 +73,9 @@ export function generateUUID(): string {
 export const MAX_DIRECT_UPLOAD_BYTES = 10 * 1024 * 1024;
 export const MAX_WORKER_UPLOAD_BYTES = 25 * 1024 * 1024;
 export const MAX_BROCHURE_BYTES = 15 * 1024 * 1024;
-export const MAX_IMAGE_DIMENSION = 1280;
+export const MAX_IMAGE_DIMENSION = 2400;
 export const MAX_SOURCE_PIXELS = 100_000_000; // Decompression-bomb guard (100 MP max decoded raster)
-const BYPASS_COMPRESSION_BYTES = 40 * 1024;
+const BYPASS_COMPRESSION_BYTES = 200 * 1024;
 
 export const ALLOWED_IMAGE_MIME_TO_EXT: Record<string, string> = {
     'image/jpeg': 'jpg',
@@ -119,7 +119,7 @@ async function convertHeicToJpeg(file: File): Promise<File> {
     const converted = await heic2any({
         blob: file,
         toType: 'image/jpeg',
-        quality: 0.9,
+        quality: 0.95,
     });
     const jpegBlob = Array.isArray(converted) ? converted[0] : converted;
     if (!jpegBlob || jpegBlob.size === 0) {
@@ -290,10 +290,10 @@ async function compressImageOnMainThread(file: File): Promise<File> {
                 canvas.toBlob((blob) => resolve(blob), mime, quality);
             });
 
-        let outBlob = await toBlobWithMime('image/webp', 0.76);
+        let outBlob = await toBlobWithMime('image/webp', 0.92);
         let outMime = 'image/webp';
         if (!outBlob || outBlob.type !== 'image/webp') {
-            outBlob = await toBlobWithMime('image/jpeg', 0.78);
+            outBlob = await toBlobWithMime('image/jpeg', 0.92);
             outMime = 'image/jpeg';
         }
 
@@ -311,7 +311,7 @@ async function compressImageOnMainThread(file: File): Promise<File> {
 
 /**
  * Validates and compresses raster images (Web Worker + OffscreenCanvas with main-thread fallback).
- * Preserves GIF animation, bypasses files <= 80 KB, and never returns a blob larger than input.
+ * Preserves GIF animation, bypasses files <= 200 KB, and never returns a blob larger than input.
  */
 export async function compressImageFile(file: File): Promise<File> {
     const check = validateUploadImageFile(file, MAX_WORKER_UPLOAD_BYTES);
