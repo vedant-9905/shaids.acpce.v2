@@ -1,3 +1,4 @@
+import { parseHeroCarousel } from "@/lib/content-types";
 import {
   appendAuditLog,
   checkDistributedRateLimit,
@@ -55,7 +56,7 @@ async function collectReferencedStorageKeys(): Promise<Set<string>> {
     adminClient.from("highlights").select("image, gallery"),
     adminClient.from("fest_sub_events").select("image, event_gallery"),
     adminClient.from("fest_galleries").select("gallery"),
-    adminClient.from("home_config").select("image_events, image_team, image_resources, image_staff"),
+    adminClient.from("home_config").select("image_events, image_team, image_resources, image_staff, about_text"),
   ];
 
   const results = await Promise.all(queries);
@@ -66,8 +67,14 @@ async function collectReferencedStorageKeys(): Promise<Set<string>> {
       );
     }
     for (const row of res.data as Array<Record<string, unknown>>) {
-      for (const value of Object.values(row)) {
-        collectKeysFromValue(value, keys);
+      for (const [col, value] of Object.entries(row)) {
+        if (col === "about_text" && typeof value === "string") {
+          for (const slide of parseHeroCarousel(value)) {
+            collectKeysFromValue(slide.image_url, keys);
+          }
+        } else {
+          collectKeysFromValue(value, keys);
+        }
       }
     }
   }

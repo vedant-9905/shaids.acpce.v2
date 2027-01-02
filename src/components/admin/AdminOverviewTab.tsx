@@ -7,6 +7,7 @@ import { useContent, type HomeConfig } from "@/context/content-context";
 import { validateOptionalUrl } from "@/lib/utils";
 import { CropImageField } from "./AdminMediaFields";
 import AdminHeroNewsManager from "./AdminHeroNewsManager";
+import AdminHeroCarouselManager from "./AdminHeroCarouselManager";
 
 export default function AdminOverviewTab() {
   const { events, team, staff, resources, homeConfig, updateHomeConfig } = useContent();
@@ -39,6 +40,7 @@ export default function AdminOverviewTab() {
     await updateHomeConfig({
       ...localHomeConfig,
       announcement_text: homeConfig.announcement_text,
+      about_text: homeConfig.about_text,
     });
     setFormState(null);
   };
@@ -73,6 +75,9 @@ export default function AdminOverviewTab() {
 
       {/* Hero News & Live Updates Manager */}
       <AdminHeroNewsManager />
+
+      {/* Collapsing Hero Carousel Morphing Photos Manager */}
+      <AdminHeroCarouselManager />
 
       {/* Home Page Photo & Config Manager */}
       <form

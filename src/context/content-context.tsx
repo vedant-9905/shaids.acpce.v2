@@ -35,6 +35,7 @@ import {
     mapStaffRow,
     mapTeamRow,
     mapTopperRow,
+    parseHeroCarousel,
     sortAscendingByOrder,
     type AcademicYear,
     type ContentSnapshot,
@@ -1740,8 +1741,20 @@ export function ContentProvider({
                 }
                 await supabase.from('home_config').delete().eq('id', 'main');
                 await cleanupRemovedMedia(
-                    [oldConfig.image_events, oldConfig.image_team, oldConfig.image_resources, oldConfig.image_staff],
-                    [payload.image_events, payload.image_team, payload.image_resources, payload.image_staff]
+                    [
+                        oldConfig.image_events,
+                        oldConfig.image_team,
+                        oldConfig.image_resources,
+                        oldConfig.image_staff,
+                        ...parseHeroCarousel(oldConfig.about_text).map((s) => s.image_url),
+                    ],
+                    [
+                        payload.image_events,
+                        payload.image_team,
+                        payload.image_resources,
+                        payload.image_staff,
+                        ...parseHeroCarousel(payload.about_text).map((s) => s.image_url),
+                    ]
                 );
                 toast.success('Homepage details updated!');
                 await finalizeMutation('home_config', 'UPDATE', 'Updated homepage configuration', 'default');

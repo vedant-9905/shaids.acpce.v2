@@ -265,6 +265,100 @@ export function parseHeroNews(raw?: string | null): HeroNewsItem[] {
   ];
 }
 
+export interface HeroCarouselSlide {
+  id: string;
+  tag: string;
+  title: string;
+  subtitle: string;
+  image_url?: string;
+  gradient: string;
+  accentColor: string;
+  active?: boolean;
+}
+
+export const DEFAULT_HERO_CAROUSEL: HeroCarouselSlide[] = [
+  {
+    id: "hero-slide-1",
+    tag: "01 // COMMITTEE MOMENTS",
+    title: "Core Committee Hackathon Night ⚡",
+    subtitle: "High energy, caffeine & late-night code deployment",
+    gradient: "from-[#051c3d] via-[#09356d] to-[#0b4b9b]",
+    accentColor: "#0e76ff",
+    active: true,
+  },
+  {
+    id: "hero-slide-2",
+    tag: "02 // TEAM SHAIDS 2026",
+    title: "Vectors Tech Fest Crew 🎉",
+    subtitle: "The visionaries & organizers behind Vectors 2026",
+    gradient: "from-[#082247] via-[#0c4080] to-[#125ebf]",
+    accentColor: "#00f0ff",
+    active: true,
+  },
+  {
+    id: "hero-slide-3",
+    tag: "03 // BEYOND THE LAB",
+    title: "AI Dept Outings & Celebrations 🍕",
+    subtitle: "Work hard, party harder — the SHAIDS student family",
+    gradient: "from-[#041630] via-[#072d5c] to-[#0a468c]",
+    accentColor: "#3b82f6",
+    active: true,
+  },
+  {
+    id: "hero-slide-4",
+    tag: "04 // BEHIND THE CODE",
+    title: "Interactive Workshops & Mentorship 🚀",
+    subtitle: "Connecting peers, alumni & industry leaders",
+    gradient: "from-[#061e42] via-[#0b3c78] to-[#1055ab]",
+    accentColor: "#60a5fa",
+    active: true,
+  },
+];
+
+export function serializeHeroCarousel(items: HeroCarouselSlide[]): string {
+  return JSON.stringify(items);
+}
+
+/**
+ * Parses `home_config.about_text` as a JSON array of hero carousel slides so no
+ * SQL migration is required. Falls back to `DEFAULT_HERO_CAROUSEL` for empty or
+ * legacy plain-text values.
+ */
+export function parseHeroCarousel(raw: string | null | undefined): HeroCarouselSlide[] {
+  const trimmed = typeof raw === "string" ? raw.trim() : "";
+  if (!trimmed || !trimmed.startsWith("[")) {
+    return DEFAULT_HERO_CAROUSEL;
+  }
+
+  try {
+    const parsed = JSON.parse(trimmed);
+    if (!Array.isArray(parsed)) return DEFAULT_HERO_CAROUSEL;
+    const items: HeroCarouselSlide[] = [];
+    for (let i = 0; i < parsed.length; i++) {
+      const entry = parsed[i];
+      if (!entry || typeof entry !== "object") continue;
+      const rec = entry as Record<string, unknown>;
+      const title = asString(rec.title).trim();
+      const imageUrl = asOptionalString(rec.image_url);
+      if (!title && !imageUrl) continue;
+      const fallback = DEFAULT_HERO_CAROUSEL[i % DEFAULT_HERO_CAROUSEL.length];
+      items.push({
+        id: asString(rec.id).trim() || `hero-slide-${i + 1}`,
+        tag: asString(rec.tag).trim() || `0${i + 1} // SHAIDS`,
+        title,
+        subtitle: asString(rec.subtitle).trim(),
+        image_url: imageUrl,
+        gradient: asString(rec.gradient).trim() || fallback.gradient,
+        accentColor: asString(rec.accentColor).trim() || fallback.accentColor,
+        active: rec.active !== false,
+      });
+    }
+    return items.length > 0 ? items : DEFAULT_HERO_CAROUSEL;
+  } catch {
+    return DEFAULT_HERO_CAROUSEL;
+  }
+}
+
 export interface HomeConfig {
   hero_headline: string;
   hero_subtitle: string;
@@ -297,8 +391,7 @@ export const DEFAULT_HOME_CONFIG: HomeConfig = {
   hero_subtitle:
     "The official student community of Department of Artificial Intelligence & Data Science at ACPCE. We are the bridge between academic theory and the cutting-edge reality of AI & Data Science.",
   announcement_text: serializeHeroNews(DEFAULT_HERO_NEWS),
-  about_text:
-    "SHAIDS (Student Hub for Artificial Intelligence & Data Science) is dedicated to fostering innovation, technical growth, and collaborative learning across all batches.",
+  about_text: serializeHeroCarousel(DEFAULT_HERO_CAROUSEL),
   stat_members: "480+",
   stat_events: "24+",
   stat_workshops: "16+",
