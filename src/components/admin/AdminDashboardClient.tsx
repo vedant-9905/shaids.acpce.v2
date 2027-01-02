@@ -17,6 +17,9 @@ function AdminTabFallback() {
   );
 }
 
+const AdminAnalyticsTab = dynamic(() => import("./AdminAnalyticsTab"), {
+  loading: AdminTabFallback,
+});
 const AdminEventsTab = dynamic(() => import("./AdminEventsTab"), { loading: AdminTabFallback });
 const AdminFestsTab = dynamic(() => import("./AdminFestsTab"), { loading: AdminTabFallback });
 const AdminAchievementsTab = dynamic(() => import("./AdminAchievementsTab"), {
@@ -40,6 +43,7 @@ const AdminAuditStorageTab = dynamic(() => import("./AdminAuditStorageTab"), {
 
 type AdminTab =
   | "overview"
+  | "analytics"
   | "events"
   | "fests"
   | "achievements"
@@ -77,6 +81,7 @@ function AdminDashboardInner() {
 
   const validTabs: AdminTab[] = [
     "overview",
+    "analytics",
     "events",
     "fests",
     "achievements",
@@ -101,6 +106,7 @@ function AdminDashboardInner() {
 
   const tabs: Array<{ id: AdminTab; label: string }> = [
     { id: "overview", label: "OVERVIEW, NEWS & GALLERY" },
+    { id: "analytics", label: "ANALYTICS & HEALTH" },
     { id: "events", label: `EVENTS (${events.length})` },
     { id: "fests", label: `FESTS & SUB-EVENTS (${festSubEvents.length})` },
     { id: "achievements", label: `ACHIEVEMENTS & PROJECTS (${achievementsCount})` },
@@ -183,6 +189,7 @@ function AdminDashboardInner() {
       ) : (
         <div className="admin-scope">
           {activeTab === "overview" && <AdminOverviewTab />}
+          {activeTab === "analytics" && <AdminAnalyticsTab />}
           {activeTab === "events" && <AdminEventsTab />}
           {activeTab === "fests" && <AdminFestsTab />}
           {activeTab === "achievements" && <AdminAchievementsTab />}

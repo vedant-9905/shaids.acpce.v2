@@ -50,7 +50,7 @@ const POLICY_GROUPS: PolicyGroup[] = [
       },
       {
         heading: "No Tracking or Advertising Cookies",
-        text: "Public visitors are not tracked with third-party analytics, advertising, behavioral, or cross-site tracking cookies. We do not sell, rent, or trade visitor or student information. Strictly necessary technical tokens or cookies are used only when an administrator visits /admin/login (Cloudflare Turnstile bot protection) or signs in (ephemeral admin auth session).",
+        text: "Public visitors are not tracked with third-party advertising, behavioral, or cross-site tracking cookies, and we never sell, rent, or trade visitor or student information. Strictly necessary technical tokens or cookies are used only when an administrator visits /admin/login (Cloudflare Turnstile bot protection) or signs in (ephemeral admin auth session). Aggregated public traffic and Core Web Vitals are measured via cookieless, first-party Vercel Web Analytics and Speed Insights (excluding /admin routes).",
       },
       {
         heading: "Local Cache, Live Sync & Controls",
@@ -99,8 +99,8 @@ const POLICY_GROUPS: PolicyGroup[] = [
         text: "Hosts public academic content, administrator authentication, uploaded media assets (shaids-assets), and WebSocket live-sync channels. Infrastructure-level processing is governed by Supabase's Privacy Policy.",
       },
       {
-        heading: "Vercel (Hosting & Edge Delivery)",
-        text: "Serves the application over HTTPS/TLS, caches public pages, and handles standard HTTP connection metadata (such as IP address and request logs) required for reliable delivery and security.",
+        heading: "Vercel (Hosting, Edge Delivery & Cookieless Analytics)",
+        text: "Serves the application over HTTPS/TLS, caches public pages, and handles standard HTTP connection metadata (such as IP address and request logs) required for reliable delivery and security. Also provides cookieless, first-party Web Analytics and Speed Insights using anonymized, ephemeral 24-hour request hashes to monitor aggregate traffic and page speed (excluding /admin routes).",
       },
       {
         heading: "Cloudflare Turnstile (Admin Login Only)",

@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import SmoothScroll from "@/components/SmoothScroll";
 import Footer from "@/components/Footer";
 import OverlayScrollbar from "@/components/OverlayScrollbar";
+import VercelTelemetry from "@/components/VercelTelemetry";
 import { ContentProvider } from "@/context/content-context";
 import { getCachedPublicContent } from "@/lib/server-content";
 import { Toaster } from "sonner";
@@ -155,6 +156,7 @@ export default async function RootLayout({
             offset={{ top: "max(16px, env(safe-area-inset-top))", right: "max(16px, env(safe-area-inset-right))" }}
             mobileOffset={{ top: "max(12px, env(safe-area-inset-top))", left: "12px", right: "12px" }}
           />
+          <VercelTelemetry />
         </ContentProvider>
       </body>
     </html>
