@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
@@ -62,7 +63,7 @@ export default function ProjectsClient() {
   };
 
   return (
-    <div className="pt-12 md:pt-16 pb-16 space-y-12">
+    <div className="pt-2 md:pt-4 pb-16 space-y-12">
       <div className="pb-10 md:pb-12 border-b border-dotted border-white/[0.16]">
         <Link
           href="/about/achievements"
@@ -173,21 +174,25 @@ export default function ProjectsClient() {
       )}
 
       {/* Detail Modal */}
-      {selectedProject && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={selectedProject.title}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedProject(null);
-          }}
-          className="fixed inset-0 z-[1050] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
-        >
+      {selectedProject &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            ref={modalRef}
-            tabIndex={-1}
-            className="card-frosted max-w-2xl w-full p-6 md:p-8 border border-white/15 has-pin has-pin--light bg-[#060b16] space-y-6 my-8 max-h-[90vh] overflow-y-auto"
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedProject.title}
+            data-lenis-prevent
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setSelectedProject(null);
+            }}
+            className="fixed inset-0 z-[2000] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
           >
+            <div
+              ref={modalRef}
+              tabIndex={-1}
+              data-lenis-prevent
+              className="card-frosted max-w-2xl w-full p-6 md:p-8 border border-white/15 has-pin has-pin--light bg-[#060b16] space-y-6 my-8 max-h-[88dvh] overflow-y-auto overscroll-contain modal-scroll focus:outline-none"
+            >
             <div className="flex items-start justify-between gap-4 border-b border-[#262626] pb-4">
               <div className="space-y-2">
                 <span className="mono-small bg-[#0e76ff]/20 text-[#0e76ff] border border-[#0e76ff]/30 px-2.5 py-0.5 text-[10px] font-bold inline-block">
@@ -294,8 +299,9 @@ export default function ProjectsClient() {
               </div>
             )}
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
 
       {lightboxState && (
         <ImageLightbox

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { Check, Copy, Share2, X } from "lucide-react";
 import { toast } from "sonner";
 import { useDialogBehavior } from "@/lib/use-dialog";
@@ -35,7 +36,7 @@ export default function ShareModal({
 
   useDialogBehavior(isOpen, onClose, containerRef);
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === "undefined") return null;
 
   const shareText = description ? `${title} — ${description}` : title;
   const encodedUrl = encodeURIComponent(url);
@@ -70,15 +71,16 @@ export default function ShareModal({
     }
   };
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Share Event Details"
+      data-lenis-prevent
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-[1050] bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+      className="fixed inset-0 z-[2000] bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
     >
       <div
         ref={containerRef}
@@ -166,6 +168,7 @@ export default function ShareModal({
           </button>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

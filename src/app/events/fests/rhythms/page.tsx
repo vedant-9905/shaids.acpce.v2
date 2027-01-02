@@ -16,16 +16,11 @@ export default function RhythmsFestPage() {
         festId: "rhythms",
         title: "RHYTHMS 2026",
         badge: "Annual Flagship Cultural Fest",
-        location: "Main Campus Open Amphitheater",
         participants: "1000+ Attendees",
         description:
           "The annual grand celebration of music, dance, theater, fashion runway, and artistic talent.",
-        subEventsHeading: "CULTURAL COMPETITIONS & WINNERS",
         emptySubEventsMessage:
           "No cultural performances currently registered for RHYTHMS 2026.",
-        galleryHeading: "RHYTHMS CULTURAL GALLERY",
-        accentTextClass: "text-rose-400",
-        accentBadgeClass: "bg-rose-500/20 text-rose-400 border-rose-500/30",
       }}
     />
   );

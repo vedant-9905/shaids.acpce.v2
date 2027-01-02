@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
 import { useDialogBehavior } from "@/lib/use-dialog";
 
@@ -57,7 +58,7 @@ export default function ImageLightbox({
     return () => document.removeEventListener("keydown", handleKeys);
   }, [isOpen, validImages.length]);
 
-  if (!isOpen || validImages.length === 0) return null;
+  if (!isOpen || validImages.length === 0 || typeof document === "undefined") return null;
 
   const currentIndex = ((index % validImages.length) + validImages.length) % validImages.length;
   const currentSrc = validImages[currentIndex];
@@ -72,17 +73,18 @@ export default function ImageLightbox({
     setZoom(1);
   };
 
-  return (
+  return createPortal(
     <div
       ref={containerRef}
       role="dialog"
       aria-modal="true"
       aria-label={title}
       tabIndex={-1}
+      data-lenis-prevent
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-[1100] bg-black/92 backdrop-blur-md flex flex-col justify-between pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:p-6"
+      className="fixed inset-0 z-[2100] bg-black/92 backdrop-blur-md flex flex-col justify-between pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] md:p-6"
     >
       {/* Top Toolbar */}
       <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-3">
@@ -209,6 +211,7 @@ export default function ImageLightbox({
           ))}
         </div>
       )}
-    </div>
+    </div>,
+    document.body
   );
 }

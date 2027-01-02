@@ -32,7 +32,7 @@ export default function NptelClient() {
   const facultyAchievers = yearNptel.filter((item) => Boolean(item.isFaculty));
 
   return (
-    <div className="pt-12 md:pt-16 pb-16 space-y-12">
+    <div className="pt-2 md:pt-4 pb-16 space-y-12">
       <div className="pb-10 md:pb-12 border-b border-dotted border-white/[0.16]">
         <Link
           href="/about/achievements"

@@ -1,8 +1,5 @@
 import "server-only";
 
-export const isTurnstileConfigured = (): boolean =>
-  Boolean(process.env.TURNSTILE_SECRET_KEY?.trim());
-
 export interface TurnstileResult {
   ok: boolean;
   skipped?: boolean;

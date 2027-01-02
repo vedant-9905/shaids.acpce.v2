@@ -22,6 +22,7 @@ const BOTTOM_DOME_STOPS =
 export default function AboutShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAchievementsRoute = pathname.startsWith("/about/achievements");
+  const isAchievementsSubpage = pathname.startsWith("/about/achievements/");
   const isOverviewRoute = pathname.startsWith("/about/overview") || pathname === "/about";
   const HeadingTag = isAchievementsRoute ? "p" : "h1";
 
@@ -159,8 +160,8 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
       )}
 
       <div className="relative z-10 w-full max-w-[1440px] mx-auto">
-        {/* Standardized /staff Top Editorial Heading Band */}
-        <header className="pb-12 md:pb-16 border-b border-dotted border-white/[0.16]">
+        {!isAchievementsSubpage && (
+          <header className="pb-12 md:pb-16 border-b border-dotted border-white/[0.16]">
           <HeadingTag className="font-sans font-normal tracking-[-0.04em] leading-[1.02] text-white text-[clamp(2.25rem,6.2vw,4.5rem)]">
             <TextReveal text="Department of" as="span" inline highlight={false} />{" "}
             <TextReveal
@@ -227,6 +228,7 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
           </nav>
           </CopyReveal>
         </header>
+        )}
 
         {children}
       </div>

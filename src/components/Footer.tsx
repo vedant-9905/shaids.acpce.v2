@@ -15,10 +15,18 @@ export default function Footer() {
   const prefersReducedMotion = useReducedMotion();
 
   const scrollToTop = useCallback(() => {
-    window.scrollTo({
-      top: 0,
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
+    if (typeof window === "undefined") return;
+    const prefersNative =
+      prefersReducedMotion || window.matchMedia("(pointer: coarse)").matches;
+    if (prefersNative) {
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+      return;
+    }
+    window.dispatchEvent(new Event("shaids-scroll-top"));
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }, [prefersReducedMotion]);
 
   return (

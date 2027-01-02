@@ -27,14 +27,9 @@ export interface FestDetailConfig {
   festId: "vectors" | "kurukshetra" | "rhythms";
   title: string;
   badge: string;
-  location: string;
   participants: string;
   description: string;
-  subEventsHeading: string;
   emptySubEventsMessage: string;
-  galleryHeading: string;
-  accentTextClass: string;
-  accentBadgeClass: string;
 }
 
 const CLOSING_LINE_BY_FEST = {
@@ -113,10 +108,8 @@ const FEST_THEMES = {
     railBorder: "border-[#06241b]/[0.07]",
     headingHover: "group-hover:text-[#a7f3d0]",
     accentBg: "#059669",
-    btnHover: "group-hover/btn:bg-[#059669]",
     iconHover: "hover:bg-[#059669]",
     ring: "focus-visible:ring-[#10b981]",
-    metaAccent: "text-[#6ee7b7]",
     bodyText: "text-[#ecfdf5]/88",
     metaText: "text-[#d1fae5]/85",
     cardBg: "bg-[#022c22]/55",
@@ -143,10 +136,8 @@ const FEST_THEMES = {
     railBorder: "border-[#2d1203]/[0.07]",
     headingHover: "group-hover:text-[#fde68a]",
     accentBg: "#d97706",
-    btnHover: "group-hover/btn:bg-[#d97706]",
     iconHover: "hover:bg-[#d97706]",
     ring: "focus-visible:ring-[#f59e0b]",
-    metaAccent: "text-[#fcd34d]",
     bodyText: "text-[#fffbeb]/88",
     metaText: "text-[#fef3c7]/85",
     cardBg: "bg-[#451a03]/55",
@@ -173,10 +164,8 @@ const FEST_THEMES = {
     railBorder: "border-[#320613]/[0.07]",
     headingHover: "group-hover:text-[#fecdd3]",
     accentBg: "#e11d48",
-    btnHover: "group-hover/btn:bg-[#e11d48]",
     iconHover: "hover:bg-[#e11d48]",
     ring: "focus-visible:ring-[#e11d48]",
-    metaAccent: "text-[#fda4af]",
     bodyText: "text-[#fff1f2]/88",
     metaText: "text-[#ffe4e6]/85",
     cardBg: "bg-[#4c0519]/55",

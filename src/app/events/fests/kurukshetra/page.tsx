@@ -16,16 +16,11 @@ export default function KurukshetraFestPage() {
         festId: "kurukshetra",
         title: "KURUKSHETRA 2026",
         badge: "Annual Flagship Sports Fest",
-        location: "College Sports Ground & Turf",
         participants: "400+ Athletes",
         description:
           "The ultimate battleground of athletic spirit, team strategy, box cricket leagues, and competitive e-sports arenas.",
-        subEventsHeading: "SPORTS EVENTS & TOURNAMENT WINNERS",
         emptySubEventsMessage:
           "No sports tournaments currently registered for KURUKSHETRA 2026.",
-        galleryHeading: "KURUKSHETRA SPORTS GALLERY",
-        accentTextClass: "text-amber-400",
-        accentBadgeClass: "bg-amber-500/20 text-amber-400 border-amber-500/30",
       }}
     />
   );

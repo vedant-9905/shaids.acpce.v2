@@ -79,7 +79,9 @@ export default function Header() {
     window.addEventListener("resize", onScrollOrResize, { passive: true });
     window.addEventListener("shaids-theme-change", onScrollOrResize);
     handleCheckTheme(); // Initial check on load
+    const initRaf = window.requestAnimationFrame(handleCheckTheme);
     return () => {
+      window.cancelAnimationFrame(initRaf);
       window.removeEventListener("scroll", onScrollOrResize);
       window.removeEventListener("resize", onScrollOrResize);
       window.removeEventListener("shaids-theme-change", onScrollOrResize);
@@ -309,6 +311,7 @@ export default function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
+          data-lenis-prevent
           onClick={(e) => {
             if (e.target === e.currentTarget) setMobileOpenPath(null);
           }}

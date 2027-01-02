@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
 export default function SmoothScroll({
@@ -8,6 +9,10 @@ export default function SmoothScroll({
 }: {
   children: React.ReactNode;
 }) {
+  const pathname = usePathname();
+  const lenisRef = useRef<Lenis | null>(null);
+  const isFirstRouteRef = useRef(true);
+
   useEffect(() => {
     if (typeof window === "undefined") {
       return;
@@ -27,6 +32,7 @@ export default function SmoothScroll({
       wheelMultiplier: 1.21,
       touchMultiplier: 1.55,
     });
+    lenisRef.current = lenis;
 
     let rafId: number | null = null;
 
@@ -56,15 +62,57 @@ export default function SmoothScroll({
       }
     };
 
+    const handleScrollTopEvent = () => {
+      lenis.scrollTo(0, { duration: 0.7 });
+    };
+
     startRaf();
     document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("shaids-scroll-top", handleScrollTopEvent);
 
     return () => {
       stopRaf();
       document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("shaids-scroll-top", handleScrollTopEvent);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
+
+  // Reset both Lenis virtual scroll and native scroll cleanly to top on every route change
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (isFirstRouteRef.current) {
+      isFirstRouteRef.current = false;
+      return;
+    }
+
+    const hash = window.location.hash;
+    if (hash) {
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (target) {
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(target, { immediate: true });
+        } else {
+          target.scrollIntoView({ behavior: "auto" });
+        }
+        window.dispatchEvent(new Event("shaids-theme-change"));
+        return;
+      }
+    }
+
+    const resetToTop = () => {
+      lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      window.dispatchEvent(new Event("shaids-theme-change"));
+    };
+
+    resetToTop();
+    const rafId = window.requestAnimationFrame(resetToTop);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [pathname]);
 
   return <>{children}</>;
 }
