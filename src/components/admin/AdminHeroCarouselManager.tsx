@@ -68,7 +68,20 @@ export default function AdminHeroCarouselManager() {
   };
 
   const removeItem = (id: string) => {
-    setDraftItems((prev) => (prev ?? savedItems).filter((item) => item.id !== id));
+    const current = draftItems ?? savedItems;
+    if (current.length <= 4) {
+      toast.info("Keep at least 4 hero carousel slides.");
+      return;
+    }
+    setDraftItems(current.filter((item) => item.id !== id));
+  };
+
+  const toggleItemActive = (id: string, currentlyHidden: boolean) => {
+    if (!currentlyHidden && activeItems.length <= 4) {
+      toast.info("Keep at least 4 live slides visible on the hero carousel.");
+      return;
+    }
+    updateItem(id, { active: currentlyHidden });
   };
 
   const moveItem = (index: number, direction: -1 | 1) => {
@@ -97,8 +110,13 @@ export default function AdminHeroCarouselManager() {
       };
     });
 
-    if (cleaned.length === 0) {
-      toast.error("Keep at least one carousel slide before saving.");
+    if (cleaned.length < 4) {
+      toast.error("Keep at least 4 hero carousel slides before saving.");
+      return;
+    }
+
+    if (cleaned.filter((item) => item.active !== false).length < 4) {
+      toast.error("Keep at least 4 live slides visible on the hero carousel.");
       return;
     }
 
@@ -143,8 +161,9 @@ export default function AdminHeroCarouselManager() {
             )}
           </div>
           <p className="text-[12px] font-mono text-[#9aa9bc] mt-1">
-            Manage the morphing 4:3 photo slides inside the center collapsing hero card (
-            {activeItems.length} visible of {items.length}). Stored in home_config.
+            Manage morphing 4:3 hero photos and taglines — minimum 4 live slides required, add as
+            many as you like ({activeItems.length} visible of {items.length}). Stored in
+            home_config.
           </p>
         </div>
 
@@ -302,9 +321,17 @@ export default function AdminHeroCarouselManager() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => updateItem(item.id, { active: isHidden })}
+                    onClick={() => toggleItemActive(item.id, isHidden)}
+                    disabled={!isHidden && activeItems.length <= 4}
+                    title={
+                      !isHidden && activeItems.length <= 4
+                        ? "Minimum 4 live slides required"
+                        : isHidden
+                          ? "Show slide on hero"
+                          : "Hide slide from hero"
+                    }
                     aria-label={isHidden ? "Show slide" : "Hide slide"}
-                    className={`px-2.5 py-1.5 border inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                    className={`px-2.5 py-1.5 border inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors ${
                       isHidden
                         ? "border-amber-500/40 bg-amber-500/10 text-amber-300"
                         : "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
@@ -322,9 +349,15 @@ export default function AdminHeroCarouselManager() {
                   </button>
                   <button
                     type="button"
+                    disabled={items.length <= 4}
+                    title={
+                      items.length <= 4
+                        ? "Minimum 4 slides required"
+                        : `Delete slide ${idx + 1}`
+                    }
                     onClick={() => removeItem(item.id)}
                     aria-label={`Delete slide ${idx + 1}`}
-                    className="p-1.5 border border-red-500/35 bg-red-500/10 text-red-400 hover:bg-red-500/20 cursor-pointer"
+                    className="p-1.5 border border-red-500/35 bg-red-500/10 text-red-400 hover:bg-red-500/20 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
