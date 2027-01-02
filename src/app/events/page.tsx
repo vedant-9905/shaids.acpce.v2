@@ -422,81 +422,60 @@ export default function EventsPage() {
                     const Icon = fest.icon;
                     return (
                       <CopyReveal as="div" delay={idx * 0.06} key={fest.title}>
-                        <article className="relative group bg-white/[0.06] backdrop-blur-[10px] border-t border-dotted border-white/25 overflow-hidden flex flex-col">
-                          <Link
-                            href={fest.href}
-                            aria-label={`Explore ${fest.title}`}
-                            className={`relative w-full h-[108px] overflow-hidden flex flex-col justify-between p-4 focus-visible:outline-none focus-visible:ring-2 ${fest.ringClass}`}
-                            style={{ background: fest.gradient }}
-                          >
-                            <div
-                              aria-hidden="true"
-                              className="pointer-events-none absolute inset-0 z-0"
-                              style={{
-                                backgroundImage:
-                                  "linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)",
-                                backgroundSize: "16% 32%",
-                              }}
-                            />
-                            <span
-                              aria-hidden="true"
-                              className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] z-20"
-                              style={{ backgroundColor: fest.pinColor }}
-                            />
-                            <div className="relative z-10 flex items-center justify-between">
-                              <span
-                                className={`font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] ${fest.metaClass}`}
-                              >
-                                {fest.index} · {fest.subtitle}
-                              </span>
-                              <Icon
-                                className={`w-4 h-4 ${fest.metaClass} group-hover:scale-105 transition-transform`}
-                                aria-hidden="true"
-                              />
-                            </div>
-                            <span className="relative z-10 font-sans text-[24px] font-normal tracking-[-0.035em] leading-none text-white">
-                              {fest.title.replace(" 2026", "")}
-                            </span>
-                          </Link>
+                        <Link
+                          href={fest.href}
+                          aria-label={`Explore ${fest.title}`}
+                          className={`relative group min-h-[168px] p-5 overflow-hidden flex flex-col justify-between gap-6 focus-visible:outline-none focus-visible:ring-2 ${fest.ringClass}`}
+                          style={{ background: fest.gradient }}
+                        >
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 z-0"
+                            style={{
+                              backgroundImage: [
+                                "linear-gradient(180deg, rgba(0,0,0,0) 32%, rgba(0,0,0,0.34) 100%)",
+                                "linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px)",
+                                "linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)",
+                              ].join(", "),
+                              backgroundSize: "100% 100%, 16% 24%, 16% 24%",
+                            }}
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] z-20"
+                            style={{ backgroundColor: fest.pinColor }}
+                          />
 
-                          <div className="p-4 flex items-end justify-between gap-4">
+                          <div className="relative z-10 flex items-center justify-between gap-3">
+                            <span
+                              className={`font-mono text-[10.5px] font-semibold uppercase tracking-[1.2px] ${fest.metaClass}`}
+                            >
+                              {fest.index} · {fest.subtitle}
+                            </span>
+                            <Icon
+                              className={`w-4 h-4 ${fest.metaClass} group-hover:scale-110 transition-transform shrink-0`}
+                              aria-hidden="true"
+                            />
+                          </div>
+
+                          <div className="relative z-10 flex items-end justify-between gap-4">
                             <div className="min-w-0">
-                              <Link
-                                href={fest.href}
-                                className="block focus-visible:outline-none focus-visible:underline"
-                              >
-                                <h3
-                                  className={`font-sans text-[17px] font-medium tracking-[-0.02em] leading-snug text-white ${fest.titleHoverClass} transition-colors`}
-                                >
-                                  {fest.title}
-                                </h3>
-                              </Link>
-                              <p className="mt-1 text-[13px] text-[#eaf0f6]/88 leading-snug">
+                              <h3 className="font-sans text-[23px] font-medium tracking-[-0.03em] leading-none text-white">
+                                {fest.title}
+                              </h3>
+                              <p className="mt-2 text-[13px] text-white/92 leading-snug">
                                 {fest.desc}
                               </p>
                             </div>
 
-                            <Link
-                              href={fest.href}
-                              aria-label={`Open ${fest.title}`}
-                              className={`ui-button primary allow-parent-hover shrink-0 focus-visible:outline-none focus-visible:ring-2 ${fest.ringClass}`}
+                            <span
+                              aria-hidden="true"
+                              className="w-[34px] h-[34px] bg-white text-[#0a1426] flex items-center justify-center shrink-0 overflow-hidden transition-transform duration-300 group-hover:scale-105"
                             >
-                              <div
-                                className="icon btn-accent shrink-0"
-                                style={{ backgroundColor: fest.accentBg }}
-                              >
-                                <div className="btn-icon-roll">
-                                  <span>
-                                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                                  </span>
-                                  <span>
-                                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                                  </span>
-                                </div>
-                              </div>
-                            </Link>
+                              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                            </span>
                           </div>
-                        </article>
+                        </Link>
                       </CopyReveal>
                     );
                   })}
