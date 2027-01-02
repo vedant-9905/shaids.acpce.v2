@@ -1,11 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Activity, HardDrive, RefreshCw, Trash2 } from "lucide-react";
+import { HardDrive, RefreshCw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import AdminMfaCard from "./AdminMfaCard";
 import { useAdminAuth } from "./AdminShell";
+import { AdminActionButton, AdminSectionHeader } from "./AdminUi";
 
 interface AuditLogRow {
   id: string;
@@ -162,18 +163,19 @@ export default function AdminAuditStorageTab() {
 
       {/* Audit Log Stream */}
       <section className="space-y-4">
-        <div className="flex flex-wrap justify-between items-center gap-4">
-          <div className="mono-small text-[#0e76ff] font-bold flex items-center gap-2">
-            <Activity className="w-4 h-4" /> RECENT CONTENT &amp; ADMIN AUDIT LOGS ({logs.length})
-          </div>
-          <button
-            type="button"
-            onClick={() => void fetchLogs()}
-            className="px-3 py-1.5 border border-[#262626] bg-[#080d1a] text-[#a3a3a3] hover:text-white font-mono text-xs inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <RefreshCw className="w-3.5 h-3.5" /> REFRESH
-          </button>
-        </div>
+        <AdminSectionHeader
+          title="Content & Admin Audit Logs"
+          count={logs.length}
+          description="Recent admin mutations and account activity recorded in audit_logs."
+          actions={
+            <AdminActionButton
+              label="REFRESH"
+              variant="secondary"
+              icon={<RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />}
+              onClick={() => void fetchLogs()}
+            />
+          }
+        />
 
         {loadingLogs ? (
           <div className="card-frosted p-6 border border-white/10 font-mono text-xs text-[#a3a3a3]">
@@ -213,38 +215,37 @@ export default function AdminAuditStorageTab() {
 
       {/* Superadmin Storage Orphan Sweeper */}
       {role === "superadmin" && (
-        <section className="card-frosted p-6 border border-white/10 space-y-4">
-          <div className="flex flex-wrap justify-between items-center gap-4">
-            <div>
-              <div className="mono-small text-[#0e76ff] font-bold flex items-center gap-2">
-                <HardDrive className="w-4 h-4" /> STORAGE ORPHAN AUDITOR (SHAIDS-ASSETS)
-              </div>
-              <p className="text-xs font-mono text-[#a3a3a3] mt-1">
-                Scans uploads/ &amp; brochures/ older than 24h not referenced by any table.
-              </p>
-            </div>
-            <div className="flex items-center gap-2 font-mono text-xs">
-              <button
-                type="button"
-                disabled={scanning}
-                onClick={() => void handleScanOrphans()}
-                className="px-4 py-2 border border-[#0e76ff]/40 bg-[#080d1a] text-[#0e76ff] hover:bg-[#0e76ff] hover:text-white font-bold cursor-pointer disabled:opacity-50"
-              >
-                {scanning ? "SCANNING..." : "DRY-RUN SCAN"}
-              </button>
-              {orphans.length > 0 && (
-                <button
-                  type="button"
-                  disabled={cleaning}
-                  onClick={() => void handleCleanOrphans()}
-                  className="px-4 py-2 bg-red-600 hover:bg-red-500 text-white font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                  {cleaning ? "REMOVING..." : `PURGE ${orphans.length} ORPHANS`}
-                </button>
-              )}
-            </div>
-          </div>
+        <section className="admin-panel p-6 md:p-8 space-y-5">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+          />
+          <AdminSectionHeader
+            title="Storage Orphan Auditor"
+            description="Scans shaids-assets uploads/ & brochures/ older than 24h not referenced by any table."
+            actions={
+              <>
+                <AdminActionButton
+                  label={scanning ? "SCANNING..." : "DRY-RUN SCAN"}
+                  variant="secondary"
+                  disabled={scanning}
+                  icon={<HardDrive className="w-3.5 h-3.5" aria-hidden="true" />}
+                  onClick={() => void handleScanOrphans()}
+                />
+                {orphans.length > 0 && (
+                  <button
+                    type="button"
+                    disabled={cleaning}
+                    onClick={() => void handleCleanOrphans()}
+                    className="px-4 py-2 h-[34px] bg-red-600 hover:bg-red-500 text-white font-mono text-[11px] uppercase tracking-[1.1px] font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    {cleaning ? "REMOVING..." : `PURGE ${orphans.length} ORPHANS`}
+                  </button>
+                )}
+              </>
+            }
+          />
 
           {scanMeta && (
             <div className="text-xs font-mono text-[#a3a3a3] border-t border-[#262626] pt-3">
@@ -257,7 +258,10 @@ export default function AdminAuditStorageTab() {
           )}
 
           {orphans.length > 0 && (
-            <ul className="space-y-1.5 max-h-60 overflow-y-auto font-mono text-[11px] text-[#a3a3a3] bg-[#02040a] border border-[#262626] p-3">
+            <ul
+              data-lenis-prevent
+              className="space-y-1.5 max-h-60 overflow-y-auto overscroll-contain modal-scroll font-mono text-[11px] text-[#9aa9bc] bg-[#020612]/90 border border-white/[0.14] p-3"
+            >
               {orphans.map((o) => (
                 <li key={o.path} className="flex justify-between gap-4">
                   <span className="truncate text-white">{o.path}</span>

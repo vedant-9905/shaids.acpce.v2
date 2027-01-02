@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Download, Plus } from "lucide-react";
 import FilterStrip from "@/components/FilterStrip";
@@ -11,6 +11,7 @@ import TextReveal from "@/components/TextReveal";
 import { useContent } from "@/context/content-context";
 import { DEFAULT_RESOURCES } from "@/lib/fallback-content";
 import { isSupabaseConfigured } from "@/lib/supabase";
+import { useQueryParam } from "@/lib/use-query-param";
 import { sanitizeSafeUrl } from "@/lib/utils";
 
 const CATEGORIES = [
@@ -26,7 +27,10 @@ const CATEGORIES = [
 
 export default function ResourcesPage() {
   const { resources, loading, synced } = useContent();
-  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [rawCategory, setRawCategory] = useQueryParam("category");
+  const selectedCategory =
+    rawCategory && CATEGORIES.some((c) => c.id === rawCategory) ? rawCategory : "All";
+  const setSelectedCategory = (cat: string) => setRawCategory(cat === "All" ? null : cat);
 
   const activeResources = useMemo(
     () =>

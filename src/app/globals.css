@@ -324,6 +324,119 @@
   }
 }
 
+/* =====================================================================
+   Standardized Admin Panel & Dialog Design System
+   Applied via `.admin-scope` on /admin tabs and `.admin-dialog` on
+   portaled modals so every panel, card, label, input, select, textarea,
+   and scrollbar shares one cohesive sapphire blueprint aesthetic.
+   ===================================================================== */
+.admin-panel {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px dotted rgba(255, 255, 255, 0.22);
+}
+
+.admin-card {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px dotted rgba(255, 255, 255, 0.22);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.admin-card:hover {
+  background-color: rgba(255, 255, 255, 0.065);
+  border-color: rgba(14, 118, 255, 0.35);
+}
+
+.admin-dialog {
+  position: relative;
+  background-color: #060f20;
+  border: 1px solid rgba(14, 118, 255, 0.38);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.78);
+  color-scheme: dark;
+}
+
+.admin-scope {
+  color-scheme: dark;
+}
+
+.admin-scope :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select, textarea),
+.admin-dialog :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select, textarea) {
+  min-width: 0;
+  background-color: rgba(2, 6, 18, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+  font-family: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  font-size: 13.5px;
+  line-height: 1.45;
+  border-radius: 0;
+  color-scheme: dark;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.admin-dialog :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select, textarea) {
+  width: 100%;
+  padding: 0.625rem 0.875rem;
+}
+
+.admin-scope :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select, textarea)::placeholder,
+.admin-dialog :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select, textarea)::placeholder {
+  color: #6f8096;
+}
+
+.admin-scope :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select, textarea):focus,
+.admin-dialog :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select, textarea):focus {
+  outline: none;
+  border-color: #0e76ff;
+  background-color: rgba(4, 12, 30, 0.98);
+  box-shadow: 0 0 0 1px rgba(14, 118, 255, 0.45);
+}
+
+.admin-scope label:not(:has(input[type="checkbox"])):not(:has(input[type="file"])):not(:has(input[type="range"])),
+.admin-dialog label:not(:has(input[type="checkbox"])):not(:has(input[type="file"])):not(:has(input[type="range"])) {
+  display: block;
+  font-family: var(--font-archivo-narrow), monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #9aa9bc;
+  margin-bottom: 0.375rem;
+}
+
+.admin-scope input[type="checkbox"],
+.admin-dialog input[type="checkbox"] {
+  accent-color: #0e76ff;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.admin-scope input[type="date"]::-webkit-calendar-picker-indicator,
+.admin-dialog input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85) brightness(1.1);
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.admin-scope .card-frosted {
+  background-color: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px dotted rgba(255, 255, 255, 0.22);
+}
+
+.admin-scope .card-frosted:hover {
+  background-color: rgba(255, 255, 255, 0.065);
+  border-color: rgba(14, 118, 255, 0.35);
+}
+
 /* Interactive Button Component System */
 .ui-button {
   cursor: pointer;

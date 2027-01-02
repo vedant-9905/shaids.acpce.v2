@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/AcademicYearSelector";
 import SharpLinkPersonCard from "@/components/SharpLinkPersonCard";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
@@ -11,6 +11,7 @@ import { useContent } from "@/context/content-context";
 import { DEFAULT_TEAM } from "@/lib/fallback-content";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { useCurrentAcademicYear } from "@/lib/use-academic-year";
+import { useQueryParam } from "@/lib/use-query-param";
 import {
   buildCommitteeYears,
   normalizeAcademicYear,
@@ -21,7 +22,7 @@ import {
 export default function TeamPage() {
   const { team, loading, synced } = useContent();
   const currentYear = useCurrentAcademicYear();
-  const [manualYear, setManualYear] = useState<string | null>(null);
+  const [manualYear, setManualYear] = useQueryParam("year");
 
   const activeTeam = useMemo(
     () => (team.length > 0 ? team : isSupabaseConfigured && synced ? [] : DEFAULT_TEAM),

@@ -11,6 +11,7 @@ import {
 } from "@/context/content-context";
 import { generateUUID, uploadMediaFile } from "@/lib/supabase";
 import { useCurrentAcademicYear } from "@/lib/use-academic-year";
+import { useQueryParam } from "@/lib/use-query-param";
 import { buildCommitteeYears, validateOptionalUrl } from "@/lib/utils";
 import {
   AdminModalShell,
@@ -19,6 +20,7 @@ import {
   GalleryBatchField,
 } from "./AdminMediaFields";
 import AdminPreviewFrame from "./AdminPreviewFrame";
+import { AdminActionButton, AdminSectionHeader } from "./AdminUi";
 
 const DEFAULT_FEST_IMAGE =
   "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&q=80";
@@ -33,9 +35,14 @@ export default function AdminFestsTab() {
   );
   const [modal, setModal] = useState<Partial<FestSubEvent> | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<FestSubEvent | null>(null);
-  const [selectedFest, setSelectedFest] = useState<"vectors" | "kurukshetra" | "rhythms">(
-    "vectors"
-  );
+  const [rawFest, setRawFest] = useQueryParam("fest");
+  const selectedFest: "vectors" | "kurukshetra" | "rhythms" =
+    rawFest === "kurukshetra" || rawFest === "rhythms" || rawFest === "vectors"
+      ? rawFest
+      : "vectors";
+  const setSelectedFest = (fest: "vectors" | "kurukshetra" | "rhythms") => {
+    setRawFest(fest === "vectors" ? null : fest);
+  };
   const [carouselUrlInput, setCarouselUrlInput] = useState("");
   const [batchUploading, setBatchUploading] = useState(false);
   const [dragPhotoIdx, setDragPhotoIdx] = useState<number | null>(null);
@@ -231,24 +238,24 @@ export default function AdminFestsTab() {
 
       {/* Section A: Fest Sub-Events */}
       <section className="space-y-6">
-        <div className="flex flex-wrap justify-between items-center gap-4">
-          <div className="mono-small text-[#0e76ff] font-bold">
-            SECTION A — FEST SUB-EVENTS ({festSubEvents.length})
-          </div>
-          <button
-            type="button"
-            onClick={() =>
-              setModal({
-                festId: "vectors",
-                eventGallery: [],
-                academicYear: "2026-27",
-              })
-            }
-            className="px-4 py-2 bg-[#0e76ff] hover:bg-[#0062df] text-white font-mono text-xs font-bold flex items-center gap-2 cursor-pointer"
-          >
-            <Plus className="w-4 h-4" /> ADD FEST SUB-EVENT
-          </button>
-        </div>
+        <AdminSectionHeader
+          title="Fest Sub-Events"
+          count={festSubEvents.length}
+          description="Manage competitions, winners, and banners across VECTORS, KURUKSHETRA, and RHYTHMS."
+          actions={
+            <AdminActionButton
+              label="ADD FEST SUB-EVENT"
+              icon={<Plus className="w-3.5 h-3.5" aria-hidden="true" />}
+              onClick={() =>
+                setModal({
+                  festId: selectedFest,
+                  eventGallery: [],
+                  academicYear: currentYear,
+                })
+              }
+            />
+          }
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {festSubEvents.map((sub) => (
@@ -289,34 +296,52 @@ export default function AdminFestsTab() {
       </section>
 
       {/* Section B: Fest Gallery Carousel Manager */}
-      <section className="card-frosted p-6 md:p-8 border border-white/10 space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#262626] pb-4">
-          <div>
-            <div className="mono-small text-[#0e76ff] font-bold">
-              SECTION B — FEST GALLERY CAROUSEL MANAGER
+      <section className="admin-panel p-6 md:p-8 space-y-6">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+        />
+        <AdminSectionHeader
+          title="Fest Gallery Carousel Manager"
+          count={activeCarousel.length}
+          description="Manage photos displayed in each flagship fest's public gallery."
+          actions={
+            <div className="flex flex-wrap items-center gap-[2px] font-mono text-xs">
+              {(["vectors", "kurukshetra", "rhythms"] as const).map((festKey) => {
+                const active = selectedFest === festKey;
+                return (
+                  <button
+                    key={festKey}
+                    type="button"
+                    onClick={() => setSelectedFest(festKey)}
+                    className="ui-button secondary allow-parent-hover shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                  >
+                    <span
+                      className={`content btn-secondary theme-dark !backdrop-blur-none ${
+                        active ? "!text-white !bg-[rgba(238,238,240,0.18)]" : "!text-white/75"
+                      }`}
+                    >
+                      <span className="btn-content">
+                        <span className="flex items-center gap-1.5">
+                          {active && <span className="w-1.5 h-1.5 bg-[#0e76ff] inline-block" />}
+                          <span>
+                            {festKey} ({(festGalleries[festKey] || []).length})
+                          </span>
+                        </span>
+                        <span className="flex items-center gap-1.5">
+                          {active && <span className="w-1.5 h-1.5 bg-[#0e76ff] inline-block" />}
+                          <span>
+                            {festKey} ({(festGalleries[festKey] || []).length})
+                          </span>
+                        </span>
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
             </div>
-            <p className="text-xs text-[#a3a3a3] mt-1">
-              Manage photos displayed in each flagship fest&apos;s public gallery.
-            </p>
-          </div>
-
-          <div className="flex gap-2 font-mono text-xs">
-            {(["vectors", "kurukshetra", "rhythms"] as const).map((festKey) => (
-              <button
-                key={festKey}
-                type="button"
-                onClick={() => setSelectedFest(festKey)}
-                className={`px-3.5 py-2 border uppercase cursor-pointer transition-colors ${
-                  selectedFest === festKey
-                    ? "bg-[#0e76ff] border-[#0e76ff] text-white font-bold"
-                    : "bg-[#080d1a] border-[#262626] text-[#a3a3a3] hover:text-white"
-                }`}
-              >
-                {festKey} ({(festGalleries[festKey] || []).length})
-              </button>
-            ))}
-          </div>
-        </div>
+          }
+        />
 
         <div className="flex flex-col md:flex-row gap-3 font-mono text-xs">
           <form onSubmit={(e) => void handleAddCarouselUrl(e)} className="flex-1 flex gap-2">

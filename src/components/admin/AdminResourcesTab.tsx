@@ -8,6 +8,7 @@ import { generateUUID } from "@/lib/supabase";
 import { sanitizeSafeUrl, validateOptionalUrl } from "@/lib/utils";
 import { AdminModalShell, ConfirmDeleteDialog } from "./AdminMediaFields";
 import AdminPreviewFrame from "./AdminPreviewFrame";
+import { AdminActionButton, AdminSectionHeader } from "./AdminUi";
 
 type ResourceModalState = Partial<ResourceItem> & { rawTags?: string };
 
@@ -61,18 +62,18 @@ export default function AdminResourcesTab() {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center gap-4">
-        <div className="mono-small text-[#0e76ff] font-bold">
-          MANAGE STUDENT RESOURCES ({resources.length})
-        </div>
-        <button
-          type="button"
-          onClick={() => openModal()}
-          className="px-4 py-2 bg-[#0e76ff] hover:bg-[#0062df] text-white font-mono text-xs font-bold flex items-center gap-2 cursor-pointer"
-        >
-          <Plus className="w-4 h-4" /> ADD RESOURCE LINK
-        </button>
-      </div>
+      <AdminSectionHeader
+        title="Student Resources"
+        count={resources.length}
+        description="Manage notes, syllabi, question papers, lab manuals, roadmaps, and code links on /resources."
+        actions={
+          <AdminActionButton
+            label="ADD RESOURCE LINK"
+            icon={<Plus className="w-3.5 h-3.5" aria-hidden="true" />}
+            onClick={() => openModal()}
+          />
+        }
+      />
 
       {previewResource && (
         <AdminPreviewFrame

@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Check, Clock, Copy, Link2, ShieldAlert, Trash2, UserPlus } from "lucide-react";
+import { Check, Clock, Copy, Link2, ShieldAlert, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import { AdminSectionHeader } from "./AdminUi";
 
 interface InviteRecord {
   id: string;
@@ -201,19 +202,17 @@ export default function AdminInvitesPanel() {
   };
 
   return (
-    <div className="space-y-6 pt-6 border-t border-[#262626]">
-      <div className="card-frosted p-6 border border-white/10 space-y-5">
-        <div>
-          <h3 className="text-lg font-bold font-sans text-white flex items-center gap-2">
-            <UserPlus className="w-5 h-5 text-[#0e76ff]" />
-            Private One-Time Admin Invites
-          </h3>
-          <p className="text-xs text-[#a3a3a3] mt-1 max-w-2xl">
-            Issue an email-locked, single-use onboarding link sent via SMTP. The invited member sets
-            their own password directly into Supabase Auth and receives their assigned role in{" "}
-            <code className="font-mono text-white/80">public.admin_roles</code>.
-          </p>
-        </div>
+    <div className="space-y-6 pt-6 border-t border-dotted border-white/[0.16]">
+      <div className="admin-panel p-6 md:p-8 space-y-5">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+        />
+        <AdminSectionHeader
+          title="Private One-Time Admin Invites"
+          count={invites.length}
+          description="Issue an email-locked, single-use SMTP onboarding link that registers the member in public.admin_roles."
+        />
 
         {(!configured || !tableReady) && !loading && (
           <div className="p-4 bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono flex items-start gap-2.5">

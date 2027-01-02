@@ -28,17 +28,17 @@ export function CropImageField({
   const [cropFile, setCropFile] = useState<File | null>(null);
 
   return (
-    <div className="space-y-2">
-      <label className="block text-[#a3a3a3]">{label}</label>
-      <div className="flex gap-2">
+    <div className="space-y-2 min-w-0">
+      <label>{label}</label>
+      <div className="flex flex-col sm:flex-row gap-2 min-w-0">
         <input
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="flex-1 bg-[#02040a] border border-[#262626] text-white px-3 py-2 focus:outline-none focus:border-[#0e76ff]"
+          className="flex-1 min-w-0 bg-[#020612]/90 border border-white/[0.14] text-white px-3.5 py-2.5 focus:outline-none focus:border-[#0e76ff]"
         />
-        <label className="px-3 py-2 bg-[#0e76ff]/20 border border-[#0e76ff]/40 hover:bg-[#0e76ff] text-white cursor-pointer font-mono text-xs inline-flex items-center gap-1.5 transition-colors shrink-0">
+        <label className="px-3.5 py-2.5 bg-[#0e76ff]/20 border border-[#0e76ff]/45 hover:bg-[#0e76ff] text-white cursor-pointer font-mono text-[11px] uppercase tracking-[1.1px] inline-flex items-center justify-center gap-1.5 transition-colors shrink-0">
           <Crop className="w-3.5 h-3.5" /> CROP &amp; UPLOAD
           <input
             type="file"
@@ -57,19 +57,19 @@ export function CropImageField({
         <div
           style={{
             aspectRatio: String(aspectRatio),
-            ...(aspectRatio < 1.5 ? { background: BLUE_GRID_GRADIENT } : {}),
+            ...(aspectRatio < 1.0 ? { background: BLUE_GRID_GRADIENT } : {}),
           }}
-          className="relative w-40 border border-[#262626] bg-[#02040a] overflow-hidden"
+          className="relative w-40 border border-white/[0.14] bg-[#020612] overflow-hidden"
         >
           <Image
             src={value}
             alt={label}
             fill
             sizes="160px"
-            className={`relative z-10 object-cover ${aspectRatio < 1.5 ? "grayscale contrast-105 brightness-105" : ""}`}
+            className={`relative z-10 object-cover ${aspectRatio < 1.0 ? "grayscale contrast-105 brightness-105" : ""}`}
             unoptimized={value.startsWith("data:")}
           />
-          {aspectRatio < 1.5 && <PortraitBackdrop tone="blue-grid" />}
+          {aspectRatio < 1.0 && <PortraitBackdrop tone="blue-grid" />}
         </div>
       )}
 
@@ -240,17 +240,17 @@ export function PdfBrochureField({
   };
 
   return (
-    <div className="space-y-1">
-      <label className="block text-[#a3a3a3] mb-1">{label}</label>
-      <div className="flex gap-2">
+    <div className="space-y-1 min-w-0">
+      <label>{label}</label>
+      <div className="flex flex-col sm:flex-row gap-2 min-w-0">
         <input
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="flex-1 bg-[#02040a] border border-[#262626] text-white px-3 py-2 focus:outline-none focus:border-[#0e76ff]"
+          className="flex-1 min-w-0 bg-[#020612]/90 border border-white/[0.14] text-white px-3.5 py-2.5 focus:outline-none focus:border-[#0e76ff]"
         />
-        <label className="px-3 py-2 bg-[#0e76ff]/20 border border-[#0e76ff]/40 hover:bg-[#0e76ff] text-white cursor-pointer font-mono text-[11px] inline-flex items-center gap-1.5 transition-colors shrink-0">
+        <label className="px-3.5 py-2.5 bg-[#0e76ff]/20 border border-[#0e76ff]/45 hover:bg-[#0e76ff] text-white cursor-pointer font-mono text-[11px] uppercase tracking-[1.1px] inline-flex items-center justify-center gap-1.5 transition-colors shrink-0">
           <FileText className="w-3.5 h-3.5" />
           {uploading ? "UPLOADING..." : "UPLOAD PDF"}
           <input
@@ -305,14 +305,20 @@ export function AdminModalShell({
         ref={formRef}
         tabIndex={-1}
         onSubmit={onSubmit}
-        className="bg-[#080d1a] border border-[#0e76ff]/40 max-w-2xl w-full max-h-[88dvh] flex flex-col overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.7)] [color-scheme:dark] focus:outline-none"
+        className="admin-dialog max-w-2xl w-full max-h-[88dvh] flex flex-col overflow-hidden focus:outline-none"
       >
-        <div className="shrink-0 flex justify-between items-center border-b border-white/[0.12] px-6 md:px-8 py-5 bg-[#060b16]">
-          <h3 className="text-xl font-bold font-sans text-white">{title}</h3>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff] z-20"
+        />
+        <div className="shrink-0 flex justify-between items-center border-b border-dotted border-white/[0.16] px-6 md:px-8 py-5 bg-[#040a18]">
+          <h3 className="text-[22px] font-normal tracking-[-0.025em] font-sans text-white">
+            {title}
+          </h3>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 border border-[#262626] text-[#a3a3a3] hover:text-white hover:border-[#0e76ff] cursor-pointer transition-colors"
+            className="p-2 border border-white/[0.14] text-[#9aa9bc] hover:text-white hover:border-[#0e76ff] cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
             aria-label="Close modal"
           >
             <X className="w-4 h-4" />
@@ -321,24 +327,34 @@ export function AdminModalShell({
 
         <div
           data-lenis-prevent
-          className="flex-1 min-h-0 overflow-y-auto overscroll-contain modal-scroll px-6 md:px-8 py-5 space-y-4 font-mono text-xs"
+          className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain modal-scroll px-6 md:px-8 py-5 space-y-4 font-mono text-xs"
         >
           {children}
         </div>
 
-        <div className="shrink-0 flex justify-end gap-3 px-6 md:px-8 py-4 border-t border-white/[0.12] bg-[#060b16] font-mono text-xs">
+        <div className="shrink-0 flex justify-end gap-2 px-6 md:px-8 py-4 border-t border-dotted border-white/[0.16] bg-[#040a18] font-mono text-xs">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 border border-[#262626] text-[#a3a3a3] hover:text-white hover:border-white/30 cursor-pointer transition-colors"
+            className="ui-button secondary allow-parent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
           >
-            CANCEL
+            <span className="content btn-secondary theme-dark !backdrop-blur-none">
+              <span className="btn-content">
+                <span>CANCEL</span>
+                <span>CANCEL</span>
+              </span>
+            </span>
           </button>
           <button
             type="submit"
-            className="px-5 py-2 bg-[#0e76ff] hover:bg-[#0062df] text-white font-bold cursor-pointer transition-colors"
+            className="ui-button primary allow-parent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
           >
-            {submitLabel}
+            <span className="content btn-primary theme-dark">
+              <span className="btn-content">
+                <span>{submitLabel}</span>
+                <span>{submitLabel}</span>
+              </span>
+            </span>
           </button>
         </div>
       </form>
@@ -386,19 +402,25 @@ export function ConfirmDeleteDialog({
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className="bg-[#080d1a] border border-red-500/40 max-w-md w-full p-6 space-y-5 font-mono text-xs shadow-[0_24px_80px_rgba(0,0,0,0.7)]"
+        className="admin-dialog !border-red-500/45 max-w-md w-full p-6 space-y-5 font-mono text-xs focus:outline-none"
       >
-        <div className="text-red-400 font-bold uppercase tracking-wider">Confirm Permanent Delete</div>
-        <p className="text-sm font-sans text-[#a3a3a3]">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-red-500"
+        />
+        <div className="text-red-400 font-bold uppercase tracking-[1.2px]">
+          Confirm Permanent Delete
+        </div>
+        <p className="text-sm font-sans text-[#b9cde6]/88 leading-relaxed">
           Are you sure you want to delete <strong className="text-white">{targetLabel}</strong>?
           Associated uploaded media will also be cleaned from storage.
         </p>
-        <div className="flex justify-end gap-3 pt-2 border-t border-[#262626]">
+        <div className="flex justify-end gap-2 pt-4 border-t border-dotted border-white/[0.16]">
           <button
             type="button"
             disabled={deleting}
             onClick={onCancel}
-            className="px-4 py-2 border border-[#262626] text-[#a3a3a3] hover:text-white cursor-pointer"
+            className="px-4 py-2 border border-white/[0.14] text-[#b9cde6] hover:text-white hover:border-white/30 cursor-pointer disabled:opacity-50 transition-colors"
           >
             CANCEL
           </button>
@@ -406,7 +428,7 @@ export function ConfirmDeleteDialog({
             type="button"
             disabled={deleting}
             onClick={() => void handleConfirm()}
-            className="px-4 py-2 bg-red-600 hover:bg-red-500 text-white font-bold cursor-pointer disabled:opacity-60"
+            className="px-5 py-2 bg-red-600 hover:bg-red-500 text-white font-bold cursor-pointer disabled:opacity-60 transition-colors"
           >
             {deleting ? "DELETING..." : "DELETE"}
           </button>

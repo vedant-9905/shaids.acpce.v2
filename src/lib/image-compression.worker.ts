@@ -47,13 +47,13 @@ self.onmessage = async (event: MessageEvent<CompressRequest>) => {
     let outputMime = "image/webp";
 
     try {
-      outputBlob = await canvas.convertToBlob({ type: "image/webp", quality: 0.82 });
+      outputBlob = await canvas.convertToBlob({ type: "image/webp", quality: 0.76 });
       if (outputBlob.type !== "image/webp") {
-        outputBlob = await canvas.convertToBlob({ type: "image/jpeg", quality: 0.84 });
+        outputBlob = await canvas.convertToBlob({ type: "image/jpeg", quality: 0.78 });
         outputMime = "image/jpeg";
       }
     } catch {
-      outputBlob = await canvas.convertToBlob({ type: "image/jpeg", quality: 0.84 });
+      outputBlob = await canvas.convertToBlob({ type: "image/jpeg", quality: 0.78 });
       outputMime = "image/jpeg";
     }
 

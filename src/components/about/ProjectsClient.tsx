@@ -8,6 +8,7 @@ import { ArrowLeft, Code, ExternalLink, GraduationCap, Users, X } from "lucide-r
 import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/AcademicYearSelector";
 import { useContent, type ProjectItem } from "@/context/content-context";
 import { useCurrentAcademicYear } from "@/lib/use-academic-year";
+import { useQueryParam } from "@/lib/use-query-param";
 import {
   buildCommitteeYears,
   normalizeAcademicYear,
@@ -22,7 +23,7 @@ const ImageLightbox = dynamic(() => import("@/components/ImageLightbox"), { ssr:
 export default function ProjectsClient() {
   const { projects } = useContent();
   const currentYear = useCurrentAcademicYear();
-  const [manualYear, setManualYear] = useState<string | null>(null);
+  const [manualYear, setManualYear] = useQueryParam("year");
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   const years = useMemo(

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useQueryParam } from "@/lib/use-query-param";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -143,7 +143,9 @@ function getRankBadgeClass(rank: string): string {
 
 export default function AchievementsHubClient() {
   const { toppers, domainAwards } = useContent();
-  const [selectedSem, setSelectedSem] = useState<"Even" | "Odd">("Even");
+  const [rawSem, setRawSem] = useQueryParam("sem");
+  const selectedSem: "Even" | "Odd" = rawSem === "Odd" ? "Odd" : "Even";
+  const setSelectedSem = (sem: "Even" | "Odd") => setRawSem(sem === "Even" ? null : sem);
 
   const semToppers = toppers.filter((t) => t.semType === selectedSem);
 

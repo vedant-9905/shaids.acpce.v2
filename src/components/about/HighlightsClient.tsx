@@ -8,6 +8,7 @@ import { ArrowLeft, Calendar, MapPin, Trophy, Users, X } from "lucide-react";
 import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/AcademicYearSelector";
 import { useContent, type HighlightItem } from "@/context/content-context";
 import { useCurrentAcademicYear } from "@/lib/use-academic-year";
+import { useQueryParam } from "@/lib/use-query-param";
 import {
   buildCommitteeYears,
   formatDisplayDate,
@@ -22,7 +23,7 @@ const ImageLightbox = dynamic(() => import("@/components/ImageLightbox"), { ssr:
 export default function HighlightsClient() {
   const { highlights } = useContent();
   const currentYear = useCurrentAcademicYear();
-  const [manualYear, setManualYear] = useState<string | null>(null);
+  const [manualYear, setManualYear] = useQueryParam("year");
   const [selectedHighlight, setSelectedHighlight] = useState<HighlightItem | null>(null);
 
   const years = useMemo(

@@ -13,6 +13,7 @@ import TextReveal from "@/components/TextReveal";
 import { useContent, type FestSubEvent } from "@/context/content-context";
 import { useCurrentAcademicYear } from "@/lib/use-academic-year";
 import { useDialogBehavior } from "@/lib/use-dialog";
+import { useQueryParam } from "@/lib/use-query-param";
 import {
   buildCommitteeYears,
   normalizeAcademicYear,
@@ -82,7 +83,7 @@ export default function FestDetailTemplate({ config }: { config: FestDetailConfi
   const { festSubEvents, festGalleries } = useContent();
   const theme = FEST_THEMES[config.festId];
   const currentYear = useCurrentAcademicYear();
-  const [manualYear, setManualYear] = useState<string | null>(null);
+  const [manualYear, setManualYear] = useQueryParam("year");
   const [selectedSubEvent, setSelectedSubEvent] = useState<FestSubEvent | null>(null);
   const [lightboxState, setLightboxState] = useState<{
     images: string[];

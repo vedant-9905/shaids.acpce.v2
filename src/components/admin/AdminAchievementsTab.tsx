@@ -22,6 +22,7 @@ import {
   GalleryBatchField,
 } from "./AdminMediaFields";
 import AdminPreviewFrame from "./AdminPreviewFrame";
+import { AdminActionButton, AdminSectionHeader } from "./AdminUi";
 
 const DEFAULT_PROJECT_IMAGE =
   "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80";
@@ -281,18 +282,18 @@ export default function AdminAchievementsTab() {
 
       {/* 1. Best Capstone Projects */}
       <section className="space-y-6">
-        <div className="flex justify-between items-center gap-4">
-          <div className="mono-small text-[#0e76ff] font-bold">
-            1. BEST CAPSTONE PROJECTS ({projects.length})
-          </div>
-          <button
-            type="button"
-            onClick={() => openProjectModal()}
-            className="px-4 py-2 bg-[#0e76ff] hover:bg-[#0062df] text-white font-mono text-xs font-bold flex items-center gap-2 cursor-pointer"
-          >
-            <Plus className="w-4 h-4" /> ADD PROJECT
-          </button>
-        </div>
+        <AdminSectionHeader
+          title="Best Capstone Projects"
+          count={projects.length}
+          description="Final-year projects and prototypes published on /about/achievements/projects."
+          actions={
+            <AdminActionButton
+              label="ADD PROJECT"
+              icon={<Plus className="w-3.5 h-3.5" aria-hidden="true" />}
+              onClick={() => openProjectModal()}
+            />
+          }
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {projects.map((p) => (
@@ -330,26 +331,26 @@ export default function AdminAchievementsTab() {
 
       {/* 2. NPTEL Achievers & Faculty */}
       <section className="space-y-6 pt-8 border-t border-[#262626]">
-        <div className="flex justify-between items-center gap-4">
-          <div className="mono-small text-[#0e76ff] font-bold">
-            2. NPTEL ACHIEVERS &amp; FACULTY ({nptel.length})
-          </div>
-          <button
-            type="button"
-            onClick={() =>
-              setNptelModal({
-                cert: "NPTEL Elite",
-                score: "85%",
-                year: "TE AI & DS",
-                academicYear: currentYear,
-                isFaculty: false,
-              })
-            }
-            className="px-4 py-2 bg-[#0e76ff] hover:bg-[#0062df] text-white font-mono text-xs font-bold flex items-center gap-2 cursor-pointer"
-          >
-            <Plus className="w-4 h-4" /> ADD NPTEL RECORD
-          </button>
-        </div>
+        <AdminSectionHeader
+          title="NPTEL Achievers & Faculty"
+          count={nptel.length}
+          description="SWAYAM NPTEL certifications published on /about/achievements/nptel."
+          actions={
+            <AdminActionButton
+              label="ADD NPTEL RECORD"
+              icon={<Plus className="w-3.5 h-3.5" aria-hidden="true" />}
+              onClick={() =>
+                setNptelModal({
+                  cert: "NPTEL Elite",
+                  score: "85%",
+                  year: "TE AI & DS",
+                  academicYear: currentYear,
+                  isFaculty: false,
+                })
+              }
+            />
+          }
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {nptel.map((n) => (
@@ -392,20 +393,20 @@ export default function AdminAchievementsTab() {
 
       {/* 3. National & Intercollegiate Highlights */}
       <section className="space-y-6 pt-8 border-t border-[#262626]">
-        <div className="flex justify-between items-center gap-4">
-          <div className="mono-small text-[#0e76ff] font-bold">
-            3. NATIONAL &amp; INTERCOLLEGIATE HIGHLIGHTS ({highlights.length})
-          </div>
-          <button
-            type="button"
-            onClick={() =>
-              setHighlightModal({ gallery: [], date: "2026", academicYear: currentYear })
-            }
-            className="px-4 py-2 bg-[#0e76ff] hover:bg-[#0062df] text-white font-mono text-xs font-bold flex items-center gap-2 cursor-pointer"
-          >
-            <Plus className="w-4 h-4" /> ADD HIGHLIGHT
-          </button>
-        </div>
+        <AdminSectionHeader
+          title="National & Intercollegiate Highlights"
+          count={highlights.length}
+          description="SIH victories, trophies, and milestones published on /about/achievements/highlights."
+          actions={
+            <AdminActionButton
+              label="ADD HIGHLIGHT"
+              icon={<Plus className="w-3.5 h-3.5" aria-hidden="true" />}
+              onClick={() =>
+                setHighlightModal({ gallery: [], date: "2026", academicYear: currentYear })
+              }
+            />
+          }
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {highlights.map((h) => (
@@ -445,18 +446,18 @@ export default function AdminAchievementsTab() {
 
       {/* 4. Academic Toppers */}
       <section className="space-y-6 pt-8 border-t border-[#262626]">
-        <div className="flex justify-between items-center gap-4">
-          <div className="mono-small text-[#0e76ff] font-bold">
-            4. ACADEMIC TOPPERS ({toppers.length})
-          </div>
-          <button
-            type="button"
-            onClick={() => setTopperModal({ semType: "Even", yearBatch: "SE", rank: "Rank 1" })}
-            className="px-4 py-2 bg-[#0e76ff] hover:bg-[#0062df] text-white font-mono text-xs font-bold flex items-center gap-2 cursor-pointer"
-          >
-            <Plus className="w-4 h-4" /> ADD TOPPER RECORD
-          </button>
-        </div>
+        <AdminSectionHeader
+          title="Academic Toppers"
+          count={toppers.length}
+          description="Semester rank holders published on /about/achievements."
+          actions={
+            <AdminActionButton
+              label="ADD TOPPER RECORD"
+              icon={<Plus className="w-3.5 h-3.5" aria-hidden="true" />}
+              onClick={() => setTopperModal({ semType: "Even", yearBatch: "SE", rank: "Rank 1" })}
+            />
+          }
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {toppers.map((t) => (
@@ -496,18 +497,18 @@ export default function AdminAchievementsTab() {
 
       {/* 5. Student Domain Excellence Awards */}
       <section className="space-y-6 pt-8 border-t border-[#262626]">
-        <div className="flex justify-between items-center gap-4">
-          <div className="mono-small text-[#0e76ff] font-bold">
-            5. DOMAIN EXCELLENCE AWARDS ({domainAwards.length})
-          </div>
-          <button
-            type="button"
-            onClick={() => setAwardModal({ domain: "AI & Data Innovation" })}
-            className="px-4 py-2 bg-[#0e76ff] hover:bg-[#0062df] text-white font-mono text-xs font-bold flex items-center gap-2 cursor-pointer"
-          >
-            <Plus className="w-4 h-4" /> ADD DOMAIN AWARD
-          </button>
-        </div>
+        <AdminSectionHeader
+          title="Domain Excellence Awards"
+          count={domainAwards.length}
+          description="Special domain awards published on /about/achievements."
+          actions={
+            <AdminActionButton
+              label="ADD DOMAIN AWARD"
+              icon={<Plus className="w-3.5 h-3.5" aria-hidden="true" />}
+              onClick={() => setAwardModal({ domain: "AI & Data Innovation" })}
+            />
+          }
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {domainAwards.map((a) => (

@@ -73,9 +73,9 @@ export function generateUUID(): string {
 export const MAX_DIRECT_UPLOAD_BYTES = 10 * 1024 * 1024;
 export const MAX_WORKER_UPLOAD_BYTES = 25 * 1024 * 1024;
 export const MAX_BROCHURE_BYTES = 15 * 1024 * 1024;
-export const MAX_IMAGE_DIMENSION = 1600;
+export const MAX_IMAGE_DIMENSION = 1280;
 export const MAX_SOURCE_PIXELS = 100_000_000; // Decompression-bomb guard (100 MP max decoded raster)
-const BYPASS_COMPRESSION_BYTES = 80 * 1024;
+const BYPASS_COMPRESSION_BYTES = 40 * 1024;
 
 export const ALLOWED_IMAGE_MIME_TO_EXT: Record<string, string> = {
     'image/jpeg': 'jpg',
@@ -290,10 +290,10 @@ async function compressImageOnMainThread(file: File): Promise<File> {
                 canvas.toBlob((blob) => resolve(blob), mime, quality);
             });
 
-        let outBlob = await toBlobWithMime('image/webp', 0.82);
+        let outBlob = await toBlobWithMime('image/webp', 0.76);
         let outMime = 'image/webp';
         if (!outBlob || outBlob.type !== 'image/webp') {
-            outBlob = await toBlobWithMime('image/jpeg', 0.84);
+            outBlob = await toBlobWithMime('image/jpeg', 0.78);
             outMime = 'image/jpeg';
         }
 

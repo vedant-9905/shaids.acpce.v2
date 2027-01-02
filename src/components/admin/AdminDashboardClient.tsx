@@ -1,15 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback } from "react";
 import dynamic from "next/dynamic";
 import TextReveal from "@/components/TextReveal";
 import { useContent } from "@/context/content-context";
+import { useQueryParam } from "@/lib/use-query-param";
 import AdminShell, { useAdminAuth } from "./AdminShell";
 import AdminOverviewTab from "./AdminOverviewTab";
 
 function AdminTabFallback() {
   return (
-    <div className="card-frosted p-10 border border-white/10 flex items-center justify-center font-mono text-xs text-[#a3a3a3]">
+    <div className="admin-panel p-10 flex items-center justify-center font-mono text-[11px] uppercase tracking-[1.2px] text-[#9aa9bc]">
       <div className="w-4 h-4 border-2 border-[#0e76ff] border-t-transparent rounded-full animate-spin mr-3" />
       LOADING MODULE...
     </div>
@@ -72,7 +73,28 @@ function AdminDashboardInner() {
     loading,
   } = useContent();
 
-  const [activeTab, setActiveTab] = useState<AdminTab>("overview");
+  const [rawTab, setRawTab] = useQueryParam("tab");
+
+  const validTabs: AdminTab[] = [
+    "overview",
+    "events",
+    "fests",
+    "achievements",
+    "team",
+    "staff",
+    "resources",
+    "audit",
+    ...(role === "superadmin" ? (["users"] as const) : []),
+  ];
+  const activeTab: AdminTab =
+    rawTab && validTabs.includes(rawTab as AdminTab) ? (rawTab as AdminTab) : "overview";
+
+  const setActiveTab = useCallback(
+    (tab: AdminTab) => {
+      setRawTab(tab === "overview" ? null : tab);
+    },
+    [setRawTab]
+  );
 
   const achievementsCount =
     projects.length + nptel.length + highlights.length + toppers.length + domainAwards.length;
@@ -159,7 +181,7 @@ function AdminDashboardInner() {
           Loading SHAIDS System Data...
         </div>
       ) : (
-        <>
+        <div className="admin-scope">
           {activeTab === "overview" && <AdminOverviewTab />}
           {activeTab === "events" && <AdminEventsTab />}
           {activeTab === "fests" && <AdminFestsTab />}
@@ -169,7 +191,7 @@ function AdminDashboardInner() {
           {activeTab === "resources" && <AdminResourcesTab />}
           {activeTab === "audit" && <AdminAuditStorageTab />}
           {activeTab === "users" && role === "superadmin" && <AdminUsersTab />}
-        </>
+        </div>
       )}
     </>
   );

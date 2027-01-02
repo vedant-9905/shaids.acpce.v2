@@ -22,10 +22,12 @@ import {
 } from "@/context/content-context";
 import { generateUUID } from "@/lib/supabase";
 import { useCurrentAcademicYear } from "@/lib/use-academic-year";
+import { useQueryParam } from "@/lib/use-query-param";
 import { buildCommitteeYears, normalizeAcademicYear, validateOptionalUrl } from "@/lib/utils";
 import { AdminModalShell, ConfirmDeleteDialog, CropImageField } from "./AdminMediaFields";
 import { BulkCommitteeImportModal } from "./BulkCommitteeImportModal";
 import AdminPreviewFrame from "./AdminPreviewFrame";
+import { AdminActionButton, AdminSectionHeader } from "./AdminUi";
 
 function moveItem<T>(list: T[], fromIndex: number, toIndex: number): T[] {
   if (fromIndex === toIndex || toIndex < 0 || toIndex >= list.length) return list;
@@ -45,7 +47,10 @@ export function AdminTeamTab() {
     currentYear,
     team.map((m) => m.academicYear)
   );
-  const [yearFilter, setYearFilter] = useState<string>("All");
+  const [rawYearFilter, setRawYearFilter] = useQueryParam("teamYear");
+  const yearFilter =
+    rawYearFilter && yearOptions.includes(rawYearFilter) ? rawYearFilter : "All";
+  const setYearFilter = (yr: string) => setRawYearFilter(yr === "All" ? null : yr);
   const [modal, setModal] = useState<TeamModalState | null>(null);
   const [bulkOpen, setBulkOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<TeamMember | null>(null);
@@ -124,55 +129,50 @@ export function AdminTeamTab() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap justify-between items-center gap-4">
-        <div>
-          <div className="mono-small text-[#0e76ff] font-bold">
-            MANAGE STUDENT COMMITTEE ({visibleTeam.length})
-          </div>
-          <p className="text-xs font-mono text-[#a3a3a3] mt-1">
-            Drag cards or use arrows to update public display order.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="flex items-center gap-1 bg-[#080d1a] border border-[#262626] p-1 font-mono text-[11px]">
-            <button
-              type="button"
-              onClick={() => setYearFilter("All")}
-              className={`px-2.5 py-1 cursor-pointer ${
-                yearFilter === "All" ? "bg-[#0e76ff] text-white font-bold" : "text-[#a3a3a3]"
-              }`}
-            >
-              ALL
-            </button>
-            {yearOptions.map((yr) => (
-              <button
-                key={yr}
-                type="button"
-                onClick={() => setYearFilter(yr)}
-                className={`px-2.5 py-1 cursor-pointer ${
-                  yearFilter === yr ? "bg-[#0e76ff] text-white font-bold" : "text-[#a3a3a3]"
-                }`}
-              >
-                {yr}
-              </button>
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={() => setBulkOpen(true)}
-            className="px-4 py-2 border border-[#0e76ff]/50 bg-[#080d1a] hover:bg-[#0e76ff]/20 text-white font-mono text-xs font-bold flex items-center gap-2 cursor-pointer"
-          >
-            <FileSpreadsheet className="w-4 h-4 text-[#0e76ff]" /> BULK CSV / SHEET
-          </button>
-          <button
-            type="button"
-            onClick={() => openModal()}
-            className="px-4 py-2 bg-[#0e76ff] hover:bg-[#0062df] text-white font-mono text-xs font-bold flex items-center gap-2 cursor-pointer"
-          >
-            <Plus className="w-4 h-4" /> ADD COMMITTEE MEMBER
-          </button>
-        </div>
-      </div>
+      <AdminSectionHeader
+        title="Student Committee"
+        count={visibleTeam.length}
+        description="Drag cards or use arrows to update public display order on /team."
+        actions={
+          <>
+            <div className="flex flex-wrap items-center gap-[2px]">
+              {["All", ...yearOptions].map((yr) => {
+                const active = yearFilter === yr;
+                return (
+                  <button
+                    key={yr}
+                    type="button"
+                    onClick={() => setYearFilter(yr)}
+                    className="ui-button secondary allow-parent-hover shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                  >
+                    <span
+                      className={`content btn-secondary theme-dark !backdrop-blur-none ${
+                        active ? "!text-white !bg-[rgba(238,238,240,0.18)]" : "!text-white/75"
+                      }`}
+                    >
+                      <span className="btn-content">
+                        <span>{yr === "All" ? "ALL" : yr}</span>
+                        <span>{yr === "All" ? "ALL" : yr}</span>
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <AdminActionButton
+              label="BULK CSV / SHEET"
+              variant="secondary"
+              icon={<FileSpreadsheet className="w-3.5 h-3.5" aria-hidden="true" />}
+              onClick={() => setBulkOpen(true)}
+            />
+            <AdminActionButton
+              label="ADD MEMBER"
+              icon={<Plus className="w-3.5 h-3.5" aria-hidden="true" />}
+              onClick={() => openModal()}
+            />
+          </>
+        }
+      />
 
       {visibleTeam[0] && (
         <AdminPreviewFrame
@@ -247,7 +247,7 @@ export function AdminTeamTab() {
               </div>
               <div className="min-w-0 flex-1">
                 <div className="mono-small text-[#0e76ff] text-[10px] mb-1">
-                  #{idx + 1} &bull; {m.category || "Core Committee"}
+                  #{idx + 1}
                 </div>
                 <h3 className="text-lg font-bold font-sans text-white truncate">{m.name}</h3>
                 <div className="text-xs font-mono text-[#a3a3a3] truncate">{m.role}</div>
@@ -335,19 +335,7 @@ export function AdminTeamTab() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label className="block text-[#a3a3a3] mb-1">CATEGORY</label>
-                <select
-                  value={modal.category || "Core Committee"}
-                  onChange={(e) => setModal({ ...modal, category: e.target.value })}
-                  className="w-full bg-[#02040a] border border-[#262626] text-white px-3 py-2"
-                >
-                  <option value="Core Committee">Core Committee</option>
-                  <option value="Tech Team">Tech Team</option>
-                  <option value="Operations">Operations</option>
-                </select>
-              </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-[#a3a3a3] mb-1">COMMITTEE YEAR *</label>
                 <select
@@ -524,23 +512,18 @@ export function AdminStaffTab() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap justify-between items-center gap-4">
-        <div>
-          <div className="mono-small text-[#0e76ff] font-bold">
-            MANAGE FACULTY DIRECTORY ({staff.length})
-          </div>
-          <p className="text-xs font-mono text-[#a3a3a3] mt-1">
-            Drag cards or use arrows to update public display order.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => openModal()}
-          className="px-4 py-2 bg-[#0e76ff] hover:bg-[#0062df] text-white font-mono text-xs font-bold flex items-center gap-2 cursor-pointer"
-        >
-          <Plus className="w-4 h-4" /> ADD FACULTY MEMBER
-        </button>
-      </div>
+      <AdminSectionHeader
+        title="Faculty Directory"
+        count={staff.length}
+        description="Drag cards or use arrows to update public display order on /staff."
+        actions={
+          <AdminActionButton
+            label="ADD FACULTY MEMBER"
+            icon={<Plus className="w-3.5 h-3.5" aria-hidden="true" />}
+            onClick={() => openModal()}
+          />
+        }
+      />
 
       {staff[0] && (
         <AdminPreviewFrame

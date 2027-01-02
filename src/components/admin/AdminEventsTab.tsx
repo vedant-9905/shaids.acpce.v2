@@ -21,6 +21,7 @@ import {
   PdfBrochureField,
 } from "./AdminMediaFields";
 import AdminPreviewFrame from "./AdminPreviewFrame";
+import { AdminActionButton, AdminSectionHeader } from "./AdminUi";
 
 export default function AdminEventsTab() {
   const { events, saveEvent, deleteEvent } = useContent();
@@ -75,24 +76,26 @@ export default function AdminEventsTab() {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center gap-4">
-        <div className="mono-small text-[#0e76ff] font-bold">MANAGE EVENTS ({events.length})</div>
-        <button
-          type="button"
-          onClick={() =>
-            setModal({
-              category: "Technical Event",
-              type: "Workshop",
-              has_registration: true,
-              gallery_images: [],
-              academicYear: currentYear,
-            })
-          }
-          className="px-4 py-2 bg-[#0e76ff] hover:bg-[#0062df] text-white font-mono text-xs font-bold flex items-center gap-2 cursor-pointer"
-        >
-          <Plus className="w-4 h-4" /> ADD NEW EVENT
-        </button>
-      </div>
+      <AdminSectionHeader
+        title="Events & Sessions"
+        count={events.length}
+        description="Manage workshops, hackathons, seminars, and industrial visits published on /events."
+        actions={
+          <AdminActionButton
+            label="ADD NEW EVENT"
+            icon={<Plus className="w-3.5 h-3.5" aria-hidden="true" />}
+            onClick={() =>
+              setModal({
+                category: "Technical Event",
+                type: "Workshop",
+                has_registration: true,
+                gallery_images: [],
+                academicYear: currentYear,
+              })
+            }
+          />
+        }
+      />
 
       {previewEvent && (
         <AdminPreviewFrame

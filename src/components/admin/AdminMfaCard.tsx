@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Check, Copy, KeyRound, ShieldCheck, Trash2 } from "lucide-react";
+import { Check, Copy, ShieldCheck, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import { AdminActionButton, AdminSectionHeader } from "./AdminUi";
 
 interface TotpFactor {
   id: string;
@@ -135,30 +136,31 @@ export default function AdminMfaCard() {
   const verifiedFactors = factors.filter((f) => f.status === "verified");
 
   return (
-    <section className="card-frosted p-6 border border-white/10 space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <div className="mono-small text-[#0e76ff] font-bold flex items-center gap-2">
-            <KeyRound className="w-4 h-4" /> ACCOUNT SECURITY &bull; TOTP 2FA (AAL2)
-          </div>
-          <p className="text-xs font-mono text-[#a3a3a3] mt-1">
-            Protect your admin login with Google Authenticator, 1Password, or Authy. Enforced on
-            every sign-in and admin API call once enabled.
-          </p>
-        </div>
-
-        {!pendingFactorId && (
-          <button
-            type="button"
-            disabled={enrolling || !isSupabaseConfigured}
-            onClick={() => void handleStartEnroll()}
-            className="px-4 py-2 bg-[#0e76ff] hover:bg-[#0062df] disabled:opacity-50 text-white font-mono text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <ShieldCheck className="w-3.5 h-3.5" />
-            {enrolling ? "GENERATING..." : verifiedFactors.length > 0 ? "ADD AUTHENTICATOR" : "ENABLE 2FA"}
-          </button>
-        )}
-      </div>
+    <section className="admin-panel p-6 md:p-8 space-y-5">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+      />
+      <AdminSectionHeader
+        title="Account Security · TOTP 2FA (AAL2)"
+        description="Protect your admin login with Google Authenticator, 1Password, or Authy. Enforced on every sign-in and admin API call once enabled."
+        actions={
+          !pendingFactorId ? (
+            <AdminActionButton
+              label={
+                enrolling
+                  ? "GENERATING..."
+                  : verifiedFactors.length > 0
+                    ? "ADD AUTHENTICATOR"
+                    : "ENABLE 2FA"
+              }
+              disabled={enrolling || !isSupabaseConfigured}
+              icon={<ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />}
+              onClick={() => void handleStartEnroll()}
+            />
+          ) : undefined
+        }
+      />
 
       {loading ? (
         <div className="font-mono text-xs text-[#a3a3a3]">CHECKING 2FA STATUS...</div>

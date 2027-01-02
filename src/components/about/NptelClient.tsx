@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Award, GraduationCap } from "lucide-react";
 import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/AcademicYearSelector";
 import { useContent } from "@/context/content-context";
 import { useCurrentAcademicYear } from "@/lib/use-academic-year";
+import { useQueryParam } from "@/lib/use-query-param";
 import {
   buildCommitteeYears,
   normalizeAcademicYear,
@@ -16,7 +16,7 @@ import {
 export default function NptelClient() {
   const { nptel } = useContent();
   const currentYear = useCurrentAcademicYear();
-  const [manualYear, setManualYear] = useState<string | null>(null);
+  const [manualYear, setManualYear] = useQueryParam("year");
 
   const years = buildCommitteeYears(
     currentYear,

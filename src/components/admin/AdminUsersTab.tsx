@@ -7,6 +7,7 @@ import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { AdminModalShell, ConfirmDeleteDialog } from "./AdminMediaFields";
 import AdminInvitesPanel from "./AdminInvitesPanel";
 import { useAdminAuth } from "./AdminShell";
+import { AdminActionButton, AdminSectionHeader } from "./AdminUi";
 
 interface AdminUserRow {
   user_id: string;
@@ -186,33 +187,26 @@ export default function AdminUsersTab() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap justify-between items-center gap-4">
-        <div>
-          <div className="mono-small text-[#0e76ff] font-bold">
-            ADMIN RBAC MANAGEMENT ({users.length})
-          </div>
-          <p className="text-xs font-mono text-[#a3a3a3] mt-1">
-            Provision or revoke SHAIDS admins via server-verified Supabase service role.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => void fetchUsers()}
-            className="px-3 py-2 border border-[#262626] bg-[#080d1a] text-[#a3a3a3] hover:text-white font-mono text-xs inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <RefreshCw className="w-3.5 h-3.5" /> REFRESH
-          </button>
-          <button
-            type="button"
-            onClick={() => setCreateOpen(true)}
-            className="px-4 py-2 bg-[#0e76ff] hover:bg-[#0062df] text-white font-mono text-xs font-bold inline-flex items-center gap-2 cursor-pointer"
-          >
-            <Plus className="w-4 h-4" /> ADD ADMIN
-          </button>
-        </div>
-      </div>
+      <AdminSectionHeader
+        title="Admin RBAC Management"
+        count={users.length}
+        description="Provision or revoke SHAIDS admins via server-verified Supabase service role."
+        actions={
+          <>
+            <AdminActionButton
+              label="REFRESH"
+              variant="secondary"
+              icon={<RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />}
+              onClick={() => void fetchUsers()}
+            />
+            <AdminActionButton
+              label="ADD ADMIN"
+              icon={<Plus className="w-3.5 h-3.5" aria-hidden="true" />}
+              onClick={() => setCreateOpen(true)}
+            />
+          </>
+        }
+      />
 
       {loading ? (
         <div className="card-frosted p-8 border border-white/10 font-mono text-xs text-[#a3a3a3]">

@@ -62,7 +62,7 @@ function ImageCropperDialog({
 
   useDialogBehavior(true, onClose, modalRef);
 
-  const isPortrait = aspectRatio < 1.5;
+  const isPortrait = aspectRatio < 1.0;
 
   useEffect(() => {
     let active = true;
@@ -151,7 +151,7 @@ function ImageCropperDialog({
     [isPortrait, removeBg, processedPreviewUrl, previewUrl]
   );
 
-  const MAX_OUTPUT_DIMENSION = 1600;
+  const MAX_OUTPUT_DIMENSION = isPortrait ? 1200 : 1280;
   const outputWidth =
     aspectRatio >= 1 ? MAX_OUTPUT_DIMENSION : Math.round(MAX_OUTPUT_DIMENSION * aspectRatio);
   const outputHeight =
@@ -230,14 +230,14 @@ function ImageCropperDialog({
           canvas.toBlob((result) => resolve(result), mime, quality);
         });
 
-      let blob = await exportBlob("image/webp", 0.9);
+      let blob = await exportBlob("image/webp", isPortrait ? 0.8 : 0.78);
       let outMime = "image/webp";
       if (!blob || blob.type !== "image/webp") {
         if (isPortrait) {
           blob = await exportBlob("image/png");
           outMime = "image/png";
         } else {
-          blob = await exportBlob("image/jpeg", 0.9);
+          blob = await exportBlob("image/jpeg", 0.8);
           outMime = "image/jpeg";
         }
       }
@@ -274,14 +274,24 @@ function ImageCropperDialog({
         ref={modalRef}
         tabIndex={-1}
         data-lenis-prevent
-        className="card-frosted bg-[#060b16] border border-[#0e76ff]/40 max-w-xl w-full max-h-[90dvh] overflow-y-auto overscroll-contain modal-scroll p-6 space-y-5 focus:outline-none"
+        className="admin-dialog max-w-xl w-full max-h-[88dvh] flex flex-col overflow-hidden focus:outline-none"
       >
-        <div className="flex items-center justify-between border-b border-[#262626] pb-3">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] bg-[#0e76ff] z-20"
+        />
+        <div className="shrink-0 flex items-center justify-between border-b border-dotted border-white/[0.16] px-6 py-4 bg-[#040a18]">
           <div>
-            <div className="mono-small text-[#0e76ff] font-bold">
-              CROP IMAGE ({isPortrait ? "3:4 PORTRAIT" : "16:9 BANNER"})
+            <div className="font-mono text-[10.5px] font-semibold uppercase tracking-[1.2px] text-[#60a5fa]">
+              CROP IMAGE (
+              {isPortrait
+                ? "3:4 PORTRAIT"
+                : Math.abs(aspectRatio - 4 / 3) < 0.05
+                  ? "4:3 SLIDE"
+                  : "16:9 BANNER"}
+              )
             </div>
-            <p className="text-[11px] font-mono text-[#a3a3a3]">
+            <p className="text-[11px] font-mono text-[#9aa9bc] mt-0.5">
               Drag to position, zoom, or rotate 90&deg;. Exports {outputWidth}&times;{outputHeight}px
               WebP.
             </p>
@@ -290,13 +300,17 @@ function ImageCropperDialog({
             type="button"
             disabled={uploading}
             onClick={onClose}
-            className="p-2 border border-[#262626] text-[#a3a3a3] hover:text-white cursor-pointer"
+            className="p-2 border border-white/[0.14] text-[#9aa9bc] hover:text-white hover:border-[#0e76ff] cursor-pointer transition-colors"
             aria-label="Cancel crop"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
+        <div
+          data-lenis-prevent
+          className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain modal-scroll px-6 py-5 space-y-5"
+        >
         <div className="flex justify-center">
           <div
             ref={frameRef}
@@ -384,24 +398,44 @@ function ImageCropperDialog({
             )}
           </div>
         )}
+        </div>
 
-        <div className="flex justify-end gap-3 pt-3 border-t border-[#262626] font-mono text-xs">
+        <div className="shrink-0 flex justify-end gap-2 px-6 py-4 border-t border-dotted border-white/[0.16] bg-[#040a18] font-mono text-xs">
           <button
             type="button"
             disabled={uploading}
             onClick={onClose}
-            className="px-4 py-2 border border-[#262626] text-[#a3a3a3] hover:text-white cursor-pointer"
+            className="ui-button secondary allow-parent-hover disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
           >
-            CANCEL
+            <span className="content btn-secondary theme-dark !backdrop-blur-none">
+              <span className="btn-content">
+                <span>CANCEL</span>
+                <span>CANCEL</span>
+              </span>
+            </span>
           </button>
           <button
             type="button"
             disabled={uploading}
             onClick={() => void handleCropAndUpload()}
-            className="px-5 py-2 bg-[#0e76ff] hover:bg-[#0062df] text-white font-bold inline-flex items-center gap-2 cursor-pointer disabled:opacity-60"
+            className="ui-button primary allow-parent-hover has-icon disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
           >
-            <Upload className="w-4 h-4" />
-            {uploading ? "UPLOADING..." : "CROP & UPLOAD"}
+            <span className="content btn-primary theme-dark">
+              <span className="btn-content">
+                <span>{uploading ? "UPLOADING..." : "CROP & UPLOAD"}</span>
+                <span>{uploading ? "UPLOADING..." : "CROP & UPLOAD"}</span>
+              </span>
+            </span>
+            <span className="icon btn-accent shrink-0">
+              <span className="btn-icon-roll">
+                <span>
+                  <Upload className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+                <span>
+                  <Upload className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+              </span>
+            </span>
           </button>
         </div>
       </div>

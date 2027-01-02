@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Music, Sparkles, Trophy } from "lucide-react";
 import { AcademicYearSelector, FutureYearAnnouncement } from "@/components/AcademicYearSelector";
@@ -10,6 +10,7 @@ import ScrollTextReveal from "@/components/ScrollTextReveal";
 import TextReveal from "@/components/TextReveal";
 import { isEventCompleted, useContent } from "@/context/content-context";
 import { useCurrentAcademicYear } from "@/lib/use-academic-year";
+import { useQueryParam } from "@/lib/use-query-param";
 import {
   buildCommitteeYears,
   formatDisplayDate,
@@ -78,8 +79,11 @@ const FLAGSHIP_FESTS = [
 export default function EventsPage() {
   const { events } = useContent();
   const currentYear = useCurrentAcademicYear();
-  const [selectedCategory, setSelectedCategory] = useState<string>("All");
-  const [manualYear, setManualYear] = useState<string | null>(null);
+  const [rawCategory, setRawCategory] = useQueryParam("category");
+  const [manualYear, setManualYear] = useQueryParam("year");
+  const selectedCategory =
+    rawCategory && CATEGORIES.some((c) => c.id === rawCategory) ? rawCategory : "All";
+  const setSelectedCategory = (cat: string) => setRawCategory(cat === "All" ? null : cat);
 
   const years = useMemo(
     () => buildCommitteeYears(currentYear, events.map((e) => e.academicYear)),
