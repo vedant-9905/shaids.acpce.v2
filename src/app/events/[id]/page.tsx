@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowUpRight, Download, Share2 } from "lucide-react";
 import PageAtmosphericBackdrop from "@/components/PageAtmosphericBackdrop";
+import KineticGalleryCarousel from "@/components/KineticGalleryCarousel";
 import ScrollTextReveal from "@/components/ScrollTextReveal";
 import { DetailLoadingState, DetailNotFoundState } from "@/components/DetailStateCards";
 import { isEventCompleted, useContent } from "@/context/content-context";
@@ -247,49 +248,18 @@ export default function EventDetailPage({ params }: { params: Promise<{ id: stri
                   </span>
                 </div>
 
-                <div className="relative overflow-hidden aspect-[16/9] bg-[#080d1a]">
-                  <button
-                    type="button"
-                    onClick={() => setLightboxOpen(true)}
-                    className="relative w-full h-full block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
-                    aria-label="Open full-screen event photo gallery"
-                  >
-                    <Image
-                      src={galleryImages[activeGalleryIndex % galleryImages.length]}
-                      alt={`Highlight ${activeGalleryIndex + 1}`}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 72vw"
-                      className="object-cover"
-                      unoptimized={Boolean(
-                        galleryImages[activeGalleryIndex % galleryImages.length]?.startsWith("data:")
-                      )}
-                    />
-                  </button>
-                  {galleryImages.length > 1 && (
-                    <div className="absolute bottom-4 right-4 flex gap-[2px] font-mono text-[10.5px] uppercase tracking-[1.2px] z-10">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setActiveGalleryIndex((prev) =>
-                            prev > 0 ? prev - 1 : galleryImages.length - 1
-                          )
-                        }
-                        className="h-[34px] px-3.5 bg-[#1a2029]/90 backdrop-blur-sm text-white hover:bg-[#0e76ff] transition-colors cursor-pointer"
-                      >
-                        PREV
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setActiveGalleryIndex((prev) => (prev + 1) % galleryImages.length)
-                        }
-                        className="h-[34px] px-3.5 bg-[#1a2029]/90 backdrop-blur-sm text-white hover:bg-[#0e76ff] transition-colors cursor-pointer"
-                      >
-                        NEXT
-                      </button>
-                    </div>
-                  )}
-                </div>
+                <KineticGalleryCarousel
+                  images={galleryImages}
+                  title={event.title}
+                  accentColor="#0e76ff"
+                  cardBgClass="bg-[#080d1a]"
+                  activeIndex={activeGalleryIndex}
+                  onIndexChange={setActiveGalleryIndex}
+                  onImageClick={(idx) => {
+                    setActiveGalleryIndex(idx);
+                    setLightboxOpen(true);
+                  }}
+                />
 
                 {galleryImages.length > 1 && (
                   <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
@@ -298,7 +268,7 @@ export default function EventDetailPage({ params }: { params: Promise<{ id: stri
                         key={`${imgUrl}-${idx}`}
                         type="button"
                         onClick={() => setActiveGalleryIndex(idx)}
-                        className={`relative w-20 h-12 shrink-0 overflow-hidden cursor-pointer transition-opacity ${
+                        className={`relative w-20 h-12 shrink-0 overflow-hidden rounded-md cursor-pointer transition-opacity ${
                           idx === activeGalleryIndex % galleryImages.length
                             ? "ring-1 ring-[#0e76ff] opacity-100"
                             : "opacity-50 hover:opacity-100"

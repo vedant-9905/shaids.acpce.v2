@@ -8,6 +8,7 @@ interface AcademicYearSelectorProps {
   onSelect: (year: string) => void;
   label?: string;
   theme?: "dark" | "light";
+  accentColor?: string;
 }
 
 /**
@@ -19,6 +20,7 @@ export function AcademicYearSelector({
   onSelect,
   label = "ACADEMIC YEAR",
   theme = "dark",
+  accentColor = "#0e76ff",
 }: AcademicYearSelectorProps) {
   if (years.length === 0) return null;
   const isLight = theme === "light";
@@ -36,7 +38,11 @@ export function AcademicYearSelector({
             : "bg-[rgba(238,238,240,0.07)] text-white/75"
         }`}
       >
-        <Calendar className="w-3.5 h-3.5 text-[#0e76ff] shrink-0" aria-hidden="true" />
+        <Calendar
+          className="w-3.5 h-3.5 shrink-0"
+          style={{ color: accentColor }}
+          aria-hidden="true"
+        />
         {label}
       </span>
       {years.map((yr) => {
@@ -64,7 +70,8 @@ export function AcademicYearSelector({
                 <span className="flex items-center justify-center gap-1.5">
                   {active && (
                     <span
-                      className="w-1.5 h-1.5 bg-[#0e76ff] rounded-[1px] inline-block shrink-0"
+                      className="w-1.5 h-1.5 rounded-[1px] inline-block shrink-0"
+                      style={{ backgroundColor: accentColor }}
                       aria-hidden="true"
                     />
                   )}
@@ -73,7 +80,8 @@ export function AcademicYearSelector({
                 <span className="flex items-center justify-center gap-1.5">
                   {active && (
                     <span
-                      className="w-1.5 h-1.5 bg-[#0e76ff] rounded-[1px] inline-block shrink-0"
+                      className="w-1.5 h-1.5 rounded-[1px] inline-block shrink-0"
+                      style={{ backgroundColor: accentColor }}
                       aria-hidden="true"
                     />
                   )}
@@ -97,14 +105,17 @@ export function FutureYearAnnouncement({
   itemLabel = "records",
   onJumpToLatest,
   theme = "dark",
+  accentColor = "#0e76ff",
 }: {
   selectedYear: string;
   latestPopulatedYear: string;
   itemLabel?: string;
   onJumpToLatest: (year: string) => void;
   theme?: "dark" | "light";
+  accentColor?: string;
 }) {
   const isLight = theme === "light";
+  const isDefaultAccent = accentColor.toLowerCase() === "#0e76ff";
   return (
     <div
       className={`relative pt-8 pb-12 border-t border-dotted space-y-4 ${
@@ -113,18 +124,27 @@ export function FutureYearAnnouncement({
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-[-3px] left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+        className="pointer-events-none absolute top-[-3px] left-0 w-[6px] h-[6px]"
+        style={{ backgroundColor: accentColor }}
       />
       <p
         className={`font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] ${
-          isLight ? "text-[#4a5d75]" : "text-[#9aa9bc]"
+          isLight
+            ? "text-[#4a5d75]"
+            : isDefaultAccent
+              ? "text-[#9aa9bc]"
+              : "text-white/75"
         }`}
       >
         Academic Session {selectedYear}
       </p>
       <p
         className={`text-[14px] font-sans max-w-xl leading-relaxed ${
-          isLight ? "text-[#2c3f58]" : "text-[#b9cde6]/75"
+          isLight
+            ? "text-[#2c3f58]"
+            : isDefaultAccent
+              ? "text-[#b9cde6]/75"
+              : "text-white/85"
         }`}
       >
         No {itemLabel} have been published for {selectedYear} yet. Incoming cohorts are added as
@@ -134,11 +154,19 @@ export function FutureYearAnnouncement({
         <button
           type="button"
           onClick={() => onJumpToLatest(latestPopulatedYear)}
-          className="inline-flex items-center gap-[2px] min-h-[34px] group/btn cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+          className={`inline-flex items-center gap-[2px] min-h-[34px] group/btn cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${
+            isDefaultAccent ? "focus-visible:ring-[#0e76ff]" : "focus-visible:ring-white/80"
+          }`}
         >
           <span
-            className={`h-[34px] px-4 group-hover/btn:bg-[#0e76ff] transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-white ${
-              isLight ? "bg-[#0a1426]" : "bg-[#1a2029]"
+            className={`h-[34px] px-4 transition-colors flex items-center font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] ${
+              isLight
+                ? isDefaultAccent
+                  ? "bg-[#0a1426] text-white group-hover/btn:bg-[#0e76ff]"
+                  : "bg-[#171717] text-white group-hover/btn:opacity-90"
+                : isDefaultAccent
+                  ? "bg-[#1a2029] text-white group-hover/btn:bg-[#0e76ff]"
+                  : "bg-[#f3f3f3] text-[#0a0a0a] group-hover/btn:bg-white"
             }`}
           >
             View {latestPopulatedYear} Archive
