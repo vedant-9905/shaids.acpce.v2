@@ -304,7 +304,7 @@ export default function AdminAchievementsTab() {
               <div>
                 <div className="mono-small text-[#0e76ff] text-[10px] mb-1">{p.category}</div>
                 <h3 className="text-xl font-bold font-sans text-white">{p.title}</h3>
-                <p className="text-xs text-[#a3a3a3] mt-1 line-clamp-2">{p.abstract}</p>
+                <p className="text-[13px] text-[#dce8f8]/78 leading-relaxed mt-1 line-clamp-2">{p.abstract}</p>
               </div>
               <div className="pt-4 border-t border-[#262626] flex justify-between font-mono text-xs">
                 <button
@@ -363,7 +363,7 @@ export default function AdminAchievementsTab() {
                   {n.isFaculty ? "FACULTY" : "STUDENT"} &bull; {n.year}
                 </div>
                 <h3 className="text-xl font-bold font-sans text-white">{n.name}</h3>
-                <p className="text-xs text-[#a3a3a3] mt-1">{n.course}</p>
+                <p className="text-[13px] text-[#dce8f8]/78 mt-1">{n.course}</p>
                 <div className="text-xs font-mono text-white mt-2">
                   {n.cert} ({n.score})
                 </div>
@@ -419,7 +419,7 @@ export default function AdminAchievementsTab() {
                   {h.category} &bull; {h.date}
                 </div>
                 <h3 className="text-xl font-bold font-sans text-white">{h.title}</h3>
-                <p className="text-xs text-[#a3a3a3] mt-1 line-clamp-2">{h.description}</p>
+                <p className="text-[13px] text-[#dce8f8]/78 leading-relaxed mt-1 line-clamp-2">{h.description}</p>
               </div>
               <div className="pt-4 border-t border-[#262626] flex justify-between font-mono text-xs">
                 <button
@@ -519,7 +519,7 @@ export default function AdminAchievementsTab() {
               <div>
                 <div className="mono-small text-[#0e76ff] text-[10px] mb-1">{a.domain}</div>
                 <h3 className="text-xl font-bold font-sans text-white">{a.title}</h3>
-                <div className="text-xs font-mono text-[#a3a3a3] mt-1">{a.recipient}</div>
+                <div className="text-[13px] font-sans text-[#dce8f8]/78 mt-1">{a.recipient}</div>
               </div>
               <div className="pt-4 border-t border-[#262626] flex justify-between font-mono text-xs">
                 <button

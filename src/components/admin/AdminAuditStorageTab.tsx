@@ -178,11 +178,11 @@ export default function AdminAuditStorageTab() {
         />
 
         {loadingLogs ? (
-          <div className="card-frosted p-6 border border-white/10 font-mono text-xs text-[#a3a3a3]">
+          <div className="card-frosted p-6 border border-white/10 font-sans text-[14px] text-[#dce8f8]/78">
             Loading audit trail...
           </div>
         ) : logs.length === 0 ? (
-          <div className="card-frosted p-6 border border-white/10 font-mono text-xs text-[#a3a3a3]">
+          <div className="card-frosted p-6 border border-white/10 font-sans text-[14px] text-[#dce8f8]/78">
             No audit entries recorded yet (or Supabase service role is unconfigured).
           </div>
         ) : (
@@ -248,7 +248,7 @@ export default function AdminAuditStorageTab() {
           />
 
           {scanMeta && (
-            <div className="text-xs font-mono text-[#a3a3a3] border-t border-[#262626] pt-3">
+            <div className="text-[13px] font-sans text-[#dce8f8]/80 border-t border-dotted border-white/[0.16] pt-3">
               Objects scanned: <span className="text-white font-bold">{scanMeta.totalScanned}</span>{" "}
               &bull; Referenced URLs:{" "}
               <span className="text-white font-bold">{scanMeta.referencedCount}</span> &bull;

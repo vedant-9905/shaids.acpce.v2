@@ -504,7 +504,7 @@ export default function AdminAnalyticsTab() {
               <div className="font-sans text-3xl md:text-4xl font-normal tracking-[-0.04em] text-white tabular-nums leading-none">
                 {kpi.value}
               </div>
-              <p className="mt-2 font-mono text-[10.5px] text-[#9aa9bc]">{kpi.sub}</p>
+              <p className="mt-2 font-sans text-[13px] text-[#dce8f8]/78">{kpi.sub}</p>
             </div>
           );
         })}
@@ -616,7 +616,7 @@ export default function AdminAnalyticsTab() {
             ))}
           </div>
 
-          <p className="font-mono text-[10.5px] text-[#9aa9bc] leading-relaxed">
+          <p className="font-sans text-[13px] text-[#dce8f8]/78 leading-relaxed">
             Measured live from this browser tab via Navigation Timing &amp; Paint API (no cookies or
             external trackers).
           </p>

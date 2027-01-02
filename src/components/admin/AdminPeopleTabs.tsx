@@ -250,7 +250,7 @@ export function AdminTeamTab() {
                   #{idx + 1}
                 </div>
                 <h3 className="text-lg font-bold font-sans text-white truncate">{m.name}</h3>
-                <div className="text-xs font-mono text-[#a3a3a3] truncate">{m.role}</div>
+                <div className="text-[13px] font-sans text-[#dce8f8]/78 truncate">{m.role}</div>
               </div>
               <GripVertical className="w-4 h-4 text-[#a3a3a3] shrink-0" />
             </div>
@@ -599,7 +599,7 @@ export function AdminStaffTab() {
               <div className="min-w-0 flex-1">
                 <div className="mono-small text-[#0e76ff] text-[10px] mb-1">#{idx + 1}</div>
                 <h3 className="text-lg font-bold font-sans text-white truncate">{s.name}</h3>
-                <div className="text-xs font-mono text-[#a3a3a3] truncate">{s.designation}</div>
+                <div className="text-[13px] font-sans text-[#dce8f8]/78 truncate">{s.designation}</div>
               </div>
               <GripVertical className="w-4 h-4 text-[#a3a3a3] shrink-0" />
             </div>

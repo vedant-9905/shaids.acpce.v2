@@ -268,8 +268,8 @@ export default function AdminFestsTab() {
                   {sub.festId}
                 </span>
                 <h3 className="text-xl font-bold font-sans text-white">{sub.title}</h3>
-                <p className="text-xs text-[#a3a3a3] line-clamp-2">{sub.desc}</p>
-                <div className="text-[11px] font-mono text-[#a3a3a3] pt-1">
+                <p className="text-[13px] text-[#dce8f8]/78 leading-relaxed line-clamp-2">{sub.desc}</p>
+                <div className="text-[12px] font-sans text-[#b9cde6]/82 pt-1">
                   Winner: <span className="text-white">{sub.winner || "TBD"}</span>
                 </div>
               </div>
@@ -380,7 +380,7 @@ export default function AdminFestsTab() {
         </div>
 
         {activeCarousel.length === 0 ? (
-          <div className="p-8 border border-dashed border-[#262626] text-center font-mono text-xs text-[#a3a3a3]">
+          <div className="p-8 border border-dashed border-white/[0.16] text-center font-sans text-[14px] text-[#dce8f8]/78">
             No photos in {selectedFest.toUpperCase()} gallery yet.
           </div>
         ) : (

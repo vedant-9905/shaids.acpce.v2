@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Plus, RefreshCw, Shield, Trash2, UserCheck } from "lucide-react";
+import { Plus, RefreshCw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { AdminModalShell, ConfirmDeleteDialog } from "./AdminMediaFields";
@@ -126,32 +126,6 @@ export default function AdminUsersTab() {
     }
   };
 
-  const handleToggleRole = async (target: AdminUserRow) => {
-    const token = await getToken();
-    if (!token) return;
-    const nextRole = target.role === "superadmin" ? "admin" : "superadmin";
-
-    try {
-      const res = await fetch("/api/admin/users", {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({ userId: target.user_id, role: nextRole }),
-      });
-      const json = (await res.json()) as { error?: string };
-      if (!res.ok) {
-        toast.error(json.error || "Role update failed.");
-        return;
-      }
-      toast.success(`Updated ${target.email} to ${nextRole}.`);
-      await fetchUsers();
-    } catch {
-      toast.error("Failed to update role.");
-    }
-  };
-
   const handleDelete = async (target: AdminUserRow) => {
     const token = await getToken();
     if (!token) return;
@@ -179,7 +153,7 @@ export default function AdminUsersTab() {
 
   if (currentRole !== "superadmin") {
     return (
-      <div className="card-frosted p-8 border border-white/10 font-mono text-xs text-[#a3a3a3]">
+      <div className="card-frosted p-8 border border-white/10 font-sans text-[14px] text-[#dce8f8]/78">
         Superadmin privileges are required to manage department administrators.
       </div>
     );
@@ -209,11 +183,11 @@ export default function AdminUsersTab() {
       />
 
       {loading ? (
-        <div className="card-frosted p-8 border border-white/10 font-mono text-xs text-[#a3a3a3]">
+        <div className="card-frosted p-8 border border-white/10 font-sans text-[14px] text-[#dce8f8]/78">
           Loading authorized admins...
         </div>
       ) : users.length === 0 ? (
-        <div className="card-frosted p-8 border border-white/10 font-mono text-xs text-[#a3a3a3]">
+        <div className="card-frosted p-8 border border-white/10 font-sans text-[14px] text-[#dce8f8]/78">
           No admin accounts found or server service role key is not configured.
         </div>
       ) : (
@@ -230,36 +204,20 @@ export default function AdminUsersTab() {
                     <div className="text-base font-bold font-sans text-white truncate">
                       {u.display_name || u.email}
                     </div>
-                    <div className="text-xs font-mono text-[#a3a3a3] truncate">{u.email}</div>
+                    <div className="text-[13px] font-sans text-[#dce8f8]/78 truncate">{u.email}</div>
                   </div>
                   <span
                     className={`mono-small px-2.5 py-0.5 text-[10px] font-bold border shrink-0 ${
                       u.role === "superadmin"
-                        ? "bg-[#0e76ff]/20 border-[#0e76ff]/40 text-[#0e76ff]"
-                        : "bg-emerald-500/15 border-emerald-500/30 text-emerald-400"
+                        ? "bg-[#38bdf8]/25 border-[#7dd3fc]/55 text-white"
+                        : "bg-[#0e76ff]/20 border-[#0e76ff]/40 text-[#0e76ff]"
                     }`}
                   >
                     {u.role.toUpperCase()}
                   </span>
                 </div>
 
-                <div className="pt-3 border-t border-[#262626] flex items-center justify-between gap-2 font-mono text-xs">
-                  <button
-                    type="button"
-                    onClick={() => void handleToggleRole(u)}
-                    className="text-[#0e76ff] hover:underline inline-flex items-center gap-1.5 font-bold cursor-pointer"
-                  >
-                    {u.role === "superadmin" ? (
-                      <>
-                        <UserCheck className="w-3.5 h-3.5" /> SET ADMIN
-                      </>
-                    ) : (
-                      <>
-                        <Shield className="w-3.5 h-3.5" /> PROMOTE SUPERADMIN
-                      </>
-                    )}
-                  </button>
-
+                <div className="pt-3 border-t border-dotted border-white/[0.16] flex items-center justify-end gap-2 font-mono text-xs">
                   {!isSelf ? (
                     <button
                       type="button"
@@ -269,7 +227,9 @@ export default function AdminUsersTab() {
                       <Trash2 className="w-3.5 h-3.5" /> REVOKE
                     </button>
                   ) : (
-                    <span className="text-[10px] text-[#a3a3a3]">CURRENT SESSION</span>
+                    <span className="text-[11px] uppercase tracking-[1.1px] text-[#dce8f8]/70">
+                      CURRENT SESSION
+                    </span>
                   )}
                 </div>
               </div>

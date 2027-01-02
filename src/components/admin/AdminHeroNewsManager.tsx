@@ -143,7 +143,7 @@ export default function AdminHeroNewsManager() {
               </span>
             )}
           </div>
-          <p className="text-[12px] font-mono text-[#9aa9bc] mt-1">
+          <p className="font-sans text-[14px] text-[#dce8f8]/82 leading-relaxed mt-1.5 max-w-3xl">
             Add multiple department updates for the homepage hero carousel with auto-progress sweep
             and prev/next controls ({activeItems.length} visible of {items.length}).
           </p>
@@ -279,7 +279,7 @@ export default function AdminHeroNewsManager() {
 
       {/* Editable Items List */}
       {items.length === 0 ? (
-        <div className="p-8 border border-dashed border-[#262626] bg-[#080d1a] text-center font-mono text-xs text-[#a3a3a3]">
+        <div className="p-8 border border-dashed border-white/[0.16] bg-[#080d1a] text-center font-sans text-[14px] text-[#dce8f8]/78">
           No hero updates configured. The news box will stay hidden on the homepage until you add an
           update and save.
         </div>

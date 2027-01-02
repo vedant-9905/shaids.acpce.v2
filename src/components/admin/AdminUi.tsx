@@ -90,7 +90,9 @@ export function AdminSectionHeader({
           )}
         </div>
         {description && (
-          <p className="text-[12px] font-mono text-[#9aa9bc] mt-1">{description}</p>
+          <p className="font-sans text-[14px] text-[#dce8f8]/82 leading-relaxed mt-1.5 max-w-3xl">
+            {description}
+          </p>
         )}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}

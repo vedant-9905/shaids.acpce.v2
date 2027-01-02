@@ -180,7 +180,7 @@ export default function AdminEventsTab() {
                 <div className="text-[11px] font-mono text-[#0e76ff]">
                   {formatDisplayDate(ev.date, ev.end_date)}
                 </div>
-                <p className="text-xs text-[#a3a3a3] line-clamp-2">{ev.description}</p>
+                <p className="text-[13px] text-[#dce8f8]/78 leading-relaxed line-clamp-2">{ev.description}</p>
               </div>
 
               <div className="pt-4 border-t border-[#262626] flex items-center justify-between font-mono text-xs">

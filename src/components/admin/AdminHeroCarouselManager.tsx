@@ -160,7 +160,7 @@ export default function AdminHeroCarouselManager() {
               </span>
             )}
           </div>
-          <p className="text-[12px] font-mono text-[#9aa9bc] mt-1">
+          <p className="font-sans text-[14px] text-[#dce8f8]/82 leading-relaxed mt-1.5 max-w-3xl">
             Manage morphing 4:3 hero photos and taglines — minimum 4 live slides required, add as
             many as you like ({activeItems.length} visible of {items.length}). Stored in
             home_config.

@@ -45,6 +45,7 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
       );
     };
 
+    measure();
     const rafId = window.requestAnimationFrame(measure);
     const observer =
       typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
@@ -67,13 +68,19 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
       {isOverviewRoute ? (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#f7f7f5]"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+          style={{
+            background: domeBounds
+              ? "#f7f7f5"
+              : "linear-gradient(180deg, #000000 0%, #051128 32%, #09214a 68%, #0a234e 100%)",
+          }}
         >
-          {/* Top downward-facing half-radial dome widened to span full width behind Vision & Mission */}
+          {/* Top downward-facing half-radial dome (hidden until medallion band is measured to prevent 50%/50% white stripe flash) */}
           <div
             className="absolute inset-x-0 top-0"
             style={{
-              height: domeBounds ? `${domeBounds.topH + 150}px` : "50%",
+              height: domeBounds ? `${domeBounds.topH + 150}px` : "0px",
+              opacity: domeBounds ? 1 : 0,
               backgroundImage: [
                 "radial-gradient(ellipse 140% 48% at 50% 0%, #000000 0%, rgba(1, 4, 12, 0.88) 24%, rgba(3, 10, 26, 0.62) 48%, rgba(6, 20, 48, 0.34) 70%, rgba(8, 28, 66, 0.12) 86%, transparent 100%)",
                 `radial-gradient(ellipse 220% 100% at 50% 0%, ${TOP_DOME_STOPS})`,
@@ -81,11 +88,12 @@ export default function AboutShell({ children }: { children: React.ReactNode }) 
             }}
           />
 
-          {/* Bottom upward-facing half-radial dome widened to span full width behind Core Domains */}
+          {/* Bottom upward-facing half-radial dome */}
           <div
             className="absolute inset-x-0 bottom-0"
             style={{
-              height: domeBounds ? `${domeBounds.bottomH + 150}px` : "50%",
+              height: domeBounds ? `${domeBounds.bottomH + 150}px` : "0px",
+              opacity: domeBounds ? 1 : 0,
               backgroundImage: [
                 "radial-gradient(ellipse 140% 48% at 50% 100%, #000000 0%, rgba(1, 4, 12, 0.88) 24%, rgba(3, 10, 26, 0.62) 48%, rgba(6, 20, 48, 0.34) 70%, rgba(8, 28, 66, 0.12) 86%, transparent 100%)",
                 `radial-gradient(ellipse 235% 100% at 50% 100%, ${BOTTOM_DOME_STOPS})`,

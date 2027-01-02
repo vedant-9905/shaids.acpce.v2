@@ -96,7 +96,7 @@ export default function AdminOverviewTab() {
             <h2 className="font-sans text-2xl md:text-[26px] font-normal tracking-[-0.025em] text-white">
               Home Page Photo &amp; Gallery Manager
             </h2>
-            <p className="text-[12px] font-mono text-[#9aa9bc] mt-1">
+            <p className="font-sans text-[14px] text-[#dce8f8]/82 leading-relaxed mt-1.5">
               Manage 16:9 showcase images stored in home_config.
             </p>
           </div>

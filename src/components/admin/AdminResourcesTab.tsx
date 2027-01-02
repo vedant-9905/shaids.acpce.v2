@@ -132,7 +132,7 @@ export default function AdminResourcesTab() {
             <div>
               <div className="mono-small text-[#0e76ff] text-[10px] mb-1">{r.category}</div>
               <h3 className="text-xl font-bold font-sans text-white">{r.title}</h3>
-              <p className="text-xs text-[#a3a3a3] mt-1 line-clamp-2">{r.description}</p>
+              <p className="text-[13px] text-[#dce8f8]/78 leading-relaxed mt-1 line-clamp-2">{r.description}</p>
             </div>
 
             <div className="pt-4 border-t border-[#262626] flex items-center justify-between font-mono text-xs">

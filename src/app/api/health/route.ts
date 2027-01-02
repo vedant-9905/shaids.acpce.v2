@@ -29,6 +29,9 @@ export async function GET() {
       dbReachable,
       timestamp: new Date().toISOString(),
     },
-    { status: !isSupabaseConfigured || dbReachable ? 200 : 503 }
+    {
+      status: !isSupabaseConfigured || dbReachable ? 200 : 503,
+      headers: { "Cache-Control": "no-store, no-cache, must-revalidate" },
+    }
   );
 }

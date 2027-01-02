@@ -291,7 +291,7 @@ function ImageCropperDialog({
                   : "16:9 BANNER"}
               )
             </div>
-            <p className="text-[11px] font-mono text-[#9aa9bc] mt-0.5">
+            <p className="font-sans text-[13px] text-[#dce8f8]/80 mt-0.5">
               Drag to position, zoom, or rotate 90&deg;. Exports {outputWidth}&times;{outputHeight}px
               WebP.
             </p>

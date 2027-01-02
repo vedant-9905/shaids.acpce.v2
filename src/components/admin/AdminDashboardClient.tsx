@@ -106,7 +106,6 @@ function AdminDashboardInner() {
 
   const tabs: Array<{ id: AdminTab; label: string }> = [
     { id: "overview", label: "OVERVIEW, NEWS & GALLERY" },
-    { id: "analytics", label: "ANALYTICS & HEALTH" },
     { id: "events", label: `EVENTS (${events.length})` },
     { id: "fests", label: `FESTS & SUB-EVENTS (${festSubEvents.length})` },
     { id: "achievements", label: `ACHIEVEMENTS & PROJECTS (${achievementsCount})` },
@@ -115,6 +114,7 @@ function AdminDashboardInner() {
     { id: "resources", label: `RESOURCES (${resources.length})` },
     { id: "audit", label: "AUDIT & STORAGE" },
     ...(role === "superadmin" ? [{ id: "users" as const, label: "MANAGE ADMINS" }] : []),
+    { id: "analytics", label: "ANALYTICS & HEALTH" },
   ];
 
   return (
