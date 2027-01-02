@@ -139,6 +139,18 @@ export default function ResourceDetailPage({ params }: { params: Promise<{ id: s
                 ))}
               </div>
             )}
+
+            <p className="pt-5 border-t border-dotted border-white/[0.14] text-[13px] text-[#9aa9bc] leading-relaxed max-w-3xl">
+              Shared for personal, non-commercial educational use. All notes, repositories, and
+              external links remain credited to their respective authors and rights holders.{" "}
+              <Link
+                href="/terms#terms-ip"
+                className="text-white underline underline-offset-4 decoration-white/40 hover:text-[#9ec5ff] hover:decoration-[#9ec5ff] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+              >
+                Attribution &amp; takedown notice
+              </Link>
+              .
+            </p>
           </div>
         </section>
 

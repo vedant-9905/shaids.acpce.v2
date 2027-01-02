@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -21,6 +21,8 @@ export default function Header() {
   const [mobileOpenPath, setMobileOpenPath] = useState<string | null>(null);
   const pathname = usePathname();
   const isMobileMenuOpen = mobileOpenPath === pathname;
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const mobileDrawerRef = useRef<HTMLDivElement>(null);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -84,16 +86,49 @@ export default function Header() {
     };
   }, [pathname]);
 
-  // Lock body scroll and close on Escape while mobile drawer is open
+  // Lock body scroll, move/trap keyboard focus, and close on Escape while mobile drawer is open
   useEffect(() => {
     if (!isMobileMenuOpen) return;
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const toggleBtn = mobileToggleRef.current;
+    const drawer = mobileDrawerRef.current;
+
+    const getFocusable = () =>
+      drawer
+        ? Array.from(
+            drawer.querySelectorAll<HTMLElement>(
+              'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            )
+          )
+        : [];
+
+    const initialFocusables = getFocusable();
+    if (initialFocusables.length > 0) {
+      initialFocusables[0].focus();
+    }
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setMobileOpenPath(null);
+        return;
+      }
+      if (e.key !== "Tab") return;
+
+      const focusables = getFocusable();
+      if (focusables.length === 0) return;
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const activeEl = document.activeElement;
+
+      if (e.shiftKey && (activeEl === first || activeEl === toggleBtn)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && activeEl === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
 
@@ -101,6 +136,7 @@ export default function Header() {
     return () => {
       document.body.style.overflow = prevOverflow;
       document.removeEventListener("keydown", handleKeyDown);
+      toggleBtn?.focus();
     };
   }, [isMobileMenuOpen]);
 
@@ -241,6 +277,7 @@ export default function Header() {
 
         {/* 3. Mobile Native Menu Toggle (< 768px) */}
         <button
+          ref={mobileToggleRef}
           type="button"
           onClick={() =>
             setMobileOpenPath((prev) => (prev === pathname ? null : pathname))
@@ -267,6 +304,7 @@ export default function Header() {
       {/* Mobile Full-Height Navigation Drawer */}
       {isMobileMenuOpen && (
         <div
+          ref={mobileDrawerRef}
           id="mobile-navigation-drawer"
           role="dialog"
           aria-modal="true"

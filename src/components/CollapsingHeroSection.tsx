@@ -124,7 +124,7 @@ export default function CollapsingHeroSection() {
               alt=""
               fill
               sizes="100vw"
-              loading="eager"
+              loading="lazy"
               className="object-cover object-center"
             />
           </div>
@@ -525,14 +525,16 @@ export default function CollapsingHeroSection() {
         >
           {/* Kinetic Wave Overlay Image */}
           <div className="absolute inset-0 opacity-60 pointer-events-none z-0 mix-blend-screen">
-            <Image
-              src="/images/heroOverlay_homepage.avif"
-              alt="Kinetic Background Overlay"
-              fill
-              sizes="100vw"
-              className="object-cover object-center"
-              priority
-            />
+            {isDesktop && (
+              <Image
+                src="/images/heroOverlay_homepage.avif"
+                alt=""
+                fill
+                sizes="100vw"
+                loading="eager"
+                className="object-cover object-center"
+              />
+            )}
           </div>
 
           {/* Geodesic Sphere Constellation Layer (isolated behind z-20 UI so backdrop-filter blurs it cleanly; skipped on mobile) */}

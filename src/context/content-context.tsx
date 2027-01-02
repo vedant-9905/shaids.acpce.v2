@@ -827,7 +827,10 @@ export function ContentProvider({
                     (payload: RealtimePostgresChangesPayload<DbRow>) => {
                         const table = payload.table as SyncTableName;
                         const eventType = payload.eventType;
-                        const newRow = payload.new && Object.keys(payload.new).length > 0 ? payload.new : undefined;
+                        const newRow: DbRow | undefined =
+                            payload.new && Object.keys(payload.new).length > 0
+                                ? (payload.new as DbRow)
+                                : undefined;
                         const oldRecord = payload.old as Record<string, unknown> | undefined;
                         const oldId = oldRecord && typeof oldRecord.id === 'string' ? oldRecord.id : undefined;
 

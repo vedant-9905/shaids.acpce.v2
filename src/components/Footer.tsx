@@ -103,6 +103,15 @@ export default function Footer() {
                   <br />
                   Sector 4, Kharghar, Navi Mumbai - 410 210
                 </p>
+                <p className="pt-1">
+                  Faculty Coordinator:{" "}
+                  <a
+                    href="mailto:suriyakala@acpce.ac.in"
+                    className="normal-case tracking-normal text-white underline underline-offset-4 decoration-white/35 hover:decoration-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                  >
+                    suriyakala@acpce.ac.in
+                  </a>
+                </p>
               </div>
             </div>
           </div>
@@ -163,19 +172,31 @@ export default function Footer() {
               </nav>
             </div>
 
-            <div className="mt-auto pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] font-medium tracking-[0.08em] uppercase text-white/78">
-              <Link
-                href="/privacy"
-                className="underline underline-offset-4 decoration-white/40 hover:text-white hover:decoration-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
-              >
-                Privacy Policy
-              </Link>
-              <Link
-                href="/terms"
-                className="underline underline-offset-4 decoration-white/40 hover:text-white hover:decoration-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
-              >
-                Terms of Use
-              </Link>
+            <div className="mt-auto pt-2 space-y-2.5 font-mono text-[11px] font-medium tracking-[0.08em] uppercase text-white/78">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                <Link
+                  href="/privacy"
+                  className="underline underline-offset-4 decoration-white/40 hover:text-white hover:decoration-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                >
+                  Privacy &amp; Cookies
+                </Link>
+                <Link
+                  href="/terms"
+                  className="underline underline-offset-4 decoration-white/40 hover:text-white hover:decoration-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                >
+                  Terms &amp; CoC
+                </Link>
+                <Link
+                  href="/terms#terms-disclaimer"
+                  className="underline underline-offset-4 decoration-white/40 hover:text-white hover:decoration-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                >
+                  Disclaimer
+                </Link>
+              </div>
+              <p className="text-[10.5px] font-normal tracking-[0.06em] text-white/65 normal-case leading-relaxed">
+                Student body portal — confirm official circulars with ACPCE. Policies updated Jan
+                2027.
+              </p>
             </div>
           </div>
 

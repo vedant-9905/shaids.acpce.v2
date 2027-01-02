@@ -316,8 +316,13 @@
   user-select: none;
   pointer-events: auto !important;
   border: none !important;
-  outline: none !important;
+  outline: none;
   text-decoration: none !important;
+}
+
+.ui-button:focus-visible {
+  outline: 2px solid #0e76ff;
+  outline-offset: 2px;
 }
 
 .ui-button > .btn-secondary {
