@@ -64,6 +64,17 @@ const ACHIEVEMENT_PORTALS = [
     href: "/about/achievements/nptel",
     icon: Award,
     desc: "National-level SWAYAM NPTEL certifications earned by students and faculty members.",
+    gradient:
+      "linear-gradient(150deg, rgba(245, 158, 11, 0.26) 0%, rgba(120, 53, 15, 0.56) 52%, rgba(28, 14, 4, 0.88) 100%)",
+    pinColor: "#fbbf24",
+    labelClass: "text-[#fde68a]",
+    iconBoxClass:
+      "bg-amber-400/18 border-amber-300/35 text-[#fde68a] group-hover:bg-[#d97706] group-hover:text-white",
+    titleHoverClass: "group-hover:text-[#fef3c7]",
+    ctaHoverClass: "group-hover:text-[#fde68a]",
+    arrowHoverClass: "group-hover:bg-[#d97706]",
+    hoverBorderClass: "hover:border-amber-300/55",
+    ringClass: "focus-visible:ring-[#f59e0b]",
   },
   {
     index: "02",
@@ -72,6 +83,17 @@ const ACHIEVEMENT_PORTALS = [
     href: "/about/achievements/highlights",
     icon: Trophy,
     desc: "Smart India Hackathon triumphs, intercollegiate trophies, and research milestones.",
+    gradient:
+      "linear-gradient(150deg, rgba(6, 182, 212, 0.26) 0%, rgba(14, 116, 144, 0.56) 52%, rgba(6, 34, 48, 0.88) 100%)",
+    pinColor: "#22d3ee",
+    labelClass: "text-[#a5f3fc]",
+    iconBoxClass:
+      "bg-cyan-400/18 border-cyan-300/35 text-[#a5f3fc] group-hover:bg-[#0891b2] group-hover:text-white",
+    titleHoverClass: "group-hover:text-[#cffafe]",
+    ctaHoverClass: "group-hover:text-[#a5f3fc]",
+    arrowHoverClass: "group-hover:bg-[#0891b2]",
+    hoverBorderClass: "hover:border-cyan-300/55",
+    ringClass: "focus-visible:ring-[#06b6d4]",
   },
   {
     index: "03",
@@ -80,6 +102,17 @@ const ACHIEVEMENT_PORTALS = [
     href: "/about/achievements/projects",
     icon: Code2,
     desc: "Production-grade final-year capstones, research prototypes, and campus deployments.",
+    gradient:
+      "linear-gradient(150deg, rgba(132, 204, 22, 0.24) 0%, rgba(63, 98, 18, 0.58) 52%, rgba(19, 34, 7, 0.88) 100%)",
+    pinColor: "#a3e635",
+    labelClass: "text-[#d9f99d]",
+    iconBoxClass:
+      "bg-lime-400/18 border-lime-300/35 text-[#d9f99d] group-hover:bg-[#65a30d] group-hover:text-white",
+    titleHoverClass: "group-hover:text-[#ecfccb]",
+    ctaHoverClass: "group-hover:text-[#d9f99d]",
+    arrowHoverClass: "group-hover:bg-[#65a30d]",
+    hoverBorderClass: "hover:border-lime-300/55",
+    ringClass: "focus-visible:ring-[#84cc16]",
   },
 ];
 
@@ -147,11 +180,13 @@ export default function AchievementsHubClient() {
               <CopyReveal as="div" delay={idx * 0.05} key={portal.href} className="h-full">
                 <Link
                   href={portal.href}
-                  className="relative h-full p-6 md:p-7 overflow-hidden group flex flex-col justify-between gap-6 border border-white/[0.12] border-t-white/[0.28] bg-gradient-to-br from-[#0c2652]/82 via-[#071836]/84 to-[#040e21]/90 backdrop-blur-[16px] shadow-[0_20px_55px_rgba(0,0,0,0.34)] hover:-translate-y-0.5 hover:border-[#60a5fa]/55 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e76ff]"
+                  style={{ background: portal.gradient }}
+                  className={`relative h-full p-6 md:p-7 overflow-hidden group flex flex-col justify-between gap-6 border border-white/[0.14] border-t-white/[0.28] backdrop-blur-[16px] shadow-[0_20px_55px_rgba(0,0,0,0.34)] hover:-translate-y-0.5 ${portal.hoverBorderClass} transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 ${portal.ringClass}`}
                 >
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-[-1px] left-[-1px] w-[6px] h-[6px] bg-[#0e76ff] z-10"
+                    className="pointer-events-none absolute top-[-1px] left-[-1px] w-[6px] h-[6px] z-10"
+                    style={{ backgroundColor: portal.pinColor }}
                   />
                   <div
                     aria-hidden="true"
@@ -165,29 +200,39 @@ export default function AchievementsHubClient() {
 
                   <div className="relative z-10 space-y-4">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] text-[#93c5fd]">
+                      <span
+                        className={`font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] ${portal.labelClass}`}
+                      >
                         {portal.index} · {portal.subtitle}
                       </span>
-                      <span className="w-9 h-9 bg-[#0e76ff]/20 border border-[#60a5fa]/30 flex items-center justify-center text-[#93c5fd] group-hover:bg-[#0e76ff] group-hover:text-white transition-colors shrink-0">
+                      <span
+                        className={`w-9 h-9 border flex items-center justify-center transition-colors shrink-0 ${portal.iconBoxClass}`}
+                      >
                         <Icon className="w-4 h-4" aria-hidden="true" />
                       </span>
                     </div>
 
                     <div className="space-y-2">
-                      <h2 className="text-[22px] font-medium font-sans tracking-[-0.025em] leading-snug text-white group-hover:text-[#dbeafe] transition-colors">
+                      <h2
+                        className={`text-[22px] font-medium font-sans tracking-[-0.025em] leading-snug text-white ${portal.titleHoverClass} transition-colors`}
+                      >
                         {portal.title}
                       </h2>
-                      <p className="text-[14.5px] text-[#dce8f8]/86 leading-[1.58]">
+                      <p className="text-[14.5px] text-[#eef4fc]/90 leading-[1.58]">
                         {portal.desc}
                       </p>
                     </div>
                   </div>
 
                   <div className="relative z-10 pt-4 border-t border-dotted border-white/[0.18] flex items-center justify-between gap-3">
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-[1.3px] text-white group-hover:text-[#93c5fd] transition-colors">
+                    <span
+                      className={`font-mono text-[11px] font-semibold uppercase tracking-[1.3px] text-white ${portal.ctaHoverClass} transition-colors`}
+                    >
                       EXPLORE PORTAL
                     </span>
-                    <span className="w-8 h-8 bg-white/[0.1] group-hover:bg-[#0e76ff] text-white flex items-center justify-center transition-colors shrink-0">
+                    <span
+                      className={`w-8 h-8 bg-white/[0.12] ${portal.arrowHoverClass} text-white flex items-center justify-center transition-colors shrink-0`}
+                    >
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </span>
                   </div>
