@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { RotateCw, Sparkles, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import { BLUE_GRID_GRADIENT, PortraitBackdrop } from "@/components/PortraitBackdrop";
@@ -256,20 +257,24 @@ function ImageCropperDialog({
     }
   };
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Crop and upload image"
+      data-lenis-prevent
       onClick={(e) => {
         if (e.target === e.currentTarget && !uploading) onClose();
       }}
-      className="fixed inset-0 z-[1100] bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
+      className="fixed inset-0 z-[2200] bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
     >
       <div
         ref={modalRef}
         tabIndex={-1}
-        className="card-frosted bg-[#060b16] border border-[#0e76ff]/40 max-w-xl w-full p-6 space-y-5"
+        data-lenis-prevent
+        className="card-frosted bg-[#060b16] border border-[#0e76ff]/40 max-w-xl w-full max-h-[90dvh] overflow-y-auto overscroll-contain modal-scroll p-6 space-y-5 focus:outline-none"
       >
         <div className="flex items-center justify-between border-b border-[#262626] pb-3">
           <div>
@@ -400,7 +405,8 @@ function ImageCropperDialog({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 

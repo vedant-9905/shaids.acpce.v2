@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Crop, FileText, Trash2, Upload, X } from "lucide-react";
@@ -287,55 +288,62 @@ export function AdminModalShell({
   const formRef = useRef<HTMLFormElement>(null);
   useDialogBehavior(isOpen, onClose, formRef);
 
-  if (!isOpen) return null;
+  if (!isOpen || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label={title}
+      data-lenis-prevent
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 bg-black/80 backdrop-blur-md z-[1050] flex items-center justify-center p-4"
+      className="fixed inset-0 bg-black/82 backdrop-blur-md z-[2000] flex items-center justify-center p-4 sm:p-6 overflow-hidden"
     >
       <form
         ref={formRef}
         tabIndex={-1}
         onSubmit={onSubmit}
-        className="bg-[#080d1a] border border-[#0e76ff]/40 p-6 md:p-8 max-w-2xl w-full space-y-5 max-h-[90vh] overflow-y-auto"
+        className="bg-[#080d1a] border border-[#0e76ff]/40 max-w-2xl w-full max-h-[88dvh] flex flex-col overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.7)] [color-scheme:dark] focus:outline-none"
       >
-        <div className="flex justify-between items-center border-b border-[#262626] pb-4">
+        <div className="shrink-0 flex justify-between items-center border-b border-white/[0.12] px-6 md:px-8 py-5 bg-[#060b16]">
           <h3 className="text-xl font-bold font-sans text-white">{title}</h3>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 border border-[#262626] text-[#a3a3a3] hover:text-white cursor-pointer"
+            className="p-1.5 border border-[#262626] text-[#a3a3a3] hover:text-white hover:border-[#0e76ff] cursor-pointer transition-colors"
             aria-label="Close modal"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="space-y-4 font-mono text-xs">{children}</div>
+        <div
+          data-lenis-prevent
+          className="flex-1 min-h-0 overflow-y-auto overscroll-contain modal-scroll px-6 md:px-8 py-5 space-y-4 font-mono text-xs"
+        >
+          {children}
+        </div>
 
-        <div className="flex justify-end gap-3 pt-4 border-t border-[#262626] font-mono text-xs">
+        <div className="shrink-0 flex justify-end gap-3 px-6 md:px-8 py-4 border-t border-white/[0.12] bg-[#060b16] font-mono text-xs">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 border border-[#262626] text-[#a3a3a3] hover:text-white cursor-pointer"
+            className="px-4 py-2 border border-[#262626] text-[#a3a3a3] hover:text-white hover:border-white/30 cursor-pointer transition-colors"
           >
             CANCEL
           </button>
           <button
             type="submit"
-            className="px-5 py-2 bg-[#0e76ff] hover:bg-[#0062df] text-white font-bold cursor-pointer"
+            className="px-5 py-2 bg-[#0e76ff] hover:bg-[#0062df] text-white font-bold cursor-pointer transition-colors"
           >
             {submitLabel}
           </button>
         </div>
       </form>
-    </div>
+    </div>,
+    document.body
   );
 }
 
@@ -352,7 +360,7 @@ export function ConfirmDeleteDialog({
   const dialogRef = useRef<HTMLDivElement>(null);
   useDialogBehavior(Boolean(targetLabel), onCancel, dialogRef);
 
-  if (!targetLabel) return null;
+  if (!targetLabel || typeof document === "undefined") return null;
 
   const handleConfirm = async () => {
     setDeleting(true);
@@ -364,20 +372,21 @@ export function ConfirmDeleteDialog({
     }
   };
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Confirm deletion"
+      data-lenis-prevent
       onClick={(e) => {
         if (e.target === e.currentTarget && !deleting) onCancel();
       }}
-      className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[1150] flex items-center justify-center p-4"
+      className="fixed inset-0 bg-black/82 backdrop-blur-sm z-[2100] flex items-center justify-center p-4"
     >
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className="bg-[#080d1a] border border-red-500/40 max-w-md w-full p-6 space-y-5 font-mono text-xs"
+        className="bg-[#080d1a] border border-red-500/40 max-w-md w-full p-6 space-y-5 font-mono text-xs shadow-[0_24px_80px_rgba(0,0,0,0.7)]"
       >
         <div className="text-red-400 font-bold uppercase tracking-wider">Confirm Permanent Delete</div>
         <p className="text-sm font-sans text-[#a3a3a3]">
@@ -403,6 +412,7 @@ export function ConfirmDeleteDialog({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

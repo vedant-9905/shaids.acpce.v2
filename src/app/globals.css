@@ -297,6 +297,31 @@
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
+  /* Visible custom scrollbar for internal modal dialog scroll regions */
+  .modal-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(14, 118, 255, 0.55) rgba(255, 255, 255, 0.06);
+  }
+
+  .modal-scroll::-webkit-scrollbar {
+    display: block;
+    width: 7px;
+    height: 7px;
+  }
+
+  .modal-scroll::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .modal-scroll::-webkit-scrollbar-thumb {
+    background-color: rgba(14, 118, 255, 0.5);
+    border-radius: 0;
+  }
+
+  .modal-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(14, 118, 255, 0.85);
+  }
 }
 
 /* Interactive Button Component System */
