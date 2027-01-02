@@ -90,7 +90,7 @@ export default function AdminOverviewTab() {
               Home Page Photo &amp; Gallery Manager
             </h2>
             <p className="text-[12px] font-mono text-[#9aa9bc] mt-1">
-              Manage 16:9 showcase images and department metadata stored in home_config.
+              Manage 16:9 showcase images stored in home_config.
             </p>
           </div>
           <button
@@ -141,35 +141,6 @@ export default function AdminOverviewTab() {
             onChange={(url) => setLocalHomeConfig({ ...localHomeConfig, image_staff: url })}
             aspectRatio={16 / 9}
           />
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-mono text-[11px] pt-6 border-t border-dotted border-white/[0.16]">
-          <div className="md:col-span-2">
-            <label className="block uppercase tracking-[1.2px] text-[#9aa9bc] mb-2">
-              HERO HEADLINE
-            </label>
-            <input
-              type="text"
-              value={localHomeConfig.hero_headline || ""}
-              onChange={(e) =>
-                setLocalHomeConfig({ ...localHomeConfig, hero_headline: e.target.value })
-              }
-              className="w-full bg-[#060f20]/85 border border-white/[0.14] text-white text-[13px] font-sans px-4 py-2.5 focus:outline-none focus:border-[#0e76ff] transition-colors"
-            />
-          </div>
-          <div className="md:col-span-2">
-            <label className="block uppercase tracking-[1.2px] text-[#9aa9bc] mb-2">
-              HERO SUBTITLE
-            </label>
-            <input
-              type="text"
-              value={localHomeConfig.hero_subtitle || ""}
-              onChange={(e) =>
-                setLocalHomeConfig({ ...localHomeConfig, hero_subtitle: e.target.value })
-              }
-              className="w-full bg-[#060f20]/85 border border-white/[0.14] text-white text-[13px] font-sans px-4 py-2.5 focus:outline-none focus:border-[#0e76ff] transition-colors"
-            />
-          </div>
         </div>
       </form>
     </div>
