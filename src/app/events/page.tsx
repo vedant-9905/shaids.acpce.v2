@@ -99,14 +99,6 @@ export default function EventsPage() {
     [events, effectiveYear]
   );
 
-  const filteredFests = useMemo(
-    () =>
-      selectedCategory === "All"
-        ? FLAGSHIP_FESTS
-        : FLAGSHIP_FESTS.filter((fest) => fest.category === selectedCategory),
-    [selectedCategory]
-  );
-
   const filteredEvents = useMemo(
     () =>
       yearFilteredEvents.filter((e) => {
@@ -173,16 +165,8 @@ export default function EventsPage() {
       </div>
 
       <div className="relative z-10 flex-1 w-full max-w-[1440px] mx-auto">
-        {/* Subtle Vertical Dotted Architectural Rails */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 inset-x-0 hidden lg:grid grid-cols-12 gap-x-8 z-0"
-        >
-          <div className="col-start-4 col-span-6 border-l border-r border-dotted border-[#0a1426]/[0.08]" />
-        </div>
-
         <div className="relative z-10">
-          {/* Light Upper Section: Editorial Heading + Flagship Fests */}
+          {/* Light Upper Section: Editorial Heading */}
           <div data-theme="light" className="text-[#0a1426]">
           {/* Top Editorial Heading Band */}
           <header className="pb-12 md:pb-16 border-b border-dotted border-[#0a1426]/[0.16]">
@@ -220,205 +204,287 @@ export default function EventsPage() {
               />
             </CopyReveal>
           </header>
-
-          {/* Flagship Fests: Left Rail + Unboxed Blueprint Tiles */}
-          {filteredFests.length > 0 && (
-          <section
-            data-theme="dark"
-            className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 border-b border-dotted border-white/25 text-white"
-          >
-            <CopyReveal as="div" className="lg:col-span-3">
-              <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
-                Flagship Fests
-              </h2>
-            </CopyReveal>
-
-            <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-x-5 gap-y-12">
-              {filteredFests.map((fest, idx) => {
-                const Icon = fest.icon;
-                return (
-                  <CopyReveal as="div" delay={idx * 0.06} key={fest.title} className="flex flex-col h-full">
-                  <article className="flex flex-col h-full group">
-                    <Link
-                      href={fest.href}
-                      aria-label={`Explore ${fest.title}`}
-                      className={`relative w-full aspect-[16/10] overflow-hidden flex flex-col justify-between p-5 focus-visible:outline-none focus-visible:ring-2 ${fest.ringClass}`}
-                      style={{ background: fest.gradient }}
-                    >
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 z-0"
-                        style={{
-                          backgroundImage:
-                            "linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)",
-                          backgroundSize: "20% 20%",
-                        }}
-                      />
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] z-20"
-                        style={{ backgroundColor: fest.pinColor }}
-                      />
-                      <div className="relative z-10 flex items-center justify-between">
-                        <span
-                          className={`font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] ${fest.metaClass}`}
-                        >
-                          {fest.index}
-                        </span>
-                        <Icon
-                          className={`w-5 h-5 ${fest.metaClass} group-hover:scale-105 transition-transform`}
-                          aria-hidden="true"
-                        />
-                      </div>
-                      <span className="relative z-10 font-sans text-[28px] xl:text-[32px] font-normal tracking-[-0.04em] leading-none text-white">
-                        {fest.title.replace(" 2026", "")}
-                      </span>
-                    </Link>
-
-                    <div className="pt-4 flex flex-col flex-1 justify-between">
-                      <div>
-                        <Link
-                          href={fest.href}
-                          className="block focus-visible:outline-none focus-visible:underline"
-                        >
-                          <h3 className={`font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white ${fest.titleHoverClass} transition-colors`}>
-                            {fest.title}
-                          </h3>
-                        </Link>
-                        <p className="font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/90 mt-1">
-                          {fest.subtitle}
-                        </p>
-                        <p className="mt-2.5 text-[14px] text-[#eaf0f6]/90 leading-relaxed">
-                          {fest.desc}
-                        </p>
-                      </div>
-
-                      <div className="pt-5 mt-auto">
-                        <Link
-                          href={fest.href}
-                          className={`ui-button primary allow-parent-hover has-icon focus-visible:outline-none focus-visible:ring-2 ${fest.ringClass}`}
-                        >
-                          <div className="content btn-primary theme-dark">
-                            <div className="btn-content">
-                              <span>EXPLORE</span>
-                              <span>EXPLORE</span>
-                            </div>
-                          </div>
-                          <div
-                            className="icon btn-accent shrink-0"
-                            style={{ backgroundColor: fest.accentBg }}
-                          >
-                            <div className="btn-icon-roll">
-                              <span>
-                                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                              </span>
-                              <span>
-                                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                              </span>
-                            </div>
-                          </div>
-                        </Link>
-                      </div>
-                    </div>
-                  </article>
-                  </CopyReveal>
-                );
-              })}
-            </div>
-          </section>
-          )}
           </div>
 
-          {/* Lower Dark-Blue Section Over Deepening Half-Radial Dome */}
+          {/* 2-Column Content Split: Left Departmental Events | Right Vertical Flagship Fests Sidebar */}
           <div data-theme="dark" className="text-white">
-        {events.length > 0 && yearFilteredEvents.length === 0 ? (
-          <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
-            <div className="lg:col-span-3">
-              <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
-                Session Calendar
-              </h2>
-            </div>
-            <div className="lg:col-span-9">
-              <FutureYearAnnouncement
-                selectedYear={effectiveYear}
-                latestPopulatedYear={latestPopulatedYear}
-                itemLabel="events"
-                onJumpToLatest={setManualYear}
-                theme="dark"
-              />
-            </div>
-          </section>
-        ) : (
-          <>
-            {/* Upcoming & Live: Unboxed Dotted Blueprint List */}
-            <section
-              className={`py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8 ${
-                pastEvents.length > 0 ? "border-b border-dotted border-white/25" : ""
-              }`}
-            >
-              <div className="lg:col-span-3">
-                <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
-                  Upcoming &amp; Live
-                </h2>
+            <div className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-14 lg:gap-x-10 items-start">
+              {/* Left Main Column: Filtered Departmental Events */}
+              <div className="lg:col-span-8 space-y-14 min-w-0">
+                {events.length > 0 && yearFilteredEvents.length === 0 ? (
+                  <section className="space-y-6">
+                    <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
+                      Session Calendar
+                    </h2>
+                    <FutureYearAnnouncement
+                      selectedYear={effectiveYear}
+                      latestPopulatedYear={latestPopulatedYear}
+                      itemLabel="events"
+                      onJumpToLatest={setManualYear}
+                      theme="dark"
+                    />
+                  </section>
+                ) : (
+                  <>
+                    {/* Upcoming & Live */}
+                    <section
+                      className={`space-y-8 ${
+                        pastEvents.length > 0 ? "pb-14 border-b border-dotted border-white/25" : ""
+                      }`}
+                    >
+                      <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
+                        Upcoming &amp; Live
+                      </h2>
+
+                      {upcomingEvents.length === 0 ? (
+                        <div className="py-14 border-t border-dotted border-white/25 font-mono text-xs text-[#eaf0f6]/90">
+                          {filteredEvents.length === 0
+                            ? `No events found in "${selectedCategory}" at this time.`
+                            : `No upcoming events registered under "${selectedCategory}" for A.Y. ${effectiveYear}.`}
+                        </div>
+                      ) : (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-8">
+                          {upcomingEvents.map((ev, idx) => {
+                            const safeRegUrl = sanitizeSafeUrl(ev.registration_url);
+                            return (
+                              <CopyReveal as="div" delay={(idx % 2) * 0.05} key={ev.id} className="h-full">
+                                <article
+                                  className="relative h-full p-5 bg-white/[0.08] backdrop-blur-[8px] border-t border-dotted border-white/25 flex flex-col justify-between gap-5 group"
+                                >
+                                  <span
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute top-[-3px] left-0 w-[6px] h-[6px] bg-white"
+                                  />
+
+                                  <div>
+                                    <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/90">
+                                      <span>{ev.type || "TECHNICAL"}</span>
+                                      <span className="tabular-nums">
+                                        {formatDisplayDate(ev.date, ev.end_date)}
+                                      </span>
+                                    </div>
+
+                                    <Link
+                                      href={`/events/${ev.id}`}
+                                      className="block mt-2.5 focus-visible:outline-none focus-visible:underline"
+                                    >
+                                      <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white group-hover:text-[#99c5ff] transition-colors">
+                                        {ev.title}
+                                      </h3>
+                                    </Link>
+                                    <p className="mt-2 text-[14px] text-[#eaf0f6]/90 leading-relaxed line-clamp-3">
+                                      {ev.description}
+                                    </p>
+                                    <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#eaf0f6]/85 truncate">
+                                      {ev.location}
+                                    </p>
+                                  </div>
+
+                                  <div className="pt-1 mt-auto flex flex-wrap items-center gap-2">
+                                    <Link
+                                      href={`/events/${ev.id}`}
+                                      className="ui-button primary allow-parent-hover has-icon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                                    >
+                                      <div className="content btn-primary theme-dark">
+                                        <div className="btn-content">
+                                          <span>DETAILS</span>
+                                          <span>DETAILS</span>
+                                        </div>
+                                      </div>
+                                      <div className="icon btn-accent shrink-0">
+                                        <div className="btn-icon-roll">
+                                          <span>
+                                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                          </span>
+                                          <span>
+                                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                          </span>
+                                        </div>
+                                      </div>
+                                    </Link>
+                                    {ev.has_registration &&
+                                      (safeRegUrl ? (
+                                        <a
+                                          href={safeRegUrl}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="ui-button secondary allow-parent-hover has-icon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                                        >
+                                          <div className="content btn-secondary theme-dark !backdrop-blur-none">
+                                            <div className="btn-content">
+                                              <span>REGISTER</span>
+                                              <span>REGISTER</span>
+                                            </div>
+                                          </div>
+                                          <div className="icon btn-secondary theme-dark !backdrop-blur-none shrink-0">
+                                            <div className="btn-icon-roll">
+                                              <span>
+                                                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                              </span>
+                                              <span>
+                                                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                              </span>
+                                            </div>
+                                          </div>
+                                        </a>
+                                      ) : null)}
+                                  </div>
+                                </article>
+                              </CopyReveal>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </section>
+
+                    {/* Past Highlights */}
+                    {pastEvents.length > 0 && (
+                      <section className="space-y-8">
+                        <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
+                          Past Highlights
+                        </h2>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-8">
+                          {pastEvents.map((ev, idx) => (
+                            <CopyReveal as="div" delay={(idx % 2) * 0.05} key={ev.id} className="h-full">
+                              <article
+                                className="relative h-full p-5 bg-white/[0.08] backdrop-blur-[8px] border-t border-dotted border-white/25 flex flex-col justify-between gap-5 group"
+                              >
+                                <div>
+                                  <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/90">
+                                    <span>COMPLETED</span>
+                                    <span className="tabular-nums">
+                                      {formatDisplayDate(ev.date, ev.end_date)}
+                                    </span>
+                                  </div>
+                                  <Link
+                                    href={`/events/${ev.id}`}
+                                    className="block mt-2.5 focus-visible:outline-none focus-visible:underline"
+                                  >
+                                    <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white group-hover:text-[#99c5ff] transition-colors">
+                                      {ev.title}
+                                    </h3>
+                                  </Link>
+                                  <p className="mt-2 text-[14px] text-[#eaf0f6]/90 leading-relaxed line-clamp-2">
+                                    {ev.description}
+                                  </p>
+                                  <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#eaf0f6]/85 truncate">
+                                    {ev.location}
+                                  </p>
+                                </div>
+
+                                <div className="pt-1 mt-auto">
+                                  <Link
+                                    href={`/events/${ev.id}`}
+                                    className="ui-button primary allow-parent-hover has-icon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                                  >
+                                    <div className="content btn-primary theme-dark">
+                                      <div className="btn-content">
+                                        <span>READ RECAP</span>
+                                        <span>READ RECAP</span>
+                                      </div>
+                                    </div>
+                                    <div className="icon btn-accent shrink-0">
+                                      <div className="btn-icon-roll">
+                                        <span>
+                                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                        </span>
+                                        <span>
+                                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                        </span>
+                                      </div>
+                                    </div>
+                                  </Link>
+                                </div>
+                              </article>
+                            </CopyReveal>
+                          ))}
+                        </div>
+                      </section>
+                    )}
+                  </>
+                )}
               </div>
 
-              <div className="lg:col-span-9">
-                {upcomingEvents.length === 0 ? (
-                  <div className="py-16 border-t border-dotted border-white/25 font-mono text-xs text-[#eaf0f6]/90">
-                    {filteredEvents.length === 0
-                      ? `No events found in "${selectedCategory}" at this time.`
-                      : `No upcoming events registered under "${selectedCategory}" for A.Y. ${effectiveYear}.`}
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
-                    {upcomingEvents.map((ev, idx) => {
-                      const safeRegUrl = sanitizeSafeUrl(ev.registration_url);
-                      return (
-                        <CopyReveal as="div" delay={(idx % 2) * 0.05} key={ev.id} className="h-full">
-                        <article
-                          className="relative h-full p-5 bg-white/[0.08] backdrop-blur-[8px] border-t border-dotted border-white/25 flex flex-col justify-between gap-5 group"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="pointer-events-none absolute top-[-3px] left-0 w-[6px] h-[6px] bg-white"
-                          />
+              {/* Right Sticky Vertical Sidebar: Flagship Fests (always shows all 3, unfiltered) */}
+              <aside
+                aria-label="Flagship Fests"
+                className="lg:col-span-4 lg:sticky lg:top-28 lg:pl-8 lg:border-l lg:border-dotted lg:border-white/20 space-y-6"
+              >
+                <CopyReveal as="div">
+                  <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
+                    Flagship Fests
+                  </h2>
+                </CopyReveal>
 
-                          <div>
-                            <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/90">
-                              <span>{ev.type || "TECHNICAL"}</span>
-                              <span className="tabular-nums">
-                                {formatDisplayDate(ev.date, ev.end_date)}
+                <div className="flex flex-col gap-5">
+                  {FLAGSHIP_FESTS.map((fest, idx) => {
+                    const Icon = fest.icon;
+                    return (
+                      <CopyReveal as="div" delay={idx * 0.06} key={fest.title}>
+                        <article className="relative group bg-white/[0.06] backdrop-blur-[10px] border-t border-dotted border-white/25 overflow-hidden flex flex-col">
+                          <Link
+                            href={fest.href}
+                            aria-label={`Explore ${fest.title}`}
+                            className={`relative w-full h-[108px] overflow-hidden flex flex-col justify-between p-4 focus-visible:outline-none focus-visible:ring-2 ${fest.ringClass}`}
+                            style={{ background: fest.gradient }}
+                          >
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-0 z-0"
+                              style={{
+                                backgroundImage:
+                                  "linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)",
+                                backgroundSize: "16% 32%",
+                              }}
+                            />
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] z-20"
+                              style={{ backgroundColor: fest.pinColor }}
+                            />
+                            <div className="relative z-10 flex items-center justify-between">
+                              <span
+                                className={`font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] ${fest.metaClass}`}
+                              >
+                                {fest.index} · {fest.subtitle}
                               </span>
+                              <Icon
+                                className={`w-4 h-4 ${fest.metaClass} group-hover:scale-105 transition-transform`}
+                                aria-hidden="true"
+                              />
+                            </div>
+                            <span className="relative z-10 font-sans text-[24px] font-normal tracking-[-0.035em] leading-none text-white">
+                              {fest.title.replace(" 2026", "")}
+                            </span>
+                          </Link>
+
+                          <div className="p-4 flex items-end justify-between gap-4">
+                            <div className="min-w-0">
+                              <Link
+                                href={fest.href}
+                                className="block focus-visible:outline-none focus-visible:underline"
+                              >
+                                <h3
+                                  className={`font-sans text-[17px] font-medium tracking-[-0.02em] leading-snug text-white ${fest.titleHoverClass} transition-colors`}
+                                >
+                                  {fest.title}
+                                </h3>
+                              </Link>
+                              <p className="mt-1 text-[13px] text-[#eaf0f6]/88 leading-snug">
+                                {fest.desc}
+                              </p>
                             </div>
 
                             <Link
-                              href={`/events/${ev.id}`}
-                              className="block mt-2.5 focus-visible:outline-none focus-visible:underline"
+                              href={fest.href}
+                              aria-label={`Open ${fest.title}`}
+                              className={`ui-button primary allow-parent-hover shrink-0 focus-visible:outline-none focus-visible:ring-2 ${fest.ringClass}`}
                             >
-                              <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white group-hover:text-[#99c5ff] transition-colors">
-                                {ev.title}
-                              </h3>
-                            </Link>
-                            <p className="mt-2 text-[14px] text-[#eaf0f6]/90 leading-relaxed line-clamp-3">
-                              {ev.description}
-                            </p>
-                            <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#eaf0f6]/85 truncate">
-                              {ev.location}
-                            </p>
-                          </div>
-
-                          <div className="pt-1 mt-auto flex flex-wrap items-center gap-2">
-                            <Link
-                              href={`/events/${ev.id}`}
-                              className="ui-button primary allow-parent-hover has-icon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                            >
-                              <div className="content btn-primary theme-dark">
-                                <div className="btn-content">
-                                  <span>DETAILS</span>
-                                  <span>DETAILS</span>
-                                </div>
-                              </div>
-                              <div className="icon btn-accent shrink-0">
+                              <div
+                                className="icon btn-accent shrink-0"
+                                style={{ backgroundColor: fest.accentBg }}
+                              >
                                 <div className="btn-icon-roll">
                                   <span>
                                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -429,111 +495,14 @@ export default function EventsPage() {
                                 </div>
                               </div>
                             </Link>
-                            {ev.has_registration &&
-                              (safeRegUrl ? (
-                                <a
-                                  href={safeRegUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="ui-button secondary allow-parent-hover has-icon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                                >
-                                  <div className="content btn-secondary theme-dark !backdrop-blur-none">
-                                    <div className="btn-content">
-                                      <span>REGISTER</span>
-                                      <span>REGISTER</span>
-                                    </div>
-                                  </div>
-                                  <div className="icon btn-secondary theme-dark !backdrop-blur-none shrink-0">
-                                    <div className="btn-icon-roll">
-                                      <span>
-                                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                                      </span>
-                                      <span>
-                                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              ) : null)}
                           </div>
                         </article>
-                        </CopyReveal>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            </section>
-
-            {/* Past Highlights */}
-            {pastEvents.length > 0 && (
-              <section className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-y-10 lg:gap-x-8">
-                <div className="lg:col-span-3">
-                  <h2 className="font-sans text-[22px] md:text-[26px] font-normal tracking-[-0.025em] text-white">
-                    Past Highlights
-                  </h2>
+                      </CopyReveal>
+                    );
+                  })}
                 </div>
-
-                <div className="lg:col-span-9 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
-                  {pastEvents.map((ev, idx) => (
-                    <CopyReveal as="div" delay={(idx % 2) * 0.05} key={ev.id} className="h-full">
-                    <article
-                      className="relative h-full p-5 bg-white/[0.08] backdrop-blur-[8px] border-t border-dotted border-white/25 flex flex-col justify-between gap-5 group"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/90">
-                          <span>COMPLETED</span>
-                          <span className="tabular-nums">
-                            {formatDisplayDate(ev.date, ev.end_date)}
-                          </span>
-                        </div>
-                        <Link
-                          href={`/events/${ev.id}`}
-                          className="block mt-2.5 focus-visible:outline-none focus-visible:underline"
-                        >
-                          <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white group-hover:text-[#99c5ff] transition-colors">
-                            {ev.title}
-                          </h3>
-                        </Link>
-                        <p className="mt-2 text-[14px] text-[#eaf0f6]/90 leading-relaxed line-clamp-2">
-                          {ev.description}
-                        </p>
-                        <p className="mt-2.5 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#eaf0f6]/85 truncate">
-                          {ev.location}
-                        </p>
-                      </div>
-
-                      <div className="pt-1 mt-auto">
-                        <Link
-                          href={`/events/${ev.id}`}
-                          className="ui-button primary allow-parent-hover has-icon focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                        >
-                          <div className="content btn-primary theme-dark">
-                            <div className="btn-content">
-                              <span>READ RECAP</span>
-                              <span>READ RECAP</span>
-                            </div>
-                          </div>
-                          <div className="icon btn-accent shrink-0">
-                            <div className="btn-icon-roll">
-                              <span>
-                                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                              </span>
-                              <span>
-                                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                              </span>
-                            </div>
-                          </div>
-                        </Link>
-                      </div>
-                    </article>
-                    </CopyReveal>
-                  ))}
-                </div>
-              </section>
-            )}
-          </>
-        )}
+              </aside>
+            </div>
 
         {/* Closing Scroll-Scrubbed Statement flowing directly into Footer (#0a234e) */}
         <div className="pt-8 pb-12 md:pb-16">
