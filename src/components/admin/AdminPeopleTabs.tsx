@@ -2,8 +2,18 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ChevronDown, ChevronUp, Edit3, FileSpreadsheet, GripVertical, Plus, Trash2 } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronDown,
+  ChevronUp,
+  Edit3,
+  FileSpreadsheet,
+  GripVertical,
+  Plus,
+  Trash2,
+} from "lucide-react";
 import { toast } from "sonner";
+import { BLUE_GRID_GRADIENT, PortraitBackdrop } from "@/components/PortraitBackdrop";
 import {
   useContent,
   type AcademicYear,
@@ -15,6 +25,7 @@ import { useCurrentAcademicYear } from "@/lib/use-academic-year";
 import { buildCommitteeYears, normalizeAcademicYear, validateOptionalUrl } from "@/lib/utils";
 import { AdminModalShell, ConfirmDeleteDialog, CropImageField } from "./AdminMediaFields";
 import { BulkCommitteeImportModal } from "./BulkCommitteeImportModal";
+import AdminPreviewFrame from "./AdminPreviewFrame";
 
 function moveItem<T>(list: T[], fromIndex: number, toIndex: number): T[] {
   if (fromIndex === toIndex || toIndex < 0 || toIndex >= list.length) return list;
@@ -162,6 +173,49 @@ export function AdminTeamTab() {
           </button>
         </div>
       </div>
+
+      {visibleTeam[0] && (
+        <AdminPreviewFrame
+          label="LIVE /TEAM CARD PREVIEW (FIRST VISIBLE MEMBER)"
+          href="/team"
+          hrefLabel="VIEW /TEAM"
+        >
+          <div className="max-w-[210px] flex flex-col">
+            <div
+              className="relative w-full aspect-[3/4] overflow-hidden"
+              style={{ background: BLUE_GRID_GRADIENT }}
+            >
+              {visibleTeam[0].image_url && (
+                <Image
+                  src={visibleTeam[0].image_url}
+                  alt={visibleTeam[0].name}
+                  fill
+                  sizes="210px"
+                  unoptimized={visibleTeam[0].image_url.startsWith("data:")}
+                  className="relative z-10 object-cover object-top grayscale contrast-105 brightness-105"
+                />
+              )}
+              <PortraitBackdrop tone="blue-grid" />
+            </div>
+            <div className="pt-3.5">
+              <h3 className="font-sans text-[17px] font-medium tracking-[-0.02em] leading-snug text-white">
+                {visibleTeam[0].name}
+              </h3>
+              <p className="font-mono text-[10px] font-medium uppercase tracking-[1.2px] text-[#9aa9bc] mt-1 line-clamp-2">
+                {visibleTeam[0].role}
+              </p>
+              <div className="pt-3.5 inline-flex items-center gap-[2px]">
+                <span className="h-[32px] px-3.5 bg-[#1a2029] text-white font-mono text-[10px] font-semibold uppercase tracking-[1.2px] flex items-center">
+                  VIEW PROFILE
+                </span>
+                <span className="w-[32px] h-[32px] bg-[#1a2029] text-white flex items-center justify-center">
+                  <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+              </div>
+            </div>
+          </div>
+        </AdminPreviewFrame>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {visibleTeam.map((m, idx) => (
@@ -487,6 +541,49 @@ export function AdminStaffTab() {
           <Plus className="w-4 h-4" /> ADD FACULTY MEMBER
         </button>
       </div>
+
+      {staff[0] && (
+        <AdminPreviewFrame
+          label="LIVE /STAFF CARD PREVIEW (FIRST FACULTY MEMBER)"
+          href="/staff"
+          hrefLabel="VIEW /STAFF"
+        >
+          <div className="max-w-[210px] flex flex-col">
+            <div
+              className="relative w-full aspect-[3/4] overflow-hidden"
+              style={{ background: BLUE_GRID_GRADIENT }}
+            >
+              {staff[0].image_url && (
+                <Image
+                  src={staff[0].image_url}
+                  alt={staff[0].name}
+                  fill
+                  sizes="210px"
+                  unoptimized={staff[0].image_url.startsWith("data:")}
+                  className="relative z-10 object-cover object-top grayscale contrast-105 brightness-105"
+                />
+              )}
+              <PortraitBackdrop tone="blue-grid" />
+            </div>
+            <div className="pt-3.5">
+              <h3 className="font-sans text-[17px] font-medium tracking-[-0.02em] leading-snug text-white">
+                {staff[0].name}
+              </h3>
+              <p className="font-mono text-[10px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/90 mt-1 line-clamp-2">
+                {staff[0].designation}
+              </p>
+              <div className="pt-3.5 inline-flex items-center gap-[2px]">
+                <span className="h-[32px] px-3.5 bg-[#f3f3f3] text-[#000000] font-mono text-[10px] font-medium uppercase tracking-[1.1px] flex items-center">
+                  READ BIO
+                </span>
+                <span className="w-[32px] h-[32px] bg-[#0e76ff] text-white flex items-center justify-center">
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+              </div>
+            </div>
+          </div>
+        </AdminPreviewFrame>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {staff.map((s, idx) => (

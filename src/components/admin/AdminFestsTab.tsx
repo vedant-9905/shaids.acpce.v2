@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Edit3, Plus, Trash2, Upload } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Edit3, Music, Plus, Sparkles, Trash2, Trophy, Upload } from "lucide-react";
 import { toast } from "sonner";
 import {
   useContent,
@@ -18,6 +18,7 @@ import {
   CropImageField,
   GalleryBatchField,
 } from "./AdminMediaFields";
+import AdminPreviewFrame from "./AdminPreviewFrame";
 
 const DEFAULT_FEST_IMAGE =
   "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&q=80";
@@ -109,8 +110,125 @@ export default function AdminFestsTab() {
     }
   };
 
+  const FEST_META = {
+    vectors: {
+      index: "01",
+      title: "VECTORS 2026",
+      subtitle: "TECHNICAL FEST",
+      desc: "AI Hackathons, CodeSprint, Project Expo & Tech Papers.",
+      gradient: "linear-gradient(180deg, #d1fae5 0%, #34d399 46%, #065f46 100%)",
+      pin: "#10b981",
+      meta: "text-[#022c22]/85",
+      icon: Sparkles,
+      href: "/events/fests/vectors",
+    },
+    kurukshetra: {
+      index: "02",
+      title: "KURUKSHETRA 2026",
+      subtitle: "SPORTS FEST",
+      desc: "Cricket, Football, Turf Leagues & Track Events.",
+      gradient: "linear-gradient(180deg, #fef3c7 0%, #f5b942 46%, #92400e 100%)",
+      pin: "#f59e0b",
+      meta: "text-[#451a03]/85",
+      icon: Trophy,
+      href: "/events/fests/kurukshetra",
+    },
+    rhythms: {
+      index: "03",
+      title: "RHYTHMS 2026",
+      subtitle: "CULTURAL FEST",
+      desc: "Dance, Battle of Bands, Fashion Parade & Nukkad Natak.",
+      gradient: "linear-gradient(180deg, #ffe4e6 0%, #fb7185 46%, #881337 100%)",
+      pin: "#e11d48",
+      meta: "text-[#4c0519]/85",
+      icon: Music,
+      href: "/events/fests/rhythms",
+    },
+  } as const;
+
+  const activeFestMeta = FEST_META[selectedFest];
+  const FestPreviewIcon = activeFestMeta.icon;
+  const activeFestSubEvents = festSubEvents.filter((s) => s.festId === selectedFest);
+  const previewSubEvent = activeFestSubEvents[0] ?? null;
+
   return (
     <div className="space-y-14">
+      <AdminPreviewFrame
+        label={`LIVE /EVENTS SIDEBAR & ${selectedFest.toUpperCase()} FEST PREVIEW`}
+        href={activeFestMeta.href}
+        hrefLabel={`VIEW ${selectedFest.toUpperCase()}`}
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+          <div
+            className="relative min-h-[156px] p-5 overflow-hidden flex flex-col justify-between gap-4"
+            style={{ background: activeFestMeta.gradient }}
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 z-0"
+              style={{
+                backgroundImage: [
+                  "linear-gradient(180deg, rgba(0,0,0,0) 32%, rgba(0,0,0,0.34) 100%)",
+                  "linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px)",
+                  "linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)",
+                ].join(", "),
+                backgroundSize: "100% 100%, 16% 24%, 16% 24%",
+              }}
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 left-0 w-[6px] h-[6px]"
+              style={{ backgroundColor: activeFestMeta.pin }}
+            />
+            <div className="relative z-10 flex items-center justify-between">
+              <span
+                className={`font-mono text-[10.5px] font-semibold uppercase tracking-[1.2px] ${activeFestMeta.meta}`}
+              >
+                {activeFestMeta.index} · {activeFestMeta.subtitle}
+              </span>
+              <FestPreviewIcon className={`w-4 h-4 ${activeFestMeta.meta}`} aria-hidden="true" />
+            </div>
+            <div className="relative z-10 flex items-end justify-between gap-4">
+              <div>
+                <h3 className="font-sans text-[22px] font-medium tracking-[-0.03em] leading-none text-white">
+                  {activeFestMeta.title}
+                </h3>
+                <p className="mt-1.5 text-[12.5px] text-white/92 leading-snug">
+                  {activeFestMeta.desc}
+                </p>
+              </div>
+              <span className="w-[34px] h-[34px] bg-white text-[#0a1426] flex items-center justify-center shrink-0">
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </span>
+            </div>
+          </div>
+
+          <div className="p-4 bg-white/[0.08] border-t border-dotted border-white/25 flex flex-col justify-between gap-3">
+            <div className="font-mono text-[10px] uppercase tracking-[1.2px] text-[#eaf0f6]/80 flex items-center justify-between gap-2">
+              <span>{activeFestSubEvents.length} SUB-EVENT(S)</span>
+              <span>{activeCarousel.length} GALLERY PHOTO(S)</span>
+            </div>
+            {previewSubEvent ? (
+              <div>
+                <h4 className="font-sans text-[17px] font-medium text-white leading-snug">
+                  {previewSubEvent.title}
+                </h4>
+                <p className="mt-1 text-[13px] text-[#eaf0f6]/85 line-clamp-2">
+                  {previewSubEvent.desc}
+                </p>
+                <p className="mt-2 font-mono text-[10px] uppercase tracking-[1.1px] text-[#93c5fd]">
+                  WINNER: {previewSubEvent.winner || "TBD"}
+                </p>
+              </div>
+            ) : (
+              <p className="text-[13px] text-[#eaf0f6]/75">
+                No sub-events added for {selectedFest.toUpperCase()} yet.
+              </p>
+            )}
+          </div>
+        </div>
+      </AdminPreviewFrame>
+
       {/* Section A: Fest Sub-Events */}
       <section className="space-y-6">
         <div className="flex flex-wrap justify-between items-center gap-4">

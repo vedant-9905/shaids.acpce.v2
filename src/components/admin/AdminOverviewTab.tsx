@@ -1,13 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Save } from "lucide-react";
 import { toast } from "sonner";
 import { useContent, type HomeConfig } from "@/context/content-context";
-import { validateOptionalUrl } from "@/lib/utils";
+import { sanitizeSafeUrl, validateOptionalUrl } from "@/lib/utils";
 import { CropImageField } from "./AdminMediaFields";
 import AdminHeroNewsManager from "./AdminHeroNewsManager";
 import AdminHeroCarouselManager from "./AdminHeroCarouselManager";
+import AdminPreviewFrame from "./AdminPreviewFrame";
 
 export default function AdminOverviewTab() {
   const { events, team, staff, resources, homeConfig, updateHomeConfig } = useContent();
@@ -120,6 +122,71 @@ export default function AdminOverviewTab() {
             </span>
           </button>
         </div>
+
+        <AdminPreviewFrame
+          label="LIVE HOME CAROUSEL PREVIEW (FEATURE NARRATIVE CARDS 03, 05, 07, 08)"
+          href="/"
+          hrefLabel="VIEW HOME"
+        >
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {[
+              {
+                num: "03",
+                eyebrow: "EVENTS",
+                title: "Explore Events",
+                img: sanitizeSafeUrl(localHomeConfig.image_events),
+                tint: "from-[#0a2f6e]/75 to-[#061838]/92",
+              },
+              {
+                num: "05",
+                eyebrow: "COMMITTEE",
+                title: "Meet the Team",
+                img: sanitizeSafeUrl(localHomeConfig.image_team),
+                tint: "from-[#071f47]/75 to-[#030e24]/92",
+              },
+              {
+                num: "07",
+                eyebrow: "KNOWLEDGE BASE",
+                title: "Curated Resources",
+                img: sanitizeSafeUrl(localHomeConfig.image_resources),
+                tint: "from-[#0e408a]/70 to-[#061d45]/92",
+              },
+              {
+                num: "08",
+                eyebrow: "FACULTY",
+                title: "Faculty & Staff",
+                img: sanitizeSafeUrl(localHomeConfig.image_staff),
+                tint: "from-[#050d1c]/70 to-[#02050c]/95",
+              },
+            ].map((card) => (
+              <div
+                key={card.num}
+                className="relative aspect-[16/10] overflow-hidden bg-[#031126] border border-white/15 flex flex-col justify-between p-3"
+              >
+                {card.img && (
+                  <Image
+                    src={card.img}
+                    alt={card.title}
+                    fill
+                    sizes="280px"
+                    unoptimized={card.img.startsWith("data:")}
+                    className="object-cover z-0"
+                  />
+                )}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b ${card.tint}`}
+                />
+                <div className="relative z-10 font-mono text-[9.5px] uppercase tracking-[1.2px] text-white/80">
+                  {card.num} · {card.eyebrow}
+                </div>
+                <div className="relative z-10 font-sans text-[13.5px] font-medium text-white leading-tight">
+                  {card.title}
+                </div>
+              </div>
+            ))}
+          </div>
+        </AdminPreviewFrame>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-mono text-xs">
           <CropImageField

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Edit3, Plus, Trash2 } from "lucide-react";
+import { ArrowRight, Edit3, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import {
   isEventCompleted,
@@ -20,6 +20,7 @@ import {
   GalleryBatchField,
   PdfBrochureField,
 } from "./AdminMediaFields";
+import AdminPreviewFrame from "./AdminPreviewFrame";
 
 export default function AdminEventsTab() {
   const { events, saveEvent, deleteEvent } = useContent();
@@ -69,6 +70,9 @@ export default function AdminEventsTab() {
     setModal(null);
   };
 
+  const previewEvent =
+    events.find((ev) => !isEventCompleted(ev)) ?? events[0] ?? null;
+
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center gap-4">
@@ -89,6 +93,48 @@ export default function AdminEventsTab() {
           <Plus className="w-4 h-4" /> ADD NEW EVENT
         </button>
       </div>
+
+      {previewEvent && (
+        <AdminPreviewFrame
+          label={`LIVE /EVENTS CARD PREVIEW (${isEventCompleted(previewEvent) ? "PAST HIGHLIGHT" : "FIRST UPCOMING EVENT"})`}
+          href="/events"
+          hrefLabel="VIEW /EVENTS"
+        >
+          <div className="max-w-[440px]">
+            <div className="relative p-5 bg-white/[0.08] border-t border-dotted border-white/25 flex flex-col justify-between gap-4">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-[-3px] left-0 w-[6px] h-[6px] bg-white"
+              />
+              <div>
+                <div className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#eaf0f6]/90">
+                  <span>{isEventCompleted(previewEvent) ? "COMPLETED" : previewEvent.type || "TECHNICAL"}</span>
+                  <span className="tabular-nums">
+                    {formatDisplayDate(previewEvent.date, previewEvent.end_date)}
+                  </span>
+                </div>
+                <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white mt-2">
+                  {previewEvent.title}
+                </h3>
+                <p className="mt-1.5 text-[13.5px] text-[#eaf0f6]/88 leading-relaxed line-clamp-2">
+                  {previewEvent.description}
+                </p>
+                <p className="mt-2 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#eaf0f6]/80 truncate">
+                  {previewEvent.location}
+                </p>
+              </div>
+              <div className="inline-flex items-center gap-[2px] w-fit">
+                <span className="h-[34px] px-4 bg-[#f3f3f3] text-[#000000] font-mono text-[11px] font-medium uppercase tracking-[1.1px] flex items-center">
+                  {isEventCompleted(previewEvent) ? "READ RECAP" : "DETAILS"}
+                </span>
+                <span className="w-[34px] h-[34px] bg-[#0e76ff] text-white flex items-center justify-center">
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+              </div>
+            </div>
+          </div>
+        </AdminPreviewFrame>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {events.map((ev) => {

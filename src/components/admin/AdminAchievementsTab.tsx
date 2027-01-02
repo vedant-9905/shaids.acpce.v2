@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Edit3, Plus, Trash2 } from "lucide-react";
+import { Award, Code2, Edit3, Plus, Trash2, Trophy } from "lucide-react";
 import { toast } from "sonner";
 import {
   useContent,
@@ -21,6 +21,7 @@ import {
   CropImageField,
   GalleryBatchField,
 } from "./AdminMediaFields";
+import AdminPreviewFrame from "./AdminPreviewFrame";
 
 const DEFAULT_PROJECT_IMAGE =
   "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80";
@@ -203,6 +204,81 @@ export default function AdminAchievementsTab() {
 
   return (
     <div className="space-y-16">
+      <AdminPreviewFrame
+        label="LIVE /ABOUT/ACHIEVEMENTS PORTAL PREVIEW"
+        href="/about/achievements"
+        hrefLabel="VIEW ACHIEVEMENTS"
+      >
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {[
+              {
+                num: "01",
+                eyebrow: "SWAYAM NPTEL",
+                title: "NPTEL Certifications",
+                count: `${nptel.length} RECORDS`,
+                bg: "bg-gradient-to-br from-amber-500/[0.16] via-[#131d31]/80 to-[#061229]/90",
+                pin: "bg-amber-400",
+                icon: Award,
+                accent: "text-amber-300",
+              },
+              {
+                num: "02",
+                eyebrow: "COMPETITION VICTORIES",
+                title: "National & Intercollegiate Highlights",
+                count: `${highlights.length} RECORDS`,
+                bg: "bg-gradient-to-br from-cyan-500/[0.16] via-[#0c2138]/80 to-[#061229]/90",
+                pin: "bg-cyan-400",
+                icon: Trophy,
+                accent: "text-cyan-300",
+              },
+              {
+                num: "03",
+                eyebrow: "STUDENT INNOVATIONS",
+                title: "Best Capstone Projects",
+                count: `${projects.length} PROJECTS`,
+                bg: "bg-gradient-to-br from-lime-500/[0.16] via-[#10232b]/80 to-[#061229]/90",
+                pin: "bg-lime-400",
+                icon: Code2,
+                accent: "text-lime-300",
+              },
+            ].map((portal) => {
+              const Icon = portal.icon;
+              return (
+                <div
+                  key={portal.num}
+                  className={`relative p-4 border-t border-dotted border-white/25 flex flex-col justify-between gap-4 ${portal.bg}`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute top-0 left-0 w-[6px] h-[6px] ${portal.pin}`}
+                  />
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={`font-mono text-[10px] font-semibold uppercase tracking-[1.2px] ${portal.accent}`}>
+                      {portal.num} · {portal.eyebrow}
+                    </span>
+                    <Icon className={`w-4 h-4 ${portal.accent}`} aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h3 className="font-sans text-[16px] font-medium text-white leading-snug">
+                      {portal.title}
+                    </h3>
+                    <p className="mt-1 font-mono text-[10px] uppercase tracking-[1.2px] text-white/75 tabular-nums">
+                      {portal.count}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="pt-3 border-t border-dotted border-white/20 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10.5px] uppercase tracking-[1.2px] text-[#eaf0f6]/85 tabular-nums">
+            <span>ACADEMIC TOPPERS: {toppers.length}</span>
+            <span>DOMAIN &amp; SPECIAL AWARDS: {domainAwards.length}</span>
+          </div>
+        </div>
+      </AdminPreviewFrame>
+
       {/* 1. Best Capstone Projects */}
       <section className="space-y-6">
         <div className="flex justify-between items-center gap-4">

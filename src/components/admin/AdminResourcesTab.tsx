@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Edit3, Plus, Trash2 } from "lucide-react";
+import { ArrowUpRight, Download, Edit3, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { useContent, type ResourceItem } from "@/context/content-context";
 import { generateUUID } from "@/lib/supabase";
-import { validateOptionalUrl } from "@/lib/utils";
+import { sanitizeSafeUrl, validateOptionalUrl } from "@/lib/utils";
 import { AdminModalShell, ConfirmDeleteDialog } from "./AdminMediaFields";
+import AdminPreviewFrame from "./AdminPreviewFrame";
 
 type ResourceModalState = Partial<ResourceItem> & { rawTags?: string };
 
@@ -54,6 +55,10 @@ export default function AdminResourcesTab() {
     setModal(null);
   };
 
+  const previewResource = resources[0] ?? null;
+  const previewLink = sanitizeSafeUrl(previewResource?.link);
+  const previewIsFile = Boolean(previewLink && previewLink.startsWith("/"));
+
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center gap-4">
@@ -68,6 +73,54 @@ export default function AdminResourcesTab() {
           <Plus className="w-4 h-4" /> ADD RESOURCE LINK
         </button>
       </div>
+
+      {previewResource && (
+        <AdminPreviewFrame
+          label="LIVE /RESOURCES CARD PREVIEW (FIRST ENTRY)"
+          href="/resources"
+          hrefLabel="VIEW /RESOURCES"
+        >
+          <div className="max-w-[380px]">
+            <div className="relative pt-5 border-t border-dotted border-white/25 flex flex-col justify-between gap-4">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-[-3px] left-0 w-[6px] h-[6px] bg-[#0e76ff]"
+              />
+              <div>
+                <p className="font-mono text-[10.5px] font-medium uppercase tracking-[1.2px] text-[#dce8f8]/80">
+                  {previewResource.category}
+                  {previewResource.author ? ` · ${previewResource.author}` : ""}
+                </p>
+                <h3 className="font-sans text-[19px] font-medium tracking-[-0.02em] leading-snug text-white mt-2">
+                  {previewResource.title}
+                </h3>
+                <p className="mt-1.5 text-[13.5px] text-[#eaf0f6]/85 leading-relaxed line-clamp-2">
+                  {previewResource.description}
+                </p>
+              </div>
+              <div className="flex items-center gap-[2px]">
+                <span className="h-[34px] px-4 bg-[#1a2029] text-white font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] flex items-center">
+                  DETAILS
+                </span>
+                {previewLink && (
+                  <span className="inline-flex items-center gap-[2px]">
+                    <span className="h-[34px] px-4 bg-[#1a2029] text-white font-mono text-[10.5px] font-semibold uppercase tracking-[1.3px] flex items-center">
+                      {previewIsFile ? "DOWNLOAD" : "OPEN"}
+                    </span>
+                    <span className="w-[34px] h-[34px] bg-[#0e76ff] text-white flex items-center justify-center">
+                      {previewIsFile ? (
+                        <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                      ) : (
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      )}
+                    </span>
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+        </AdminPreviewFrame>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {resources.map((r) => (
