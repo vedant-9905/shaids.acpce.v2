@@ -72,7 +72,6 @@ export default function OverlayScrollbar() {
     window.addEventListener("resize", scheduleSync, { passive: true });
 
     const resizeObserver = new ResizeObserver(scheduleSync);
-    resizeObserver.observe(document.documentElement);
     resizeObserver.observe(document.body);
 
     return () => {

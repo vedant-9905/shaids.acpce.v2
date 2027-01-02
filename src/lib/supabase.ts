@@ -366,7 +366,7 @@ export async function uploadMediaFile(file: File, bucket = 'shaids-assets'): Pro
         const filePath = `uploads/${fileName}`;
 
         const { error: uploadError } = await supabase.storage.from(bucket).upload(filePath, processedFile, {
-            cacheControl: '3600',
+            cacheControl: '31536000',
             upsert: false,
             contentType: processedFile.type || undefined,
         });
@@ -417,7 +417,7 @@ export async function uploadBrochureFile(file: File, bucket = 'shaids-assets'): 
         const filePath = `brochures/${fileName}`;
 
         const { error: uploadError } = await supabase.storage.from(bucket).upload(filePath, file, {
-            cacheControl: '3600',
+            cacheControl: '31536000',
             upsert: false,
             contentType: 'application/pdf',
         });

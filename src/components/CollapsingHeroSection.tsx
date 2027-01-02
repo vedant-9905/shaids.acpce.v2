@@ -25,12 +25,31 @@ function getWindowHeightServerSnapshot() {
   return 800;
 }
 
+function subscribeIsDesktop(callback: () => void) {
+  const mql = window.matchMedia("(min-width: 1024px)");
+  mql.addEventListener("change", callback);
+  return () => mql.removeEventListener("change", callback);
+}
+
+function getIsDesktopSnapshot() {
+  return window.matchMedia("(min-width: 1024px)").matches;
+}
+
+function getIsDesktopServerSnapshot() {
+  return false;
+}
+
 export default function CollapsingHeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const winHeight = useSyncExternalStore(
     subscribeWindowResize,
     getWindowHeightSnapshot,
     getWindowHeightServerSnapshot
+  );
+  const isDesktop = useSyncExternalStore(
+    subscribeIsDesktop,
+    getIsDesktopSnapshot,
+    getIsDesktopServerSnapshot
   );
 
   const { scrollYProgress } = useScroll({
@@ -104,8 +123,9 @@ export default function CollapsingHeroSection() {
               src="/images/heroOverlay_homepage.avif"
               alt=""
               fill
+              sizes="100vw"
+              loading="eager"
               className="object-cover object-center"
-              priority
             />
           </div>
 
@@ -509,17 +529,18 @@ export default function CollapsingHeroSection() {
               src="/images/heroOverlay_homepage.avif"
               alt="Kinetic Background Overlay"
               fill
+              sizes="100vw"
               className="object-cover object-center"
               priority
             />
           </div>
 
-          {/* Geodesic Sphere Constellation Layer (isolated behind z-20 UI so backdrop-filter blurs it cleanly) */}
+          {/* Geodesic Sphere Constellation Layer (isolated behind z-20 UI so backdrop-filter blurs it cleanly; skipped on mobile) */}
           <motion.div
             style={{ opacity: heroTextOpacity, y: heroTextY, visibility: heroTextVisibility, display: heroTextDisplay }}
             className="absolute inset-0 z-10 pointer-events-none"
           >
-            {isHeroTextMounted && <GeodesicVectorBackground />}
+            {isHeroTextMounted && isDesktop && <GeodesicVectorBackground />}
           </motion.div>
 
           {/* Initial Hero Foreground (no wrapper transform/opacity so frosted card blurs background & spheres) */}

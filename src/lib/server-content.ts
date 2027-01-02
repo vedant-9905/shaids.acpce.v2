@@ -103,13 +103,14 @@ async function fetchPublicSnapshotUncached(): Promise<ContentSnapshot | undefine
 }
 
 /**
- * Tagged server-side snapshot loader (1-hour TTL, invalidated on-demand via /api/revalidate).
+ * Tagged server-side snapshot loader (5-min TTL for fresh SSR even on direct DB edits,
+ * invalidated instantly on-demand via /api/revalidate from /admin saves).
  */
 export const getCachedPublicContent = unstable_cache(
   fetchPublicSnapshotUncached,
   ["shaids-public-content-v2"],
   {
-    revalidate: 3600,
+    revalidate: 300,
     tags: [
       "content:all",
       "content:events",

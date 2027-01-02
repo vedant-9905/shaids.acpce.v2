@@ -82,6 +82,7 @@ const ADMIN_FOCUS_THROTTLE_MS = 15_000;
 const PUBLIC_FOCUS_THROTTLE_MS = 300_000;
 const HEARTBEAT_INTERVAL_MS = 30_000;
 const REALTIME_DEBOUNCE_MS = 150;
+const REALTIME_IDLE_CONNECT_MS = 350;
 const IDLE_CACHE_WRITE_DELAY_MS = 1200;
 
 function requireLiveDatabase(): boolean {
@@ -136,7 +137,7 @@ const CACHE_TAG_BY_TABLE: Record<SyncTableName, string> = {
 };
 
 type BroadcastSyncMessage =
-    | { type: 'SYNC_REFRESH'; ts?: number }
+    | { type: 'SYNC_REFRESH'; table?: SyncTableName; ts?: number }
     | {
           type: 'PATCH';
           table: SyncTableName;
@@ -274,6 +275,7 @@ export function ContentProvider({
     const snapshotRef = useRef<ContentSnapshot>(seed);
     const hasInitialDataRef = useRef<boolean>(Boolean(initialData));
     const pollingEnabledRef = useRef<boolean>(false);
+    const realtimeSubscribedRef = useRef<boolean>(false);
     const inFlightRefreshRef = useRef<Promise<void> | null>(null);
     const lastCheckTimeRef = useRef<number>(0);
     const cancelPendingCacheWriteRef = useRef<(() => void) | null>(null);
@@ -439,15 +441,17 @@ export function ContentProvider({
                     });
                     break;
                 case 'fest_galleries':
-                    if (row && (targetId === 'vectors' || targetId === 'kurukshetra' || targetId === 'rhythms')) {
-                        setFestGalleries((prev) => {
-                            const next: FestGalleries = {
-                                ...prev,
-                                [targetId]: eventType === 'DELETE' ? [] : asStringArray(row.gallery),
-                            };
-                            patchCacheSnapshot({ festGalleries: next });
-                            return next;
-                        });
+                    if (targetId === 'vectors' || targetId === 'kurukshetra' || targetId === 'rhythms') {
+                        if (eventType === 'DELETE' || row) {
+                            setFestGalleries((prev) => {
+                                const next: FestGalleries = {
+                                    ...prev,
+                                    [targetId]: eventType === 'DELETE' ? [] : asStringArray(row?.gallery),
+                                };
+                                patchCacheSnapshot({ festGalleries: next });
+                                return next;
+                            });
+                        }
                     }
                     break;
                 case 'toppers':
@@ -764,7 +768,11 @@ export function ContentProvider({
             if (!raw || typeof raw !== 'object') return;
             const msg = raw as BroadcastSyncMessage;
             if (msg.type === 'SYNC_REFRESH') {
-                void refreshContent();
+                if (msg.table) {
+                    void refreshSingleTable(msg.table);
+                } else {
+                    void refreshContent();
+                }
             } else if (msg.type === 'PATCH') {
                 applyRealtimePatch(msg.table, msg.eventType, msg.item, msg.id);
             } else if (msg.type === 'SET_STATE') {
@@ -799,6 +807,16 @@ export function ContentProvider({
         let channel: RealtimeChannel | null = null;
         let cancelRealtimeInit: (() => void) | null = null;
 
+        const scheduleFallbackRefresh = (table: SyncTableName) => {
+            const existingTimer = debounceTimers.get(table);
+            if (existingTimer) window.clearTimeout(existingTimer);
+            const nextTimer = window.setTimeout(() => {
+                debounceTimers.delete(table);
+                void refreshSingleTable(table);
+            }, REALTIME_DEBOUNCE_MS);
+            debounceTimers.set(table, nextTimer);
+        };
+
         const connectRealtime = () => {
             if (!active || !isSupabaseConfigured || !supabase || channel) return;
             channel = supabase
@@ -815,21 +833,36 @@ export function ContentProvider({
 
                         applyRealtimePatch(table, eventType, newRow, oldId);
 
-                        const existingTimer = debounceTimers.get(table);
-                        if (existingTimer) window.clearTimeout(existingTimer);
-                        const nextTimer = window.setTimeout(() => {
-                            debounceTimers.delete(table);
-                            void refreshSingleTable(table);
-                        }, REALTIME_DEBOUNCE_MS);
-                        debounceTimers.set(table, nextTimer);
+                        // Apply full Realtime row payloads in-memory with zero extra REST egress;
+                        // only refetch the table when a payload arrives incomplete.
+                        const hasCompleteRow =
+                            eventType === 'DELETE'
+                                ? Boolean(oldId)
+                                : Boolean(
+                                      newRow &&
+                                          typeof newRow.id === 'string' &&
+                                          (table !== 'fest_galleries' || Array.isArray(newRow.gallery))
+                                  );
+
+                        if (!hasCompleteRow) {
+                            scheduleFallbackRefresh(table);
+                        }
                     }
                 )
-                .subscribe();
+                .subscribe((status) => {
+                    realtimeSubscribedRef.current = status === 'SUBSCRIBED';
+                    if (
+                        active &&
+                        (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED')
+                    ) {
+                        realtimeSubscribedRef.current = false;
+                    }
+                });
         };
 
         if (isSupabaseConfigured && supabase) {
             if (hasInitialDataRef.current) {
-                cancelRealtimeInit = scheduleIdleTask(connectRealtime, IDLE_CACHE_WRITE_DELAY_MS);
+                cancelRealtimeInit = scheduleIdleTask(connectRealtime, REALTIME_IDLE_CONNECT_MS);
             } else {
                 connectRealtime();
             }
@@ -837,6 +870,9 @@ export function ContentProvider({
 
         const throttledRevalidate = () => {
             if (document.hidden) return;
+            if (!channel && isSupabaseConfigured && supabase) {
+                connectRealtime();
+            }
             const throttleMs = pollingEnabledRef.current
                 ? ADMIN_FOCUS_THROTTLE_MS
                 : PUBLIC_FOCUS_THROTTLE_MS;
@@ -855,6 +891,7 @@ export function ContentProvider({
 
         return () => {
             active = false;
+            realtimeSubscribedRef.current = false;
             cancelPendingCacheWriteRef.current?.();
             cancelPendingCacheWriteRef.current = null;
             cancelRealtimeInit?.();
@@ -878,7 +915,8 @@ export function ContentProvider({
         const startHeartbeat = () => {
             if (heartbeatId !== null || document.hidden) return;
             heartbeatId = window.setInterval(() => {
-                if (!document.hidden) {
+                // Only fall back to 30s polling when Realtime WebSocket is disconnected
+                if (!document.hidden && !realtimeSubscribedRef.current) {
                     void refreshContent();
                 }
             }, HEARTBEAT_INTERVAL_MS);
@@ -968,7 +1006,7 @@ export function ContentProvider({
             recordId?: string
         ) => {
             await refreshSingleTable(table);
-            broadcastMessage({ type: 'SYNC_REFRESH' });
+            broadcastMessage({ type: 'SYNC_REFRESH', table });
             void notifyServerMutation(table, action, summary, recordId);
         },
         [broadcastMessage, notifyServerMutation, refreshSingleTable]
